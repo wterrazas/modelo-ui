@@ -1,0 +1,82 @@
+function banparaUtilityLab(view, page, {card, copy}) {
+  const boxes='<span>Agência</span><span>Operações</span><span>Suporte</span>';
+  const note='<p>A central de atendimento recebe solicitações de todas as unidades.</p>';
+  const long='Solicitação de atualização cadastral para atendimento regional';
+  const link='<a href="#/consulta">Abrir consulta</a>';
+  const scenarios = {
+    background: ['Superfície', '<p>Conteúdo de exemplo</p>', [
+      ['Padrão','background:var(--card)'],['Destaque','background:var(--soft)'],['Página','background:var(--bg)']]],
+    borders: ['Estilo', '<p>Caixa de exemplo</p>', [
+      ['Contínua','border:2px solid var(--primary);border-radius:0'],['Tracejada','border:2px dashed var(--primary);border-radius:0'],
+      ['Arredondada','border:2px solid var(--primary);border-radius:1rem']]],
+    clearfix: ['Contenção', '<span class="util-float-chip">Equipe</span>'+note, [
+      ['Sem contenção','display:block'],['Conter flutuação','display:flow-root']]],
+    'colored-links': ['Tom',link,[
+      ['Primário','--sample-link:var(--primary)'],['Texto','--sample-link:var(--text)']]],
+    colors: ['Tom','<p>Mensagem sobre o protocolo de exemplo.</p>',[
+      ['Padrão','color:var(--text)'],['Secundário','color:var(--muted)'],['Primário','color:var(--primary)']]],
+    display: ['Exibição','<span class="util-reveal">Conteúdo complementar</span><span>Próximo conteúdo</span>',[
+      ['Em bloco','--sample-display:block'],['Em linha','--sample-display:inline'],['Oculto','--sample-display:none']]],
+    flex: ['Distribuição',boxes,[
+      ['Início','display:flex;flex-wrap:wrap;justify-content:flex-start'],['Centro','display:flex;flex-wrap:wrap;justify-content:center'],
+      ['Espaçada','display:flex;flex-wrap:wrap;justify-content:space-between']]],
+    float: ['Lado','<span class="util-float-chip">Equipe</span>'+note,[
+      ['Esquerda','display:flow-root;--sample-float:left'],['Direita','display:flow-root;--sample-float:right'],
+      ['Nenhum','display:flow-root;--sample-float:none']]],
+    'focus-ring': ['Contorno','<button type="button" class="btn secondary util-focus">Testar foco</button>',[
+      ['Padrão','--sample-ring:2px'],['Reforçado','--sample-ring:4px']]],
+    grid: ['Colunas',boxes,[
+      ['Uma','display:grid;grid-template-columns:minmax(0,1fr)'],['Duas','display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'],
+      ['Adaptar à largura','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.25rem),1fr))']]],
+    'icon-link': ['Posição','<a href="#/consulta" class="util-icon-link"><span aria-hidden="true">↗</span>Abrir consulta</a>',[
+      ['Antes','--sample-flow:row'],['Depois','--sample-flow:row-reverse']]],
+    overlayscrollbar: ['Altura',`<ol>${Array.from({length:12},(_,i)=>`<li>Registro demonstrativo ${i+1}</li>`).join('')}</ol>`,[
+      ['Compacta','height:7rem;overflow:auto'],['Ampliada','height:13rem;overflow:auto']]],
+    position: ['Posição','<span class="util-marker">Novo</span><p>Painel de atendimento</p>',[
+      ['Canto superior','position:relative;--sample-top:.4rem;--sample-bottom:auto'],
+      ['Canto inferior','position:relative;--sample-top:auto;--sample-bottom:.4rem']]],
+    ratio: ['Proporção','<div class="util-ratio">Área de prévia</div>',[
+      ['1:1','--sample-ratio:1'],['4:3','--sample-ratio:4/3'],['16:9','--sample-ratio:16/9']]],
+    sizing: ['Largura','<div class="util-size">Bloco dimensionado</div>',[
+      ['25%','--sample-size:25%'],['50%','--sample-size:50%'],['100%','--sample-size:100%']]],
+    spacing: ['Espaçamento',boxes,[
+      ['Compacto','display:flex;flex-wrap:wrap;gap:.25rem;padding:.35rem'],['Regular','display:flex;flex-wrap:wrap;gap:.65rem;padding:1rem'],
+      ['Amplo','display:flex;flex-wrap:wrap;gap:1rem;padding:1.5rem']]],
+    'stretched-link': ['Área do link',`<p>Consulta de registros</p>${link}`,[
+      ['Somente texto','--sample-stretch:none'],['Todo o cartão','--sample-stretch:block']]],
+    'text-truncation': ['Comportamento',`<p class="util-long">${long}</p>`,[
+      ['Quebrar linhas','--sample-wrap:normal;--sample-overflow:visible'],['Linha única','--sample-wrap:nowrap;--sample-overflow:hidden']]],
+    typography: ['Tamanho','<p>Atendimento regional</p>',[
+      ['Pequeno','font-size:.875rem'],['Corpo','font-size:1rem'],['Título','font-size:1.4rem;font-weight:700']]],
+    'vertical-align': ['Alinhamento','Linha de texto <span class="util-inline-block">Ícone</span> com elemento em linha.',[
+      ['Linha de base','--sample-align:baseline'],['Centro','--sample-align:middle'],['Topo','--sample-align:top']]],
+    'vertical-rule': ['Divisor','<span>Em fila</span><span aria-hidden="true" class="util-rule"></span><span>Concluídas</span>',[
+      ['Sem divisor','display:flex;align-items:center;--sample-rule:transparent'],['Com divisor','display:flex;align-items:center;--sample-rule:var(--primary)']]],
+    visibility: ['Visibilidade','<span class="util-visibility">Espaço reservado</span><span>Próximo conteúdo</span>',[
+      ['Visível','--sample-visible:visible'],['Invisível','--sample-visible:hidden']]],
+    'visually-hidden': ['Rótulo do botão','<button type="button" class="btn secondary util-label-test"><span aria-hidden="true">↗</span> <span class="util-accessible-label">Consultar registros</span></button><p role="status" id="util-announcement"></p>',[
+      ['Texto visível','--sample-label:static'],['Somente leitor de tela','--sample-label:absolute']]]
+  };
+  const [label,markup,options]=scenarios[page.type];
+  view.insertAdjacentHTML('beforeend',card('Demonstração',`
+    <label for="utility-choice">${label}</label>
+    <select id="utility-choice">${options.map(([name],index)=>`<option value="${index}">${name}</option>`).join('')}</select>
+    <div class="utility-sample util-${page.type}" id="utility-sample" ${page.type==='overlayscrollbar'?'tabindex="0" role="region" aria-label="Registros com rolagem"':''}>${markup}</div>
+    <details><summary>Ver propriedades CSS</summary><pre id="utility-code"></pre>
+    <button class="btn secondary" id="utility-copy" type="button">Copiar CSS</button></details>`));
+  const choice=view.querySelector('#utility-choice');
+  const sample=view.querySelector('#utility-sample');
+  const code=view.querySelector('#utility-code');
+  function draw() {
+    const [,style]=options[Number(choice.value)];
+    sample.style.cssText=style;
+    const lines=style.split(';').map(declaration=>declaration.replace(':',': ')+';');
+    code.textContent='.util-'+page.type+' {\n  '+lines.join('\n  ')+'\n}';
+    if (page.type==='visually-hidden') sample.querySelector('.util-accessible-label').classList.toggle('util-sr-only',choice.value==='1');
+  }
+  choice.onchange=draw;
+  view.querySelector('#utility-copy').onclick=()=>copy(code.textContent);
+  const labelTest=sample.querySelector('.util-label-test');
+  if(labelTest) labelTest.onclick=()=>{sample.querySelector('#util-announcement').textContent='O botão Consultar registros foi acionado.';};
+  draw();
+}

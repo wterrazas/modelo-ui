@@ -1,0 +1,22 @@
+[
+  {
+    "route": "calendario",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "calendario",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "cobertura",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "cobertura",
+    "theme": "dark",
+    "violations": []
+  }
+]

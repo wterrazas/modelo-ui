@@ -1,0 +1,122 @@
+[
+  {
+    "route": "grafico-linhas",
+    "theme": "light",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/grafico-linhas-1180x900-light.png"
+  },
+  {
+    "route": "grafico-barras",
+    "theme": "light",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/grafico-barras-1180x900-light.png"
+  },
+  {
+    "route": "analytics",
+    "theme": "light",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/analytics-1180x900-light.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "light",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/tabela-avancada-1180x900-light.png"
+  },
+  {
+    "route": "campos",
+    "theme": "light",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/campos-1180x900-light.png"
+  },
+  {
+    "route": "grafico-linhas",
+    "theme": "dark",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/grafico-linhas-1180x900-dark.png"
+  },
+  {
+    "route": "grafico-barras",
+    "theme": "dark",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/grafico-barras-1180x900-dark.png"
+  },
+  {
+    "route": "analytics",
+    "theme": "dark",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/analytics-1180x900-dark.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "dark",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/tabela-avancada-1180x900-dark.png"
+  },
+  {
+    "route": "campos",
+    "theme": "dark",
+    "viewport": "1180x900",
+    "file": "captures/implementation/padrao-visual-v020/campos-1180x900-dark.png"
+  },
+  {
+    "route": "grafico-linhas",
+    "theme": "light",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/grafico-linhas-390x844-light.png"
+  },
+  {
+    "route": "grafico-barras",
+    "theme": "light",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/grafico-barras-390x844-light.png"
+  },
+  {
+    "route": "analytics",
+    "theme": "light",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/analytics-390x844-light.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "light",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/tabela-avancada-390x844-light.png"
+  },
+  {
+    "route": "campos",
+    "theme": "light",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/campos-390x844-light.png"
+  },
+  {
+    "route": "grafico-linhas",
+    "theme": "dark",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/grafico-linhas-390x844-dark.png"
+  },
+  {
+    "route": "grafico-barras",
+    "theme": "dark",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/grafico-barras-390x844-dark.png"
+  },
+  {
+    "route": "analytics",
+    "theme": "dark",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/analytics-390x844-dark.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "dark",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/tabela-avancada-390x844-dark.png"
+  },
+  {
+    "route": "campos",
+    "theme": "dark",
+    "viewport": "390x844",
+    "file": "captures/implementation/padrao-visual-v020/campos-390x844-dark.png"
+  }
+]

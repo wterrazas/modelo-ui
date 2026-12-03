@@ -1,0 +1,23 @@
+# Modelo Banpará - Interactive UI Library
+
+- Trate o protótipo em `reference/` como referência visual aprovada. Preserve o hero, a imagem da marca, a ordem das seções e a hierarquia da página inicial.
+- Consulte `page-registry.json`, `component-registry.json`, `design-tokens.json` e `ui-patterns.json` antes de criar demonstrações.
+- Reutilize os estilos e padrões em `src/`. Use HTML semântico, rótulos de campos, estados de foco e alternativas ao arraste por teclado.
+- Mantenha dados fictícios e valide entradas e importações. Escape dados antes de inseri-los em HTML.
+- Atualize o registro, a documentação e as limitações quando acrescentar demonstrações. Registre cobertura somente após exercitar o fluxo correspondente. Execute `npm test` antes de concluir uma mudança.
+
+- Aplique a linguagem visual do protótipo aprovado a todos os componentes e demonstrações. Use a mesma hierarquia de títulos, cabeçalhos de card, superfícies, tipografia, paleta, controles, espaçamento e estados de foco.
+- Dê prioridade visual ao conteúdo de cada card. Em gráficos, use a paleta do protótipo, grade discreta, uma legenda e filtros essenciais no cabeçalho. Em tabelas, destaque os dados e agrupe os comandos secundários. Em formulários, alinhe os rótulos, campos e ações aos exemplos originais.
+- Para aceitar uma alteração visual, compare a demonstração com o protótipo em desktop e celular, nos temas claro e escuro. Revise os estados relevantes e execute os testes de interação.
+
+## Contexto para continuidade
+
+Antes de retomar o projeto em outra sessão, leia:
+
+- [Contexto e requisitos](.codex-context/CONTEXT.md)
+- [Histórico das decisões](.codex-context/HISTORY.md)
+- [Arquitetura](.codex-context/ARCHITECTURE.md)
+- [Estado atual](.codex-context/STATUS.md)
+- [Roteiro de desenvolvimento](.codex-context/ROADMAP.md)
+- [Preparação do ambiente](.codex-context/ENVIRONMENT.md)
+- [Instruções de transferência](.codex-context/HANDOFF.md)

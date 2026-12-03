@@ -1,0 +1,72 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "theme": "light",
+    "changedPixels": 17746,
+    "similarity": 99.1442
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "theme": "dark",
+    "changedPixels": 1780,
+    "similarity": 99.9142
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "changedPixels": 15527,
+    "similarity": 98.8019
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "changedPixels": 1175,
+    "similarity": 99.9093
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "light",
+    "changedPixels": 14661,
+    "similarity": 98.6025
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "dark",
+    "changedPixels": 1178,
+    "similarity": 99.8877
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "changedPixels": 9514,
+    "similarity": 98.7902
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "changedPixels": 290,
+    "similarity": 99.9631
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "changedPixels": 7623,
+    "similarity": 97.6841
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "changedPixels": 302,
+    "similarity": 99.9083
+  }
+]

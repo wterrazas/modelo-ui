@@ -1,0 +1,12 @@
+# Origem dos ativos e dependências
+
+- **Marca e página inicial.** Extraídas do HTML fornecido junto ao pedido. A autoria e os direitos da marca permanecem com seus respectivos titulares.
+- **Falcon v3.26.0.** Demonstração pública da ThemeWagon/Prium, usada como referência externa. Código, bibliotecas distribuídas com o template e imagens proprietárias não foram incorporados ao build. As capturas identificadas em `captures/falcon` fazem parte da documentação de comparação. Consulte a licença aplicável antes de distribuir essas capturas. [Demonstração](https://prium.github.io/falcon/v3.26.0/index.html) · [Licença do marketplace](https://themes.getbootstrap.com/licenses/)
+- **axe-core** (MPL-2.0), **Playwright** (Apache-2.0) e **Pillow** (MIT-CMU) são dependências de teste. Nenhuma é carregada pela aplicação de produção.
+- O projeto se destina à prototipação e não implica homologação institucional.
+
+## Ativos de produção da versão 0.6.0
+
+O build copia os arquivos necessários de Chart.js (MIT), D3 (ISC), Apache ECharts (Apache-2.0), TopoJSON Client (ISC), World Atlas (ISC), Bootstrap Icons (MIT), Feather (MIT), Material Icons (Apache-2.0) e Font Awesome Free. A fonte do Font Awesome é distribuída sob SIL OFL 1.1, conforme o arquivo de licença da distribuição. Os avisos de licença e o NOTICE do ECharts são preservados em `dist/vendor/licenses/`. Os dados geográficos do World Atlas derivam de Natural Earth, em domínio público.
+
+As imagens usadas no carrossel e o vídeo curto são derivados de capturas do próprio Modelo Banpará UI. O vídeo é distribuído localmente em WebM com legendas WebVTT.

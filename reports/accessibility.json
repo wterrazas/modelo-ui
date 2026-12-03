@@ -1,0 +1,522 @@
+[
+  {
+    "route": "inicio",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "inicio",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "catalogo",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "catalogo",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "feedback",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "feedback",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "cadastro",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "cadastro",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "consulta",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "consulta",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "kanban",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "kanban",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "builder",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "builder",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "playground",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "playground",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "login",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "login",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "validacao",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "validacao",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "wizard",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "wizard",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "arquivos",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "arquivos",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "rotulo-flutuante",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "rotulo-flutuante",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "abas",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "abas",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "alertas",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "alertas",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "menus",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "menus",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "gaveta",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "gaveta",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "progresso",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "progresso",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "login-split",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "login-split",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "redefinicao-card",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "redefinicao-card",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "grafico-velas",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "grafico-velas",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "grafico-calor",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "grafico-calor",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "selecao-em-lote",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "selecao-em-lote",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "foco",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "foco",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "oculto-visual",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "oculto-visual",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "carrinho",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "carrinho",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "finalizar-pedido",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "finalizar-pedido",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "curso-novo",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "curso-novo",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "chamado",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "chamado",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "seguidores",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "seguidores",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "evento-novo",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "evento-novo",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "evento",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "evento",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "layout-topo-duplo",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "layout-topo-duplo",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "layout-vertical-invertido",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "layout-vertical-invertido",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "carrossel",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "carrossel",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "galeria-modal",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "galeria-modal",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "esqueleto",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "esqueleto",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "dicas",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "dicas",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "video-controles",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "video-controles",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "lista-ordenavel",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "lista-ordenavel",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "faq-acordeao",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "faq-acordeao",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "convites",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "convites",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "painel-widgets",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "painel-widgets",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "chartjs",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "chartjs",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "mapa-regional",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "mapa-regional",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "feather",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "feather",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "grafico-linhas",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "grafico-linhas",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "email",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "email",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "email-redigir",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "email-redigir",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "mensagem",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "mensagem",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "route": "social",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "route": "social",
+    "theme": "dark",
+    "violations": []
+  }
+]

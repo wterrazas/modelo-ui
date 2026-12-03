@@ -1,0 +1,2206 @@
+[
+  {
+    "route": "inicio",
+    "links": [],
+    "unknown": []
+  },
+  {
+    "route": "catalogo",
+    "links": [
+      "#/abas",
+      "#/alertas",
+      "#/alinhamento-vertical",
+      "#/aluno",
+      "#/analytics",
+      "#/ancoras",
+      "#/apresentacao",
+      "#/arquivos",
+      "#/arvore",
+      "#/associacoes",
+      "#/atalhos-suporte",
+      "#/atividade-social",
+      "#/auditoria",
+      "#/avaliacao",
+      "#/avatar",
+      "#/aviso-cookies",
+      "#/badges",
+      "#/barra-inferior",
+      "#/bloqueio",
+      "#/bloqueio-card",
+      "#/bloqueio-split",
+      "#/bootstrap-icons",
+      "#/bordas",
+      "#/botoes",
+      "#/builder",
+      "#/busca-componente",
+      "#/cadastro",
+      "#/calendario",
+      "#/calendario-componente",
+      "#/campos",
+      "#/cards",
+      "#/carregamento",
+      "#/carrinho",
+      "#/carrossel",
+      "#/carrossel-toque",
+      "#/catalogo",
+      "#/chamado",
+      "#/chamados",
+      "#/chamados-cards",
+      "#/chartjs",
+      "#/chat",
+      "#/clearfix",
+      "#/cliente-loja",
+      "#/clientes-loja",
+      "#/cobertura",
+      "#/comercio",
+      "#/confirmacao-email",
+      "#/confirmacao-email-card",
+      "#/confirmacao-email-split",
+      "#/consulta",
+      "#/contador-animado",
+      "#/contato-suporte",
+      "#/contatos-suporte",
+      "#/convites",
+      "#/cores-utilitarias",
+      "#/crm",
+      "#/curso",
+      "#/curso-novo",
+      "#/cursos",
+      "#/d3",
+      "#/data",
+      "#/dicas",
+      "#/dimensoes",
+      "#/divisor-vertical",
+      "#/documentacao",
+      "#/echarts-guia",
+      "#/editor",
+      "#/email",
+      "#/email-redigir",
+      "#/emoji",
+      "#/erro-403",
+      "#/erro-404",
+      "#/erro-500",
+      "#/espacamento",
+      "#/esqueleto",
+      "#/evento",
+      "#/evento-novo",
+      "#/eventos",
+      "#/exibicao",
+      "#/faixa",
+      "#/faixa-dupla",
+      "#/faq",
+      "#/faq-acordeao",
+      "#/faq-categorias",
+      "#/faq-simples",
+      "#/fatura-loja",
+      "#/faturamento-loja",
+      "#/feather",
+      "#/feedback",
+      "#/figuras",
+      "#/finalizar-pedido",
+      "#/flex",
+      "#/flutuacao",
+      "#/foco",
+      "#/font-awesome",
+      "#/formularios",
+      "#/fundo",
+      "#/fundos-componentes",
+      "#/galeria-modal",
+      "#/gaveta",
+      "#/gestao",
+      "#/grade",
+      "#/grafico-area",
+      "#/grafico-barras",
+      "#/grafico-barras-empilhadas",
+      "#/grafico-bolhas",
+      "#/grafico-calor",
+      "#/grafico-cascata",
+      "#/grafico-combinado",
+      "#/grafico-dispersao",
+      "#/grafico-funil",
+      "#/grafico-linhas",
+      "#/grafico-medidor",
+      "#/grafico-minilinha",
+      "#/grafico-pizza",
+      "#/grafico-radar",
+      "#/grafico-rosca",
+      "#/grafico-serie-temporal",
+      "#/grafico-treemap",
+      "#/grafico-velas",
+      "#/graficos",
+      "#/grupo-input",
+      "#/guia-build",
+      "#/guia-configuracao",
+      "#/guia-design",
+      "#/guia-estilos",
+      "#/guia-plugins",
+      "#/guia-tema-escuro",
+      "#/historico-versoes",
+      "#/icones",
+      "#/icones-animados",
+      "#/imagem-revelacao",
+      "#/imagens",
+      "#/indice-rolagem",
+      "#/instrutor",
+      "#/kanban",
+      "#/layout-colunas",
+      "#/layout-combinado",
+      "#/layout-contextual",
+      "#/layout-formulario",
+      "#/layout-topo",
+      "#/layout-topo-duplo",
+      "#/layout-vertical",
+      "#/layout-vertical-card",
+      "#/layout-vertical-destaque",
+      "#/layout-vertical-invertido",
+      "#/linha-tempo",
+      "#/link-estendido",
+      "#/link-icone",
+      "#/links-coloridos",
+      "#/lista-cursos",
+      "#/lista-grupo",
+      "#/lista-ordenavel",
+      "#/lms",
+      "#/login",
+      "#/login-card",
+      "#/login-split",
+      "#/loja",
+      "#/mapa-coropletico",
+      "#/mapa-regional",
+      "#/mapas",
+      "#/marcacao",
+      "#/mascara",
+      "#/material-icons",
+      "#/mensagem",
+      "#/menus",
+      "#/nav-combinada",
+      "#/nav-dupla",
+      "#/nav-horizontal",
+      "#/nav-pilhas",
+      "#/nav-superior",
+      "#/nav-vertical",
+      "#/navegacao",
+      "#/notificacoes-sociais",
+      "#/oculto-visual",
+      "#/operacoes",
+      "#/pagina-inicial-modelo",
+      "#/paginacao",
+      "#/painel-widgets",
+      "#/pedido",
+      "#/pedidos",
+      "#/perfil",
+      "#/planos-comparacao",
+      "#/playground",
+      "#/plugins-legados",
+      "#/popover",
+      "#/posicionamento",
+      "#/precos",
+      "#/preferencias",
+      "#/privacidade",
+      "#/processos",
+      "#/produto",
+      "#/produto-novo",
+      "#/produtos",
+      "#/progresso",
+      "#/proporcao",
+      "#/recolhimento",
+      "#/recuperacao",
+      "#/recuperacao-card",
+      "#/recuperacao-split",
+      "#/redefinicao",
+      "#/redefinicao-card",
+      "#/redefinicao-split",
+      "#/registro",
+      "#/registro-card",
+      "#/registro-split",
+      "#/relatorios-suporte",
+      "#/rolagem",
+      "#/rotulo-flutuante",
+      "#/saas",
+      "#/seguidores",
+      "#/selecao",
+      "#/selecao-avancada",
+      "#/selecao-em-lote",
+      "#/sessao",
+      "#/sessao-card",
+      "#/sessao-split",
+      "#/social",
+      "#/suporte",
+      "#/tabela-avancada",
+      "#/tabelas",
+      "#/texto-animado",
+      "#/ti",
+      "#/tipografia",
+      "#/tokens",
+      "#/trilha",
+      "#/truncamento",
+      "#/utilitarios",
+      "#/validacao",
+      "#/video-controles",
+      "#/video-incorporado",
+      "#/visibilidade",
+      "#/widgets",
+      "#/wizard"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "cobertura",
+    "links": [
+      "#/calendario",
+      "#/catalogo",
+      "#/chat",
+      "#/cliente-loja",
+      "#/clientes-loja",
+      "#/fatura-loja",
+      "#/faturamento-loja",
+      "#/finalizar-pedido",
+      "#/loja",
+      "#/pedido",
+      "#/pedidos",
+      "#/produto",
+      "#/produto-novo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "operacoes",
+    "links": [
+      "#/catalogo",
+      "#/consulta"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "analytics",
+    "links": [
+      "#/catalogo",
+      "#/graficos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "crm",
+    "links": [
+      "#/cadastro",
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "comercio",
+    "links": [
+      "#/catalogo",
+      "#/loja"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "lms",
+    "links": [
+      "#/catalogo",
+      "#/cursos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "gestao",
+    "links": [
+      "#/catalogo",
+      "#/processos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "saas",
+    "links": [
+      "#/catalogo",
+      "#/precos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "suporte",
+    "links": [
+      "#/catalogo",
+      "#/chamados"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "calendario",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "chat",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "kanban",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "email",
+    "links": [
+      "#/catalogo",
+      "#/email",
+      "#/email-redigir",
+      "#/mensagem"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "email-redigir",
+    "links": [
+      "#/catalogo",
+      "#/email",
+      "#/email-redigir"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "eventos",
+    "links": [
+      "#/catalogo",
+      "#/evento-novo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "chamados",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "social",
+    "links": [
+      "#/atividade-social",
+      "#/catalogo",
+      "#/notificacoes-sociais",
+      "#/seguidores"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "botoes",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "feedback",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "navegacao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "formularios",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "tabelas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "graficos",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "widgets",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "icones",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "mapas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "utilitarios",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-topo",
+    "links": [
+      "#/calendario",
+      "#/catalogo",
+      "#/kanban",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-contextual",
+    "links": [
+      "#/catalogo",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-colunas",
+    "links": [
+      "#/calendario",
+      "#/catalogo",
+      "#/kanban",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "precos",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "erro-403",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "erro-404",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "erro-500",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "perfil",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "preferencias",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "faq",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "campos",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "marcacao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grupo-input",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-formulario",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "faixa",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "selecao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "rotulo-flutuante",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "validacao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "wizard",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "selecao-avancada",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "data",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "editor",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "emoji",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "arquivos",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "mascara",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "faixa-dupla",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "avaliacao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "alertas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "badges",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "cards",
+    "links": [
+      "#/catalogo",
+      "#/consulta"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "recolhimento",
+    "links": [
+      "#/catalogo",
+      "#/validacao"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "menus",
+    "links": [
+      "#/catalogo",
+      "#/consulta"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "abas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "gaveta",
+    "links": [
+      "#/catalogo",
+      "#/consulta"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "paginacao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "progresso",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "carregamento",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "linha-tempo",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "arvore",
+    "links": [
+      "#/calendario",
+      "#/campos",
+      "#/catalogo",
+      "#/kanban",
+      "#/tabelas",
+      "#/wizard"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "cadastro",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "consulta",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "processos",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "ti",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "auditoria",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "playground",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "builder",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "tokens",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "documentacao",
+    "links": [
+      "#/catalogo",
+      "#/playground",
+      "#/preferencias",
+      "#/tokens"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "login",
+    "links": [
+      "#/catalogo",
+      "#/login",
+      "#/recuperacao",
+      "#/registro"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "registro",
+    "links": [
+      "#/catalogo",
+      "#/confirmacao-email",
+      "#/login",
+      "#/recuperacao",
+      "#/registro"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "recuperacao",
+    "links": [
+      "#/catalogo",
+      "#/login",
+      "#/recuperacao",
+      "#/redefinicao",
+      "#/registro"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "redefinicao",
+    "links": [
+      "#/catalogo",
+      "#/login",
+      "#/recuperacao",
+      "#/registro"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "confirmacao-email",
+    "links": [
+      "#/catalogo",
+      "#/login"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "bloqueio",
+    "links": [
+      "#/catalogo",
+      "#/login",
+      "#/recuperacao",
+      "#/registro"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "sessao",
+    "links": [
+      "#/catalogo",
+      "#/login"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "login-card",
+    "links": [
+      "#/catalogo",
+      "#/login-card",
+      "#/recuperacao-card",
+      "#/registro-card"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "registro-card",
+    "links": [
+      "#/catalogo",
+      "#/confirmacao-email-card",
+      "#/login-card",
+      "#/recuperacao-card",
+      "#/registro-card"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "recuperacao-card",
+    "links": [
+      "#/catalogo",
+      "#/login-card",
+      "#/recuperacao-card",
+      "#/redefinicao-card",
+      "#/registro-card"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "redefinicao-card",
+    "links": [
+      "#/catalogo",
+      "#/login-card",
+      "#/recuperacao-card",
+      "#/registro-card"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "confirmacao-email-card",
+    "links": [
+      "#/catalogo",
+      "#/login-card"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "bloqueio-card",
+    "links": [
+      "#/catalogo",
+      "#/login-card",
+      "#/recuperacao-card",
+      "#/registro-card"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "sessao-card",
+    "links": [
+      "#/catalogo",
+      "#/login-card"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "login-split",
+    "links": [
+      "#/catalogo",
+      "#/login-split",
+      "#/recuperacao-split",
+      "#/registro-split"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "registro-split",
+    "links": [
+      "#/catalogo",
+      "#/confirmacao-email-split",
+      "#/login-split",
+      "#/recuperacao-split",
+      "#/registro-split"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "recuperacao-split",
+    "links": [
+      "#/catalogo",
+      "#/login-split",
+      "#/recuperacao-split",
+      "#/redefinicao-split",
+      "#/registro-split"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "redefinicao-split",
+    "links": [
+      "#/catalogo",
+      "#/login-split",
+      "#/recuperacao-split",
+      "#/registro-split"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "confirmacao-email-split",
+    "links": [
+      "#/catalogo",
+      "#/login-split"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "bloqueio-split",
+    "links": [
+      "#/catalogo",
+      "#/login-split",
+      "#/recuperacao-split",
+      "#/registro-split"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "sessao-split",
+    "links": [
+      "#/catalogo",
+      "#/login-split"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-barras",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-linhas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-rosca",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-dispersao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-radar",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-calor",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-velas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-medidor",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-area",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-barras-empilhadas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-pizza",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-bolhas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-treemap",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-funil",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-cascata",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-minilinha",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-serie-temporal",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grafico-combinado",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "fundo",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "bordas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "clearfix",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "links-coloridos",
+    "links": [
+      "#/catalogo",
+      "#/consulta"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "cores-utilitarias",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "exibicao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "flex",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "flutuacao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "foco",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "grade",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "link-icone",
+    "links": [
+      "#/catalogo",
+      "#/consulta"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "rolagem",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "posicionamento",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "proporcao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "dimensoes",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "espacamento",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "link-estendido",
+    "links": [
+      "#/catalogo",
+      "#/consulta"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "truncamento",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "tipografia",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "alinhamento-vertical",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "divisor-vertical",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "visibilidade",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "oculto-visual",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "tabela-avancada",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "selecao-em-lote",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "loja",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos",
+      "#/produto",
+      "#/produto-novo",
+      "#/produtos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "produtos",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos",
+      "#/produto",
+      "#/produto-novo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "produto",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "produto-novo",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "carrinho",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "finalizar-pedido",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "faturamento-loja",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "fatura-loja",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "pedidos",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "pedido",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "clientes-loja",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/cliente-loja",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "cliente-loja",
+    "links": [
+      "#/carrinho",
+      "#/catalogo",
+      "#/clientes-loja",
+      "#/faturamento-loja",
+      "#/loja",
+      "#/pedidos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "cursos",
+    "links": [
+      "#/aluno",
+      "#/catalogo",
+      "#/curso",
+      "#/curso-novo",
+      "#/cursos",
+      "#/lista-cursos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "lista-cursos",
+    "links": [
+      "#/aluno",
+      "#/catalogo",
+      "#/curso",
+      "#/curso-novo",
+      "#/cursos",
+      "#/instrutor",
+      "#/lista-cursos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "curso",
+    "links": [
+      "#/aluno",
+      "#/catalogo",
+      "#/curso-novo",
+      "#/cursos",
+      "#/instrutor",
+      "#/lista-cursos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "curso-novo",
+    "links": [
+      "#/aluno",
+      "#/catalogo",
+      "#/curso-novo",
+      "#/cursos",
+      "#/lista-cursos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "aluno",
+    "links": [
+      "#/aluno",
+      "#/catalogo",
+      "#/curso-novo",
+      "#/cursos",
+      "#/lista-cursos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "instrutor",
+    "links": [
+      "#/aluno",
+      "#/catalogo",
+      "#/curso",
+      "#/curso-novo",
+      "#/cursos",
+      "#/lista-cursos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "chamados-cards",
+    "links": [
+      "#/atalhos-suporte",
+      "#/catalogo",
+      "#/chamado",
+      "#/chamados",
+      "#/chamados-cards",
+      "#/contatos-suporte",
+      "#/relatorios-suporte"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "chamado",
+    "links": [
+      "#/atalhos-suporte",
+      "#/catalogo",
+      "#/chamados",
+      "#/chamados-cards",
+      "#/contato-suporte",
+      "#/contatos-suporte",
+      "#/relatorios-suporte"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "contatos-suporte",
+    "links": [
+      "#/atalhos-suporte",
+      "#/catalogo",
+      "#/chamados",
+      "#/chamados-cards",
+      "#/contato-suporte",
+      "#/contatos-suporte",
+      "#/relatorios-suporte"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "contato-suporte",
+    "links": [
+      "#/atalhos-suporte",
+      "#/catalogo",
+      "#/chamado",
+      "#/chamados",
+      "#/chamados-cards",
+      "#/contatos-suporte",
+      "#/relatorios-suporte"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "atalhos-suporte",
+    "links": [
+      "#/atalhos-suporte",
+      "#/catalogo",
+      "#/chamados",
+      "#/chamados-cards",
+      "#/contatos-suporte",
+      "#/relatorios-suporte"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "relatorios-suporte",
+    "links": [
+      "#/atalhos-suporte",
+      "#/catalogo",
+      "#/chamados",
+      "#/chamados-cards",
+      "#/contatos-suporte",
+      "#/relatorios-suporte"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "evento-novo",
+    "links": [
+      "#/catalogo",
+      "#/eventos"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "evento",
+    "links": [
+      "#/catalogo",
+      "#/evento-novo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "atividade-social",
+    "links": [
+      "#/catalogo",
+      "#/social"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "seguidores",
+    "links": [
+      "#/catalogo",
+      "#/notificacoes-sociais",
+      "#/social"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "notificacoes-sociais",
+    "links": [
+      "#/catalogo",
+      "#/seguidores"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "mensagem",
+    "links": [
+      "#/catalogo",
+      "#/email",
+      "#/email-redigir"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "ancoras",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/grafico-linhas"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "icones-animados",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "fundos-componentes",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "barra-inferior",
+    "links": [
+      "#/atividade-social",
+      "#/catalogo",
+      "#/perfil"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "trilha",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "calendario-componente",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "carrossel",
+    "links": [
+      "#/catalogo",
+      "#/grafico-linhas"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "carrossel-toque",
+    "links": [
+      "#/catalogo",
+      "#/grafico-linhas"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "aviso-cookies",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "contador-animado",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "plugins-legados",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "lista-grupo",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "nav-combinada",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "nav-dupla",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "nav-horizontal",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "nav-pilhas",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "nav-superior",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "nav-vertical",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "avatar",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "figuras",
+    "links": [
+      "#/catalogo",
+      "#/grafico-linhas"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "imagem-revelacao",
+    "links": [
+      "#/catalogo",
+      "#/grafico-linhas"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "imagens",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "galeria-modal",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "esqueleto",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "popover",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "indice-rolagem",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/grafico-linhas"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "busca-componente",
+    "links": [
+      "#/analytics",
+      "#/catalogo",
+      "#/cobertura",
+      "#/crm",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "lista-ordenavel",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "dicas",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "texto-animado",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "video-incorporado",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "video-controles",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-combinado",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-topo-duplo",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-vertical",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-vertical-card",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-vertical-invertido",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "layout-vertical-destaque",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/operacoes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "faq-simples",
+    "links": [
+      "#/catalogo",
+      "#/operacoes",
+      "#/preferencias",
+      "#/privacidade",
+      "#/tabela-avancada",
+      "#/tokens"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "faq-acordeao",
+    "links": [
+      "#/catalogo",
+      "#/operacoes",
+      "#/preferencias",
+      "#/privacidade",
+      "#/tabela-avancada",
+      "#/tokens"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "faq-categorias",
+    "links": [
+      "#/catalogo",
+      "#/operacoes",
+      "#/preferencias",
+      "#/privacidade",
+      "#/tabela-avancada",
+      "#/tokens"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "apresentacao",
+    "links": [
+      "#/catalogo",
+      "#/documentacao",
+      "#/grafico-linhas",
+      "#/tabela-avancada",
+      "#/wizard"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "associacoes",
+    "links": [
+      "#/catalogo",
+      "#/convites"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "convites",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "privacidade",
+    "links": [
+      "#/aviso-cookies",
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "planos-comparacao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "pagina-inicial-modelo",
+    "links": [
+      "#/builder",
+      "#/catalogo",
+      "#/guia-estilos",
+      "#/layout-vertical"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "painel-widgets",
+    "links": [
+      "#/catalogo",
+      "#/chamados-cards",
+      "#/relatorios-suporte",
+      "#/tabela-avancada"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "historico-versoes",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "guia-configuracao",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "guia-tema-escuro",
+    "links": [
+      "#/catalogo",
+      "#/preferencias"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "guia-plugins",
+    "links": [
+      "#/campos",
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "guia-estilos",
+    "links": [
+      "#/catalogo",
+      "#/fundos-componentes"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "guia-design",
+    "links": [
+      "#/catalogo",
+      "#/tokens"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "guia-build",
+    "links": [
+      "#/catalogo",
+      "#/documentacao"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "chartjs",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "d3",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "echarts-guia",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "mapa-coropletico",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "bootstrap-icons",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "feather",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "font-awesome",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "material-icons",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  },
+  {
+    "route": "mapa-regional",
+    "links": [
+      "#/catalogo"
+    ],
+    "unknown": []
+  }
+]

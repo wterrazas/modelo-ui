@@ -1,0 +1,1162 @@
+{
+  "results": [
+    {
+      "id": "inicio",
+      "passed": true
+    },
+    {
+      "id": "catalogo",
+      "passed": true
+    },
+    {
+      "id": "cobertura",
+      "passed": true
+    },
+    {
+      "id": "operacoes",
+      "passed": true
+    },
+    {
+      "id": "analytics",
+      "passed": true
+    },
+    {
+      "id": "crm",
+      "passed": true
+    },
+    {
+      "id": "comercio",
+      "passed": true
+    },
+    {
+      "id": "lms",
+      "passed": true
+    },
+    {
+      "id": "gestao",
+      "passed": true
+    },
+    {
+      "id": "saas",
+      "passed": true
+    },
+    {
+      "id": "suporte",
+      "passed": true
+    },
+    {
+      "id": "calendario",
+      "passed": true
+    },
+    {
+      "id": "chat",
+      "passed": true
+    },
+    {
+      "id": "kanban",
+      "passed": true
+    },
+    {
+      "id": "email",
+      "passed": true
+    },
+    {
+      "id": "email-redigir",
+      "passed": true
+    },
+    {
+      "id": "eventos",
+      "passed": true
+    },
+    {
+      "id": "chamados",
+      "passed": true
+    },
+    {
+      "id": "social",
+      "passed": true
+    },
+    {
+      "id": "botoes",
+      "passed": true
+    },
+    {
+      "id": "feedback",
+      "passed": true
+    },
+    {
+      "id": "navegacao",
+      "passed": true
+    },
+    {
+      "id": "formularios",
+      "passed": true
+    },
+    {
+      "id": "tabelas",
+      "passed": true
+    },
+    {
+      "id": "graficos",
+      "passed": true
+    },
+    {
+      "id": "widgets",
+      "passed": true
+    },
+    {
+      "id": "icones",
+      "passed": true
+    },
+    {
+      "id": "mapas",
+      "passed": true
+    },
+    {
+      "id": "utilitarios",
+      "passed": true
+    },
+    {
+      "id": "layout-topo",
+      "passed": true
+    },
+    {
+      "id": "layout-contextual",
+      "passed": true
+    },
+    {
+      "id": "layout-colunas",
+      "passed": true
+    },
+    {
+      "id": "precos",
+      "passed": true
+    },
+    {
+      "id": "erro-403",
+      "passed": true
+    },
+    {
+      "id": "erro-404",
+      "passed": true
+    },
+    {
+      "id": "erro-500",
+      "passed": true
+    },
+    {
+      "id": "perfil",
+      "passed": true
+    },
+    {
+      "id": "preferencias",
+      "passed": true
+    },
+    {
+      "id": "faq",
+      "passed": true
+    },
+    {
+      "id": "campos",
+      "passed": true
+    },
+    {
+      "id": "marcacao",
+      "passed": true
+    },
+    {
+      "id": "grupo-input",
+      "passed": true
+    },
+    {
+      "id": "layout-formulario",
+      "passed": true
+    },
+    {
+      "id": "faixa",
+      "passed": true
+    },
+    {
+      "id": "selecao",
+      "passed": true
+    },
+    {
+      "id": "rotulo-flutuante",
+      "passed": true
+    },
+    {
+      "id": "validacao",
+      "passed": true
+    },
+    {
+      "id": "wizard",
+      "passed": true
+    },
+    {
+      "id": "selecao-avancada",
+      "passed": true
+    },
+    {
+      "id": "data",
+      "passed": true
+    },
+    {
+      "id": "editor",
+      "passed": true
+    },
+    {
+      "id": "emoji",
+      "passed": true
+    },
+    {
+      "id": "arquivos",
+      "passed": true
+    },
+    {
+      "id": "mascara",
+      "passed": true
+    },
+    {
+      "id": "faixa-dupla",
+      "passed": true
+    },
+    {
+      "id": "avaliacao",
+      "passed": true
+    },
+    {
+      "id": "alertas",
+      "passed": true
+    },
+    {
+      "id": "badges",
+      "passed": true
+    },
+    {
+      "id": "cards",
+      "passed": true
+    },
+    {
+      "id": "recolhimento",
+      "passed": true
+    },
+    {
+      "id": "menus",
+      "passed": true
+    },
+    {
+      "id": "abas",
+      "passed": true
+    },
+    {
+      "id": "gaveta",
+      "passed": true
+    },
+    {
+      "id": "paginacao",
+      "passed": true
+    },
+    {
+      "id": "progresso",
+      "passed": true
+    },
+    {
+      "id": "carregamento",
+      "passed": true
+    },
+    {
+      "id": "linha-tempo",
+      "passed": true
+    },
+    {
+      "id": "arvore",
+      "passed": true
+    },
+    {
+      "id": "cadastro",
+      "passed": true
+    },
+    {
+      "id": "consulta",
+      "passed": true
+    },
+    {
+      "id": "processos",
+      "passed": true
+    },
+    {
+      "id": "ti",
+      "passed": true
+    },
+    {
+      "id": "auditoria",
+      "passed": true
+    },
+    {
+      "id": "playground",
+      "passed": true
+    },
+    {
+      "id": "builder",
+      "passed": true
+    },
+    {
+      "id": "tokens",
+      "passed": true
+    },
+    {
+      "id": "documentacao",
+      "passed": true
+    },
+    {
+      "id": "login",
+      "passed": true
+    },
+    {
+      "id": "registro",
+      "passed": true
+    },
+    {
+      "id": "recuperacao",
+      "passed": true
+    },
+    {
+      "id": "redefinicao",
+      "passed": true
+    },
+    {
+      "id": "confirmacao-email",
+      "passed": true
+    },
+    {
+      "id": "bloqueio",
+      "passed": true
+    },
+    {
+      "id": "sessao",
+      "passed": true
+    },
+    {
+      "id": "login-card",
+      "passed": true
+    },
+    {
+      "id": "registro-card",
+      "passed": true
+    },
+    {
+      "id": "recuperacao-card",
+      "passed": true
+    },
+    {
+      "id": "redefinicao-card",
+      "passed": true
+    },
+    {
+      "id": "confirmacao-email-card",
+      "passed": true
+    },
+    {
+      "id": "bloqueio-card",
+      "passed": true
+    },
+    {
+      "id": "sessao-card",
+      "passed": true
+    },
+    {
+      "id": "login-split",
+      "passed": true
+    },
+    {
+      "id": "registro-split",
+      "passed": true
+    },
+    {
+      "id": "recuperacao-split",
+      "passed": true
+    },
+    {
+      "id": "redefinicao-split",
+      "passed": true
+    },
+    {
+      "id": "confirmacao-email-split",
+      "passed": true
+    },
+    {
+      "id": "bloqueio-split",
+      "passed": true
+    },
+    {
+      "id": "sessao-split",
+      "passed": true
+    },
+    {
+      "id": "grafico-barras",
+      "passed": true
+    },
+    {
+      "id": "grafico-linhas",
+      "passed": true
+    },
+    {
+      "id": "grafico-rosca",
+      "passed": true
+    },
+    {
+      "id": "grafico-dispersao",
+      "passed": true
+    },
+    {
+      "id": "grafico-radar",
+      "passed": true
+    },
+    {
+      "id": "grafico-calor",
+      "passed": true
+    },
+    {
+      "id": "grafico-velas",
+      "passed": true
+    },
+    {
+      "id": "grafico-medidor",
+      "passed": true
+    },
+    {
+      "id": "grafico-area",
+      "passed": true
+    },
+    {
+      "id": "grafico-barras-empilhadas",
+      "passed": true
+    },
+    {
+      "id": "grafico-pizza",
+      "passed": true
+    },
+    {
+      "id": "grafico-bolhas",
+      "passed": true
+    },
+    {
+      "id": "grafico-treemap",
+      "passed": true
+    },
+    {
+      "id": "grafico-funil",
+      "passed": true
+    },
+    {
+      "id": "grafico-cascata",
+      "passed": true
+    },
+    {
+      "id": "grafico-minilinha",
+      "passed": true
+    },
+    {
+      "id": "grafico-serie-temporal",
+      "passed": true
+    },
+    {
+      "id": "grafico-combinado",
+      "passed": true
+    },
+    {
+      "id": "fundo",
+      "passed": true
+    },
+    {
+      "id": "bordas",
+      "passed": true
+    },
+    {
+      "id": "clearfix",
+      "passed": true
+    },
+    {
+      "id": "links-coloridos",
+      "passed": true
+    },
+    {
+      "id": "cores-utilitarias",
+      "passed": true
+    },
+    {
+      "id": "exibicao",
+      "passed": true
+    },
+    {
+      "id": "flex",
+      "passed": true
+    },
+    {
+      "id": "flutuacao",
+      "passed": true
+    },
+    {
+      "id": "foco",
+      "passed": true
+    },
+    {
+      "id": "grade",
+      "passed": true
+    },
+    {
+      "id": "link-icone",
+      "passed": true
+    },
+    {
+      "id": "rolagem",
+      "passed": true
+    },
+    {
+      "id": "posicionamento",
+      "passed": true
+    },
+    {
+      "id": "proporcao",
+      "passed": true
+    },
+    {
+      "id": "dimensoes",
+      "passed": true
+    },
+    {
+      "id": "espacamento",
+      "passed": true
+    },
+    {
+      "id": "link-estendido",
+      "passed": true
+    },
+    {
+      "id": "truncamento",
+      "passed": true
+    },
+    {
+      "id": "tipografia",
+      "passed": true
+    },
+    {
+      "id": "alinhamento-vertical",
+      "passed": true
+    },
+    {
+      "id": "divisor-vertical",
+      "passed": true
+    },
+    {
+      "id": "visibilidade",
+      "passed": true
+    },
+    {
+      "id": "oculto-visual",
+      "passed": true
+    },
+    {
+      "id": "tabela-avancada",
+      "passed": true
+    },
+    {
+      "id": "selecao-em-lote",
+      "passed": true
+    },
+    {
+      "id": "loja",
+      "passed": true
+    },
+    {
+      "id": "produtos",
+      "passed": true
+    },
+    {
+      "id": "produto",
+      "passed": true
+    },
+    {
+      "id": "produto-novo",
+      "passed": true
+    },
+    {
+      "id": "carrinho",
+      "passed": true
+    },
+    {
+      "id": "finalizar-pedido",
+      "passed": true
+    },
+    {
+      "id": "faturamento-loja",
+      "passed": true
+    },
+    {
+      "id": "fatura-loja",
+      "passed": true
+    },
+    {
+      "id": "pedidos",
+      "passed": true
+    },
+    {
+      "id": "pedido",
+      "passed": true
+    },
+    {
+      "id": "clientes-loja",
+      "passed": true
+    },
+    {
+      "id": "cliente-loja",
+      "passed": true
+    },
+    {
+      "id": "cursos",
+      "passed": true
+    },
+    {
+      "id": "lista-cursos",
+      "passed": true
+    },
+    {
+      "id": "curso",
+      "passed": true
+    },
+    {
+      "id": "curso-novo",
+      "passed": true
+    },
+    {
+      "id": "aluno",
+      "passed": true
+    },
+    {
+      "id": "instrutor",
+      "passed": true
+    },
+    {
+      "id": "chamados-cards",
+      "passed": true
+    },
+    {
+      "id": "chamado",
+      "passed": true
+    },
+    {
+      "id": "contatos-suporte",
+      "passed": true
+    },
+    {
+      "id": "contato-suporte",
+      "passed": true
+    },
+    {
+      "id": "atalhos-suporte",
+      "passed": true
+    },
+    {
+      "id": "relatorios-suporte",
+      "passed": true
+    },
+    {
+      "id": "evento-novo",
+      "passed": true
+    },
+    {
+      "id": "evento",
+      "passed": true
+    },
+    {
+      "id": "atividade-social",
+      "passed": true
+    },
+    {
+      "id": "seguidores",
+      "passed": true
+    },
+    {
+      "id": "notificacoes-sociais",
+      "passed": true
+    },
+    {
+      "id": "mensagem",
+      "passed": true
+    },
+    {
+      "id": "ancoras",
+      "passed": true
+    },
+    {
+      "id": "icones-animados",
+      "passed": true
+    },
+    {
+      "id": "fundos-componentes",
+      "passed": true
+    },
+    {
+      "id": "barra-inferior",
+      "passed": true
+    },
+    {
+      "id": "trilha",
+      "passed": true
+    },
+    {
+      "id": "calendario-componente",
+      "passed": true
+    },
+    {
+      "id": "carrossel",
+      "passed": true
+    },
+    {
+      "id": "carrossel-toque",
+      "passed": true
+    },
+    {
+      "id": "aviso-cookies",
+      "passed": true
+    },
+    {
+      "id": "contador-animado",
+      "passed": true
+    },
+    {
+      "id": "plugins-legados",
+      "passed": true
+    },
+    {
+      "id": "lista-grupo",
+      "passed": true
+    },
+    {
+      "id": "nav-combinada",
+      "passed": true
+    },
+    {
+      "id": "nav-dupla",
+      "passed": true
+    },
+    {
+      "id": "nav-horizontal",
+      "passed": true
+    },
+    {
+      "id": "nav-pilhas",
+      "passed": true
+    },
+    {
+      "id": "nav-superior",
+      "passed": true
+    },
+    {
+      "id": "nav-vertical",
+      "passed": true
+    },
+    {
+      "id": "avatar",
+      "passed": true
+    },
+    {
+      "id": "figuras",
+      "passed": true
+    },
+    {
+      "id": "imagem-revelacao",
+      "passed": true
+    },
+    {
+      "id": "imagens",
+      "passed": true
+    },
+    {
+      "id": "galeria-modal",
+      "passed": true
+    },
+    {
+      "id": "esqueleto",
+      "passed": true
+    },
+    {
+      "id": "popover",
+      "passed": true
+    },
+    {
+      "id": "indice-rolagem",
+      "passed": true
+    },
+    {
+      "id": "busca-componente",
+      "passed": true
+    },
+    {
+      "id": "lista-ordenavel",
+      "passed": true
+    },
+    {
+      "id": "dicas",
+      "passed": true
+    },
+    {
+      "id": "texto-animado",
+      "passed": true
+    },
+    {
+      "id": "video-incorporado",
+      "passed": true
+    },
+    {
+      "id": "video-controles",
+      "passed": true
+    },
+    {
+      "id": "layout-combinado",
+      "passed": true
+    },
+    {
+      "id": "layout-topo-duplo",
+      "passed": true
+    },
+    {
+      "id": "layout-vertical",
+      "passed": true
+    },
+    {
+      "id": "layout-vertical-card",
+      "passed": true
+    },
+    {
+      "id": "layout-vertical-invertido",
+      "passed": true
+    },
+    {
+      "id": "layout-vertical-destaque",
+      "passed": true
+    },
+    {
+      "id": "faq-simples",
+      "passed": true
+    },
+    {
+      "id": "faq-acordeao",
+      "passed": true
+    },
+    {
+      "id": "faq-categorias",
+      "passed": true
+    },
+    {
+      "id": "apresentacao",
+      "passed": true
+    },
+    {
+      "id": "associacoes",
+      "passed": true
+    },
+    {
+      "id": "convites",
+      "passed": true
+    },
+    {
+      "id": "privacidade",
+      "passed": true
+    },
+    {
+      "id": "planos-comparacao",
+      "passed": true
+    },
+    {
+      "id": "pagina-inicial-modelo",
+      "passed": true
+    },
+    {
+      "id": "painel-widgets",
+      "passed": true
+    },
+    {
+      "id": "historico-versoes",
+      "passed": true
+    },
+    {
+      "id": "guia-configuracao",
+      "passed": true
+    },
+    {
+      "id": "guia-tema-escuro",
+      "passed": true
+    },
+    {
+      "id": "guia-plugins",
+      "passed": true
+    },
+    {
+      "id": "guia-estilos",
+      "passed": true
+    },
+    {
+      "id": "guia-design",
+      "passed": true
+    },
+    {
+      "id": "guia-build",
+      "passed": true
+    },
+    {
+      "id": "chartjs",
+      "passed": true
+    },
+    {
+      "id": "d3",
+      "passed": true
+    },
+    {
+      "id": "echarts-guia",
+      "passed": true
+    },
+    {
+      "id": "mapa-coropletico",
+      "passed": true
+    },
+    {
+      "id": "bootstrap-icons",
+      "passed": true
+    },
+    {
+      "id": "feather",
+      "passed": true
+    },
+    {
+      "id": "font-awesome",
+      "passed": true
+    },
+    {
+      "id": "material-icons",
+      "passed": true
+    },
+    {
+      "id": "mapa-regional",
+      "passed": true
+    },
+    {
+      "id": "Pesquisa e histórico",
+      "passed": true
+    },
+    {
+      "id": "Filtro, paginação e CSV",
+      "passed": true
+    },
+    {
+      "id": "CRUD persistente",
+      "passed": true
+    },
+    {
+      "id": "Sessão fictícia",
+      "passed": true
+    },
+    {
+      "id": "Validação e persistência",
+      "passed": true
+    },
+    {
+      "id": "Kanban teclado, arrastar e recarregar",
+      "passed": true
+    },
+    {
+      "id": "Calendário",
+      "passed": true
+    },
+    {
+      "id": "Builder e exportação",
+      "passed": true
+    },
+    {
+      "id": "Tema persistente",
+      "passed": true
+    },
+    {
+      "id": "Diálogo e foco",
+      "passed": true
+    },
+    {
+      "id": "Dashboards: período por teclado, dados e CSV",
+      "passed": true
+    },
+    {
+      "id": "Inventário navegável",
+      "passed": true
+    },
+    {
+      "id": "Playground de componentes",
+      "passed": true
+    },
+    {
+      "id": "Playground: propriedades, temas, teclado e exportação independente",
+      "passed": true
+    },
+    {
+      "id": "Wizard de formulário",
+      "passed": true
+    },
+    {
+      "id": "Máscaras e datas",
+      "passed": true
+    },
+    {
+      "id": "Seleções, intervalo e avaliação",
+      "passed": true
+    },
+    {
+      "id": "Editor, emoji e arquivos",
+      "passed": true
+    },
+    {
+      "id": "Abas, menu, painel lateral e hierarquia",
+      "passed": true
+    },
+    {
+      "id": "Alertas, progresso, carregamento e paginação",
+      "passed": true
+    },
+    {
+      "id": "Cadastro, confirmação e bloqueio nas variantes de autenticação",
+      "passed": true
+    },
+    {
+      "id": "Autenticação em celular: sete fluxos nas três variantes e acesso em diálogo",
+      "passed": true
+    },
+    {
+      "id": "Gráficos: período, série e exportação",
+      "passed": true
+    },
+    {
+      "id": "Gráficos: zoom, navegação, legenda e dica contextual",
+      "passed": true
+    },
+    {
+      "id": "Tabela: seleção por página, exportação e alteração em lote",
+      "passed": true
+    },
+    {
+      "id": "Tabela avançada: filtros combinados, JSON e preferências",
+      "passed": true
+    },
+    {
+      "id": "Tabela: configuração, expansão, edição, impressão e recarga",
+      "passed": true
+    },
+    {
+      "id": "Utilitários: grade, foco e rótulo acessível",
+      "passed": true
+    },
+    {
+      "id": "Migração das seleções locais de loja e cursos",
+      "passed": true
+    },
+    {
+      "id": "Loja: cadastro, estoque, carrinho, pedido e fatura",
+      "passed": true
+    },
+    {
+      "id": "Aprendizagem: criação, inscrição e progresso",
+      "passed": true
+    },
+    {
+      "id": "Suporte: alteração compartilhada e relatório",
+      "passed": true
+    },
+    {
+      "id": "Colaboração: agenda, mensagem e notificações",
+      "passed": true
+    },
+    {
+      "id": "Navegação: variantes, trilha e índice",
+      "passed": true
+    },
+    {
+      "id": "Imagens: carrossel, galeria e encaixe",
+      "passed": true
+    },
+    {
+      "id": "Feedback: esqueleto, popover e dicas",
+      "passed": true
+    },
+    {
+      "id": "Controles por teclado e busca",
+      "passed": true
+    },
+    {
+      "id": "Preferência local e reprodução de vídeo",
+      "passed": true
+    },
+    {
+      "id": "FAQ, convites e widgets",
+      "passed": true
+    },
+    {
+      "id": "Chart.js, D3, ECharts e mapas locais",
+      "passed": true
+    },
+    {
+      "id": "Coleções de ícones: busca e identificadores",
+      "passed": true
+    },
+    {
+      "id": "E-mail: busca, favoritos, resposta, rascunho, envio e pasta",
+      "passed": true
+    },
+    {
+      "id": "E-mail: preservação das mensagens anteriores",
+      "passed": true
+    },
+    {
+      "id": "Mural: publicação, comentário, reação e atividade",
+      "passed": true
+    },
+    {
+      "id": "E-mail: conflito de edição de rascunho entre abas",
+      "passed": true
+    },
+    {
+      "id": "Builder: grid, propriedades, reordenação e exportação independente",
+      "passed": true
+    },
+    {
+      "id": "Builder: conflito de edição entre abas",
+      "passed": true
+    },
+    {
+      "id": "Builder: migração de página antiga e inserção de widget",
+      "passed": true
+    },
+    {
+      "id": "Kanban: edição, prioridade, responsável, prazo, checklist e comentários",
+      "passed": true
+    },
+    {
+      "id": "Agenda: visualizações, filtros, edição, arraste e exclusão",
+      "passed": true
+    },
+    {
+      "id": "Chat: migração, presença, busca, emoji, anexo e leitura",
+      "passed": true
+    },
+    {
+      "id": "Inventário: filtros de revisão e matriz CSV",
+      "passed": true
+    },
+    {
+      "id": "Pedido: entrega, pagamento simulado, cupom e total persistente",
+      "passed": true
+    },
+    {
+      "id": "Responsividade e menu móvel",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "failedResources": []
+}

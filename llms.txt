@@ -1,0 +1,3 @@
+# Modelo Banpará - Interactive UI Library
+
+Consulte design-tokens.json para a paleta, component-registry.json para os exemplos implementados, page-registry.json para rotas e ui-patterns.json para padrões de composição.

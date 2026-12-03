@@ -1,0 +1,1738 @@
+[
+  {
+    "id": "inicio",
+    "title": "Página inicial",
+    "group": "Visão geral",
+    "kind": "home",
+    "route": "#inicio"
+  },
+  {
+    "id": "catalogo",
+    "title": "Catálogo de demonstrações",
+    "group": "Visão geral",
+    "kind": "catalog",
+    "route": "#/catalogo"
+  },
+  {
+    "id": "cobertura",
+    "title": "Indicadores de cobertura",
+    "group": "Visão geral",
+    "kind": "coverage",
+    "route": "#/cobertura"
+  },
+  {
+    "id": "operacoes",
+    "title": "Operações",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/operacoes"
+  },
+  {
+    "id": "analytics",
+    "title": "Analytics",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/analytics"
+  },
+  {
+    "id": "crm",
+    "title": "CRM",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/crm"
+  },
+  {
+    "id": "comercio",
+    "title": "E-commerce",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/comercio"
+  },
+  {
+    "id": "lms",
+    "title": "Aprendizagem",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/lms"
+  },
+  {
+    "id": "gestao",
+    "title": "Gestão",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/gestao"
+  },
+  {
+    "id": "saas",
+    "title": "SaaS",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/saas"
+  },
+  {
+    "id": "suporte",
+    "title": "Central de suporte",
+    "group": "Dashboards",
+    "kind": "dashboard",
+    "route": "#/suporte"
+  },
+  {
+    "id": "calendario",
+    "title": "Calendário",
+    "group": "Aplicações",
+    "kind": "calendar",
+    "route": "#/calendario"
+  },
+  {
+    "id": "chat",
+    "title": "Chat",
+    "group": "Aplicações",
+    "kind": "messages",
+    "route": "#/chat"
+  },
+  {
+    "id": "kanban",
+    "title": "Kanban",
+    "group": "Aplicações",
+    "kind": "kanban",
+    "route": "#/kanban"
+  },
+  {
+    "id": "email",
+    "title": "E-mail",
+    "group": "Aplicações",
+    "kind": "mail",
+    "route": "#/email"
+  },
+  {
+    "id": "email-redigir",
+    "title": "Redigir e-mail",
+    "group": "Aplicações",
+    "kind": "mail",
+    "route": "#/email-redigir"
+  },
+  {
+    "id": "eventos",
+    "title": "Eventos",
+    "group": "Aplicações",
+    "kind": "calendar",
+    "route": "#/eventos"
+  },
+  {
+    "id": "chamados",
+    "title": "Chamados",
+    "group": "Aplicações",
+    "kind": "records",
+    "route": "#/chamados"
+  },
+  {
+    "id": "social",
+    "title": "Mural da equipe",
+    "group": "Aplicações",
+    "kind": "social-feed",
+    "route": "#/social"
+  },
+  {
+    "id": "botoes",
+    "title": "Botões e seleção",
+    "group": "Biblioteca",
+    "kind": "buttons",
+    "route": "#/botoes"
+  },
+  {
+    "id": "feedback",
+    "title": "Feedback e confirmação",
+    "group": "Biblioteca",
+    "kind": "feedback",
+    "route": "#/feedback"
+  },
+  {
+    "id": "navegacao",
+    "title": "Navegação e conteúdo",
+    "group": "Biblioteca",
+    "kind": "navigation",
+    "route": "#/navegacao"
+  },
+  {
+    "id": "formularios",
+    "title": "Campos e validação",
+    "group": "Biblioteca",
+    "kind": "form",
+    "route": "#/formularios"
+  },
+  {
+    "id": "tabelas",
+    "title": "Data Grid",
+    "group": "Biblioteca",
+    "kind": "records",
+    "route": "#/tabelas"
+  },
+  {
+    "id": "graficos",
+    "title": "Gráficos interativos",
+    "group": "Biblioteca",
+    "kind": "charts",
+    "route": "#/graficos"
+  },
+  {
+    "id": "widgets",
+    "title": "Indicadores",
+    "group": "Biblioteca",
+    "kind": "dashboard",
+    "route": "#/widgets"
+  },
+  {
+    "id": "icones",
+    "title": "Explorador de ícones",
+    "group": "Biblioteca",
+    "kind": "icons",
+    "route": "#/icones"
+  },
+  {
+    "id": "mapas",
+    "title": "Mapa de atendimento",
+    "group": "Biblioteca",
+    "kind": "map",
+    "route": "#/mapas"
+  },
+  {
+    "id": "utilitarios",
+    "title": "Utilitários visuais",
+    "group": "Biblioteca",
+    "kind": "tokens",
+    "route": "#/utilitarios"
+  },
+  {
+    "id": "layout-topo",
+    "title": "Navegação horizontal",
+    "group": "Páginas e layouts",
+    "kind": "layout",
+    "route": "#/layout-topo"
+  },
+  {
+    "id": "layout-contextual",
+    "title": "Sidebar contextual",
+    "group": "Páginas e layouts",
+    "kind": "layout",
+    "route": "#/layout-contextual"
+  },
+  {
+    "id": "layout-colunas",
+    "title": "Layout de três colunas",
+    "group": "Páginas e layouts",
+    "kind": "layout",
+    "route": "#/layout-colunas"
+  },
+  {
+    "id": "precos",
+    "title": "Planos de demonstração",
+    "group": "Páginas e layouts",
+    "kind": "pricing",
+    "route": "#/precos"
+  },
+  {
+    "id": "erro-403",
+    "title": "Acesso restrito",
+    "group": "Páginas e layouts",
+    "kind": "error",
+    "route": "#/erro-403"
+  },
+  {
+    "id": "erro-404",
+    "title": "Página indisponível",
+    "group": "Páginas e layouts",
+    "kind": "error",
+    "route": "#/erro-404"
+  },
+  {
+    "id": "erro-500",
+    "title": "Falha simulada",
+    "group": "Páginas e layouts",
+    "kind": "error",
+    "route": "#/erro-500"
+  },
+  {
+    "id": "perfil",
+    "title": "Perfil",
+    "group": "Páginas e layouts",
+    "kind": "form",
+    "route": "#/perfil"
+  },
+  {
+    "id": "preferencias",
+    "title": "Preferências",
+    "group": "Páginas e layouts",
+    "kind": "settings",
+    "route": "#/preferencias"
+  },
+  {
+    "id": "faq",
+    "title": "Perguntas frequentes",
+    "group": "Páginas e layouts",
+    "kind": "docs",
+    "route": "#/faq"
+  },
+  {
+    "id": "campos",
+    "title": "Controles de formulário",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/campos"
+  },
+  {
+    "id": "marcacao",
+    "title": "Checkboxes e rádios",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/marcacao"
+  },
+  {
+    "id": "grupo-input",
+    "title": "Grupos de entrada",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/grupo-input"
+  },
+  {
+    "id": "layout-formulario",
+    "title": "Layout de formulário",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/layout-formulario"
+  },
+  {
+    "id": "faixa",
+    "title": "Controle de faixa",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/faixa"
+  },
+  {
+    "id": "selecao",
+    "title": "Seleção simples",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/selecao"
+  },
+  {
+    "id": "rotulo-flutuante",
+    "title": "Rótulos flutuantes",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/rotulo-flutuante"
+  },
+  {
+    "id": "validacao",
+    "title": "Validação de formulário",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/validacao"
+  },
+  {
+    "id": "wizard",
+    "title": "Formulário em etapas",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/wizard"
+  },
+  {
+    "id": "selecao-avancada",
+    "title": "Seleção com busca",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/selecao-avancada"
+  },
+  {
+    "id": "data",
+    "title": "Seleção de datas",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/data"
+  },
+  {
+    "id": "editor",
+    "title": "Editor com formatação",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/editor"
+  },
+  {
+    "id": "emoji",
+    "title": "Seletor de emojis",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/emoji"
+  },
+  {
+    "id": "arquivos",
+    "title": "Seleção de arquivos",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/arquivos"
+  },
+  {
+    "id": "mascara",
+    "title": "Máscaras de entrada",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/mascara"
+  },
+  {
+    "id": "faixa-dupla",
+    "title": "Intervalo com dois limites",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/faixa-dupla"
+  },
+  {
+    "id": "avaliacao",
+    "title": "Avaliação por estrelas",
+    "group": "Formulários",
+    "kind": "form-lab",
+    "route": "#/avaliacao"
+  },
+  {
+    "id": "alertas",
+    "title": "Alertas dispensáveis",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/alertas"
+  },
+  {
+    "id": "badges",
+    "title": "Badges de situação",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/badges"
+  },
+  {
+    "id": "cards",
+    "title": "Cards de resumo",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/cards"
+  },
+  {
+    "id": "recolhimento",
+    "title": "Painéis recolhíveis",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/recolhimento"
+  },
+  {
+    "id": "menus",
+    "title": "Menus suspensos",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/menus"
+  },
+  {
+    "id": "abas",
+    "title": "Abas navegáveis",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/abas"
+  },
+  {
+    "id": "gaveta",
+    "title": "Painel lateral modal",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/gaveta"
+  },
+  {
+    "id": "paginacao",
+    "title": "Paginação",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/paginacao"
+  },
+  {
+    "id": "progresso",
+    "title": "Barra de progresso",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/progresso"
+  },
+  {
+    "id": "carregamento",
+    "title": "Indicador de carregamento",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/carregamento"
+  },
+  {
+    "id": "linha-tempo",
+    "title": "Linha do tempo",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/linha-tempo"
+  },
+  {
+    "id": "arvore",
+    "title": "Hierarquia de navegação",
+    "group": "Componentes de interface",
+    "kind": "component-lab",
+    "route": "#/arvore"
+  },
+  {
+    "id": "cadastro",
+    "title": "Cadastro corporativo",
+    "group": "Templates corporativos",
+    "kind": "form",
+    "route": "#/cadastro"
+  },
+  {
+    "id": "consulta",
+    "title": "Consulta de registros",
+    "group": "Templates corporativos",
+    "kind": "records",
+    "route": "#/consulta"
+  },
+  {
+    "id": "processos",
+    "title": "Processos",
+    "group": "Templates corporativos",
+    "kind": "kanban",
+    "route": "#/processos"
+  },
+  {
+    "id": "ti",
+    "title": "Gestão de TI",
+    "group": "Templates corporativos",
+    "kind": "records",
+    "route": "#/ti"
+  },
+  {
+    "id": "auditoria",
+    "title": "Auditoria",
+    "group": "Templates corporativos",
+    "kind": "records",
+    "route": "#/auditoria"
+  },
+  {
+    "id": "playground",
+    "title": "Component Playground",
+    "group": "Desenvolvimento",
+    "kind": "playground",
+    "route": "#/playground"
+  },
+  {
+    "id": "builder",
+    "title": "Page Builder",
+    "group": "Desenvolvimento",
+    "kind": "builder",
+    "route": "#/builder"
+  },
+  {
+    "id": "tokens",
+    "title": "Design Tokens",
+    "group": "Desenvolvimento",
+    "kind": "tokens",
+    "route": "#/tokens"
+  },
+  {
+    "id": "documentacao",
+    "title": "Documentação",
+    "group": "Desenvolvimento",
+    "kind": "docs",
+    "route": "#/documentacao"
+  },
+  {
+    "id": "login",
+    "title": "Acesso demonstrativo",
+    "variant": "simple",
+    "flow": "login",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/login"
+  },
+  {
+    "id": "registro",
+    "title": "Cadastro de conta fictícia",
+    "variant": "simple",
+    "flow": "register",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/registro"
+  },
+  {
+    "id": "recuperacao",
+    "title": "Recuperação de acesso",
+    "variant": "simple",
+    "flow": "forgot-password",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/recuperacao"
+  },
+  {
+    "id": "redefinicao",
+    "title": "Redefinição de senha fictícia",
+    "variant": "simple",
+    "flow": "reset-password",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/redefinicao"
+  },
+  {
+    "id": "confirmacao-email",
+    "title": "Confirmação de e-mail fictício",
+    "variant": "simple",
+    "flow": "confirm-mail",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/confirmacao-email"
+  },
+  {
+    "id": "bloqueio",
+    "title": "Bloqueio de sessão",
+    "variant": "simple",
+    "flow": "lock-screen",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/bloqueio"
+  },
+  {
+    "id": "sessao",
+    "title": "Sessão demonstrativa",
+    "variant": "simple",
+    "flow": "logout",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/sessao"
+  },
+  {
+    "id": "login-card",
+    "title": "Acesso demonstrativo · Card",
+    "variant": "card",
+    "flow": "login",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/login-card"
+  },
+  {
+    "id": "registro-card",
+    "title": "Cadastro de conta fictícia · Card",
+    "variant": "card",
+    "flow": "register",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/registro-card"
+  },
+  {
+    "id": "recuperacao-card",
+    "title": "Recuperação de acesso · Card",
+    "variant": "card",
+    "flow": "forgot-password",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/recuperacao-card"
+  },
+  {
+    "id": "redefinicao-card",
+    "title": "Redefinição de senha fictícia · Card",
+    "variant": "card",
+    "flow": "reset-password",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/redefinicao-card"
+  },
+  {
+    "id": "confirmacao-email-card",
+    "title": "Confirmação de e-mail fictício · Card",
+    "variant": "card",
+    "flow": "confirm-mail",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/confirmacao-email-card"
+  },
+  {
+    "id": "bloqueio-card",
+    "title": "Bloqueio de sessão · Card",
+    "variant": "card",
+    "flow": "lock-screen",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/bloqueio-card"
+  },
+  {
+    "id": "sessao-card",
+    "title": "Sessão demonstrativa · Card",
+    "variant": "card",
+    "flow": "logout",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/sessao-card"
+  },
+  {
+    "id": "login-split",
+    "title": "Acesso demonstrativo · Dividido",
+    "variant": "split",
+    "flow": "login",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/login-split"
+  },
+  {
+    "id": "registro-split",
+    "title": "Cadastro de conta fictícia · Dividido",
+    "variant": "split",
+    "flow": "register",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/registro-split"
+  },
+  {
+    "id": "recuperacao-split",
+    "title": "Recuperação de acesso · Dividido",
+    "variant": "split",
+    "flow": "forgot-password",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/recuperacao-split"
+  },
+  {
+    "id": "redefinicao-split",
+    "title": "Redefinição de senha fictícia · Dividido",
+    "variant": "split",
+    "flow": "reset-password",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/redefinicao-split"
+  },
+  {
+    "id": "confirmacao-email-split",
+    "title": "Confirmação de e-mail fictício · Dividido",
+    "variant": "split",
+    "flow": "confirm-mail",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/confirmacao-email-split"
+  },
+  {
+    "id": "bloqueio-split",
+    "title": "Bloqueio de sessão · Dividido",
+    "variant": "split",
+    "flow": "lock-screen",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/bloqueio-split"
+  },
+  {
+    "id": "sessao-split",
+    "title": "Sessão demonstrativa · Dividido",
+    "variant": "split",
+    "flow": "logout",
+    "group": "Autenticação",
+    "kind": "auth",
+    "route": "#/sessao-split"
+  },
+  {
+    "id": "grafico-barras",
+    "title": "Gráfico de barras",
+    "type": "bar",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-barras"
+  },
+  {
+    "id": "grafico-linhas",
+    "title": "Gráfico de linhas",
+    "type": "line",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-linhas"
+  },
+  {
+    "id": "grafico-rosca",
+    "title": "Gráfico de rosca",
+    "type": "pie",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-rosca"
+  },
+  {
+    "id": "grafico-dispersao",
+    "title": "Gráfico de dispersão",
+    "type": "scatter",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-dispersao"
+  },
+  {
+    "id": "grafico-radar",
+    "title": "Gráfico de radar",
+    "type": "radar",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-radar"
+  },
+  {
+    "id": "grafico-calor",
+    "title": "Mapa de calor",
+    "type": "heatmap",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-calor"
+  },
+  {
+    "id": "grafico-velas",
+    "title": "Gráfico de velas",
+    "type": "candlestick",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-velas"
+  },
+  {
+    "id": "grafico-medidor",
+    "title": "Medidor de desempenho",
+    "type": "gauge",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-medidor"
+  },
+  {
+    "id": "grafico-area",
+    "title": "Gráfico de área",
+    "type": "area",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-area"
+  },
+  {
+    "id": "grafico-barras-empilhadas",
+    "title": "Barras empilhadas",
+    "type": "stacked",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-barras-empilhadas"
+  },
+  {
+    "id": "grafico-pizza",
+    "title": "Gráfico de pizza",
+    "type": "solidPie",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-pizza"
+  },
+  {
+    "id": "grafico-bolhas",
+    "title": "Gráfico de bolhas",
+    "type": "bubble",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-bolhas"
+  },
+  {
+    "id": "grafico-treemap",
+    "title": "Mapa de árvore",
+    "type": "treemap",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-treemap"
+  },
+  {
+    "id": "grafico-funil",
+    "title": "Gráfico de funil",
+    "type": "funnel",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-funil"
+  },
+  {
+    "id": "grafico-cascata",
+    "title": "Gráfico de cascata",
+    "type": "waterfall",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-cascata"
+  },
+  {
+    "id": "grafico-minilinha",
+    "title": "Minigráfico de tendência",
+    "type": "sparkline",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-minilinha"
+  },
+  {
+    "id": "grafico-serie-temporal",
+    "title": "Série temporal",
+    "type": "time",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-serie-temporal"
+  },
+  {
+    "id": "grafico-combinado",
+    "title": "Gráfico combinado",
+    "type": "combined",
+    "kind": "chart-lab",
+    "group": "Gráficos",
+    "route": "#/grafico-combinado"
+  },
+  {
+    "id": "fundo",
+    "title": "Superfícies",
+    "type": "background",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/fundo"
+  },
+  {
+    "id": "bordas",
+    "title": "Bordas e cantos",
+    "type": "borders",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/bordas"
+  },
+  {
+    "id": "clearfix",
+    "title": "Contenção de elementos flutuantes",
+    "type": "clearfix",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/clearfix"
+  },
+  {
+    "id": "links-coloridos",
+    "title": "Links com cor semântica",
+    "type": "colored-links",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/links-coloridos"
+  },
+  {
+    "id": "cores-utilitarias",
+    "title": "Cores de texto",
+    "type": "colors",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/cores-utilitarias"
+  },
+  {
+    "id": "exibicao",
+    "title": "Modos de exibição",
+    "type": "display",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/exibicao"
+  },
+  {
+    "id": "flex",
+    "title": "Layout flexível",
+    "type": "flex",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/flex"
+  },
+  {
+    "id": "flutuacao",
+    "title": "Flutuação de conteúdo",
+    "type": "float",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/flutuacao"
+  },
+  {
+    "id": "foco",
+    "title": "Indicadores de foco",
+    "type": "focus-ring",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/foco"
+  },
+  {
+    "id": "grade",
+    "title": "Grade responsiva",
+    "type": "grid",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/grade"
+  },
+  {
+    "id": "link-icone",
+    "title": "Links com ícone",
+    "type": "icon-link",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/link-icone"
+  },
+  {
+    "id": "rolagem",
+    "title": "Área de rolagem",
+    "type": "overlayscrollbar",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/rolagem"
+  },
+  {
+    "id": "posicionamento",
+    "title": "Posicionamento",
+    "type": "position",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/posicionamento"
+  },
+  {
+    "id": "proporcao",
+    "title": "Proporções",
+    "type": "ratio",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/proporcao"
+  },
+  {
+    "id": "dimensoes",
+    "title": "Dimensões",
+    "type": "sizing",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/dimensoes"
+  },
+  {
+    "id": "espacamento",
+    "title": "Espaçamento",
+    "type": "spacing",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/espacamento"
+  },
+  {
+    "id": "link-estendido",
+    "title": "Área clicável do card",
+    "type": "stretched-link",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/link-estendido"
+  },
+  {
+    "id": "truncamento",
+    "title": "Truncamento de texto",
+    "type": "text-truncation",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/truncamento"
+  },
+  {
+    "id": "tipografia",
+    "title": "Escala tipográfica",
+    "type": "typography",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/tipografia"
+  },
+  {
+    "id": "alinhamento-vertical",
+    "title": "Alinhamento em linha",
+    "type": "vertical-align",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/alinhamento-vertical"
+  },
+  {
+    "id": "divisor-vertical",
+    "title": "Divisor vertical",
+    "type": "vertical-rule",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/divisor-vertical"
+  },
+  {
+    "id": "visibilidade",
+    "title": "Visibilidade com espaço reservado",
+    "type": "visibility",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/visibilidade"
+  },
+  {
+    "id": "oculto-visual",
+    "title": "Texto para leitores de tela",
+    "type": "visually-hidden",
+    "kind": "utility-lab",
+    "group": "Utilitários CSS",
+    "route": "#/oculto-visual"
+  },
+  {
+    "id": "tabela-avancada",
+    "title": "Tabela avançada",
+    "kind": "records",
+    "enhanced": true,
+    "group": "Tabelas",
+    "route": "#/tabela-avancada"
+  },
+  {
+    "id": "selecao-em-lote",
+    "title": "Seleção em lote",
+    "kind": "records",
+    "enhanced": true,
+    "group": "Tabelas",
+    "route": "#/selecao-em-lote"
+  },
+  {
+    "id": "loja",
+    "title": "Catálogo de produtos",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/loja"
+  },
+  {
+    "id": "produtos",
+    "title": "Lista de produtos",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/produtos"
+  },
+  {
+    "id": "produto",
+    "title": "Detalhes do produto",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/produto"
+  },
+  {
+    "id": "produto-novo",
+    "title": "Cadastrar produto",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/produto-novo"
+  },
+  {
+    "id": "carrinho",
+    "title": "Carrinho",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/carrinho"
+  },
+  {
+    "id": "finalizar-pedido",
+    "title": "Finalizar pedido",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/finalizar-pedido"
+  },
+  {
+    "id": "faturamento-loja",
+    "title": "Faturamento demonstrativo",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/faturamento-loja"
+  },
+  {
+    "id": "fatura-loja",
+    "title": "Fatura do pedido",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/fatura-loja"
+  },
+  {
+    "id": "pedidos",
+    "title": "Lista de pedidos",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/pedidos"
+  },
+  {
+    "id": "pedido",
+    "title": "Detalhes do pedido",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/pedido"
+  },
+  {
+    "id": "clientes-loja",
+    "title": "Clientes demonstrativos",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/clientes-loja"
+  },
+  {
+    "id": "cliente-loja",
+    "title": "Detalhes do cliente",
+    "kind": "commerce",
+    "group": "Loja demonstrativa",
+    "route": "#/cliente-loja"
+  },
+  {
+    "id": "cursos",
+    "title": "Catálogo de cursos",
+    "kind": "learning",
+    "group": "Aprendizagem",
+    "route": "#/cursos"
+  },
+  {
+    "id": "lista-cursos",
+    "title": "Lista de cursos",
+    "kind": "learning",
+    "group": "Aprendizagem",
+    "route": "#/lista-cursos"
+  },
+  {
+    "id": "curso",
+    "title": "Detalhes do curso",
+    "kind": "learning",
+    "group": "Aprendizagem",
+    "route": "#/curso"
+  },
+  {
+    "id": "curso-novo",
+    "title": "Criar curso",
+    "kind": "learning",
+    "group": "Aprendizagem",
+    "route": "#/curso-novo"
+  },
+  {
+    "id": "aluno",
+    "title": "Painel do aluno",
+    "kind": "learning",
+    "group": "Aprendizagem",
+    "route": "#/aluno"
+  },
+  {
+    "id": "instrutor",
+    "title": "Perfil do instrutor",
+    "kind": "learning",
+    "group": "Aprendizagem",
+    "route": "#/instrutor"
+  },
+  {
+    "id": "chamados-cards",
+    "title": "Chamados por situação",
+    "kind": "support-flow",
+    "group": "Central de suporte",
+    "route": "#/chamados-cards"
+  },
+  {
+    "id": "chamado",
+    "title": "Prévia do chamado",
+    "kind": "support-flow",
+    "group": "Central de suporte",
+    "route": "#/chamado"
+  },
+  {
+    "id": "contatos-suporte",
+    "title": "Contatos de suporte",
+    "kind": "support-flow",
+    "group": "Central de suporte",
+    "route": "#/contatos-suporte"
+  },
+  {
+    "id": "contato-suporte",
+    "title": "Perfil de contato",
+    "kind": "support-flow",
+    "group": "Central de suporte",
+    "route": "#/contato-suporte"
+  },
+  {
+    "id": "atalhos-suporte",
+    "title": "Atalhos de suporte",
+    "kind": "support-flow",
+    "group": "Central de suporte",
+    "route": "#/atalhos-suporte"
+  },
+  {
+    "id": "relatorios-suporte",
+    "title": "Relatórios de suporte",
+    "kind": "support-flow",
+    "group": "Central de suporte",
+    "route": "#/relatorios-suporte"
+  },
+  {
+    "id": "evento-novo",
+    "title": "Criar evento",
+    "kind": "collaboration",
+    "group": "Aplicações",
+    "route": "#/evento-novo"
+  },
+  {
+    "id": "evento",
+    "title": "Detalhes do evento",
+    "kind": "collaboration",
+    "group": "Aplicações",
+    "route": "#/evento"
+  },
+  {
+    "id": "atividade-social",
+    "title": "Atividade do mural",
+    "kind": "collaboration",
+    "group": "Aplicações",
+    "route": "#/atividade-social"
+  },
+  {
+    "id": "seguidores",
+    "title": "Seguidores do mural",
+    "kind": "collaboration",
+    "group": "Aplicações",
+    "route": "#/seguidores"
+  },
+  {
+    "id": "notificacoes-sociais",
+    "title": "Notificações do mural",
+    "kind": "collaboration",
+    "group": "Aplicações",
+    "route": "#/notificacoes-sociais"
+  },
+  {
+    "id": "mensagem",
+    "title": "Detalhes da mensagem",
+    "kind": "mail",
+    "group": "Aplicações",
+    "route": "#/mensagem"
+  },
+  {
+    "id": "ancoras",
+    "title": "Âncoras de seção",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/ancoras"
+  },
+  {
+    "id": "icones-animados",
+    "title": "Ícones animados",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/icones-animados"
+  },
+  {
+    "id": "fundos-componentes",
+    "title": "Fundos de seção",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/fundos-componentes"
+  },
+  {
+    "id": "barra-inferior",
+    "title": "Barra inferior",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/barra-inferior"
+  },
+  {
+    "id": "trilha",
+    "title": "Trilha de navegação",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/trilha"
+  },
+  {
+    "id": "calendario-componente",
+    "title": "Calendário de seleção",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/calendario-componente"
+  },
+  {
+    "id": "carrossel",
+    "title": "Carrossel com controles",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/carrossel"
+  },
+  {
+    "id": "carrossel-toque",
+    "title": "Carrossel com gesto",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/carrossel-toque"
+  },
+  {
+    "id": "aviso-cookies",
+    "title": "Preferência de armazenamento",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/aviso-cookies"
+  },
+  {
+    "id": "contador-animado",
+    "title": "Contador animado",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/contador-animado"
+  },
+  {
+    "id": "plugins-legados",
+    "title": "Inicialização de componentes legados",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/plugins-legados"
+  },
+  {
+    "id": "lista-grupo",
+    "title": "Grupo de itens",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/lista-grupo"
+  },
+  {
+    "id": "nav-combinada",
+    "title": "Navegação combinada",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/nav-combinada"
+  },
+  {
+    "id": "nav-dupla",
+    "title": "Navegação em dois níveis",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/nav-dupla"
+  },
+  {
+    "id": "nav-horizontal",
+    "title": "Barra de navegação",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/nav-horizontal"
+  },
+  {
+    "id": "nav-pilhas",
+    "title": "Links em linha e em pilha",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/nav-pilhas"
+  },
+  {
+    "id": "nav-superior",
+    "title": "Navegação superior",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/nav-superior"
+  },
+  {
+    "id": "nav-vertical",
+    "title": "Navegação vertical",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/nav-vertical"
+  },
+  {
+    "id": "avatar",
+    "title": "Avatares de equipe",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/avatar"
+  },
+  {
+    "id": "figuras",
+    "title": "Figuras com legenda",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/figuras"
+  },
+  {
+    "id": "imagem-revelacao",
+    "title": "Imagem com informações sobrepostas",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/imagem-revelacao"
+  },
+  {
+    "id": "imagens",
+    "title": "Imagens responsivas",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/imagens"
+  },
+  {
+    "id": "galeria-modal",
+    "title": "Galeria em diálogo",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/galeria-modal"
+  },
+  {
+    "id": "esqueleto",
+    "title": "Esqueleto de carregamento",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/esqueleto"
+  },
+  {
+    "id": "popover",
+    "title": "Painel flutuante contextual",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/popover"
+  },
+  {
+    "id": "indice-rolagem",
+    "title": "Índice com acompanhamento da rolagem",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/indice-rolagem"
+  },
+  {
+    "id": "busca-componente",
+    "title": "Busca de componentes",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/busca-componente"
+  },
+  {
+    "id": "lista-ordenavel",
+    "title": "Lista reordenável",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/lista-ordenavel"
+  },
+  {
+    "id": "dicas",
+    "title": "Dicas de contexto",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/dicas"
+  },
+  {
+    "id": "texto-animado",
+    "title": "Texto animado",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/texto-animado"
+  },
+  {
+    "id": "video-incorporado",
+    "title": "Vídeo incorporado",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/video-incorporado"
+  },
+  {
+    "id": "video-controles",
+    "title": "Controles de vídeo",
+    "kind": "interface-lab",
+    "group": "Componentes de interface",
+    "route": "#/video-controles"
+  },
+  {
+    "id": "layout-combinado",
+    "title": "Layout com menu combinado",
+    "type": "combined",
+    "kind": "layout-lab",
+    "group": "Páginas e layouts",
+    "route": "#/layout-combinado"
+  },
+  {
+    "id": "layout-topo-duplo",
+    "title": "Layout com barra superior dupla",
+    "type": "double",
+    "kind": "layout-lab",
+    "group": "Páginas e layouts",
+    "route": "#/layout-topo-duplo"
+  },
+  {
+    "id": "layout-vertical",
+    "title": "Layout com menu vertical",
+    "type": "vertical",
+    "kind": "layout-lab",
+    "group": "Páginas e layouts",
+    "route": "#/layout-vertical"
+  },
+  {
+    "id": "layout-vertical-card",
+    "title": "Layout com menu em card",
+    "type": "card",
+    "kind": "layout-lab",
+    "group": "Páginas e layouts",
+    "route": "#/layout-vertical-card"
+  },
+  {
+    "id": "layout-vertical-invertido",
+    "title": "Layout com menu lateral de alto contraste",
+    "type": "inverted",
+    "kind": "layout-lab",
+    "group": "Páginas e layouts",
+    "route": "#/layout-vertical-invertido"
+  },
+  {
+    "id": "layout-vertical-destaque",
+    "title": "Layout com menu lateral em destaque",
+    "type": "accent",
+    "kind": "layout-lab",
+    "group": "Páginas e layouts",
+    "route": "#/layout-vertical-destaque"
+  },
+  {
+    "id": "faq-simples",
+    "title": "FAQ em lista",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/faq-simples"
+  },
+  {
+    "id": "faq-acordeao",
+    "title": "FAQ em acordeão",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/faq-acordeao"
+  },
+  {
+    "id": "faq-categorias",
+    "title": "FAQ por categoria",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/faq-categorias"
+  },
+  {
+    "id": "apresentacao",
+    "title": "Apresentação da biblioteca",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/apresentacao"
+  },
+  {
+    "id": "associacoes",
+    "title": "Associações de equipes",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/associacoes"
+  },
+  {
+    "id": "convites",
+    "title": "Convites demonstrativos",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/convites"
+  },
+  {
+    "id": "privacidade",
+    "title": "Privacidade das demonstrações",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/privacidade"
+  },
+  {
+    "id": "planos-comparacao",
+    "title": "Comparação de planos",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/planos-comparacao"
+  },
+  {
+    "id": "pagina-inicial-modelo",
+    "title": "Página inicializadora",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/pagina-inicial-modelo"
+  },
+  {
+    "id": "painel-widgets",
+    "title": "Coleção de widgets",
+    "kind": "supporting",
+    "group": "Páginas e layouts",
+    "route": "#/painel-widgets"
+  },
+  {
+    "id": "historico-versoes",
+    "title": "Histórico de versões",
+    "kind": "supporting",
+    "group": "Desenvolvimento",
+    "route": "#/historico-versoes"
+  },
+  {
+    "id": "guia-configuracao",
+    "title": "Guia de configuração",
+    "kind": "supporting",
+    "group": "Desenvolvimento",
+    "route": "#/guia-configuracao"
+  },
+  {
+    "id": "guia-tema-escuro",
+    "title": "Guia de temas",
+    "kind": "supporting",
+    "group": "Desenvolvimento",
+    "route": "#/guia-tema-escuro"
+  },
+  {
+    "id": "guia-plugins",
+    "title": "Guia de integração",
+    "kind": "supporting",
+    "group": "Desenvolvimento",
+    "route": "#/guia-plugins"
+  },
+  {
+    "id": "guia-estilos",
+    "title": "Guia de estilos",
+    "kind": "supporting",
+    "group": "Desenvolvimento",
+    "route": "#/guia-estilos"
+  },
+  {
+    "id": "guia-design",
+    "title": "Referências de design",
+    "kind": "supporting",
+    "group": "Desenvolvimento",
+    "route": "#/guia-design"
+  },
+  {
+    "id": "guia-build",
+    "title": "Guia de build",
+    "kind": "supporting",
+    "group": "Desenvolvimento",
+    "route": "#/guia-build"
+  },
+  {
+    "id": "chartjs",
+    "title": "Gráfico com Chart.js",
+    "kind": "external-chart",
+    "group": "Gráficos",
+    "route": "#/chartjs"
+  },
+  {
+    "id": "d3",
+    "title": "Gráfico com D3",
+    "kind": "external-chart",
+    "group": "Gráficos",
+    "route": "#/d3"
+  },
+  {
+    "id": "echarts-guia",
+    "title": "Gráfico com Apache ECharts",
+    "kind": "external-chart",
+    "group": "Gráficos",
+    "route": "#/echarts-guia"
+  },
+  {
+    "id": "mapa-coropletico",
+    "title": "Mapa coroplético",
+    "kind": "external-chart",
+    "group": "Gráficos",
+    "route": "#/mapa-coropletico"
+  },
+  {
+    "id": "bootstrap-icons",
+    "title": "Bootstrap Icons",
+    "kind": "external-icons",
+    "group": "Ícones",
+    "route": "#/bootstrap-icons"
+  },
+  {
+    "id": "feather",
+    "title": "Feather Icons",
+    "kind": "external-icons",
+    "group": "Ícones",
+    "route": "#/feather"
+  },
+  {
+    "id": "font-awesome",
+    "title": "Font Awesome Free",
+    "kind": "external-icons",
+    "group": "Ícones",
+    "route": "#/font-awesome"
+  },
+  {
+    "id": "material-icons",
+    "title": "Material Icons",
+    "kind": "external-icons",
+    "group": "Ícones",
+    "route": "#/material-icons"
+  },
+  {
+    "id": "mapa-regional",
+    "title": "Mapa regional navegável",
+    "kind": "external-chart",
+    "group": "Biblioteca",
+    "route": "#/mapa-regional"
+  }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "name": "Button",
+    "purpose": "Ação explícita",
+    "category": "Biblioteca",
+    "implementation": "src/library.js",
+    "dependencies": [],
+    "properties": [
+      "class",
+      "disabled"
+    ],
+    "events": [
+      "click"
+    ],
+    "example": "<button type=\"button\" class=\"btn\">Confirmar</button>",
+    "demoRoute": "#/botoes",
+    "related": []
+  },
+  {
+    "name": "Dialog",
+    "purpose": "Confirmação de uma operação",
+    "category": "Biblioteca",
+    "implementation": "src/library.js",
+    "dependencies": [],
+    "properties": [
+      "open"
+    ],
+    "events": [
+      "close",
+      "cancel"
+    ],
+    "example": "<dialog aria-label=\"Confirmação\"><form method=\"dialog\"><button>Fechar</button></form></dialog>",
+    "demoRoute": "#/feedback",
+    "related": []
+  },
+  {
+    "name": "Field",
+    "purpose": "Entrada com rótulo e validação",
+    "category": "Biblioteca",
+    "implementation": "src/library.js",
+    "dependencies": [],
+    "properties": [
+      "type",
+      "required"
+    ],
+    "events": [
+      "input",
+      "change"
+    ],
+    "example": "<label>E-mail <input name=\"email\" type=\"email\" required></label>",
+    "demoRoute": "#/formularios",
+    "related": []
+  },
+  {
+    "name": "Disclosure",
+    "purpose": "Expansão de conteúdo",
+    "category": "Biblioteca",
+    "implementation": "src/library.js",
+    "dependencies": [],
+    "properties": [
+      "open"
+    ],
+    "events": [
+      "toggle"
+    ],
+    "example": "<details><summary>Detalhes</summary><p>Conteúdo.</p></details>",
+    "demoRoute": "#/navegacao",
+    "related": []
+  },
+  {
+    "name": "DataGrid",
+    "purpose": "Consulta de registros",
+    "category": "Biblioteca",
+    "implementation": "src/library.js",
+    "dependencies": [],
+    "properties": [],
+    "events": [],
+    "example": "<table><caption>Registros</caption></table>",
+    "demoRoute": "#/tabelas",
+    "related": []
+  },
+  {
+    "name": "Chart",
+    "purpose": "Comparação por período",
+    "category": "Biblioteca",
+    "implementation": "src/library.js",
+    "dependencies": [],
+    "properties": [
+      "value",
+      "min",
+      "max"
+    ],
+    "events": [],
+    "example": "<meter min=\"0\" max=\"100\" value=\"65\" aria-label=\"Progresso\">65%</meter>",
+    "demoRoute": "#/graficos",
+    "related": []
+  },
+  {
+    "name": "FormWizard",
+    "purpose": "Etapas sequenciais com validação e revisão",
+    "category": "Biblioteca",
+    "implementation": "src/form-lab.js",
+    "dependencies": [],
+    "properties": [
+      "disabled",
+      "hidden"
+    ],
+    "events": [
+      "submit"
+    ],
+    "example": "<form><fieldset><legend>Dados de contato</legend></fieldset></form>",
+    "demoRoute": "#/wizard",
+    "related": []
+  },
+  {
+    "name": "InputMask",
+    "purpose": "Máscaras para CEP e telefone de exemplo",
+    "category": "Biblioteca",
+    "implementation": "src/form-lab.js",
+    "dependencies": [],
+    "properties": [
+      "inputmode",
+      "pattern"
+    ],
+    "events": [
+      "input"
+    ],
+    "example": "<label>CEP <input inputmode=\"numeric\" pattern=\"[0-9]{5}-[0-9]{3}\"></label>",
+    "demoRoute": "#/mascara",
+    "related": []
+  },
+  {
+    "name": "FileSelection",
+    "purpose": "Seleção, validação e remoção de arquivos locais",
+    "category": "Biblioteca",
+    "implementation": "src/form-lab.js",
+    "dependencies": [],
+    "properties": [
+      "accept",
+      "multiple"
+    ],
+    "events": [
+      "change"
+    ],
+    "example": "<label>Selecionar PDF <input type=\"file\" accept=\"application/pdf\" multiple></label>",
+    "demoRoute": "#/arquivos",
+    "related": []
+  },
+  {
+    "name": "Tabs",
+    "purpose": "Alternância de painéis por clique e teclado",
+    "category": "Biblioteca",
+    "implementation": "src/component-lab.js",
+    "dependencies": [],
+    "properties": [
+      "aria-selected",
+      "aria-controls",
+      "tabindex"
+    ],
+    "events": [
+      "click",
+      "keydown"
+    ],
+    "example": "<div role=\"tablist\" aria-label=\"Solicitação\"><button role=\"tab\" aria-selected=\"true\">Resumo</button></div>",
+    "demoRoute": "#/abas",
+    "related": []
+  },
+  {
+    "name": "Offcanvas",
+    "purpose": "Painel lateral modal com retorno de foco",
+    "category": "Biblioteca",
+    "implementation": "src/component-lab.js",
+    "dependencies": [],
+    "properties": [
+      "open"
+    ],
+    "events": [
+      "close",
+      "cancel"
+    ],
+    "example": "<dialog aria-label=\"Detalhes\"><form method=\"dialog\"><button>Fechar</button></form></dialog>",
+    "demoRoute": "#/gaveta",
+    "related": []
+  },
+  {
+    "name": "Progress",
+    "purpose": "Andamento atualizado por checklist",
+    "category": "Biblioteca",
+    "implementation": "src/component-lab.js",
+    "dependencies": [],
+    "properties": [
+      "max",
+      "value"
+    ],
+    "events": [
+      "change"
+    ],
+    "example": "<label>Andamento <progress max=\"4\" value=\"2\">50%</progress></label>",
+    "demoRoute": "#/progresso",
+    "related": []
+  },
+  {
+    "name": "ChartLab",
+    "purpose": "Visualizações Canvas com dados tabulares e exportação",
+    "category": "Biblioteca",
+    "implementation": "src/chart-lab.js",
+    "dependencies": [],
+    "properties": [
+      "width",
+      "height"
+    ],
+    "events": [
+      "change",
+      "pointermove"
+    ],
+    "example": "<figure><canvas aria-hidden=\"true\"></canvas><figcaption>Volume mensal</figcaption></figure>",
+    "demoRoute": "#/grafico-linhas",
+    "related": []
+  },
+  {
+    "name": "UtilityLab",
+    "purpose": "Demonstração ao vivo de propriedades CSS",
+    "category": "Biblioteca",
+    "implementation": "src/utility-lab.js",
+    "dependencies": [],
+    "properties": [
+      "style"
+    ],
+    "events": [
+      "change"
+    ],
+    "example": "<div style=\"display:grid;grid-template-columns:repeat(2,minmax(0,1fr))\">Conteúdo</div>",
+    "demoRoute": "#/grade",
+    "related": []
+  }
+]

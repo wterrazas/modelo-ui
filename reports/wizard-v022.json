@@ -1,0 +1,98 @@
+[
+  {
+    "viewport": "1180x900",
+    "theme": "light",
+    "state": "contato",
+    "violations": []
+  },
+  {
+    "viewport": "1180x900",
+    "theme": "light",
+    "state": "solicitacao",
+    "violations": []
+  },
+  {
+    "viewport": "1180x900",
+    "theme": "light",
+    "state": "revisao",
+    "violations": []
+  },
+  {
+    "viewport": "1180x900",
+    "theme": "light",
+    "state": "confirmacao",
+    "violations": []
+  },
+  {
+    "viewport": "1180x900",
+    "theme": "dark",
+    "state": "contato",
+    "violations": []
+  },
+  {
+    "viewport": "1180x900",
+    "theme": "dark",
+    "state": "solicitacao",
+    "violations": []
+  },
+  {
+    "viewport": "1180x900",
+    "theme": "dark",
+    "state": "revisao",
+    "violations": []
+  },
+  {
+    "viewport": "1180x900",
+    "theme": "dark",
+    "state": "confirmacao",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "state": "contato",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "state": "solicitacao",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "state": "revisao",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "state": "confirmacao",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "state": "contato",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "state": "solicitacao",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "state": "revisao",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "state": "confirmacao",
+    "violations": []
+  }
+]

@@ -1,0 +1,296 @@
+function banparaFormLab(view, page, {copy,card}) {
+  const label = (title, control) => `<label class="lab-field"><span>${title}</span>${control}</label>`;
+  const text = (title, attributes = '') => label(title,`<input ${attributes}>`);
+  const select = (title, options, attributes = '') => label(title,`<select ${attributes}>${options.map(option =>
+    `<option>${option}</option>`).join('')}</select>`);
+  const submit = title => `<button class="btn">${title}</button>`;
+  const status = '<p data-lab-status role="status"></p>';
+  const form = (body, action = 'Simular envio') => `<form class="lab-form">${body}<div>${submit(action)}</div>${status}</form>`;
+  const contact = () => text('Nome', 'name="nome" required maxlength="80"') +
+    text('E-mail fictício','name="email" type="email" required placeholder="pessoa@example.test"');
+  const sections = {
+    campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
+      label('Observações','<textarea name="observacoes" maxlength="250"></textarea>')),
+    marcacao: () => form(`<fieldset><legend>Canais de aviso</legend>
+      <label><input type="checkbox" name="canal" value="E-mail"> E-mail</label>
+      <label><input type="checkbox" name="canal" value="Portal"> Portal</label></fieldset>
+      <fieldset><legend>Frequência</legend><label><input type="radio" name="frequencia" value="Diária" checked> Diária</label>
+      <label><input type="radio" name="frequencia" value="Semanal"> Semanal</label></fieldset>`),
+    'grupo-input': () => form(`<label class="lab-field"><span>Valor fictício em reais</span><span class="lab-input-group"><span aria-hidden="true">R$</span>
+      <input name="valor" type="number" min="0" step="0.01" required></span></label>
+      <label class="lab-field"><span>Identificador do portal</span><span class="lab-input-group"><span aria-hidden="true">@</span>
+      <input name="identificador" required pattern="[a-zA-Z0-9_]+" aria-describedby="lab-hint"></span></label>
+      <small id="lab-hint">Use letras, números e sublinhados.</small>`),
+    'layout-formulario': () => form(`<fieldset><legend>Dados do contato fictício</legend><div class="lab-columns">${contact()}</div></fieldset>
+      <fieldset><legend>Encaminhamento</legend><div class="lab-columns">${select('Área',['Atendimento','Operações','Tecnologia'],'name="area"')}
+      ${text('Assunto','name="assunto" required maxlength="80"')}</div></fieldset>`),
+    faixa: () => label('Nível de prioridade', '<input id="lab-range" type="range" min="1" max="5" value="3">')+status,
+    selecao: () => form(select('Área',['Atendimento','Operações','Tecnologia'],'name="area"')+
+      select('Unidades fictícias',['Belém','Marabá','Santarém'],'name="unidade" multiple size="3" aria-describedby="lab-hint"')+
+      '<small id="lab-hint">Use Ctrl, Cmd ou Shift para selecionar mais de uma unidade.</small>'),
+    'rotulo-flutuante': () => form(`<div class="lab-floating"><input id="lab-float" name="email" type="email" placeholder=" " required>
+      <label for="lab-float">E-mail fictício</label></div>`),
+    validacao: () => form(contact()+text('Código de exemplo','name="codigo" pattern="[0-9]{4}" required aria-describedby="lab-hint"')+
+      '<small id="lab-hint">Informe um código com quatro dígitos, por exemplo 1234.</small>','Validar dados'),
+    wizard: () => `<div class="wizard-progress">
+      <p id="lab-step" class="muted" role="status"></p>
+      <ol aria-label="Etapas da solicitação">${['Contato','Solicitação','Revisão'].map((title,index)=>
+        `<li data-wizard-stage="${index}"><span class="wizard-number" aria-hidden="true">${index+1}</span>
+          <span>${title}<span class="util-sr-only" data-stage-status></span></span></li>`).join('')}</ol>
+      </div>
+      <form class="lab-form wizard-form">
+        <fieldset data-step="0"><legend>Contato</legend>${contact()}</fieldset>
+        <fieldset data-step="1" hidden><legend>Solicitação</legend>${select('Área',['Atendimento','Operações','Tecnologia'],'name="area"')}
+          ${text('Assunto','name="assunto" required maxlength="80"')}</fieldset>
+        <fieldset data-step="2" hidden><legend tabindex="-1">Revisão</legend>
+          <div class="wizard-review" id="lab-review">
+            ${[['Contato',0],['Solicitação',1]].map(([heading,index])=>`<section>
+              <div class="library-row"><h3>${heading}</h3><button type="button" class="btn secondary" data-wizard-edit="${index}">Editar ${heading.toLowerCase()}</button></div>
+              <dl data-wizard-values="${index}"></dl></section>`).join('')}
+          </div></fieldset>
+        <div class="library-row wizard-actions"><button type="button" class="btn secondary" id="lab-back" hidden>Voltar</button>${submit('Avançar')}</div>
+      </form>
+      <section class="wizard-receipt" hidden>
+        <h3 tabindex="-1" data-lab-status>Solicitação fictícia confirmada.</h3>
+        <p class="muted">Os dados ficaram nesta demonstração.</p>
+        <button type="button" class="btn secondary" id="lab-restart">Nova solicitação</button>
+      </section>`,
+    'selecao-avancada': () => `${text('Filtrar unidades','id="lab-filter" type="search" autocomplete="off"')}
+      <fieldset id="lab-options"><legend>Resultados</legend>${['Belém','Marabá','Santarém','Castanhal','Altamira'].map(city=>
+        `<label><input type="checkbox" value="${city}"> ${city}</label>`).join('')}</fieldset>
+      <p id="lab-no-matches" hidden>Nenhuma unidade encontrada.</p><ul id="lab-selection" aria-label="Unidades selecionadas"></ul>${status}`,
+    data: () => form(text('Início','id="lab-start" name="inicio" type="date" required')+
+      text('Fim','id="lab-end" name="fim" type="date" required'),'Validar período'),
+    editor: () => `<div class="library-row"><button type="button" class="btn secondary" data-format="**">Negrito</button>
+      <button type="button" class="btn secondary" data-format="_">Itálico</button></div>
+      ${label('Texto em Markdown','<textarea id="lab-editor" maxlength="2000">Selecione este texto para formatar.</textarea>')}
+      <h3>Prévia</h3><div id="lab-preview" class="lab-preview"></div><button type="button" class="btn" id="lab-copy">Copiar Markdown</button>`,
+    emoji: () => `${label('Mensagem','<textarea id="lab-emoji-text" maxlength="180"></textarea>')}
+      <details><summary>Inserir emoji</summary><div class="library-row">
+        ${[['✅','Concluído'],['📌','Marcado'],['💬','Comentário'],['🎉','Celebração']].map(([emoji,title])=>
+          `<button type="button" class="btn secondary" data-emoji="${emoji}" aria-label="${title}">${emoji}</button>`).join('')}
+      </div></details>`,
+    arquivos: () => `${label('Selecionar documentos PDF ou imagens PNG/JPEG','<input id="lab-files" type="file" accept="application/pdf,image/png,image/jpeg" multiple>')}
+      <p>Até cinco arquivos de 5 MiB. A seleção fica nesta sessão e não é enviada.</p>
+      <ul id="lab-file-list" aria-label="Arquivos selecionados"></ul>${status}`,
+    mascara: () => form(text('CEP fictício','id="lab-cep" name="cep" inputmode="numeric" autocomplete="off" placeholder="00000-000" required pattern="[0-9]{5}-[0-9]{3}"')+
+      text('Telefone fictício com DDD','id="lab-phone" name="telefone" inputmode="numeric" autocomplete="off" placeholder="(00) 00000-0000" required pattern="\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}"'), 'Validar formato'),
+    'faixa-dupla': () => `${label('Limite inicial','<input id="lab-min" type="range" min="0" max="100" value="20">')}
+      ${label('Limite final','<input id="lab-max" type="range" min="0" max="100" value="80">')}${status}`,
+    avaliacao: () => form(`<fieldset><legend>Avalie o atendimento fictício</legend>
+      ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
+  };
+
+  const content=`<div class="lab">${sections[page.id]()}</div>`;
+  view.insertAdjacentHTML('beforeend',page.id==='wizard'?card('Registro demonstrativo',content):
+    `<section class="card pad">${content}</section>`);
+  const lab = view.querySelector('.lab');
+  const $ = selector => lab.querySelector(selector);
+  const all = selector => [...lab.querySelectorAll(selector)];
+  const announce = message => {$('[data-lab-status]').textContent = message;};
+  const localForm = $('form');
+  if (localForm) {
+    localForm.onsubmit = event => {
+      event.preventDefault();
+      const values = new FormData(localForm);
+      const selections = values.getAll('canal');
+      const units = values.getAll('unidade');
+      if (values.has('estrelas')) announce('Avaliação de '+values.get('estrelas')+' registrada nesta demonstração.');
+      else if (values.has('frequencia')) announce('Frequência '+values.get('frequencia').toLowerCase()+'. Canais: '+(selections.join(', ') || 'nenhum')+'.');
+      else if (values.has('area') && page.id === 'selecao') announce('Área: '+values.get('area')+'. Unidades: '+(units.join(', ') || 'nenhuma')+'.');
+      else announce('Dados de exemplo validados.');
+    };
+  }
+
+  const updateRange = (control, read) => {
+    const update = () => announce(read());
+    control.addEventListener('input',update);
+    update();
+  };
+  if (page.id === 'faixa') updateRange($('#lab-range'),()=> 'Prioridade '+$('#lab-range').value+' de 5.');
+  if (page.id === 'faixa-dupla') {
+    const min = $('#lab-min'), max = $('#lab-max');
+    const interval = () => 'Intervalo selecionado: '+min.value+' a '+max.value+'.';
+    min.oninput = () => {if (+min.value > +max.value) min.value=max.value; announce(interval());};
+    max.oninput = () => {if (+max.value < +min.value) max.value=min.value; announce(interval());};
+    announce(interval());
+  }
+  if (page.id === 'data') {
+    const start = $('#lab-start'), end = $('#lab-end');
+    start.onchange = () => {end.min=start.value;};
+  }
+  if (page.id === 'mascara') {
+    function formatInput(control, format) {
+      control.oninput = () => {
+        const position = control.selectionStart;
+        const digitsBefore = control.value.slice(0, position).replace(/\D/g,'').length;
+        const value = format(control.value.replace(/\D/g,''));
+        control.value=value;
+        let offset=0;
+        for (let count=0; offset<value.length && count<digitsBefore; offset++) if (/\d/.test(value[offset])) count++;
+        control.setSelectionRange(offset,offset);
+      };
+    }
+    formatInput($('#lab-cep'),digits=>digits.slice(0,8).replace(/^(\d{5})(\d)/,'$1-$2'));
+    formatInput($('#lab-phone'),digits=>{
+      const number=digits.slice(0,11);
+      if (number.length <= 2) return number;
+      const area='('+number.slice(0,2)+') ';
+      const local=number.slice(2);
+      return area+(local.length > 4 ? local.slice(0,-4)+'-'+local.slice(-4) : local);
+    });
+  }
+  if (page.id === 'wizard') {
+    let step=0, reviewing=false;
+    const panels=all('[data-step]');
+    const stages=all('[data-wizard-stage]');
+    const next=localForm.querySelector('button:not([type])');
+    const back=$('#lab-back');
+    const receipt=$('.wizard-receipt');
+    const progress=$('.wizard-progress');
+    const fields = [[['Nome','nome'],['E-mail','email']],[['Área','area'],['Assunto','assunto']]];
+    function draw(focus=false) {
+      for(const [index,panel] of panels.entries()){
+        panel.hidden=index!==step;
+        panel.disabled=index!==step;
+        const stage=stages[index];
+        stage.toggleAttribute('data-complete',index<step);
+        if(index===step)stage.setAttribute('aria-current','step');
+        else stage.removeAttribute('aria-current');
+        stage.querySelector('[data-stage-status]').textContent=index<step?', concluída':'';
+      }
+      back.hidden=step===0 || reviewing;
+      next.textContent=step===2?'Confirmar solicitação':reviewing?'Voltar à revisão':'Avançar';
+      $('#lab-step').textContent=`Etapa ${step+1} de ${panels.length}`;
+      if(step===2)fields.forEach((entries,index)=>{
+        $(`[data-wizard-values="${index}"]`).replaceChildren(...entries.flatMap(([caption,name])=>{
+          const dt=document.createElement('dt'), dd=document.createElement('dd');
+          dt.textContent=caption;
+          dd.textContent=localForm.elements.namedItem(name).value;
+          return [dt,dd];
+        }));
+      });
+      if(focus) (panels[step].querySelector('input,select,legend[tabindex]') || next).focus();
+    }
+    back.onclick=()=>{step--;draw(true);};
+    for(const edit of all('[data-wizard-edit]'))edit.onclick=()=>{
+      step=Number(edit.dataset.wizardEdit);
+      reviewing=true;
+      draw(true);
+    };
+    localForm.onsubmit=event=>{
+      event.preventDefault();
+      if(step===2){
+        localForm.hidden=true;
+        progress.hidden=true;
+        receipt.hidden=false;
+        receipt.querySelector('h3').focus();
+        return;
+      }
+      step=reviewing?2:step+1;
+      reviewing=false;
+      draw(true);
+    };
+    $('#lab-restart').onclick=()=>{
+      localForm.reset();
+      step=0;
+      receipt.hidden=true;
+      localForm.hidden=false;
+      progress.hidden=false;
+      draw(true);
+    };
+    draw();
+  }
+  if (page.id === 'selecao-avancada') {
+    const filter=$('#lab-filter'), options=all('#lab-options input');
+    filter.oninput=()=>{
+      const search=filter.value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu,'');
+      const matches=options.filter(input=>{
+        const found=input.value.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu,'').includes(search);
+        input.closest('label').hidden=!found;
+        return found;
+      });
+      $('#lab-no-matches').hidden=matches.length>0;
+    };
+    for (const option of options) option.onchange=()=>{
+      const selected=options.filter(input=>input.checked);
+      $('#lab-selection').replaceChildren(...selected.map(input=>{
+        const item=document.createElement('li');
+        item.textContent=input.value;
+        return item;
+      }));
+      announce(selected.length+' unidade(s) selecionada(s).');
+    };
+  }
+  if (page.id === 'editor') {
+    const editor=$('#lab-editor'), preview=$('#lab-preview');
+    function draw() {
+      const segments=editor.value.split(/(\*\*[^*\n]+\*\*|_[^_\n]+_)/);
+      preview.replaceChildren(...segments.map((segment,index)=>{
+        if (index%2===0) return document.createTextNode(segment);
+        const strong=segment.startsWith('**');
+        const node=document.createElement(strong?'strong':'em');
+        const size=strong?2:1;
+        node.textContent=segment.slice(size,-size);
+        return node;
+      }));
+    }
+    for (const button of all('[data-format]')) button.onclick=()=>{
+      const marker=button.dataset.format;
+      const start=editor.selectionStart, end=editor.selectionEnd;
+      const selected=editor.value.slice(start,end) || 'texto';
+      if (editor.value.length + selected.length - (end-start) + 2*marker.length > editor.maxLength) return;
+      editor.setRangeText(marker+selected+marker,start,end,'end');
+      editor.focus();
+      draw();
+    };
+    editor.oninput=draw;
+    $('#lab-copy').onclick=()=>copy(editor.value);
+    draw();
+  }
+  if (page.id === 'emoji') {
+    const input=$('#lab-emoji-text');
+    for (const button of all('[data-emoji]')) button.onclick=()=>{
+      const start=input.selectionStart, end=input.selectionEnd, emoji=button.dataset.emoji;
+      if (input.value.length-(end-start)+emoji.length > input.maxLength) return;
+      input.setRangeText(emoji,start,end,'end');
+      input.focus();
+    };
+  }
+  if (page.id === 'arquivos') {
+    const input=$('#lab-files'), list=$('#lab-file-list');
+    let files=[];
+    function draw() {
+      list.replaceChildren(...files.map((file,index)=>{
+        const item=document.createElement('li');
+        item.append(document.createTextNode(file.name+' ('+Math.ceil(file.size/1024)+' KiB) '));
+        const remove=document.createElement('button');
+        remove.type='button';
+        remove.className='btn secondary';
+        remove.textContent='Remover';
+        remove.setAttribute('aria-label','Remover '+file.name);
+        remove.onclick=()=>{
+          files.splice(index,1);
+          draw();
+          announce(files.length+' arquivo(s) selecionado(s).');
+          (list.querySelector('button') || input).focus();
+        };
+        item.append(remove);
+        return item;
+      }));
+    }
+    input.onchange=()=>{
+      const rejected=[];
+      for (const file of input.files) {
+        if (files.length===5 || !['application/pdf','image/png','image/jpeg'].includes(file.type) || file.size>5*1024*1024) {
+          rejected.push(file.name);
+        } else if (!files.some(existing=>existing.name===file.name && existing.size===file.size && existing.lastModified===file.lastModified)) {
+          files.push(file);
+        }
+      }
+      input.value='';
+      draw();
+      announce(files.length+' arquivo(s) selecionado(s).'+(rejected.length?' Recusados: '+rejected.join(', ')+'.':''));
+    };
+  }
+}

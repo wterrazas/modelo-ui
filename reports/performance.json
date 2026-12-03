@@ -1,0 +1,40 @@
+{
+  "method": "Localhost Chromium; navigation timings; no throttling or memory measurement.",
+  "measurements": [
+    {
+      "route": "inicio",
+      "domContentLoadedMs": 245.5,
+      "loadMs": 247.80000000074506,
+      "resourceCount": 27,
+      "transferBytes": 454241
+    },
+    {
+      "route": "catalogo",
+      "domContentLoadedMs": 57.5,
+      "loadMs": 70,
+      "resourceCount": 27,
+      "transferBytes": 0
+    },
+    {
+      "route": "analytics",
+      "domContentLoadedMs": 30.100000001490116,
+      "loadMs": 40.100000001490116,
+      "resourceCount": 27,
+      "transferBytes": 0
+    },
+    {
+      "route": "tabelas",
+      "domContentLoadedMs": 24.09999999962747,
+      "loadMs": 33.40000000037253,
+      "resourceCount": 27,
+      "transferBytes": 0
+    },
+    {
+      "route": "builder",
+      "domContentLoadedMs": 20.300000000745058,
+      "loadMs": 32.40000000037253,
+      "resourceCount": 27,
+      "transferBytes": 0
+    }
+  ]
+}

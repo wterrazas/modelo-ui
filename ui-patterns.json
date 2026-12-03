@@ -1,0 +1,145 @@
+[
+  {
+    "name": "Página interna",
+    "structure": [
+      "Breadcrumb",
+      "Título",
+      "Conteúdo em cards"
+    ],
+    "example": "#/catalogo"
+  },
+  {
+    "name": "Consulta",
+    "structure": [
+      "Filtro",
+      "Tabela",
+      "Paginação",
+      "Exportação"
+    ],
+    "example": "#/consulta"
+  },
+  {
+    "name": "Confirmação",
+    "structure": [
+      "Ação",
+      "Diálogo",
+      "Resultado"
+    ],
+    "example": "#/feedback"
+  },
+  {
+    "name": "Alteração em lote",
+    "structure": [
+      "Filtros",
+      "Seleção",
+      "Revisão",
+      "Confirmação"
+    ],
+    "example": "#/selecao-em-lote"
+  },
+  {
+    "name": "Gráfico acessível",
+    "structure": [
+      "Filtro de período",
+      "Visualização",
+      "Tabela de dados",
+      "Exportação"
+    ],
+    "example": "#/grafico-linhas"
+  },
+  {
+    "name": "Pedido simulado",
+    "structure": [
+      "Catálogo",
+      "Carrinho",
+      "Revisão",
+      "Confirmação",
+      "Fatura"
+    ],
+    "example": "#/loja"
+  },
+  {
+    "name": "Aprendizagem",
+    "structure": [
+      "Catálogo",
+      "Inscrição",
+      "Aulas",
+      "Painel do aluno"
+    ],
+    "example": "#/cursos"
+  },
+  {
+    "name": "Fila de suporte",
+    "structure": [
+      "Busca",
+      "Prévia",
+      "Atualização de situação",
+      "Relatório"
+    ],
+    "example": "#/chamados-cards"
+  },
+  {
+    "name": "Caixa postal",
+    "structure": [
+      "Pastas",
+      "Busca",
+      "Detalhes",
+      "Composição",
+      "Ações em lote"
+    ],
+    "example": "#/email"
+  },
+  {
+    "name": "Mural de equipe",
+    "structure": [
+      "Publicação",
+      "Filtro",
+      "Comentários",
+      "Reações",
+      "Atividade"
+    ],
+    "example": "#/social"
+  },
+  {
+    "name": "Composição de página",
+    "structure": [
+      "Modelo ou bloco",
+      "Propriedades",
+      "Prévia responsiva",
+      "Histórico",
+      "Exportação"
+    ],
+    "example": "#/builder"
+  },
+  {
+    "name": "Experimentação de componente",
+    "structure": [
+      "Componente",
+      "Propriedades",
+      "Prévia responsiva",
+      "HTML, CSS e JavaScript"
+    ],
+    "example": "#/playground"
+  },
+  {
+    "name": "Agenda de compromissos",
+    "structure": [
+      "Visualização",
+      "Filtro",
+      "Período",
+      "Detalhes",
+      "Edição"
+    ],
+    "example": "#/calendario"
+  },
+  {
+    "name": "Conversa de equipe",
+    "structure": [
+      "Contatos",
+      "Histórico",
+      "Composição",
+      "Anexos simulados"
+    ],
+    "example": "#/chat"
+  }
+]

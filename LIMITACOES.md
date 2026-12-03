@@ -1,0 +1,25 @@
+# Limitações e critérios pendentes
+
+- O Manual de Identidade Visual e Aplicação da Marca Banpará de 2019 e uma versão alternativa da marca para o tema escuro não foram anexados. Ambas as versões de tema usam a imagem original do HTML. A aplicação da marca não foi comparada com o manual.
+- O levantamento percorre links HTML da versão fixada, inclusive submenus já presentes em contêineres recolhidos. A descoberta de rotas criadas somente em tempo de execução, de estados internos e de todos os fluxos JavaScript da referência permanece pendente.
+- O inventário distingue demonstrações parciais de páginas pendentes. As rotas locais são exemplos próprios. A equivalência funcional de todas as páginas, fluxos de autenticação, aplicações, componentes, layouts e widgets é um critério em aberto.
+- A interface está em português. Internacionalização integral, configuração de densidade e RTL permanecem pendentes. Os temas claro, escuro e automático são compartilhados com a página inicial.
+- O mapa é esquemático. Os fluxos de agenda, comunicação, perfis, sessão e registros usam apenas dados locais simulados. Pedidos, faturas, inscrições e progresso de aulas são simulações mantidas no navegador.
+- O Playground complementar demonstra doze componentes. As propriedades disponíveis variam por tipo. A configuração de carregamento é um estado demonstrativo, e o exemplo de tabela usa dados fixos. O Page Builder oferece oito blocos, dois modelos iniciais, inserção de widgets como cards, grid de até três colunas, arraste, histórico local e exportação separada de HTML, CSS e JavaScript. O widget inserido registra o valor exibido no momento. As páginas exportadas são estáticas e os controles demonstrativos não enviam dados.
+- Todas as 208 páginas HTML do Falcon identificadas têm capturas em cinco resoluções e dois temas. A revisão estrutural em desktop cobre 208 de 208 páginas (100%). As 208 páginas têm capturas pareadas em desktop e celular. A revisão em celular cobre as 208 páginas no estado inicial. A avaliação dos demais estados interativos permanece pendente. A comparação por pixels verifica apenas a página inicial visível na primeira dobra. Ajustes de contraste e o acesso ao catálogo causam pequenas diferenças medidas.
+- A suíte de acessibilidade tem uma amostra por padrão e um modo que percorre todas as rotas nos temas claro e escuro. Validação manual com leitores de tela e auditoria de todos os estados interativos ainda estão pendentes. Os resultados de performance são medições de laboratório local em Chromium.
+
+- Formulários avançados usam controles e scripts próprios. O editor suporta negrito e itálico. A seleção de arquivos valida o tipo declarado e o tamanho no navegador, e os arquivos nunca são enviados. Os layouts de autenticação compartilham o menu e a barra superior do protótipo e as sessões ficam no navegador.
+
+- Os gráficos são implementações próprias em Canvas. Há exemplos próprios com Chart.js, D3 e a API do ECharts, além de demonstrações geográficas locais. As coleções de exemplos originais de cada biblioteca ainda têm cobertura parcial. Os gráficos compatíveis permitem ajustar e deslocar a janela por meses. Zoom contínuo e edição dos dados da série permanecem pendentes.
+- As tabelas avançadas usam três larguras por coluna e movimentação por botões. A edição na linha e no diálogo usa apenas dados locais. Os agrupamentos são por área ou situação e os totalizadores seguem o filtro.
+
+- O fluxo de loja usa clientes fictícios predefinidos. Os valores de entrega são fixos por modalidade, o cupom é demonstrativo e a seleção de pagamento é local. O fluxo não processa pagamentos nem emite documentos fiscais. A aprendizagem registra inscrição e progresso de um aluno local, sem gerenciamento de turma ou avaliação. Eventos, mensagens e notificações sociais são locais. Nenhum convite, e-mail ou aviso é enviado.
+
+- O mapa regional usa projeção e dados vetoriais locais. Ele cobre seleção e zoom na demonstração, enquanto pesquisa de endereços, serviços do Google Maps e camadas de ruas estão fora da implementação atual.
+- O catálogo mostra dez ícones de cada coleção. Carrossel, componentes legados e vídeo usam APIs nativas e mídias locais. As variantes de navegação são prévias interativas dentro do layout padrão.
+- O inventário vincula cada página descoberta a uma demonstração. O status continua parcial porque os estados, interações e casos das referências não foram verificados integralmente, página por página.
+
+- O e-mail opera com equipes fictícias, sem servidor, envio externo, anexos ou sincronização entre dispositivos. A lixeira é reversível. O mural representa uma única pessoa neste navegador e guarda uma reação por publicação.
+
+- O calendário permite editar início e término no diálogo e arrastar compromissos entre dias. A duração é configurada por campos de horário e botões de ajuste em passos de 15 minutos. O ajuste por arraste na grade continua pendente. O chat é local, com presença e leitura simuladas. Anexos guardam metadados de exemplo e não são enviados.

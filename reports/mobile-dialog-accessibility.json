@@ -1,0 +1,86 @@
+[
+  {
+    "route": "calendario",
+    "theme": "light",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "kanban",
+    "theme": "light",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "gaveta",
+    "theme": "light",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "login",
+    "theme": "light",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "feedback",
+    "theme": "light",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "light",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "calendario",
+    "theme": "dark",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "kanban",
+    "theme": "dark",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "gaveta",
+    "theme": "dark",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "login",
+    "theme": "dark",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "feedback",
+    "theme": "dark",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  },
+  {
+    "route": "tabela-avancada",
+    "theme": "dark",
+    "viewport": "390x844",
+    "keyboard": "passed",
+    "violations": []
+  }
+]

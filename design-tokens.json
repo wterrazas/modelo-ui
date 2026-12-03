@@ -1,0 +1,20 @@
+{
+  "light": {
+    "bg": "#edf2f9",
+    "card": "#fff",
+    "text": "#344050",
+    "muted": "#748194",
+    "line": "#e5eaf1",
+    "primary": "#2F368E",
+    "soft": "#E9EAF6"
+  },
+  "dark": {
+    "bg": "#081F60",
+    "card": "#112A67",
+    "text": "#d8e2ef",
+    "muted": "#9aabc1",
+    "line": "#354A82",
+    "primary": "#A8B5FF",
+    "soft": "#263D78"
+  }
+}

@@ -1,0 +1,162 @@
+function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
+  const link=(label,route)=>`<a href="#/${route}">${label}</a>`;
+  const show=(name,body)=>view.insertAdjacentHTML('beforeend',card(name,body));
+  const button=(text,attrs='')=>`<button type="button" class="btn" ${attrs}>${text}</button>`;
+  const $=selector=>view.querySelector(selector);
+  const status='<p id="supporting-status" role="status"></p>';
+  const announce=text=>{$('#supporting-status').textContent=text;};
+  const faq=[
+    ['Navegação','Como encontro uma demonstração?',`Use ${link('o catálogo','catalogo')} ou a pesquisa na barra superior.`],
+    ['Navegação','Posso voltar à página de abertura?',`Escolha Início na trilha ou abra ${link('o painel geral','operacoes')}.`],
+    ['Dados','Como são salvos os registros?',`Os dados fictícios ficam no navegador. Consulte ${link('a página sobre privacidade','privacidade')}.`],
+    ['Dados','Como exporto resultados?',`A ${link('tabela avançada','tabela-avancada')} exporta os resultados dos filtros em CSV ou JSON.`],
+    ['Aparência','Como altero o tema?',`Selecione claro, escuro ou automático em ${link('Preferências','preferencias')}.`],
+    ['Aparência','Onde encontro os tokens?',`Abra ${link('Design Tokens','tokens')} para ver os valores de ambos os temas.`]
+  ];
+  const chapters={
+    'guia-configuracao':['Registre uma rota em scripts/registry.mjs e associe o tipo ao renderizador de src/library.js.', 'node scripts/registry.mjs\nnpm run build', 'Catálogo','catalogo'],
+    'guia-tema-escuro':['Use propriedades CSS do protótipo para texto, superfícies e bordas. O modo automático acompanha o navegador.', '.card {\n  background: var(--card);\n  color: var(--text);\n  border-color: var(--line);\n}', 'Preferências','preferencias'],
+    'guia-plugins':['Carregue os scripts locais antes de library.js e associe o renderizador a uma rota. Para componentes de terceiros, documente a licença e teste os estados de teclado.', '<script src="form-lab.js"></script>\n<script src="library.js"></script>', 'Controles de formulário','campos'],
+    'guia-estilos':['Os tokens da página aprovada ficam em prototype.css. Use classes da biblioteca para compor cards, espaçamento e controles.', '<section class="card pad">\n  <h2>Título da seção</h2>\n  <p>Conteúdo da demonstração.</p>\n</section>', 'Fundos de seção','fundos-componentes'],
+    'guia-design':['Use a página inicial aprovada como fonte visual. Os registros JSON documentam componentes e tokens. As capturas locais mostram estados responsivos.', 'reference/modelo-banpara-hero-original.html\ncomponent-registry.json\ndesign-tokens.json\ncaptures/implementation/', 'Design Tokens','tokens'],
+    'guia-build':['A compilação deste projeto passa pelo script Node, que copia os arquivos estáticos para dist. Sirva dist por HTTP para carregar JSON e mídias.', 'npm install\nnpm run build\nnpm run preview', 'Documentação','documentacao']
+  };
+  if (chapters[page.id]) {
+    const [body,code,label,target]=chapters[page.id];
+    show('Como usar',`<div class="library-prose"><p>${body}</p><pre>${escape(code)}</pre>
+    ${button('Copiar exemplo','id="supporting-copy"')}<p>${link(label,target)}</p></div>`);
+    $('#supporting-copy').onclick=()=>copy(code);
+    return;
+  }
+  if (page.id.startsWith('faq-')) {
+    const byCategory=page.id==='faq-categorias', accordion=page.id==='faq-acordeao';
+    show('Perguntas e respostas',`<div class="library-prose">${byCategory?'<label>Categoria <select id="supporting-faq-category"><option>Todas</option><option>Navegação</option><option>Dados</option><option>Aparência</option></select></label>':''}
+      <div id="supporting-faq"></div></div>`);
+    function draw(category='Todas') {
+      const entries=faq.filter(([group])=>category==='Todas' || group===category);
+      $('#supporting-faq').innerHTML=entries.map(([,question,answer])=>accordion?
+        `<details name="supporting-questions"><summary>${question}</summary><p>${answer}</p></details>`:
+        `<section><h3>${question}</h3><p>${answer}</p></section>`).join('');
+    }
+    if (byCategory) $('#supporting-faq-category').onchange=event=>draw(event.target.value);
+    draw();
+    return;
+  }
+  const initialTeams=['Atendimento','Operações','Tecnologia'];
+  const personLabel=id=>['Agência Exemplo','Equipe de Operações','Central de Treinamento'][id];
+  const render={
+    apresentacao() {
+      show('Biblioteca de interfaces institucionais',`<p>Explore componentes, leia os padrões de uso e experimente fluxos com dados simulados.</p>
+        <div class="library-row">${link('Explorar catálogo','catalogo')}${link('Consultar documentação','documentacao')}</div>`);
+      show('Exemplos para começar',`<ul><li>${link('Filtrar uma tabela de registros','tabela-avancada')}</li>
+        <li>${link('Completar um formulário em etapas','wizard')}</li><li>${link('Inspecionar um gráfico mensal','grafico-linhas')}</li></ul>`);
+    },
+    'pagina-inicial-modelo'() {
+      show('Estrutura mínima',`<p>Uma página com título, seção de conteúdo e acesso aos próximos passos.</p>
+        <div class="library-row">${link('Editar no Page Builder','builder')}${link('Ver exemplos de layout','layout-vertical')}
+        ${link('Consultar estilos','guia-estilos')}</div>`);
+    },
+    privacidade() {
+      show('Dados usados no protótipo',`<div class="library-prose"><p>As demonstrações usam dados fictícios para mostrar a interface.</p>
+        <h3>Armazenamento local</h3><p>Tema, seleções e registros de demonstração são mantidos no navegador. A preferência opcional pode ser alterada em ${link('Preferência de armazenamento','aviso-cookies')}.</p>
+        <h3>Exportação</h3><p>Os arquivos gerados pela biblioteca são baixados no navegador. Use dados fictícios ao compartilhar exemplos.</p>
+        <h3>Serviços externos</h3><p>Pedidos, inscrições e convites da demonstração são locais.</p></div>`);
+    },
+    'planos-comparacao'() {
+      const tiers=[['Essencial',15,'Catálogo e tokens'],['Equipe',32,'Catálogo, tokens e templates'],['Laboratório',54,'Catálogo, templates e Page Builder']];
+      show('Planos fictícios',`<label>Período <select id="supporting-pricing"><option value="month">Mensal</option><option value="year">Anual</option></select></label>
+        <div class="library-table"><table><thead><tr><th scope="col">Plano</th><th scope="col">Recursos</th><th scope="col">Preço fictício</th></tr></thead>
+        <tbody id="supporting-pricing-rows"></tbody></table></div>`);
+      const format=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+      const draw=()=>{
+        const yearly=$('#supporting-pricing').value==='year';
+        $('#supporting-pricing-rows').innerHTML=tiers.map(([name,price,features])=>`<tr><th scope="row">${name}</th><td>${features}</td>
+          <td>${format.format(yearly?price*10:price)} / ${yearly?'ano':'mês'}</td></tr>`).join('');
+      };
+      $('#supporting-pricing').onchange=draw;
+      draw();
+    },
+    associacoes() {
+      const selected=read('supporting-associations',[0]);
+      show('Equipes da unidade fictícia',`<fieldset class="learning-lessons"><legend>Equipes associadas</legend>
+        ${initialTeams.map((team,index)=>`<label><input type="checkbox" value="${index}" ${selected.includes(index)?'checked':''}> ${team}</label>`).join('')}</fieldset>
+        ${status}<p>${link('Gerenciar convites','convites')}</p>`);
+      const inputs=[...view.querySelectorAll('.learning-lessons input')];
+      for(const control of inputs) control.onchange=()=>{
+        const teams=inputs.filter(item=>item.checked).map(item=>Number(item.value));
+        if(save('supporting-associations',teams))announce('Associações guardadas neste navegador.');
+        else control.checked=!control.checked;
+      };
+    },
+    convites() {
+      const invites=read('supporting-invites',[]);
+      show('Convite fictício de equipe',`<form id="supporting-invite">
+      <div class="lab-field"><label for="supporting-person">Perfil fictício</label><select id="supporting-person">
+      ${[0,1,2].map(id=>`<option value="${id}">${personLabel(id)}</option>`).join('')}</select></div>
+      <div class="lab-field"><label for="supporting-team">Equipe</label><select id="supporting-team">
+      ${initialTeams.map((team,index)=>`<option value="${index}">${team}</option>`).join('')}</select></div>
+      <button class="btn">Registrar convite local</button></form>${status}<ul id="supporting-invites"></ul>`);
+      const draw=()=>{
+        $('#supporting-invites').innerHTML=invites.map(({person,team})=>`<li>${personLabel(person)} · ${initialTeams[team]}</li>`).join('') ||
+          '<li>Nenhum convite registrado.</li>';
+      };
+      $('#supporting-invite').onsubmit=event=>{
+        event.preventDefault();
+        const person=Number($('#supporting-person').value),team=Number($('#supporting-team').value);
+        if(invites.some(entry=>entry.person===person&&entry.team===team)){announce('Este convite já está registrado.');return;}
+        const next=[...invites,{person,team}];
+        if(save('supporting-invites',next)){invites.push({person,team});draw();announce('Convite registrado apenas nesta demonstração.');}
+      };
+      draw();
+    },
+    'historico-versoes'() {
+      show('Versões da biblioteca',`<ol>
+        <li><strong>0.22.0</strong> · Progresso, revisão por seção e confirmação no formulário em etapas.</li>
+        <li><strong>0.21.0</strong> · Séries temporais, distribuição e exportação nos painéis demonstrativos.</li>
+        <li><strong>0.20.0</strong> · Alinhamento da biblioteca ao protótipo aprovado.</li>
+        <li><strong>0.19.0</strong> · Acesso em diálogo e ajuste de duração de compromissos.</li>
+        <li><strong>0.18.0</strong> · Navegação móvel por teclado e revisão das 208 páginas em celular.</li>
+        <li><strong>0.17.0</strong> · Navegação por setas na agenda e revisão inicial em celular.</li>
+        <li><strong>0.16.0</strong> · Revisão estrutural em desktop das 208 páginas de referência.</li>
+        <li><strong>0.15.0</strong> · Revisão estrutural de 104 páginas de referência.</li>
+        <li><strong>0.14.0</strong> · Entrega, pagamento e desconto simulados na finalização do pedido.</li>
+        <li><strong>0.13.0</strong> · Matriz de validação, revisão estrutural e compromissos na grade do calendário.</li>
+        <li><strong>0.12.0</strong> · Calendário com edição e filtros, chat por equipe e anexos simulados.</li>
+        <li><strong>0.11.0</strong> · Kanban com edição de cartões, prioridades, responsáveis, prazos, checklist e comentários.</li>
+        <li><strong>0.10.0</strong> · Playground com propriedades de botões, doze componentes e exportações independentes.</li>
+        <li><strong>0.9.0</strong> · Page Builder responsivo com edição de propriedades, histórico persistente e exportações independentes.</li>
+        <li><strong>0.8.0</strong> · Caixa postal com pastas, rascunhos e ações em lote, além de comentários e reações no mural.</li>
+        <li><strong>0.7.0</strong> · Configuração de tabelas, agrupamento, edição na linha, impressão e zoom de gráficos.</li>
+        <li><strong>0.6.0</strong> · Componentes de mídia e interação, variações de navegação e páginas de apoio.</li>
+        <li><strong>0.5.0</strong> · Loja, aprendizagem, suporte e colaboração.</li>
+        <li><strong>0.4.0</strong> · Gráficos em Canvas, tabelas avançadas e utilitários CSS.</li>
+        <li><strong>0.3.0</strong> · Formulários, componentes e autenticação fictícia.</li>
+        <li><strong>0.2.0</strong> · Protótipo aprovado, catálogo e inventário.</li></ol>`);
+    },
+    'painel-widgets'() {
+      show('Indicadores simulados',`<label>Período <select id="supporting-widgets"><option value="week">Semana</option><option value="month">Mês</option></select></label>
+      <div class="library-grid commerce-segment" id="supporting-widgets-panel"></div>${status}`);
+      const draw=()=>{
+        const month=$('#supporting-widgets').value==='month';
+        const widgets=[['Solicitações',month?168:42,'chamados-cards'],['Resolvidas',month?124:31,'relatorios-suporte'],['Em análise',month?44:11,'tabela-avancada']];
+        $('#supporting-widgets-panel').innerHTML=widgets.map(([label,value,target])=>card(label,
+          `<p class="library-stat">${value}</p><p>${link('Consultar detalhes',target)}</p>
+          <button type="button" class="btn secondary" data-widget="${label}" data-widget-value="${value}"
+          aria-label="Levar ao Page Builder: widget ${label}">Levar ao Page Builder</button>`)).join('');
+        announce(month?'Indicadores do mês.':'Indicadores da semana.');
+      };
+      $('#supporting-widgets').onchange=draw;
+      $('#supporting-widgets-panel').onclick=event=>{
+        const control=event.target.closest('[data-widget]');
+        if(!control)return;
+        try {
+          sessionStorage.setItem('banpara-builder-widget',JSON.stringify({type:'card',text:control.dataset.widget,
+            description:'Total demonstrativo: '+control.dataset.widgetValue}));
+          location.hash='#/builder';
+        }catch {announce('Não foi possível levar o widget ao Page Builder.');}
+      };
+      draw();
+    }
+  };
+  render[page.id]();
+}

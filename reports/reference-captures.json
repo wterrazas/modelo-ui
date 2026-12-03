@@ -1,0 +1,3330 @@
+[
+  {
+    "id": "index",
+    "url": "https://prium.github.io/falcon/v3.26.0/index.html",
+    "captures": [
+      "captures/falcon/index/1920x1080-light.png",
+      "captures/falcon/index/1920x1080-dark.png",
+      "captures/falcon/index/1440x900-light.png",
+      "captures/falcon/index/1440x900-dark.png",
+      "captures/falcon/index/1366x768-light.png",
+      "captures/falcon/index/1366x768-dark.png",
+      "captures/falcon/index/768x1024-light.png",
+      "captures/falcon/index/768x1024-dark.png",
+      "captures/falcon/index/390x844-light.png",
+      "captures/falcon/index/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "dashboard/analytics",
+    "url": "https://prium.github.io/falcon/v3.26.0/dashboard/analytics.html",
+    "captures": [
+      "captures/falcon/dashboard/analytics/1920x1080-light.png",
+      "captures/falcon/dashboard/analytics/1920x1080-dark.png",
+      "captures/falcon/dashboard/analytics/1440x900-light.png",
+      "captures/falcon/dashboard/analytics/1440x900-dark.png",
+      "captures/falcon/dashboard/analytics/1366x768-light.png",
+      "captures/falcon/dashboard/analytics/1366x768-dark.png",
+      "captures/falcon/dashboard/analytics/768x1024-light.png",
+      "captures/falcon/dashboard/analytics/768x1024-dark.png",
+      "captures/falcon/dashboard/analytics/390x844-light.png",
+      "captures/falcon/dashboard/analytics/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/calendar",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/calendar.html",
+    "captures": [
+      "captures/falcon/app/calendar/1920x1080-light.png",
+      "captures/falcon/app/calendar/1920x1080-dark.png",
+      "captures/falcon/app/calendar/1440x900-light.png",
+      "captures/falcon/app/calendar/1440x900-dark.png",
+      "captures/falcon/app/calendar/1366x768-light.png",
+      "captures/falcon/app/calendar/1366x768-dark.png",
+      "captures/falcon/app/calendar/768x1024-light.png",
+      "captures/falcon/app/calendar/768x1024-dark.png",
+      "captures/falcon/app/calendar/390x844-light.png",
+      "captures/falcon/app/calendar/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/kanban",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/kanban.html",
+    "captures": [
+      "captures/falcon/app/kanban/1920x1080-light.png",
+      "captures/falcon/app/kanban/1920x1080-dark.png",
+      "captures/falcon/app/kanban/1440x900-light.png",
+      "captures/falcon/app/kanban/1440x900-dark.png",
+      "captures/falcon/app/kanban/1366x768-light.png",
+      "captures/falcon/app/kanban/1366x768-dark.png",
+      "captures/falcon/app/kanban/768x1024-light.png",
+      "captures/falcon/app/kanban/768x1024-dark.png",
+      "captures/falcon/app/kanban/390x844-light.png",
+      "captures/falcon/app/kanban/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/components/buttons",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/buttons.html",
+    "captures": [
+      "captures/falcon/modules/components/buttons/1920x1080-light.png",
+      "captures/falcon/modules/components/buttons/1920x1080-dark.png",
+      "captures/falcon/modules/components/buttons/1440x900-light.png",
+      "captures/falcon/modules/components/buttons/1440x900-dark.png",
+      "captures/falcon/modules/components/buttons/1366x768-light.png",
+      "captures/falcon/modules/components/buttons/1366x768-dark.png",
+      "captures/falcon/modules/components/buttons/768x1024-light.png",
+      "captures/falcon/modules/components/buttons/768x1024-dark.png",
+      "captures/falcon/modules/components/buttons/390x844-light.png",
+      "captures/falcon/modules/components/buttons/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/forms/wizard",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/wizard.html",
+    "captures": [
+      "captures/falcon/modules/forms/wizard/1920x1080-light.png",
+      "captures/falcon/modules/forms/wizard/1920x1080-dark.png",
+      "captures/falcon/modules/forms/wizard/1440x900-light.png",
+      "captures/falcon/modules/forms/wizard/1440x900-dark.png",
+      "captures/falcon/modules/forms/wizard/1366x768-light.png",
+      "captures/falcon/modules/forms/wizard/1366x768-dark.png",
+      "captures/falcon/modules/forms/wizard/768x1024-light.png",
+      "captures/falcon/modules/forms/wizard/768x1024-dark.png",
+      "captures/falcon/modules/forms/wizard/390x844-light.png",
+      "captures/falcon/modules/forms/wizard/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/input-mask",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/input-mask/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/input-mask/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/input-mask/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/input-mask/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/input-mask/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/input-mask/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/input-mask/768x1024-light.png",
+      "captures/falcon/modules/forms/advance/input-mask/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/input-mask/390x844-light.png",
+      "captures/falcon/modules/forms/advance/input-mask/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/advance-select",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/advance-select.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/advance-select/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/advance-select/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/advance-select/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/advance-select/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/advance-select/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/advance-select/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/advance-select/768x1024-light.png",
+      "captures/falcon/modules/forms/advance/advance-select/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/advance-select/390x844-light.png",
+      "captures/falcon/modules/forms/advance/advance-select/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/components/navs-and-tabs/tabs",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/navs-and-tabs/tabs.html",
+    "captures": [
+      "captures/falcon/modules/components/navs-and-tabs/tabs/1920x1080-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/1920x1080-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/1440x900-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/1440x900-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/1366x768-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/1366x768-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/768x1024-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/768x1024-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/390x844-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/tabs/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/components/offcanvas",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/offcanvas.html",
+    "captures": [
+      "captures/falcon/modules/components/offcanvas/1920x1080-light.png",
+      "captures/falcon/modules/components/offcanvas/1920x1080-dark.png",
+      "captures/falcon/modules/components/offcanvas/1440x900-light.png",
+      "captures/falcon/modules/components/offcanvas/1440x900-dark.png",
+      "captures/falcon/modules/components/offcanvas/1366x768-light.png",
+      "captures/falcon/modules/components/offcanvas/1366x768-dark.png",
+      "captures/falcon/modules/components/offcanvas/768x1024-light.png",
+      "captures/falcon/modules/components/offcanvas/768x1024-dark.png",
+      "captures/falcon/modules/components/offcanvas/390x844-light.png",
+      "captures/falcon/modules/components/offcanvas/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/components/progress-bar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/progress-bar.html",
+    "captures": [
+      "captures/falcon/modules/components/progress-bar/1920x1080-light.png",
+      "captures/falcon/modules/components/progress-bar/1920x1080-dark.png",
+      "captures/falcon/modules/components/progress-bar/1440x900-light.png",
+      "captures/falcon/modules/components/progress-bar/1440x900-dark.png",
+      "captures/falcon/modules/components/progress-bar/1366x768-light.png",
+      "captures/falcon/modules/components/progress-bar/1366x768-dark.png",
+      "captures/falcon/modules/components/progress-bar/768x1024-light.png",
+      "captures/falcon/modules/components/progress-bar/768x1024-dark.png",
+      "captures/falcon/modules/components/progress-bar/390x844-light.png",
+      "captures/falcon/modules/components/progress-bar/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/bar-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/bar-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/bar-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/768x1024-light.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/bar-charts/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/candlestick-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/candlestick-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/candlestick-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/768x1024-light.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/candlestick-charts/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/heatmap-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/heatmap-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/heatmap-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/768x1024-light.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/heatmap-charts/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/tables/advance-tables",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/tables/advance-tables.html",
+    "captures": [
+      "captures/falcon/modules/tables/advance-tables/1920x1080-light.png",
+      "captures/falcon/modules/tables/advance-tables/1920x1080-dark.png",
+      "captures/falcon/modules/tables/advance-tables/1440x900-light.png",
+      "captures/falcon/modules/tables/advance-tables/1440x900-dark.png",
+      "captures/falcon/modules/tables/advance-tables/1366x768-light.png",
+      "captures/falcon/modules/tables/advance-tables/1366x768-dark.png",
+      "captures/falcon/modules/tables/advance-tables/768x1024-light.png",
+      "captures/falcon/modules/tables/advance-tables/768x1024-dark.png",
+      "captures/falcon/modules/tables/advance-tables/390x844-light.png",
+      "captures/falcon/modules/tables/advance-tables/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/tables/bulk-select",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/tables/bulk-select.html",
+    "captures": [
+      "captures/falcon/modules/tables/bulk-select/1920x1080-light.png",
+      "captures/falcon/modules/tables/bulk-select/1920x1080-dark.png",
+      "captures/falcon/modules/tables/bulk-select/1440x900-light.png",
+      "captures/falcon/modules/tables/bulk-select/1440x900-dark.png",
+      "captures/falcon/modules/tables/bulk-select/1366x768-light.png",
+      "captures/falcon/modules/tables/bulk-select/1366x768-dark.png",
+      "captures/falcon/modules/tables/bulk-select/768x1024-light.png",
+      "captures/falcon/modules/tables/bulk-select/768x1024-dark.png",
+      "captures/falcon/modules/tables/bulk-select/390x844-light.png",
+      "captures/falcon/modules/tables/bulk-select/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/grid",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/grid.html",
+    "captures": [
+      "captures/falcon/modules/utilities/grid/1920x1080-light.png",
+      "captures/falcon/modules/utilities/grid/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/grid/1440x900-light.png",
+      "captures/falcon/modules/utilities/grid/1440x900-dark.png",
+      "captures/falcon/modules/utilities/grid/1366x768-light.png",
+      "captures/falcon/modules/utilities/grid/1366x768-dark.png",
+      "captures/falcon/modules/utilities/grid/768x1024-light.png",
+      "captures/falcon/modules/utilities/grid/768x1024-dark.png",
+      "captures/falcon/modules/utilities/grid/390x844-light.png",
+      "captures/falcon/modules/utilities/grid/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/focus-ring",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/focus-ring.html",
+    "captures": [
+      "captures/falcon/modules/utilities/focus-ring/1920x1080-light.png",
+      "captures/falcon/modules/utilities/focus-ring/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/focus-ring/1440x900-light.png",
+      "captures/falcon/modules/utilities/focus-ring/1440x900-dark.png",
+      "captures/falcon/modules/utilities/focus-ring/1366x768-light.png",
+      "captures/falcon/modules/utilities/focus-ring/1366x768-dark.png",
+      "captures/falcon/modules/utilities/focus-ring/768x1024-light.png",
+      "captures/falcon/modules/utilities/focus-ring/768x1024-dark.png",
+      "captures/falcon/modules/utilities/focus-ring/390x844-light.png",
+      "captures/falcon/modules/utilities/focus-ring/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/checkout",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/checkout.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/checkout/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/checkout/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/checkout/1440x900-light.png",
+      "captures/falcon/app/e-commerce/checkout/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/checkout/1366x768-light.png",
+      "captures/falcon/app/e-commerce/checkout/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/checkout/768x1024-light.png",
+      "captures/falcon/app/e-commerce/checkout/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/checkout/390x844-light.png",
+      "captures/falcon/app/e-commerce/checkout/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/shopping-cart",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/shopping-cart.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/shopping-cart/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/shopping-cart/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/shopping-cart/1440x900-light.png",
+      "captures/falcon/app/e-commerce/shopping-cart/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/shopping-cart/1366x768-light.png",
+      "captures/falcon/app/e-commerce/shopping-cart/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/shopping-cart/768x1024-light.png",
+      "captures/falcon/app/e-commerce/shopping-cart/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/shopping-cart/390x844-light.png",
+      "captures/falcon/app/e-commerce/shopping-cart/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/orders/order-details",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/orders/order-details.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/orders/order-details/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/orders/order-details/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-details/1440x900-light.png",
+      "captures/falcon/app/e-commerce/orders/order-details/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-details/1366x768-light.png",
+      "captures/falcon/app/e-commerce/orders/order-details/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-details/768x1024-light.png",
+      "captures/falcon/app/e-commerce/orders/order-details/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-details/390x844-light.png",
+      "captures/falcon/app/e-commerce/orders/order-details/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/e-learning/course/course-details",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-learning/course/course-details.html",
+    "captures": [
+      "captures/falcon/app/e-learning/course/course-details/1920x1080-light.png",
+      "captures/falcon/app/e-learning/course/course-details/1920x1080-dark.png",
+      "captures/falcon/app/e-learning/course/course-details/1440x900-light.png",
+      "captures/falcon/app/e-learning/course/course-details/1440x900-dark.png",
+      "captures/falcon/app/e-learning/course/course-details/1366x768-light.png",
+      "captures/falcon/app/e-learning/course/course-details/1366x768-dark.png",
+      "captures/falcon/app/e-learning/course/course-details/768x1024-light.png",
+      "captures/falcon/app/e-learning/course/course-details/768x1024-dark.png",
+      "captures/falcon/app/e-learning/course/course-details/390x844-light.png",
+      "captures/falcon/app/e-learning/course/course-details/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/e-learning/student-overview",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-learning/student-overview.html",
+    "captures": [
+      "captures/falcon/app/e-learning/student-overview/1920x1080-light.png",
+      "captures/falcon/app/e-learning/student-overview/1920x1080-dark.png",
+      "captures/falcon/app/e-learning/student-overview/1440x900-light.png",
+      "captures/falcon/app/e-learning/student-overview/1440x900-dark.png",
+      "captures/falcon/app/e-learning/student-overview/1366x768-light.png",
+      "captures/falcon/app/e-learning/student-overview/1366x768-dark.png",
+      "captures/falcon/app/e-learning/student-overview/768x1024-light.png",
+      "captures/falcon/app/e-learning/student-overview/768x1024-dark.png",
+      "captures/falcon/app/e-learning/student-overview/390x844-light.png",
+      "captures/falcon/app/e-learning/student-overview/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/support-desk/card-view",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/support-desk/card-view.html",
+    "captures": [
+      "captures/falcon/app/support-desk/card-view/1920x1080-light.png",
+      "captures/falcon/app/support-desk/card-view/1920x1080-dark.png",
+      "captures/falcon/app/support-desk/card-view/1440x900-light.png",
+      "captures/falcon/app/support-desk/card-view/1440x900-dark.png",
+      "captures/falcon/app/support-desk/card-view/1366x768-light.png",
+      "captures/falcon/app/support-desk/card-view/1366x768-dark.png",
+      "captures/falcon/app/support-desk/card-view/768x1024-light.png",
+      "captures/falcon/app/support-desk/card-view/768x1024-dark.png",
+      "captures/falcon/app/support-desk/card-view/390x844-light.png",
+      "captures/falcon/app/support-desk/card-view/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/support-desk/reports",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/support-desk/reports.html",
+    "captures": [
+      "captures/falcon/app/support-desk/reports/1920x1080-light.png",
+      "captures/falcon/app/support-desk/reports/1920x1080-dark.png",
+      "captures/falcon/app/support-desk/reports/1440x900-light.png",
+      "captures/falcon/app/support-desk/reports/1440x900-dark.png",
+      "captures/falcon/app/support-desk/reports/1366x768-light.png",
+      "captures/falcon/app/support-desk/reports/1366x768-dark.png",
+      "captures/falcon/app/support-desk/reports/768x1024-light.png",
+      "captures/falcon/app/support-desk/reports/768x1024-dark.png",
+      "captures/falcon/app/support-desk/reports/390x844-light.png",
+      "captures/falcon/app/support-desk/reports/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/events/event-detail",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/events/event-detail.html",
+    "captures": [
+      "captures/falcon/app/events/event-detail/1920x1080-light.png",
+      "captures/falcon/app/events/event-detail/1920x1080-dark.png",
+      "captures/falcon/app/events/event-detail/1440x900-light.png",
+      "captures/falcon/app/events/event-detail/1440x900-dark.png",
+      "captures/falcon/app/events/event-detail/1366x768-light.png",
+      "captures/falcon/app/events/event-detail/1366x768-dark.png",
+      "captures/falcon/app/events/event-detail/768x1024-light.png",
+      "captures/falcon/app/events/event-detail/768x1024-dark.png",
+      "captures/falcon/app/events/event-detail/390x844-light.png",
+      "captures/falcon/app/events/event-detail/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "demo/navbar-double-top",
+    "url": "https://prium.github.io/falcon/v3.26.0/demo/navbar-double-top.html",
+    "captures": [
+      "captures/falcon/demo/navbar-double-top/1920x1080-light.png",
+      "captures/falcon/demo/navbar-double-top/1920x1080-dark.png",
+      "captures/falcon/demo/navbar-double-top/1440x900-light.png",
+      "captures/falcon/demo/navbar-double-top/1440x900-dark.png",
+      "captures/falcon/demo/navbar-double-top/1366x768-light.png",
+      "captures/falcon/demo/navbar-double-top/1366x768-dark.png",
+      "captures/falcon/demo/navbar-double-top/768x1024-light.png",
+      "captures/falcon/demo/navbar-double-top/768x1024-dark.png",
+      "captures/falcon/demo/navbar-double-top/390x844-light.png",
+      "captures/falcon/demo/navbar-double-top/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/components/pictures/lightbox",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/pictures/lightbox.html",
+    "captures": [
+      "captures/falcon/modules/components/pictures/lightbox/1920x1080-light.png",
+      "captures/falcon/modules/components/pictures/lightbox/1920x1080-dark.png",
+      "captures/falcon/modules/components/pictures/lightbox/1440x900-light.png",
+      "captures/falcon/modules/components/pictures/lightbox/1440x900-dark.png",
+      "captures/falcon/modules/components/pictures/lightbox/1366x768-light.png",
+      "captures/falcon/modules/components/pictures/lightbox/1366x768-dark.png",
+      "captures/falcon/modules/components/pictures/lightbox/768x1024-light.png",
+      "captures/falcon/modules/components/pictures/lightbox/768x1024-dark.png",
+      "captures/falcon/modules/components/pictures/lightbox/390x844-light.png",
+      "captures/falcon/modules/components/pictures/lightbox/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/components/sortable",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/sortable.html",
+    "captures": [
+      "captures/falcon/modules/components/sortable/1920x1080-light.png",
+      "captures/falcon/modules/components/sortable/1920x1080-dark.png",
+      "captures/falcon/modules/components/sortable/1440x900-light.png",
+      "captures/falcon/modules/components/sortable/1440x900-dark.png",
+      "captures/falcon/modules/components/sortable/1366x768-light.png",
+      "captures/falcon/modules/components/sortable/1366x768-dark.png",
+      "captures/falcon/modules/components/sortable/768x1024-light.png",
+      "captures/falcon/modules/components/sortable/768x1024-dark.png",
+      "captures/falcon/modules/components/sortable/390x844-light.png",
+      "captures/falcon/modules/components/sortable/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/charts/chartjs",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/chartjs.html",
+    "captures": [
+      "captures/falcon/modules/charts/chartjs/1920x1080-light.png",
+      "captures/falcon/modules/charts/chartjs/1920x1080-dark.png",
+      "captures/falcon/modules/charts/chartjs/1440x900-light.png",
+      "captures/falcon/modules/charts/chartjs/1440x900-dark.png",
+      "captures/falcon/modules/charts/chartjs/1366x768-light.png",
+      "captures/falcon/modules/charts/chartjs/1366x768-dark.png",
+      "captures/falcon/modules/charts/chartjs/768x1024-light.png",
+      "captures/falcon/modules/charts/chartjs/768x1024-dark.png",
+      "captures/falcon/modules/charts/chartjs/390x844-light.png",
+      "captures/falcon/modules/charts/chartjs/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/geo-map",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/geo-map.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/geo-map/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/geo-map/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/geo-map/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/geo-map/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/geo-map/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/geo-map/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/geo-map/768x1024-light.png",
+      "captures/falcon/modules/charts/echarts/geo-map/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/geo-map/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/geo-map/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "modules/icons/feather",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/icons/feather.html",
+    "captures": [
+      "captures/falcon/modules/icons/feather/1920x1080-light.png",
+      "captures/falcon/modules/icons/feather/1920x1080-dark.png",
+      "captures/falcon/modules/icons/feather/1440x900-light.png",
+      "captures/falcon/modules/icons/feather/1440x900-dark.png",
+      "captures/falcon/modules/icons/feather/1366x768-light.png",
+      "captures/falcon/modules/icons/feather/1366x768-dark.png",
+      "captures/falcon/modules/icons/feather/768x1024-light.png",
+      "captures/falcon/modules/icons/feather/768x1024-dark.png",
+      "captures/falcon/modules/icons/feather/390x844-light.png",
+      "captures/falcon/modules/icons/feather/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "pages/faq/faq-accordion",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/faq/faq-accordion.html",
+    "captures": [
+      "captures/falcon/pages/faq/faq-accordion/1920x1080-light.png",
+      "captures/falcon/pages/faq/faq-accordion/1920x1080-dark.png",
+      "captures/falcon/pages/faq/faq-accordion/1440x900-light.png",
+      "captures/falcon/pages/faq/faq-accordion/1440x900-dark.png",
+      "captures/falcon/pages/faq/faq-accordion/1366x768-light.png",
+      "captures/falcon/pages/faq/faq-accordion/1366x768-dark.png",
+      "captures/falcon/pages/faq/faq-accordion/768x1024-light.png",
+      "captures/falcon/pages/faq/faq-accordion/768x1024-dark.png",
+      "captures/falcon/pages/faq/faq-accordion/390x844-light.png",
+      "captures/falcon/pages/faq/faq-accordion/390x844-dark.png"
+    ]
+  },
+  {
+    "id": "app/chat",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/chat.html",
+    "captures": [
+      "captures/falcon/app/chat/1366x768-dark.png",
+      "captures/falcon/app/chat/1366x768-light.png",
+      "captures/falcon/app/chat/1440x900-dark.png",
+      "captures/falcon/app/chat/1440x900-light.png",
+      "captures/falcon/app/chat/1920x1080-dark.png",
+      "captures/falcon/app/chat/1920x1080-light.png",
+      "captures/falcon/app/chat/390x844-dark.png",
+      "captures/falcon/app/chat/390x844-light.png",
+      "captures/falcon/app/chat/768x1024-dark.png",
+      "captures/falcon/app/chat/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/billing",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/billing.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/billing/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/billing/1366x768-light.png",
+      "captures/falcon/app/e-commerce/billing/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/billing/1440x900-light.png",
+      "captures/falcon/app/e-commerce/billing/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/billing/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/billing/390x844-dark.png",
+      "captures/falcon/app/e-commerce/billing/390x844-light.png",
+      "captures/falcon/app/e-commerce/billing/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/billing/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/customer-details",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/customer-details.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/customer-details/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/customer-details/1366x768-light.png",
+      "captures/falcon/app/e-commerce/customer-details/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/customer-details/1440x900-light.png",
+      "captures/falcon/app/e-commerce/customer-details/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/customer-details/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/customer-details/390x844-dark.png",
+      "captures/falcon/app/e-commerce/customer-details/390x844-light.png",
+      "captures/falcon/app/e-commerce/customer-details/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/customer-details/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/customers",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/customers.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/customers/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/customers/1366x768-light.png",
+      "captures/falcon/app/e-commerce/customers/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/customers/1440x900-light.png",
+      "captures/falcon/app/e-commerce/customers/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/customers/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/customers/390x844-dark.png",
+      "captures/falcon/app/e-commerce/customers/390x844-light.png",
+      "captures/falcon/app/e-commerce/customers/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/customers/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/invoice",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/invoice.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/invoice/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/invoice/1366x768-light.png",
+      "captures/falcon/app/e-commerce/invoice/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/invoice/1440x900-light.png",
+      "captures/falcon/app/e-commerce/invoice/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/invoice/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/invoice/390x844-dark.png",
+      "captures/falcon/app/e-commerce/invoice/390x844-light.png",
+      "captures/falcon/app/e-commerce/invoice/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/invoice/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/orders/order-list",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/orders/order-list.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/orders/order-list/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-list/1366x768-light.png",
+      "captures/falcon/app/e-commerce/orders/order-list/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-list/1440x900-light.png",
+      "captures/falcon/app/e-commerce/orders/order-list/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-list/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/orders/order-list/390x844-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-list/390x844-light.png",
+      "captures/falcon/app/e-commerce/orders/order-list/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/orders/order-list/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/product/add-product",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/product/add-product.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/product/add-product/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/product/add-product/1366x768-light.png",
+      "captures/falcon/app/e-commerce/product/add-product/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/product/add-product/1440x900-light.png",
+      "captures/falcon/app/e-commerce/product/add-product/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/product/add-product/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/product/add-product/390x844-dark.png",
+      "captures/falcon/app/e-commerce/product/add-product/390x844-light.png",
+      "captures/falcon/app/e-commerce/product/add-product/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/product/add-product/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/product/product-details",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/product/product-details.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/product/product-details/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/product/product-details/1366x768-light.png",
+      "captures/falcon/app/e-commerce/product/product-details/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/product/product-details/1440x900-light.png",
+      "captures/falcon/app/e-commerce/product/product-details/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/product/product-details/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/product/product-details/390x844-dark.png",
+      "captures/falcon/app/e-commerce/product/product-details/390x844-light.png",
+      "captures/falcon/app/e-commerce/product/product-details/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/product/product-details/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/product/product-grid",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/product/product-grid.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/product/product-grid/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/product/product-grid/1366x768-light.png",
+      "captures/falcon/app/e-commerce/product/product-grid/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/product/product-grid/1440x900-light.png",
+      "captures/falcon/app/e-commerce/product/product-grid/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/product/product-grid/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/product/product-grid/390x844-dark.png",
+      "captures/falcon/app/e-commerce/product/product-grid/390x844-light.png",
+      "captures/falcon/app/e-commerce/product/product-grid/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/product/product-grid/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-commerce/product/product-list",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-commerce/product/product-list.html",
+    "captures": [
+      "captures/falcon/app/e-commerce/product/product-list/1366x768-dark.png",
+      "captures/falcon/app/e-commerce/product/product-list/1366x768-light.png",
+      "captures/falcon/app/e-commerce/product/product-list/1440x900-dark.png",
+      "captures/falcon/app/e-commerce/product/product-list/1440x900-light.png",
+      "captures/falcon/app/e-commerce/product/product-list/1920x1080-dark.png",
+      "captures/falcon/app/e-commerce/product/product-list/1920x1080-light.png",
+      "captures/falcon/app/e-commerce/product/product-list/390x844-dark.png",
+      "captures/falcon/app/e-commerce/product/product-list/390x844-light.png",
+      "captures/falcon/app/e-commerce/product/product-list/768x1024-dark.png",
+      "captures/falcon/app/e-commerce/product/product-list/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-learning/course/course-grid",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-learning/course/course-grid.html",
+    "captures": [
+      "captures/falcon/app/e-learning/course/course-grid/1366x768-dark.png",
+      "captures/falcon/app/e-learning/course/course-grid/1366x768-light.png",
+      "captures/falcon/app/e-learning/course/course-grid/1440x900-dark.png",
+      "captures/falcon/app/e-learning/course/course-grid/1440x900-light.png",
+      "captures/falcon/app/e-learning/course/course-grid/1920x1080-dark.png",
+      "captures/falcon/app/e-learning/course/course-grid/1920x1080-light.png",
+      "captures/falcon/app/e-learning/course/course-grid/390x844-dark.png",
+      "captures/falcon/app/e-learning/course/course-grid/390x844-light.png",
+      "captures/falcon/app/e-learning/course/course-grid/768x1024-dark.png",
+      "captures/falcon/app/e-learning/course/course-grid/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-learning/course/course-list",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-learning/course/course-list.html",
+    "captures": [
+      "captures/falcon/app/e-learning/course/course-list/1366x768-dark.png",
+      "captures/falcon/app/e-learning/course/course-list/1366x768-light.png",
+      "captures/falcon/app/e-learning/course/course-list/1440x900-dark.png",
+      "captures/falcon/app/e-learning/course/course-list/1440x900-light.png",
+      "captures/falcon/app/e-learning/course/course-list/1920x1080-dark.png",
+      "captures/falcon/app/e-learning/course/course-list/1920x1080-light.png",
+      "captures/falcon/app/e-learning/course/course-list/390x844-dark.png",
+      "captures/falcon/app/e-learning/course/course-list/390x844-light.png",
+      "captures/falcon/app/e-learning/course/course-list/768x1024-dark.png",
+      "captures/falcon/app/e-learning/course/course-list/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-learning/course/create-a-course",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-learning/course/create-a-course.html",
+    "captures": [
+      "captures/falcon/app/e-learning/course/create-a-course/1366x768-dark.png",
+      "captures/falcon/app/e-learning/course/create-a-course/1366x768-light.png",
+      "captures/falcon/app/e-learning/course/create-a-course/1440x900-dark.png",
+      "captures/falcon/app/e-learning/course/create-a-course/1440x900-light.png",
+      "captures/falcon/app/e-learning/course/create-a-course/1920x1080-dark.png",
+      "captures/falcon/app/e-learning/course/create-a-course/1920x1080-light.png",
+      "captures/falcon/app/e-learning/course/create-a-course/390x844-dark.png",
+      "captures/falcon/app/e-learning/course/create-a-course/390x844-light.png",
+      "captures/falcon/app/e-learning/course/create-a-course/768x1024-dark.png",
+      "captures/falcon/app/e-learning/course/create-a-course/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/e-learning/trainer-profile",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/e-learning/trainer-profile.html",
+    "captures": [
+      "captures/falcon/app/e-learning/trainer-profile/1366x768-dark.png",
+      "captures/falcon/app/e-learning/trainer-profile/1366x768-light.png",
+      "captures/falcon/app/e-learning/trainer-profile/1440x900-dark.png",
+      "captures/falcon/app/e-learning/trainer-profile/1440x900-light.png",
+      "captures/falcon/app/e-learning/trainer-profile/1920x1080-dark.png",
+      "captures/falcon/app/e-learning/trainer-profile/1920x1080-light.png",
+      "captures/falcon/app/e-learning/trainer-profile/390x844-dark.png",
+      "captures/falcon/app/e-learning/trainer-profile/390x844-light.png",
+      "captures/falcon/app/e-learning/trainer-profile/768x1024-dark.png",
+      "captures/falcon/app/e-learning/trainer-profile/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/email/compose",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/email/compose.html",
+    "captures": [
+      "captures/falcon/app/email/compose/1366x768-dark.png",
+      "captures/falcon/app/email/compose/1366x768-light.png",
+      "captures/falcon/app/email/compose/1440x900-dark.png",
+      "captures/falcon/app/email/compose/1440x900-light.png",
+      "captures/falcon/app/email/compose/1920x1080-dark.png",
+      "captures/falcon/app/email/compose/1920x1080-light.png",
+      "captures/falcon/app/email/compose/390x844-dark.png",
+      "captures/falcon/app/email/compose/390x844-light.png",
+      "captures/falcon/app/email/compose/768x1024-dark.png",
+      "captures/falcon/app/email/compose/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/email/email-detail",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/email/email-detail.html",
+    "captures": [
+      "captures/falcon/app/email/email-detail/1366x768-dark.png",
+      "captures/falcon/app/email/email-detail/1366x768-light.png",
+      "captures/falcon/app/email/email-detail/1440x900-dark.png",
+      "captures/falcon/app/email/email-detail/1440x900-light.png",
+      "captures/falcon/app/email/email-detail/1920x1080-dark.png",
+      "captures/falcon/app/email/email-detail/1920x1080-light.png",
+      "captures/falcon/app/email/email-detail/390x844-dark.png",
+      "captures/falcon/app/email/email-detail/390x844-light.png",
+      "captures/falcon/app/email/email-detail/768x1024-dark.png",
+      "captures/falcon/app/email/email-detail/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/email/inbox",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/email/inbox.html",
+    "captures": [
+      "captures/falcon/app/email/inbox/1366x768-dark.png",
+      "captures/falcon/app/email/inbox/1366x768-light.png",
+      "captures/falcon/app/email/inbox/1440x900-dark.png",
+      "captures/falcon/app/email/inbox/1440x900-light.png",
+      "captures/falcon/app/email/inbox/1920x1080-dark.png",
+      "captures/falcon/app/email/inbox/1920x1080-light.png",
+      "captures/falcon/app/email/inbox/390x844-dark.png",
+      "captures/falcon/app/email/inbox/390x844-light.png",
+      "captures/falcon/app/email/inbox/768x1024-dark.png",
+      "captures/falcon/app/email/inbox/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/events/create-an-event",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/events/create-an-event.html",
+    "captures": [
+      "captures/falcon/app/events/create-an-event/1366x768-dark.png",
+      "captures/falcon/app/events/create-an-event/1366x768-light.png",
+      "captures/falcon/app/events/create-an-event/1440x900-dark.png",
+      "captures/falcon/app/events/create-an-event/1440x900-light.png",
+      "captures/falcon/app/events/create-an-event/1920x1080-dark.png",
+      "captures/falcon/app/events/create-an-event/1920x1080-light.png",
+      "captures/falcon/app/events/create-an-event/390x844-dark.png",
+      "captures/falcon/app/events/create-an-event/390x844-light.png",
+      "captures/falcon/app/events/create-an-event/768x1024-dark.png",
+      "captures/falcon/app/events/create-an-event/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/events/event-list",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/events/event-list.html",
+    "captures": [
+      "captures/falcon/app/events/event-list/1366x768-dark.png",
+      "captures/falcon/app/events/event-list/1366x768-light.png",
+      "captures/falcon/app/events/event-list/1440x900-dark.png",
+      "captures/falcon/app/events/event-list/1440x900-light.png",
+      "captures/falcon/app/events/event-list/1920x1080-dark.png",
+      "captures/falcon/app/events/event-list/1920x1080-light.png",
+      "captures/falcon/app/events/event-list/390x844-dark.png",
+      "captures/falcon/app/events/event-list/390x844-light.png",
+      "captures/falcon/app/events/event-list/768x1024-dark.png",
+      "captures/falcon/app/events/event-list/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/social/activity-log",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/social/activity-log.html",
+    "captures": [
+      "captures/falcon/app/social/activity-log/1366x768-dark.png",
+      "captures/falcon/app/social/activity-log/1366x768-light.png",
+      "captures/falcon/app/social/activity-log/1440x900-dark.png",
+      "captures/falcon/app/social/activity-log/1440x900-light.png",
+      "captures/falcon/app/social/activity-log/1920x1080-dark.png",
+      "captures/falcon/app/social/activity-log/1920x1080-light.png",
+      "captures/falcon/app/social/activity-log/390x844-dark.png",
+      "captures/falcon/app/social/activity-log/390x844-light.png",
+      "captures/falcon/app/social/activity-log/768x1024-dark.png",
+      "captures/falcon/app/social/activity-log/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/social/feed",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/social/feed.html",
+    "captures": [
+      "captures/falcon/app/social/feed/1366x768-dark.png",
+      "captures/falcon/app/social/feed/1366x768-light.png",
+      "captures/falcon/app/social/feed/1440x900-dark.png",
+      "captures/falcon/app/social/feed/1440x900-light.png",
+      "captures/falcon/app/social/feed/1920x1080-dark.png",
+      "captures/falcon/app/social/feed/1920x1080-light.png",
+      "captures/falcon/app/social/feed/390x844-dark.png",
+      "captures/falcon/app/social/feed/390x844-light.png",
+      "captures/falcon/app/social/feed/768x1024-dark.png",
+      "captures/falcon/app/social/feed/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/social/followers",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/social/followers.html",
+    "captures": [
+      "captures/falcon/app/social/followers/1366x768-dark.png",
+      "captures/falcon/app/social/followers/1366x768-light.png",
+      "captures/falcon/app/social/followers/1440x900-dark.png",
+      "captures/falcon/app/social/followers/1440x900-light.png",
+      "captures/falcon/app/social/followers/1920x1080-dark.png",
+      "captures/falcon/app/social/followers/1920x1080-light.png",
+      "captures/falcon/app/social/followers/390x844-dark.png",
+      "captures/falcon/app/social/followers/390x844-light.png",
+      "captures/falcon/app/social/followers/768x1024-dark.png",
+      "captures/falcon/app/social/followers/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/social/notifications",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/social/notifications.html",
+    "captures": [
+      "captures/falcon/app/social/notifications/1366x768-dark.png",
+      "captures/falcon/app/social/notifications/1366x768-light.png",
+      "captures/falcon/app/social/notifications/1440x900-dark.png",
+      "captures/falcon/app/social/notifications/1440x900-light.png",
+      "captures/falcon/app/social/notifications/1920x1080-dark.png",
+      "captures/falcon/app/social/notifications/1920x1080-light.png",
+      "captures/falcon/app/social/notifications/390x844-dark.png",
+      "captures/falcon/app/social/notifications/390x844-light.png",
+      "captures/falcon/app/social/notifications/768x1024-dark.png",
+      "captures/falcon/app/social/notifications/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/support-desk/contact-details",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/support-desk/contact-details.html",
+    "captures": [
+      "captures/falcon/app/support-desk/contact-details/1366x768-dark.png",
+      "captures/falcon/app/support-desk/contact-details/1366x768-light.png",
+      "captures/falcon/app/support-desk/contact-details/1440x900-dark.png",
+      "captures/falcon/app/support-desk/contact-details/1440x900-light.png",
+      "captures/falcon/app/support-desk/contact-details/1920x1080-dark.png",
+      "captures/falcon/app/support-desk/contact-details/1920x1080-light.png",
+      "captures/falcon/app/support-desk/contact-details/390x844-dark.png",
+      "captures/falcon/app/support-desk/contact-details/390x844-light.png",
+      "captures/falcon/app/support-desk/contact-details/768x1024-dark.png",
+      "captures/falcon/app/support-desk/contact-details/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/support-desk/contacts",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/support-desk/contacts.html",
+    "captures": [
+      "captures/falcon/app/support-desk/contacts/1366x768-dark.png",
+      "captures/falcon/app/support-desk/contacts/1366x768-light.png",
+      "captures/falcon/app/support-desk/contacts/1440x900-dark.png",
+      "captures/falcon/app/support-desk/contacts/1440x900-light.png",
+      "captures/falcon/app/support-desk/contacts/1920x1080-dark.png",
+      "captures/falcon/app/support-desk/contacts/1920x1080-light.png",
+      "captures/falcon/app/support-desk/contacts/390x844-dark.png",
+      "captures/falcon/app/support-desk/contacts/390x844-light.png",
+      "captures/falcon/app/support-desk/contacts/768x1024-dark.png",
+      "captures/falcon/app/support-desk/contacts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/support-desk/quick-links",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/support-desk/quick-links.html",
+    "captures": [
+      "captures/falcon/app/support-desk/quick-links/1366x768-dark.png",
+      "captures/falcon/app/support-desk/quick-links/1366x768-light.png",
+      "captures/falcon/app/support-desk/quick-links/1440x900-dark.png",
+      "captures/falcon/app/support-desk/quick-links/1440x900-light.png",
+      "captures/falcon/app/support-desk/quick-links/1920x1080-dark.png",
+      "captures/falcon/app/support-desk/quick-links/1920x1080-light.png",
+      "captures/falcon/app/support-desk/quick-links/390x844-dark.png",
+      "captures/falcon/app/support-desk/quick-links/390x844-light.png",
+      "captures/falcon/app/support-desk/quick-links/768x1024-dark.png",
+      "captures/falcon/app/support-desk/quick-links/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/support-desk/table-view",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/support-desk/table-view.html",
+    "captures": [
+      "captures/falcon/app/support-desk/table-view/1366x768-dark.png",
+      "captures/falcon/app/support-desk/table-view/1366x768-light.png",
+      "captures/falcon/app/support-desk/table-view/1440x900-dark.png",
+      "captures/falcon/app/support-desk/table-view/1440x900-light.png",
+      "captures/falcon/app/support-desk/table-view/1920x1080-dark.png",
+      "captures/falcon/app/support-desk/table-view/1920x1080-light.png",
+      "captures/falcon/app/support-desk/table-view/390x844-dark.png",
+      "captures/falcon/app/support-desk/table-view/390x844-light.png",
+      "captures/falcon/app/support-desk/table-view/768x1024-dark.png",
+      "captures/falcon/app/support-desk/table-view/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "app/support-desk/tickets-preview",
+    "url": "https://prium.github.io/falcon/v3.26.0/app/support-desk/tickets-preview.html",
+    "captures": [
+      "captures/falcon/app/support-desk/tickets-preview/1366x768-dark.png",
+      "captures/falcon/app/support-desk/tickets-preview/1366x768-light.png",
+      "captures/falcon/app/support-desk/tickets-preview/1440x900-dark.png",
+      "captures/falcon/app/support-desk/tickets-preview/1440x900-light.png",
+      "captures/falcon/app/support-desk/tickets-preview/1920x1080-dark.png",
+      "captures/falcon/app/support-desk/tickets-preview/1920x1080-light.png",
+      "captures/falcon/app/support-desk/tickets-preview/390x844-dark.png",
+      "captures/falcon/app/support-desk/tickets-preview/390x844-light.png",
+      "captures/falcon/app/support-desk/tickets-preview/768x1024-dark.png",
+      "captures/falcon/app/support-desk/tickets-preview/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "changelog",
+    "url": "https://prium.github.io/falcon/v3.26.0/changelog.html",
+    "captures": [
+      "captures/falcon/changelog/1366x768-dark.png",
+      "captures/falcon/changelog/1366x768-light.png",
+      "captures/falcon/changelog/1440x900-dark.png",
+      "captures/falcon/changelog/1440x900-light.png",
+      "captures/falcon/changelog/1920x1080-dark.png",
+      "captures/falcon/changelog/1920x1080-light.png",
+      "captures/falcon/changelog/390x844-dark.png",
+      "captures/falcon/changelog/390x844-light.png",
+      "captures/falcon/changelog/768x1024-dark.png",
+      "captures/falcon/changelog/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "dashboard/crm",
+    "url": "https://prium.github.io/falcon/v3.26.0/dashboard/crm.html",
+    "captures": [
+      "captures/falcon/dashboard/crm/1366x768-dark.png",
+      "captures/falcon/dashboard/crm/1366x768-light.png",
+      "captures/falcon/dashboard/crm/1440x900-dark.png",
+      "captures/falcon/dashboard/crm/1440x900-light.png",
+      "captures/falcon/dashboard/crm/1920x1080-dark.png",
+      "captures/falcon/dashboard/crm/1920x1080-light.png",
+      "captures/falcon/dashboard/crm/390x844-dark.png",
+      "captures/falcon/dashboard/crm/390x844-light.png",
+      "captures/falcon/dashboard/crm/768x1024-dark.png",
+      "captures/falcon/dashboard/crm/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "dashboard/e-commerce",
+    "url": "https://prium.github.io/falcon/v3.26.0/dashboard/e-commerce.html",
+    "captures": [
+      "captures/falcon/dashboard/e-commerce/1366x768-dark.png",
+      "captures/falcon/dashboard/e-commerce/1366x768-light.png",
+      "captures/falcon/dashboard/e-commerce/1440x900-dark.png",
+      "captures/falcon/dashboard/e-commerce/1440x900-light.png",
+      "captures/falcon/dashboard/e-commerce/1920x1080-dark.png",
+      "captures/falcon/dashboard/e-commerce/1920x1080-light.png",
+      "captures/falcon/dashboard/e-commerce/390x844-dark.png",
+      "captures/falcon/dashboard/e-commerce/390x844-light.png",
+      "captures/falcon/dashboard/e-commerce/768x1024-dark.png",
+      "captures/falcon/dashboard/e-commerce/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "dashboard/lms",
+    "url": "https://prium.github.io/falcon/v3.26.0/dashboard/lms.html",
+    "captures": [
+      "captures/falcon/dashboard/lms/1366x768-dark.png",
+      "captures/falcon/dashboard/lms/1366x768-light.png",
+      "captures/falcon/dashboard/lms/1440x900-dark.png",
+      "captures/falcon/dashboard/lms/1440x900-light.png",
+      "captures/falcon/dashboard/lms/1920x1080-dark.png",
+      "captures/falcon/dashboard/lms/1920x1080-light.png",
+      "captures/falcon/dashboard/lms/390x844-dark.png",
+      "captures/falcon/dashboard/lms/390x844-light.png",
+      "captures/falcon/dashboard/lms/768x1024-dark.png",
+      "captures/falcon/dashboard/lms/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "dashboard/project-management",
+    "url": "https://prium.github.io/falcon/v3.26.0/dashboard/project-management.html",
+    "captures": [
+      "captures/falcon/dashboard/project-management/1366x768-dark.png",
+      "captures/falcon/dashboard/project-management/1366x768-light.png",
+      "captures/falcon/dashboard/project-management/1440x900-dark.png",
+      "captures/falcon/dashboard/project-management/1440x900-light.png",
+      "captures/falcon/dashboard/project-management/1920x1080-dark.png",
+      "captures/falcon/dashboard/project-management/1920x1080-light.png",
+      "captures/falcon/dashboard/project-management/390x844-dark.png",
+      "captures/falcon/dashboard/project-management/390x844-light.png",
+      "captures/falcon/dashboard/project-management/768x1024-dark.png",
+      "captures/falcon/dashboard/project-management/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "dashboard/saas",
+    "url": "https://prium.github.io/falcon/v3.26.0/dashboard/saas.html",
+    "captures": [
+      "captures/falcon/dashboard/saas/1366x768-dark.png",
+      "captures/falcon/dashboard/saas/1366x768-light.png",
+      "captures/falcon/dashboard/saas/1440x900-dark.png",
+      "captures/falcon/dashboard/saas/1440x900-light.png",
+      "captures/falcon/dashboard/saas/1920x1080-dark.png",
+      "captures/falcon/dashboard/saas/1920x1080-light.png",
+      "captures/falcon/dashboard/saas/390x844-dark.png",
+      "captures/falcon/dashboard/saas/390x844-light.png",
+      "captures/falcon/dashboard/saas/768x1024-dark.png",
+      "captures/falcon/dashboard/saas/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "dashboard/support-desk",
+    "url": "https://prium.github.io/falcon/v3.26.0/dashboard/support-desk.html",
+    "captures": [
+      "captures/falcon/dashboard/support-desk/1366x768-dark.png",
+      "captures/falcon/dashboard/support-desk/1366x768-light.png",
+      "captures/falcon/dashboard/support-desk/1440x900-dark.png",
+      "captures/falcon/dashboard/support-desk/1440x900-light.png",
+      "captures/falcon/dashboard/support-desk/1920x1080-dark.png",
+      "captures/falcon/dashboard/support-desk/1920x1080-light.png",
+      "captures/falcon/dashboard/support-desk/390x844-dark.png",
+      "captures/falcon/dashboard/support-desk/390x844-light.png",
+      "captures/falcon/dashboard/support-desk/768x1024-dark.png",
+      "captures/falcon/dashboard/support-desk/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "demo/combo-nav",
+    "url": "https://prium.github.io/falcon/v3.26.0/demo/combo-nav.html",
+    "captures": [
+      "captures/falcon/demo/combo-nav/1366x768-dark.png",
+      "captures/falcon/demo/combo-nav/1366x768-light.png",
+      "captures/falcon/demo/combo-nav/1440x900-dark.png",
+      "captures/falcon/demo/combo-nav/1440x900-light.png",
+      "captures/falcon/demo/combo-nav/1920x1080-dark.png",
+      "captures/falcon/demo/combo-nav/1920x1080-light.png",
+      "captures/falcon/demo/combo-nav/390x844-dark.png",
+      "captures/falcon/demo/combo-nav/390x844-light.png",
+      "captures/falcon/demo/combo-nav/768x1024-dark.png",
+      "captures/falcon/demo/combo-nav/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "demo/navbar-top",
+    "url": "https://prium.github.io/falcon/v3.26.0/demo/navbar-top.html",
+    "captures": [
+      "captures/falcon/demo/navbar-top/1366x768-dark.png",
+      "captures/falcon/demo/navbar-top/1366x768-light.png",
+      "captures/falcon/demo/navbar-top/1440x900-dark.png",
+      "captures/falcon/demo/navbar-top/1440x900-light.png",
+      "captures/falcon/demo/navbar-top/1920x1080-dark.png",
+      "captures/falcon/demo/navbar-top/1920x1080-light.png",
+      "captures/falcon/demo/navbar-top/390x844-dark.png",
+      "captures/falcon/demo/navbar-top/390x844-light.png",
+      "captures/falcon/demo/navbar-top/768x1024-dark.png",
+      "captures/falcon/demo/navbar-top/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "demo/navbar-vertical",
+    "url": "https://prium.github.io/falcon/v3.26.0/demo/navbar-vertical.html",
+    "captures": [
+      "captures/falcon/demo/navbar-vertical/1366x768-dark.png",
+      "captures/falcon/demo/navbar-vertical/1366x768-light.png",
+      "captures/falcon/demo/navbar-vertical/1440x900-dark.png",
+      "captures/falcon/demo/navbar-vertical/1440x900-light.png",
+      "captures/falcon/demo/navbar-vertical/1920x1080-dark.png",
+      "captures/falcon/demo/navbar-vertical/1920x1080-light.png",
+      "captures/falcon/demo/navbar-vertical/390x844-dark.png",
+      "captures/falcon/demo/navbar-vertical/390x844-light.png",
+      "captures/falcon/demo/navbar-vertical/768x1024-dark.png",
+      "captures/falcon/demo/navbar-vertical/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "demo/navbar-vertical-card",
+    "url": "https://prium.github.io/falcon/v3.26.0/demo/navbar-vertical-card.html",
+    "captures": [
+      "captures/falcon/demo/navbar-vertical-card/1366x768-dark.png",
+      "captures/falcon/demo/navbar-vertical-card/1366x768-light.png",
+      "captures/falcon/demo/navbar-vertical-card/1440x900-dark.png",
+      "captures/falcon/demo/navbar-vertical-card/1440x900-light.png",
+      "captures/falcon/demo/navbar-vertical-card/1920x1080-dark.png",
+      "captures/falcon/demo/navbar-vertical-card/1920x1080-light.png",
+      "captures/falcon/demo/navbar-vertical-card/390x844-dark.png",
+      "captures/falcon/demo/navbar-vertical-card/390x844-light.png",
+      "captures/falcon/demo/navbar-vertical-card/768x1024-dark.png",
+      "captures/falcon/demo/navbar-vertical-card/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "demo/navbar-vertical-inverted",
+    "url": "https://prium.github.io/falcon/v3.26.0/demo/navbar-vertical-inverted.html",
+    "captures": [
+      "captures/falcon/demo/navbar-vertical-inverted/1366x768-dark.png",
+      "captures/falcon/demo/navbar-vertical-inverted/1366x768-light.png",
+      "captures/falcon/demo/navbar-vertical-inverted/1440x900-dark.png",
+      "captures/falcon/demo/navbar-vertical-inverted/1440x900-light.png",
+      "captures/falcon/demo/navbar-vertical-inverted/1920x1080-dark.png",
+      "captures/falcon/demo/navbar-vertical-inverted/1920x1080-light.png",
+      "captures/falcon/demo/navbar-vertical-inverted/390x844-dark.png",
+      "captures/falcon/demo/navbar-vertical-inverted/390x844-light.png",
+      "captures/falcon/demo/navbar-vertical-inverted/768x1024-dark.png",
+      "captures/falcon/demo/navbar-vertical-inverted/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "demo/navbar-vertical-vibrant",
+    "url": "https://prium.github.io/falcon/v3.26.0/demo/navbar-vertical-vibrant.html",
+    "captures": [
+      "captures/falcon/demo/navbar-vertical-vibrant/1366x768-dark.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/1366x768-light.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/1440x900-dark.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/1440x900-light.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/1920x1080-dark.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/1920x1080-light.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/390x844-dark.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/390x844-light.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/768x1024-dark.png",
+      "captures/falcon/demo/navbar-vertical-vibrant/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/customization/configuration",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/customization/configuration.html",
+    "captures": [
+      "captures/falcon/documentation/customization/configuration/1366x768-dark.png",
+      "captures/falcon/documentation/customization/configuration/1366x768-light.png",
+      "captures/falcon/documentation/customization/configuration/1440x900-dark.png",
+      "captures/falcon/documentation/customization/configuration/1440x900-light.png",
+      "captures/falcon/documentation/customization/configuration/1920x1080-dark.png",
+      "captures/falcon/documentation/customization/configuration/1920x1080-light.png",
+      "captures/falcon/documentation/customization/configuration/390x844-dark.png",
+      "captures/falcon/documentation/customization/configuration/390x844-light.png",
+      "captures/falcon/documentation/customization/configuration/768x1024-dark.png",
+      "captures/falcon/documentation/customization/configuration/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/customization/dark-mode",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/customization/dark-mode.html",
+    "captures": [
+      "captures/falcon/documentation/customization/dark-mode/1366x768-dark.png",
+      "captures/falcon/documentation/customization/dark-mode/1366x768-light.png",
+      "captures/falcon/documentation/customization/dark-mode/1440x900-dark.png",
+      "captures/falcon/documentation/customization/dark-mode/1440x900-light.png",
+      "captures/falcon/documentation/customization/dark-mode/1920x1080-dark.png",
+      "captures/falcon/documentation/customization/dark-mode/1920x1080-light.png",
+      "captures/falcon/documentation/customization/dark-mode/390x844-dark.png",
+      "captures/falcon/documentation/customization/dark-mode/390x844-light.png",
+      "captures/falcon/documentation/customization/dark-mode/768x1024-dark.png",
+      "captures/falcon/documentation/customization/dark-mode/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/customization/plugin",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/customization/plugin.html",
+    "captures": [
+      "captures/falcon/documentation/customization/plugin/1366x768-dark.png",
+      "captures/falcon/documentation/customization/plugin/1366x768-light.png",
+      "captures/falcon/documentation/customization/plugin/1440x900-dark.png",
+      "captures/falcon/documentation/customization/plugin/1440x900-light.png",
+      "captures/falcon/documentation/customization/plugin/1920x1080-dark.png",
+      "captures/falcon/documentation/customization/plugin/1920x1080-light.png",
+      "captures/falcon/documentation/customization/plugin/390x844-dark.png",
+      "captures/falcon/documentation/customization/plugin/390x844-light.png",
+      "captures/falcon/documentation/customization/plugin/768x1024-dark.png",
+      "captures/falcon/documentation/customization/plugin/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/customization/styling",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/customization/styling.html",
+    "captures": [
+      "captures/falcon/documentation/customization/styling/1366x768-dark.png",
+      "captures/falcon/documentation/customization/styling/1366x768-light.png",
+      "captures/falcon/documentation/customization/styling/1440x900-dark.png",
+      "captures/falcon/documentation/customization/styling/1440x900-light.png",
+      "captures/falcon/documentation/customization/styling/1920x1080-dark.png",
+      "captures/falcon/documentation/customization/styling/1920x1080-light.png",
+      "captures/falcon/documentation/customization/styling/390x844-dark.png",
+      "captures/falcon/documentation/customization/styling/390x844-light.png",
+      "captures/falcon/documentation/customization/styling/768x1024-dark.png",
+      "captures/falcon/documentation/customization/styling/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/design-file",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/design-file.html",
+    "captures": [
+      "captures/falcon/documentation/design-file/1366x768-dark.png",
+      "captures/falcon/documentation/design-file/1366x768-light.png",
+      "captures/falcon/documentation/design-file/1440x900-dark.png",
+      "captures/falcon/documentation/design-file/1440x900-light.png",
+      "captures/falcon/documentation/design-file/1920x1080-dark.png",
+      "captures/falcon/documentation/design-file/1920x1080-light.png",
+      "captures/falcon/documentation/design-file/390x844-dark.png",
+      "captures/falcon/documentation/design-file/390x844-light.png",
+      "captures/falcon/documentation/design-file/768x1024-dark.png",
+      "captures/falcon/documentation/design-file/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/faq",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/faq.html",
+    "captures": [
+      "captures/falcon/documentation/faq/1366x768-dark.png",
+      "captures/falcon/documentation/faq/1366x768-light.png",
+      "captures/falcon/documentation/faq/1440x900-dark.png",
+      "captures/falcon/documentation/faq/1440x900-light.png",
+      "captures/falcon/documentation/faq/1920x1080-dark.png",
+      "captures/falcon/documentation/faq/1920x1080-light.png",
+      "captures/falcon/documentation/faq/390x844-dark.png",
+      "captures/falcon/documentation/faq/390x844-light.png",
+      "captures/falcon/documentation/faq/768x1024-dark.png",
+      "captures/falcon/documentation/faq/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/getting-started",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/getting-started.html",
+    "captures": [
+      "captures/falcon/documentation/getting-started/1366x768-dark.png",
+      "captures/falcon/documentation/getting-started/1366x768-light.png",
+      "captures/falcon/documentation/getting-started/1440x900-dark.png",
+      "captures/falcon/documentation/getting-started/1440x900-light.png",
+      "captures/falcon/documentation/getting-started/1920x1080-dark.png",
+      "captures/falcon/documentation/getting-started/1920x1080-light.png",
+      "captures/falcon/documentation/getting-started/390x844-dark.png",
+      "captures/falcon/documentation/getting-started/390x844-light.png",
+      "captures/falcon/documentation/getting-started/768x1024-dark.png",
+      "captures/falcon/documentation/getting-started/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "documentation/gulp",
+    "url": "https://prium.github.io/falcon/v3.26.0/documentation/gulp.html",
+    "captures": [
+      "captures/falcon/documentation/gulp/1366x768-dark.png",
+      "captures/falcon/documentation/gulp/1366x768-light.png",
+      "captures/falcon/documentation/gulp/1440x900-dark.png",
+      "captures/falcon/documentation/gulp/1440x900-light.png",
+      "captures/falcon/documentation/gulp/1920x1080-dark.png",
+      "captures/falcon/documentation/gulp/1920x1080-light.png",
+      "captures/falcon/documentation/gulp/390x844-dark.png",
+      "captures/falcon/documentation/gulp/390x844-light.png",
+      "captures/falcon/documentation/gulp/768x1024-dark.png",
+      "captures/falcon/documentation/gulp/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/charts/d3js",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/d3js.html",
+    "captures": [
+      "captures/falcon/modules/charts/d3js/1366x768-dark.png",
+      "captures/falcon/modules/charts/d3js/1366x768-light.png",
+      "captures/falcon/modules/charts/d3js/1440x900-dark.png",
+      "captures/falcon/modules/charts/d3js/1440x900-light.png",
+      "captures/falcon/modules/charts/d3js/1920x1080-dark.png",
+      "captures/falcon/modules/charts/d3js/1920x1080-light.png",
+      "captures/falcon/modules/charts/d3js/390x844-dark.png",
+      "captures/falcon/modules/charts/d3js/390x844-light.png",
+      "captures/falcon/modules/charts/d3js/768x1024-dark.png",
+      "captures/falcon/modules/charts/d3js/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/gauge-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/gauge-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/gauge-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/390x844-dark.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/gauge-charts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/how-to-use",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/how-to-use.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/how-to-use/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/390x844-dark.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/how-to-use/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/line-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/line-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/line-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/line-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/line-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/line-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/line-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/line-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/line-charts/390x844-dark.png",
+      "captures/falcon/modules/charts/echarts/line-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/line-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/line-charts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/pie-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/pie-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/pie-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/390x844-dark.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/pie-charts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/radar-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/radar-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/radar-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/390x844-dark.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/radar-charts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/charts/echarts/scatter-charts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/charts/echarts/scatter-charts.html",
+    "captures": [
+      "captures/falcon/modules/charts/echarts/scatter-charts/1366x768-dark.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/1366x768-light.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/1440x900-dark.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/1440x900-light.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/1920x1080-dark.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/1920x1080-light.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/390x844-dark.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/390x844-light.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/768x1024-dark.png",
+      "captures/falcon/modules/charts/echarts/scatter-charts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/accordion",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/accordion.html",
+    "captures": [
+      "captures/falcon/modules/components/accordion/1366x768-dark.png",
+      "captures/falcon/modules/components/accordion/1366x768-light.png",
+      "captures/falcon/modules/components/accordion/1440x900-dark.png",
+      "captures/falcon/modules/components/accordion/1440x900-light.png",
+      "captures/falcon/modules/components/accordion/1920x1080-dark.png",
+      "captures/falcon/modules/components/accordion/1920x1080-light.png",
+      "captures/falcon/modules/components/accordion/390x844-dark.png",
+      "captures/falcon/modules/components/accordion/390x844-light.png",
+      "captures/falcon/modules/components/accordion/768x1024-dark.png",
+      "captures/falcon/modules/components/accordion/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/alerts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/alerts.html",
+    "captures": [
+      "captures/falcon/modules/components/alerts/1366x768-dark.png",
+      "captures/falcon/modules/components/alerts/1366x768-light.png",
+      "captures/falcon/modules/components/alerts/1440x900-dark.png",
+      "captures/falcon/modules/components/alerts/1440x900-light.png",
+      "captures/falcon/modules/components/alerts/1920x1080-dark.png",
+      "captures/falcon/modules/components/alerts/1920x1080-light.png",
+      "captures/falcon/modules/components/alerts/390x844-dark.png",
+      "captures/falcon/modules/components/alerts/390x844-light.png",
+      "captures/falcon/modules/components/alerts/768x1024-dark.png",
+      "captures/falcon/modules/components/alerts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/anchor",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/anchor.html",
+    "captures": [
+      "captures/falcon/modules/components/anchor/1366x768-dark.png",
+      "captures/falcon/modules/components/anchor/1366x768-light.png",
+      "captures/falcon/modules/components/anchor/1440x900-dark.png",
+      "captures/falcon/modules/components/anchor/1440x900-light.png",
+      "captures/falcon/modules/components/anchor/1920x1080-dark.png",
+      "captures/falcon/modules/components/anchor/1920x1080-light.png",
+      "captures/falcon/modules/components/anchor/390x844-dark.png",
+      "captures/falcon/modules/components/anchor/390x844-light.png",
+      "captures/falcon/modules/components/anchor/768x1024-dark.png",
+      "captures/falcon/modules/components/anchor/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/animated-icons",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/animated-icons.html",
+    "captures": [
+      "captures/falcon/modules/components/animated-icons/1366x768-dark.png",
+      "captures/falcon/modules/components/animated-icons/1366x768-light.png",
+      "captures/falcon/modules/components/animated-icons/1440x900-dark.png",
+      "captures/falcon/modules/components/animated-icons/1440x900-light.png",
+      "captures/falcon/modules/components/animated-icons/1920x1080-dark.png",
+      "captures/falcon/modules/components/animated-icons/1920x1080-light.png",
+      "captures/falcon/modules/components/animated-icons/390x844-dark.png",
+      "captures/falcon/modules/components/animated-icons/390x844-light.png",
+      "captures/falcon/modules/components/animated-icons/768x1024-dark.png",
+      "captures/falcon/modules/components/animated-icons/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/background",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/background.html",
+    "captures": [
+      "captures/falcon/modules/components/background/1366x768-dark.png",
+      "captures/falcon/modules/components/background/1366x768-light.png",
+      "captures/falcon/modules/components/background/1440x900-dark.png",
+      "captures/falcon/modules/components/background/1440x900-light.png",
+      "captures/falcon/modules/components/background/1920x1080-dark.png",
+      "captures/falcon/modules/components/background/1920x1080-light.png",
+      "captures/falcon/modules/components/background/390x844-dark.png",
+      "captures/falcon/modules/components/background/390x844-light.png",
+      "captures/falcon/modules/components/background/768x1024-dark.png",
+      "captures/falcon/modules/components/background/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/badges",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/badges.html",
+    "captures": [
+      "captures/falcon/modules/components/badges/1366x768-dark.png",
+      "captures/falcon/modules/components/badges/1366x768-light.png",
+      "captures/falcon/modules/components/badges/1440x900-dark.png",
+      "captures/falcon/modules/components/badges/1440x900-light.png",
+      "captures/falcon/modules/components/badges/1920x1080-dark.png",
+      "captures/falcon/modules/components/badges/1920x1080-light.png",
+      "captures/falcon/modules/components/badges/390x844-dark.png",
+      "captures/falcon/modules/components/badges/390x844-light.png",
+      "captures/falcon/modules/components/badges/768x1024-dark.png",
+      "captures/falcon/modules/components/badges/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/bottom-bar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/bottom-bar.html",
+    "captures": [
+      "captures/falcon/modules/components/bottom-bar/1366x768-dark.png",
+      "captures/falcon/modules/components/bottom-bar/1366x768-light.png",
+      "captures/falcon/modules/components/bottom-bar/1440x900-dark.png",
+      "captures/falcon/modules/components/bottom-bar/1440x900-light.png",
+      "captures/falcon/modules/components/bottom-bar/1920x1080-dark.png",
+      "captures/falcon/modules/components/bottom-bar/1920x1080-light.png",
+      "captures/falcon/modules/components/bottom-bar/390x844-dark.png",
+      "captures/falcon/modules/components/bottom-bar/390x844-light.png",
+      "captures/falcon/modules/components/bottom-bar/768x1024-dark.png",
+      "captures/falcon/modules/components/bottom-bar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/breadcrumbs",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/breadcrumbs.html",
+    "captures": [
+      "captures/falcon/modules/components/breadcrumbs/1366x768-dark.png",
+      "captures/falcon/modules/components/breadcrumbs/1366x768-light.png",
+      "captures/falcon/modules/components/breadcrumbs/1440x900-dark.png",
+      "captures/falcon/modules/components/breadcrumbs/1440x900-light.png",
+      "captures/falcon/modules/components/breadcrumbs/1920x1080-dark.png",
+      "captures/falcon/modules/components/breadcrumbs/1920x1080-light.png",
+      "captures/falcon/modules/components/breadcrumbs/390x844-dark.png",
+      "captures/falcon/modules/components/breadcrumbs/390x844-light.png",
+      "captures/falcon/modules/components/breadcrumbs/768x1024-dark.png",
+      "captures/falcon/modules/components/breadcrumbs/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/calendar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/calendar.html",
+    "captures": [
+      "captures/falcon/modules/components/calendar/1366x768-dark.png",
+      "captures/falcon/modules/components/calendar/1366x768-light.png",
+      "captures/falcon/modules/components/calendar/1440x900-dark.png",
+      "captures/falcon/modules/components/calendar/1440x900-light.png",
+      "captures/falcon/modules/components/calendar/1920x1080-dark.png",
+      "captures/falcon/modules/components/calendar/1920x1080-light.png",
+      "captures/falcon/modules/components/calendar/390x844-dark.png",
+      "captures/falcon/modules/components/calendar/390x844-light.png",
+      "captures/falcon/modules/components/calendar/768x1024-dark.png",
+      "captures/falcon/modules/components/calendar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/cards",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/cards.html",
+    "captures": [
+      "captures/falcon/modules/components/cards/1366x768-dark.png",
+      "captures/falcon/modules/components/cards/1366x768-light.png",
+      "captures/falcon/modules/components/cards/1440x900-dark.png",
+      "captures/falcon/modules/components/cards/1440x900-light.png",
+      "captures/falcon/modules/components/cards/1920x1080-dark.png",
+      "captures/falcon/modules/components/cards/1920x1080-light.png",
+      "captures/falcon/modules/components/cards/390x844-dark.png",
+      "captures/falcon/modules/components/cards/390x844-light.png",
+      "captures/falcon/modules/components/cards/768x1024-dark.png",
+      "captures/falcon/modules/components/cards/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/carousel/bootstrap",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/carousel/bootstrap.html",
+    "captures": [
+      "captures/falcon/modules/components/carousel/bootstrap/1366x768-dark.png",
+      "captures/falcon/modules/components/carousel/bootstrap/1366x768-light.png",
+      "captures/falcon/modules/components/carousel/bootstrap/1440x900-dark.png",
+      "captures/falcon/modules/components/carousel/bootstrap/1440x900-light.png",
+      "captures/falcon/modules/components/carousel/bootstrap/1920x1080-dark.png",
+      "captures/falcon/modules/components/carousel/bootstrap/1920x1080-light.png",
+      "captures/falcon/modules/components/carousel/bootstrap/390x844-dark.png",
+      "captures/falcon/modules/components/carousel/bootstrap/390x844-light.png",
+      "captures/falcon/modules/components/carousel/bootstrap/768x1024-dark.png",
+      "captures/falcon/modules/components/carousel/bootstrap/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/carousel/swiper",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/carousel/swiper.html",
+    "captures": [
+      "captures/falcon/modules/components/carousel/swiper/1366x768-dark.png",
+      "captures/falcon/modules/components/carousel/swiper/1366x768-light.png",
+      "captures/falcon/modules/components/carousel/swiper/1440x900-dark.png",
+      "captures/falcon/modules/components/carousel/swiper/1440x900-light.png",
+      "captures/falcon/modules/components/carousel/swiper/1920x1080-dark.png",
+      "captures/falcon/modules/components/carousel/swiper/1920x1080-light.png",
+      "captures/falcon/modules/components/carousel/swiper/390x844-dark.png",
+      "captures/falcon/modules/components/carousel/swiper/390x844-light.png",
+      "captures/falcon/modules/components/carousel/swiper/768x1024-dark.png",
+      "captures/falcon/modules/components/carousel/swiper/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/collapse",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/collapse.html",
+    "captures": [
+      "captures/falcon/modules/components/collapse/1366x768-dark.png",
+      "captures/falcon/modules/components/collapse/1366x768-light.png",
+      "captures/falcon/modules/components/collapse/1440x900-dark.png",
+      "captures/falcon/modules/components/collapse/1440x900-light.png",
+      "captures/falcon/modules/components/collapse/1920x1080-dark.png",
+      "captures/falcon/modules/components/collapse/1920x1080-light.png",
+      "captures/falcon/modules/components/collapse/390x844-dark.png",
+      "captures/falcon/modules/components/collapse/390x844-light.png",
+      "captures/falcon/modules/components/collapse/768x1024-dark.png",
+      "captures/falcon/modules/components/collapse/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/cookie-notice",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/cookie-notice.html",
+    "captures": [
+      "captures/falcon/modules/components/cookie-notice/1366x768-dark.png",
+      "captures/falcon/modules/components/cookie-notice/1366x768-light.png",
+      "captures/falcon/modules/components/cookie-notice/1440x900-dark.png",
+      "captures/falcon/modules/components/cookie-notice/1440x900-light.png",
+      "captures/falcon/modules/components/cookie-notice/1920x1080-dark.png",
+      "captures/falcon/modules/components/cookie-notice/1920x1080-light.png",
+      "captures/falcon/modules/components/cookie-notice/390x844-dark.png",
+      "captures/falcon/modules/components/cookie-notice/390x844-light.png",
+      "captures/falcon/modules/components/cookie-notice/768x1024-dark.png",
+      "captures/falcon/modules/components/cookie-notice/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/countup",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/countup.html",
+    "captures": [
+      "captures/falcon/modules/components/countup/1366x768-dark.png",
+      "captures/falcon/modules/components/countup/1366x768-light.png",
+      "captures/falcon/modules/components/countup/1440x900-dark.png",
+      "captures/falcon/modules/components/countup/1440x900-light.png",
+      "captures/falcon/modules/components/countup/1920x1080-dark.png",
+      "captures/falcon/modules/components/countup/1920x1080-light.png",
+      "captures/falcon/modules/components/countup/390x844-dark.png",
+      "captures/falcon/modules/components/countup/390x844-light.png",
+      "captures/falcon/modules/components/countup/768x1024-dark.png",
+      "captures/falcon/modules/components/countup/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/dropdowns",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/dropdowns.html",
+    "captures": [
+      "captures/falcon/modules/components/dropdowns/1366x768-dark.png",
+      "captures/falcon/modules/components/dropdowns/1366x768-light.png",
+      "captures/falcon/modules/components/dropdowns/1440x900-dark.png",
+      "captures/falcon/modules/components/dropdowns/1440x900-light.png",
+      "captures/falcon/modules/components/dropdowns/1920x1080-dark.png",
+      "captures/falcon/modules/components/dropdowns/1920x1080-light.png",
+      "captures/falcon/modules/components/dropdowns/390x844-dark.png",
+      "captures/falcon/modules/components/dropdowns/390x844-light.png",
+      "captures/falcon/modules/components/dropdowns/768x1024-dark.png",
+      "captures/falcon/modules/components/dropdowns/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/jquery-components",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/jquery-components.html",
+    "captures": [
+      "captures/falcon/modules/components/jquery-components/1366x768-dark.png",
+      "captures/falcon/modules/components/jquery-components/1366x768-light.png",
+      "captures/falcon/modules/components/jquery-components/1440x900-dark.png",
+      "captures/falcon/modules/components/jquery-components/1440x900-light.png",
+      "captures/falcon/modules/components/jquery-components/1920x1080-dark.png",
+      "captures/falcon/modules/components/jquery-components/1920x1080-light.png",
+      "captures/falcon/modules/components/jquery-components/390x844-dark.png",
+      "captures/falcon/modules/components/jquery-components/390x844-light.png",
+      "captures/falcon/modules/components/jquery-components/768x1024-dark.png",
+      "captures/falcon/modules/components/jquery-components/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/list-group",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/list-group.html",
+    "captures": [
+      "captures/falcon/modules/components/list-group/1366x768-dark.png",
+      "captures/falcon/modules/components/list-group/1366x768-light.png",
+      "captures/falcon/modules/components/list-group/1440x900-dark.png",
+      "captures/falcon/modules/components/list-group/1440x900-light.png",
+      "captures/falcon/modules/components/list-group/1920x1080-dark.png",
+      "captures/falcon/modules/components/list-group/1920x1080-light.png",
+      "captures/falcon/modules/components/list-group/390x844-dark.png",
+      "captures/falcon/modules/components/list-group/390x844-light.png",
+      "captures/falcon/modules/components/list-group/768x1024-dark.png",
+      "captures/falcon/modules/components/list-group/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/modals",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/modals.html",
+    "captures": [
+      "captures/falcon/modules/components/modals/1366x768-dark.png",
+      "captures/falcon/modules/components/modals/1366x768-light.png",
+      "captures/falcon/modules/components/modals/1440x900-dark.png",
+      "captures/falcon/modules/components/modals/1440x900-light.png",
+      "captures/falcon/modules/components/modals/1920x1080-dark.png",
+      "captures/falcon/modules/components/modals/1920x1080-light.png",
+      "captures/falcon/modules/components/modals/390x844-dark.png",
+      "captures/falcon/modules/components/modals/390x844-light.png",
+      "captures/falcon/modules/components/modals/768x1024-dark.png",
+      "captures/falcon/modules/components/modals/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/navs-and-tabs/combo-navbar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/navs-and-tabs/combo-navbar.html",
+    "captures": [
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1366x768-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1366x768-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1440x900-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1440x900-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1920x1080-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1920x1080-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/390x844-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/390x844-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/768x1024-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/combo-navbar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/navs-and-tabs/double-top-navbar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/navs-and-tabs/double-top-navbar.html",
+    "captures": [
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1366x768-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1366x768-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1440x900-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1440x900-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1920x1080-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1920x1080-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/390x844-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/390x844-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/768x1024-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/navs-and-tabs/navbar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/navs-and-tabs/navbar.html",
+    "captures": [
+      "captures/falcon/modules/components/navs-and-tabs/navbar/1366x768-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/1366x768-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/1440x900-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/1440x900-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/1920x1080-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/1920x1080-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/390x844-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/390x844-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/768x1024-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navbar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/navs-and-tabs/navs",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/navs-and-tabs/navs.html",
+    "captures": [
+      "captures/falcon/modules/components/navs-and-tabs/navs/1366x768-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/1366x768-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/1440x900-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/1440x900-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/1920x1080-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/1920x1080-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/390x844-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/390x844-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/768x1024-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/navs/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/navs-and-tabs/top-navbar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/navs-and-tabs/top-navbar.html",
+    "captures": [
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/1366x768-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/1366x768-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/1440x900-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/1440x900-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/1920x1080-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/1920x1080-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/390x844-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/390x844-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/768x1024-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/top-navbar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/navs-and-tabs/vertical-navbar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/navs-and-tabs/vertical-navbar.html",
+    "captures": [
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1366x768-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1366x768-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1440x900-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1440x900-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1920x1080-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1920x1080-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/390x844-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/390x844-light.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/768x1024-dark.png",
+      "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/pagination",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/pagination.html",
+    "captures": [
+      "captures/falcon/modules/components/pagination/1366x768-dark.png",
+      "captures/falcon/modules/components/pagination/1366x768-light.png",
+      "captures/falcon/modules/components/pagination/1440x900-dark.png",
+      "captures/falcon/modules/components/pagination/1440x900-light.png",
+      "captures/falcon/modules/components/pagination/1920x1080-dark.png",
+      "captures/falcon/modules/components/pagination/1920x1080-light.png",
+      "captures/falcon/modules/components/pagination/390x844-dark.png",
+      "captures/falcon/modules/components/pagination/390x844-light.png",
+      "captures/falcon/modules/components/pagination/768x1024-dark.png",
+      "captures/falcon/modules/components/pagination/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/pictures/avatar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/pictures/avatar.html",
+    "captures": [
+      "captures/falcon/modules/components/pictures/avatar/1366x768-dark.png",
+      "captures/falcon/modules/components/pictures/avatar/1366x768-light.png",
+      "captures/falcon/modules/components/pictures/avatar/1440x900-dark.png",
+      "captures/falcon/modules/components/pictures/avatar/1440x900-light.png",
+      "captures/falcon/modules/components/pictures/avatar/1920x1080-dark.png",
+      "captures/falcon/modules/components/pictures/avatar/1920x1080-light.png",
+      "captures/falcon/modules/components/pictures/avatar/390x844-dark.png",
+      "captures/falcon/modules/components/pictures/avatar/390x844-light.png",
+      "captures/falcon/modules/components/pictures/avatar/768x1024-dark.png",
+      "captures/falcon/modules/components/pictures/avatar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/pictures/figures",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/pictures/figures.html",
+    "captures": [
+      "captures/falcon/modules/components/pictures/figures/1366x768-dark.png",
+      "captures/falcon/modules/components/pictures/figures/1366x768-light.png",
+      "captures/falcon/modules/components/pictures/figures/1440x900-dark.png",
+      "captures/falcon/modules/components/pictures/figures/1440x900-light.png",
+      "captures/falcon/modules/components/pictures/figures/1920x1080-dark.png",
+      "captures/falcon/modules/components/pictures/figures/1920x1080-light.png",
+      "captures/falcon/modules/components/pictures/figures/390x844-dark.png",
+      "captures/falcon/modules/components/pictures/figures/390x844-light.png",
+      "captures/falcon/modules/components/pictures/figures/768x1024-dark.png",
+      "captures/falcon/modules/components/pictures/figures/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/pictures/hoverbox",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/pictures/hoverbox.html",
+    "captures": [
+      "captures/falcon/modules/components/pictures/hoverbox/1366x768-dark.png",
+      "captures/falcon/modules/components/pictures/hoverbox/1366x768-light.png",
+      "captures/falcon/modules/components/pictures/hoverbox/1440x900-dark.png",
+      "captures/falcon/modules/components/pictures/hoverbox/1440x900-light.png",
+      "captures/falcon/modules/components/pictures/hoverbox/1920x1080-dark.png",
+      "captures/falcon/modules/components/pictures/hoverbox/1920x1080-light.png",
+      "captures/falcon/modules/components/pictures/hoverbox/390x844-dark.png",
+      "captures/falcon/modules/components/pictures/hoverbox/390x844-light.png",
+      "captures/falcon/modules/components/pictures/hoverbox/768x1024-dark.png",
+      "captures/falcon/modules/components/pictures/hoverbox/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/pictures/images",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/pictures/images.html",
+    "captures": [
+      "captures/falcon/modules/components/pictures/images/1366x768-dark.png",
+      "captures/falcon/modules/components/pictures/images/1366x768-light.png",
+      "captures/falcon/modules/components/pictures/images/1440x900-dark.png",
+      "captures/falcon/modules/components/pictures/images/1440x900-light.png",
+      "captures/falcon/modules/components/pictures/images/1920x1080-dark.png",
+      "captures/falcon/modules/components/pictures/images/1920x1080-light.png",
+      "captures/falcon/modules/components/pictures/images/390x844-dark.png",
+      "captures/falcon/modules/components/pictures/images/390x844-light.png",
+      "captures/falcon/modules/components/pictures/images/768x1024-dark.png",
+      "captures/falcon/modules/components/pictures/images/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/placeholder",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/placeholder.html",
+    "captures": [
+      "captures/falcon/modules/components/placeholder/1366x768-dark.png",
+      "captures/falcon/modules/components/placeholder/1366x768-light.png",
+      "captures/falcon/modules/components/placeholder/1440x900-dark.png",
+      "captures/falcon/modules/components/placeholder/1440x900-light.png",
+      "captures/falcon/modules/components/placeholder/1920x1080-dark.png",
+      "captures/falcon/modules/components/placeholder/1920x1080-light.png",
+      "captures/falcon/modules/components/placeholder/390x844-dark.png",
+      "captures/falcon/modules/components/placeholder/390x844-light.png",
+      "captures/falcon/modules/components/placeholder/768x1024-dark.png",
+      "captures/falcon/modules/components/placeholder/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/popovers",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/popovers.html",
+    "captures": [
+      "captures/falcon/modules/components/popovers/1366x768-dark.png",
+      "captures/falcon/modules/components/popovers/1366x768-light.png",
+      "captures/falcon/modules/components/popovers/1440x900-dark.png",
+      "captures/falcon/modules/components/popovers/1440x900-light.png",
+      "captures/falcon/modules/components/popovers/1920x1080-dark.png",
+      "captures/falcon/modules/components/popovers/1920x1080-light.png",
+      "captures/falcon/modules/components/popovers/390x844-dark.png",
+      "captures/falcon/modules/components/popovers/390x844-light.png",
+      "captures/falcon/modules/components/popovers/768x1024-dark.png",
+      "captures/falcon/modules/components/popovers/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/scrollspy",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/scrollspy.html",
+    "captures": [
+      "captures/falcon/modules/components/scrollspy/1366x768-dark.png",
+      "captures/falcon/modules/components/scrollspy/1366x768-light.png",
+      "captures/falcon/modules/components/scrollspy/1440x900-dark.png",
+      "captures/falcon/modules/components/scrollspy/1440x900-light.png",
+      "captures/falcon/modules/components/scrollspy/1920x1080-dark.png",
+      "captures/falcon/modules/components/scrollspy/1920x1080-light.png",
+      "captures/falcon/modules/components/scrollspy/390x844-dark.png",
+      "captures/falcon/modules/components/scrollspy/390x844-light.png",
+      "captures/falcon/modules/components/scrollspy/768x1024-dark.png",
+      "captures/falcon/modules/components/scrollspy/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/search",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/search.html",
+    "captures": [
+      "captures/falcon/modules/components/search/1366x768-dark.png",
+      "captures/falcon/modules/components/search/1366x768-light.png",
+      "captures/falcon/modules/components/search/1440x900-dark.png",
+      "captures/falcon/modules/components/search/1440x900-light.png",
+      "captures/falcon/modules/components/search/1920x1080-dark.png",
+      "captures/falcon/modules/components/search/1920x1080-light.png",
+      "captures/falcon/modules/components/search/390x844-dark.png",
+      "captures/falcon/modules/components/search/390x844-light.png",
+      "captures/falcon/modules/components/search/768x1024-dark.png",
+      "captures/falcon/modules/components/search/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/spinners",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/spinners.html",
+    "captures": [
+      "captures/falcon/modules/components/spinners/1366x768-dark.png",
+      "captures/falcon/modules/components/spinners/1366x768-light.png",
+      "captures/falcon/modules/components/spinners/1440x900-dark.png",
+      "captures/falcon/modules/components/spinners/1440x900-light.png",
+      "captures/falcon/modules/components/spinners/1920x1080-dark.png",
+      "captures/falcon/modules/components/spinners/1920x1080-light.png",
+      "captures/falcon/modules/components/spinners/390x844-dark.png",
+      "captures/falcon/modules/components/spinners/390x844-light.png",
+      "captures/falcon/modules/components/spinners/768x1024-dark.png",
+      "captures/falcon/modules/components/spinners/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/timeline",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/timeline.html",
+    "captures": [
+      "captures/falcon/modules/components/timeline/1366x768-dark.png",
+      "captures/falcon/modules/components/timeline/1366x768-light.png",
+      "captures/falcon/modules/components/timeline/1440x900-dark.png",
+      "captures/falcon/modules/components/timeline/1440x900-light.png",
+      "captures/falcon/modules/components/timeline/1920x1080-dark.png",
+      "captures/falcon/modules/components/timeline/1920x1080-light.png",
+      "captures/falcon/modules/components/timeline/390x844-dark.png",
+      "captures/falcon/modules/components/timeline/390x844-light.png",
+      "captures/falcon/modules/components/timeline/768x1024-dark.png",
+      "captures/falcon/modules/components/timeline/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/toasts",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/toasts.html",
+    "captures": [
+      "captures/falcon/modules/components/toasts/1366x768-dark.png",
+      "captures/falcon/modules/components/toasts/1366x768-light.png",
+      "captures/falcon/modules/components/toasts/1440x900-dark.png",
+      "captures/falcon/modules/components/toasts/1440x900-light.png",
+      "captures/falcon/modules/components/toasts/1920x1080-dark.png",
+      "captures/falcon/modules/components/toasts/1920x1080-light.png",
+      "captures/falcon/modules/components/toasts/390x844-dark.png",
+      "captures/falcon/modules/components/toasts/390x844-light.png",
+      "captures/falcon/modules/components/toasts/768x1024-dark.png",
+      "captures/falcon/modules/components/toasts/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/tooltips",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/tooltips.html",
+    "captures": [
+      "captures/falcon/modules/components/tooltips/1366x768-dark.png",
+      "captures/falcon/modules/components/tooltips/1366x768-light.png",
+      "captures/falcon/modules/components/tooltips/1440x900-dark.png",
+      "captures/falcon/modules/components/tooltips/1440x900-light.png",
+      "captures/falcon/modules/components/tooltips/1920x1080-dark.png",
+      "captures/falcon/modules/components/tooltips/1920x1080-light.png",
+      "captures/falcon/modules/components/tooltips/390x844-dark.png",
+      "captures/falcon/modules/components/tooltips/390x844-light.png",
+      "captures/falcon/modules/components/tooltips/768x1024-dark.png",
+      "captures/falcon/modules/components/tooltips/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/treeview",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/treeview.html",
+    "captures": [
+      "captures/falcon/modules/components/treeview/1366x768-dark.png",
+      "captures/falcon/modules/components/treeview/1366x768-light.png",
+      "captures/falcon/modules/components/treeview/1440x900-dark.png",
+      "captures/falcon/modules/components/treeview/1440x900-light.png",
+      "captures/falcon/modules/components/treeview/1920x1080-dark.png",
+      "captures/falcon/modules/components/treeview/1920x1080-light.png",
+      "captures/falcon/modules/components/treeview/390x844-dark.png",
+      "captures/falcon/modules/components/treeview/390x844-light.png",
+      "captures/falcon/modules/components/treeview/768x1024-dark.png",
+      "captures/falcon/modules/components/treeview/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/typed-text",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/typed-text.html",
+    "captures": [
+      "captures/falcon/modules/components/typed-text/1366x768-dark.png",
+      "captures/falcon/modules/components/typed-text/1366x768-light.png",
+      "captures/falcon/modules/components/typed-text/1440x900-dark.png",
+      "captures/falcon/modules/components/typed-text/1440x900-light.png",
+      "captures/falcon/modules/components/typed-text/1920x1080-dark.png",
+      "captures/falcon/modules/components/typed-text/1920x1080-light.png",
+      "captures/falcon/modules/components/typed-text/390x844-dark.png",
+      "captures/falcon/modules/components/typed-text/390x844-light.png",
+      "captures/falcon/modules/components/typed-text/768x1024-dark.png",
+      "captures/falcon/modules/components/typed-text/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/videos/embed",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/videos/embed.html",
+    "captures": [
+      "captures/falcon/modules/components/videos/embed/1366x768-dark.png",
+      "captures/falcon/modules/components/videos/embed/1366x768-light.png",
+      "captures/falcon/modules/components/videos/embed/1440x900-dark.png",
+      "captures/falcon/modules/components/videos/embed/1440x900-light.png",
+      "captures/falcon/modules/components/videos/embed/1920x1080-dark.png",
+      "captures/falcon/modules/components/videos/embed/1920x1080-light.png",
+      "captures/falcon/modules/components/videos/embed/390x844-dark.png",
+      "captures/falcon/modules/components/videos/embed/390x844-light.png",
+      "captures/falcon/modules/components/videos/embed/768x1024-dark.png",
+      "captures/falcon/modules/components/videos/embed/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/components/videos/plyr",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/components/videos/plyr.html",
+    "captures": [
+      "captures/falcon/modules/components/videos/plyr/1366x768-dark.png",
+      "captures/falcon/modules/components/videos/plyr/1366x768-light.png",
+      "captures/falcon/modules/components/videos/plyr/1440x900-dark.png",
+      "captures/falcon/modules/components/videos/plyr/1440x900-light.png",
+      "captures/falcon/modules/components/videos/plyr/1920x1080-dark.png",
+      "captures/falcon/modules/components/videos/plyr/1920x1080-light.png",
+      "captures/falcon/modules/components/videos/plyr/390x844-dark.png",
+      "captures/falcon/modules/components/videos/plyr/390x844-light.png",
+      "captures/falcon/modules/components/videos/plyr/768x1024-dark.png",
+      "captures/falcon/modules/components/videos/plyr/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/date-picker",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/date-picker/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/date-picker/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/date-picker/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/date-picker/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/date-picker/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/date-picker/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/date-picker/390x844-dark.png",
+      "captures/falcon/modules/forms/advance/date-picker/390x844-light.png",
+      "captures/falcon/modules/forms/advance/date-picker/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/date-picker/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/editor",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/editor.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/editor/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/editor/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/editor/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/editor/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/editor/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/editor/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/editor/390x844-dark.png",
+      "captures/falcon/modules/forms/advance/editor/390x844-light.png",
+      "captures/falcon/modules/forms/advance/editor/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/editor/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/emoji-button",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/emoji-button.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/emoji-button/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/emoji-button/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/emoji-button/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/emoji-button/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/emoji-button/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/emoji-button/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/emoji-button/390x844-dark.png",
+      "captures/falcon/modules/forms/advance/emoji-button/390x844-light.png",
+      "captures/falcon/modules/forms/advance/emoji-button/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/emoji-button/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/file-uploader",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/file-uploader.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/file-uploader/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/file-uploader/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/file-uploader/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/file-uploader/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/file-uploader/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/file-uploader/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/file-uploader/390x844-dark.png",
+      "captures/falcon/modules/forms/advance/file-uploader/390x844-light.png",
+      "captures/falcon/modules/forms/advance/file-uploader/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/file-uploader/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/range-slider",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/range-slider.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/range-slider/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/range-slider/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/range-slider/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/range-slider/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/range-slider/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/range-slider/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/range-slider/390x844-dark.png",
+      "captures/falcon/modules/forms/advance/range-slider/390x844-light.png",
+      "captures/falcon/modules/forms/advance/range-slider/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/range-slider/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/advance/rating",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/advance/rating.html",
+    "captures": [
+      "captures/falcon/modules/forms/advance/rating/1366x768-dark.png",
+      "captures/falcon/modules/forms/advance/rating/1366x768-light.png",
+      "captures/falcon/modules/forms/advance/rating/1440x900-dark.png",
+      "captures/falcon/modules/forms/advance/rating/1440x900-light.png",
+      "captures/falcon/modules/forms/advance/rating/1920x1080-dark.png",
+      "captures/falcon/modules/forms/advance/rating/1920x1080-light.png",
+      "captures/falcon/modules/forms/advance/rating/390x844-dark.png",
+      "captures/falcon/modules/forms/advance/rating/390x844-light.png",
+      "captures/falcon/modules/forms/advance/rating/768x1024-dark.png",
+      "captures/falcon/modules/forms/advance/rating/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/basic/checks",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/basic/checks.html",
+    "captures": [
+      "captures/falcon/modules/forms/basic/checks/1366x768-dark.png",
+      "captures/falcon/modules/forms/basic/checks/1366x768-light.png",
+      "captures/falcon/modules/forms/basic/checks/1440x900-dark.png",
+      "captures/falcon/modules/forms/basic/checks/1440x900-light.png",
+      "captures/falcon/modules/forms/basic/checks/1920x1080-dark.png",
+      "captures/falcon/modules/forms/basic/checks/1920x1080-light.png",
+      "captures/falcon/modules/forms/basic/checks/390x844-dark.png",
+      "captures/falcon/modules/forms/basic/checks/390x844-light.png",
+      "captures/falcon/modules/forms/basic/checks/768x1024-dark.png",
+      "captures/falcon/modules/forms/basic/checks/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/basic/form-control",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/basic/form-control.html",
+    "captures": [
+      "captures/falcon/modules/forms/basic/form-control/1366x768-dark.png",
+      "captures/falcon/modules/forms/basic/form-control/1366x768-light.png",
+      "captures/falcon/modules/forms/basic/form-control/1440x900-dark.png",
+      "captures/falcon/modules/forms/basic/form-control/1440x900-light.png",
+      "captures/falcon/modules/forms/basic/form-control/1920x1080-dark.png",
+      "captures/falcon/modules/forms/basic/form-control/1920x1080-light.png",
+      "captures/falcon/modules/forms/basic/form-control/390x844-dark.png",
+      "captures/falcon/modules/forms/basic/form-control/390x844-light.png",
+      "captures/falcon/modules/forms/basic/form-control/768x1024-dark.png",
+      "captures/falcon/modules/forms/basic/form-control/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/basic/input-group",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/basic/input-group.html",
+    "captures": [
+      "captures/falcon/modules/forms/basic/input-group/1366x768-dark.png",
+      "captures/falcon/modules/forms/basic/input-group/1366x768-light.png",
+      "captures/falcon/modules/forms/basic/input-group/1440x900-dark.png",
+      "captures/falcon/modules/forms/basic/input-group/1440x900-light.png",
+      "captures/falcon/modules/forms/basic/input-group/1920x1080-dark.png",
+      "captures/falcon/modules/forms/basic/input-group/1920x1080-light.png",
+      "captures/falcon/modules/forms/basic/input-group/390x844-dark.png",
+      "captures/falcon/modules/forms/basic/input-group/390x844-light.png",
+      "captures/falcon/modules/forms/basic/input-group/768x1024-dark.png",
+      "captures/falcon/modules/forms/basic/input-group/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/basic/layout",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/basic/layout.html",
+    "captures": [
+      "captures/falcon/modules/forms/basic/layout/1366x768-dark.png",
+      "captures/falcon/modules/forms/basic/layout/1366x768-light.png",
+      "captures/falcon/modules/forms/basic/layout/1440x900-dark.png",
+      "captures/falcon/modules/forms/basic/layout/1440x900-light.png",
+      "captures/falcon/modules/forms/basic/layout/1920x1080-dark.png",
+      "captures/falcon/modules/forms/basic/layout/1920x1080-light.png",
+      "captures/falcon/modules/forms/basic/layout/390x844-dark.png",
+      "captures/falcon/modules/forms/basic/layout/390x844-light.png",
+      "captures/falcon/modules/forms/basic/layout/768x1024-dark.png",
+      "captures/falcon/modules/forms/basic/layout/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/basic/range",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/basic/range.html",
+    "captures": [
+      "captures/falcon/modules/forms/basic/range/1366x768-dark.png",
+      "captures/falcon/modules/forms/basic/range/1366x768-light.png",
+      "captures/falcon/modules/forms/basic/range/1440x900-dark.png",
+      "captures/falcon/modules/forms/basic/range/1440x900-light.png",
+      "captures/falcon/modules/forms/basic/range/1920x1080-dark.png",
+      "captures/falcon/modules/forms/basic/range/1920x1080-light.png",
+      "captures/falcon/modules/forms/basic/range/390x844-dark.png",
+      "captures/falcon/modules/forms/basic/range/390x844-light.png",
+      "captures/falcon/modules/forms/basic/range/768x1024-dark.png",
+      "captures/falcon/modules/forms/basic/range/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/basic/select",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/basic/select.html",
+    "captures": [
+      "captures/falcon/modules/forms/basic/select/1366x768-dark.png",
+      "captures/falcon/modules/forms/basic/select/1366x768-light.png",
+      "captures/falcon/modules/forms/basic/select/1440x900-dark.png",
+      "captures/falcon/modules/forms/basic/select/1440x900-light.png",
+      "captures/falcon/modules/forms/basic/select/1920x1080-dark.png",
+      "captures/falcon/modules/forms/basic/select/1920x1080-light.png",
+      "captures/falcon/modules/forms/basic/select/390x844-dark.png",
+      "captures/falcon/modules/forms/basic/select/390x844-light.png",
+      "captures/falcon/modules/forms/basic/select/768x1024-dark.png",
+      "captures/falcon/modules/forms/basic/select/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/floating-labels",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/floating-labels.html",
+    "captures": [
+      "captures/falcon/modules/forms/floating-labels/1366x768-dark.png",
+      "captures/falcon/modules/forms/floating-labels/1366x768-light.png",
+      "captures/falcon/modules/forms/floating-labels/1440x900-dark.png",
+      "captures/falcon/modules/forms/floating-labels/1440x900-light.png",
+      "captures/falcon/modules/forms/floating-labels/1920x1080-dark.png",
+      "captures/falcon/modules/forms/floating-labels/1920x1080-light.png",
+      "captures/falcon/modules/forms/floating-labels/390x844-dark.png",
+      "captures/falcon/modules/forms/floating-labels/390x844-light.png",
+      "captures/falcon/modules/forms/floating-labels/768x1024-dark.png",
+      "captures/falcon/modules/forms/floating-labels/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/forms/validation",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/validation.html",
+    "captures": [
+      "captures/falcon/modules/forms/validation/1366x768-dark.png",
+      "captures/falcon/modules/forms/validation/1366x768-light.png",
+      "captures/falcon/modules/forms/validation/1440x900-dark.png",
+      "captures/falcon/modules/forms/validation/1440x900-light.png",
+      "captures/falcon/modules/forms/validation/1920x1080-dark.png",
+      "captures/falcon/modules/forms/validation/1920x1080-light.png",
+      "captures/falcon/modules/forms/validation/390x844-dark.png",
+      "captures/falcon/modules/forms/validation/390x844-light.png",
+      "captures/falcon/modules/forms/validation/768x1024-dark.png",
+      "captures/falcon/modules/forms/validation/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/icons/bootstrap-icons",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/icons/bootstrap-icons.html",
+    "captures": [
+      "captures/falcon/modules/icons/bootstrap-icons/1366x768-dark.png",
+      "captures/falcon/modules/icons/bootstrap-icons/1366x768-light.png",
+      "captures/falcon/modules/icons/bootstrap-icons/1440x900-dark.png",
+      "captures/falcon/modules/icons/bootstrap-icons/1440x900-light.png",
+      "captures/falcon/modules/icons/bootstrap-icons/1920x1080-dark.png",
+      "captures/falcon/modules/icons/bootstrap-icons/1920x1080-light.png",
+      "captures/falcon/modules/icons/bootstrap-icons/390x844-dark.png",
+      "captures/falcon/modules/icons/bootstrap-icons/390x844-light.png",
+      "captures/falcon/modules/icons/bootstrap-icons/768x1024-dark.png",
+      "captures/falcon/modules/icons/bootstrap-icons/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/icons/font-awesome",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/icons/font-awesome.html",
+    "captures": [
+      "captures/falcon/modules/icons/font-awesome/1366x768-dark.png",
+      "captures/falcon/modules/icons/font-awesome/1366x768-light.png",
+      "captures/falcon/modules/icons/font-awesome/1440x900-dark.png",
+      "captures/falcon/modules/icons/font-awesome/1440x900-light.png",
+      "captures/falcon/modules/icons/font-awesome/1920x1080-dark.png",
+      "captures/falcon/modules/icons/font-awesome/1920x1080-light.png",
+      "captures/falcon/modules/icons/font-awesome/390x844-dark.png",
+      "captures/falcon/modules/icons/font-awesome/390x844-light.png",
+      "captures/falcon/modules/icons/font-awesome/768x1024-dark.png",
+      "captures/falcon/modules/icons/font-awesome/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/icons/material-icons",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/icons/material-icons.html",
+    "captures": [
+      "captures/falcon/modules/icons/material-icons/1366x768-dark.png",
+      "captures/falcon/modules/icons/material-icons/1366x768-light.png",
+      "captures/falcon/modules/icons/material-icons/1440x900-dark.png",
+      "captures/falcon/modules/icons/material-icons/1440x900-light.png",
+      "captures/falcon/modules/icons/material-icons/1920x1080-dark.png",
+      "captures/falcon/modules/icons/material-icons/1920x1080-light.png",
+      "captures/falcon/modules/icons/material-icons/390x844-dark.png",
+      "captures/falcon/modules/icons/material-icons/390x844-light.png",
+      "captures/falcon/modules/icons/material-icons/768x1024-dark.png",
+      "captures/falcon/modules/icons/material-icons/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/maps/google-map",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/maps/google-map.html",
+    "captures": [
+      "captures/falcon/modules/maps/google-map/1366x768-dark.png",
+      "captures/falcon/modules/maps/google-map/1366x768-light.png",
+      "captures/falcon/modules/maps/google-map/1440x900-dark.png",
+      "captures/falcon/modules/maps/google-map/1440x900-light.png",
+      "captures/falcon/modules/maps/google-map/1920x1080-dark.png",
+      "captures/falcon/modules/maps/google-map/1920x1080-light.png",
+      "captures/falcon/modules/maps/google-map/390x844-dark.png",
+      "captures/falcon/modules/maps/google-map/390x844-light.png",
+      "captures/falcon/modules/maps/google-map/768x1024-dark.png",
+      "captures/falcon/modules/maps/google-map/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/maps/leaflet-map",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/maps/leaflet-map.html",
+    "captures": [
+      "captures/falcon/modules/maps/leaflet-map/1366x768-dark.png",
+      "captures/falcon/modules/maps/leaflet-map/1366x768-light.png",
+      "captures/falcon/modules/maps/leaflet-map/1440x900-dark.png",
+      "captures/falcon/modules/maps/leaflet-map/1440x900-light.png",
+      "captures/falcon/modules/maps/leaflet-map/1920x1080-dark.png",
+      "captures/falcon/modules/maps/leaflet-map/1920x1080-light.png",
+      "captures/falcon/modules/maps/leaflet-map/390x844-dark.png",
+      "captures/falcon/modules/maps/leaflet-map/390x844-light.png",
+      "captures/falcon/modules/maps/leaflet-map/768x1024-dark.png",
+      "captures/falcon/modules/maps/leaflet-map/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/tables/basic-tables",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/tables/basic-tables.html",
+    "captures": [
+      "captures/falcon/modules/tables/basic-tables/1366x768-dark.png",
+      "captures/falcon/modules/tables/basic-tables/1366x768-light.png",
+      "captures/falcon/modules/tables/basic-tables/1440x900-dark.png",
+      "captures/falcon/modules/tables/basic-tables/1440x900-light.png",
+      "captures/falcon/modules/tables/basic-tables/1920x1080-dark.png",
+      "captures/falcon/modules/tables/basic-tables/1920x1080-light.png",
+      "captures/falcon/modules/tables/basic-tables/390x844-dark.png",
+      "captures/falcon/modules/tables/basic-tables/390x844-light.png",
+      "captures/falcon/modules/tables/basic-tables/768x1024-dark.png",
+      "captures/falcon/modules/tables/basic-tables/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/background",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/background.html",
+    "captures": [
+      "captures/falcon/modules/utilities/background/1366x768-dark.png",
+      "captures/falcon/modules/utilities/background/1366x768-light.png",
+      "captures/falcon/modules/utilities/background/1440x900-dark.png",
+      "captures/falcon/modules/utilities/background/1440x900-light.png",
+      "captures/falcon/modules/utilities/background/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/background/1920x1080-light.png",
+      "captures/falcon/modules/utilities/background/390x844-dark.png",
+      "captures/falcon/modules/utilities/background/390x844-light.png",
+      "captures/falcon/modules/utilities/background/768x1024-dark.png",
+      "captures/falcon/modules/utilities/background/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/borders",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/borders.html",
+    "captures": [
+      "captures/falcon/modules/utilities/borders/1366x768-dark.png",
+      "captures/falcon/modules/utilities/borders/1366x768-light.png",
+      "captures/falcon/modules/utilities/borders/1440x900-dark.png",
+      "captures/falcon/modules/utilities/borders/1440x900-light.png",
+      "captures/falcon/modules/utilities/borders/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/borders/1920x1080-light.png",
+      "captures/falcon/modules/utilities/borders/390x844-dark.png",
+      "captures/falcon/modules/utilities/borders/390x844-light.png",
+      "captures/falcon/modules/utilities/borders/768x1024-dark.png",
+      "captures/falcon/modules/utilities/borders/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/clearfix",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/clearfix.html",
+    "captures": [
+      "captures/falcon/modules/utilities/clearfix/1366x768-dark.png",
+      "captures/falcon/modules/utilities/clearfix/1366x768-light.png",
+      "captures/falcon/modules/utilities/clearfix/1440x900-dark.png",
+      "captures/falcon/modules/utilities/clearfix/1440x900-light.png",
+      "captures/falcon/modules/utilities/clearfix/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/clearfix/1920x1080-light.png",
+      "captures/falcon/modules/utilities/clearfix/390x844-dark.png",
+      "captures/falcon/modules/utilities/clearfix/390x844-light.png",
+      "captures/falcon/modules/utilities/clearfix/768x1024-dark.png",
+      "captures/falcon/modules/utilities/clearfix/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/colored-links",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/colored-links.html",
+    "captures": [
+      "captures/falcon/modules/utilities/colored-links/1366x768-dark.png",
+      "captures/falcon/modules/utilities/colored-links/1366x768-light.png",
+      "captures/falcon/modules/utilities/colored-links/1440x900-dark.png",
+      "captures/falcon/modules/utilities/colored-links/1440x900-light.png",
+      "captures/falcon/modules/utilities/colored-links/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/colored-links/1920x1080-light.png",
+      "captures/falcon/modules/utilities/colored-links/390x844-dark.png",
+      "captures/falcon/modules/utilities/colored-links/390x844-light.png",
+      "captures/falcon/modules/utilities/colored-links/768x1024-dark.png",
+      "captures/falcon/modules/utilities/colored-links/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/colors",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/colors.html",
+    "captures": [
+      "captures/falcon/modules/utilities/colors/1366x768-dark.png",
+      "captures/falcon/modules/utilities/colors/1366x768-light.png",
+      "captures/falcon/modules/utilities/colors/1440x900-dark.png",
+      "captures/falcon/modules/utilities/colors/1440x900-light.png",
+      "captures/falcon/modules/utilities/colors/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/colors/1920x1080-light.png",
+      "captures/falcon/modules/utilities/colors/390x844-dark.png",
+      "captures/falcon/modules/utilities/colors/390x844-light.png",
+      "captures/falcon/modules/utilities/colors/768x1024-dark.png",
+      "captures/falcon/modules/utilities/colors/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/display",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/display.html",
+    "captures": [
+      "captures/falcon/modules/utilities/display/1366x768-dark.png",
+      "captures/falcon/modules/utilities/display/1366x768-light.png",
+      "captures/falcon/modules/utilities/display/1440x900-dark.png",
+      "captures/falcon/modules/utilities/display/1440x900-light.png",
+      "captures/falcon/modules/utilities/display/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/display/1920x1080-light.png",
+      "captures/falcon/modules/utilities/display/390x844-dark.png",
+      "captures/falcon/modules/utilities/display/390x844-light.png",
+      "captures/falcon/modules/utilities/display/768x1024-dark.png",
+      "captures/falcon/modules/utilities/display/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/flex",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/flex.html",
+    "captures": [
+      "captures/falcon/modules/utilities/flex/1366x768-dark.png",
+      "captures/falcon/modules/utilities/flex/1366x768-light.png",
+      "captures/falcon/modules/utilities/flex/1440x900-dark.png",
+      "captures/falcon/modules/utilities/flex/1440x900-light.png",
+      "captures/falcon/modules/utilities/flex/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/flex/1920x1080-light.png",
+      "captures/falcon/modules/utilities/flex/390x844-dark.png",
+      "captures/falcon/modules/utilities/flex/390x844-light.png",
+      "captures/falcon/modules/utilities/flex/768x1024-dark.png",
+      "captures/falcon/modules/utilities/flex/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/float",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/float.html",
+    "captures": [
+      "captures/falcon/modules/utilities/float/1366x768-dark.png",
+      "captures/falcon/modules/utilities/float/1366x768-light.png",
+      "captures/falcon/modules/utilities/float/1440x900-dark.png",
+      "captures/falcon/modules/utilities/float/1440x900-light.png",
+      "captures/falcon/modules/utilities/float/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/float/1920x1080-light.png",
+      "captures/falcon/modules/utilities/float/390x844-dark.png",
+      "captures/falcon/modules/utilities/float/390x844-light.png",
+      "captures/falcon/modules/utilities/float/768x1024-dark.png",
+      "captures/falcon/modules/utilities/float/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/icon-link",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/icon-link.html",
+    "captures": [
+      "captures/falcon/modules/utilities/icon-link/1366x768-dark.png",
+      "captures/falcon/modules/utilities/icon-link/1366x768-light.png",
+      "captures/falcon/modules/utilities/icon-link/1440x900-dark.png",
+      "captures/falcon/modules/utilities/icon-link/1440x900-light.png",
+      "captures/falcon/modules/utilities/icon-link/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/icon-link/1920x1080-light.png",
+      "captures/falcon/modules/utilities/icon-link/390x844-dark.png",
+      "captures/falcon/modules/utilities/icon-link/390x844-light.png",
+      "captures/falcon/modules/utilities/icon-link/768x1024-dark.png",
+      "captures/falcon/modules/utilities/icon-link/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/overlayscrollbar",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/overlayscrollbar.html",
+    "captures": [
+      "captures/falcon/modules/utilities/overlayscrollbar/1366x768-dark.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/1366x768-light.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/1440x900-dark.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/1440x900-light.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/1920x1080-light.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/390x844-dark.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/390x844-light.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/768x1024-dark.png",
+      "captures/falcon/modules/utilities/overlayscrollbar/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/position",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/position.html",
+    "captures": [
+      "captures/falcon/modules/utilities/position/1366x768-dark.png",
+      "captures/falcon/modules/utilities/position/1366x768-light.png",
+      "captures/falcon/modules/utilities/position/1440x900-dark.png",
+      "captures/falcon/modules/utilities/position/1440x900-light.png",
+      "captures/falcon/modules/utilities/position/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/position/1920x1080-light.png",
+      "captures/falcon/modules/utilities/position/390x844-dark.png",
+      "captures/falcon/modules/utilities/position/390x844-light.png",
+      "captures/falcon/modules/utilities/position/768x1024-dark.png",
+      "captures/falcon/modules/utilities/position/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/ratio",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/ratio.html",
+    "captures": [
+      "captures/falcon/modules/utilities/ratio/1366x768-dark.png",
+      "captures/falcon/modules/utilities/ratio/1366x768-light.png",
+      "captures/falcon/modules/utilities/ratio/1440x900-dark.png",
+      "captures/falcon/modules/utilities/ratio/1440x900-light.png",
+      "captures/falcon/modules/utilities/ratio/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/ratio/1920x1080-light.png",
+      "captures/falcon/modules/utilities/ratio/390x844-dark.png",
+      "captures/falcon/modules/utilities/ratio/390x844-light.png",
+      "captures/falcon/modules/utilities/ratio/768x1024-dark.png",
+      "captures/falcon/modules/utilities/ratio/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/sizing",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/sizing.html",
+    "captures": [
+      "captures/falcon/modules/utilities/sizing/1366x768-dark.png",
+      "captures/falcon/modules/utilities/sizing/1366x768-light.png",
+      "captures/falcon/modules/utilities/sizing/1440x900-dark.png",
+      "captures/falcon/modules/utilities/sizing/1440x900-light.png",
+      "captures/falcon/modules/utilities/sizing/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/sizing/1920x1080-light.png",
+      "captures/falcon/modules/utilities/sizing/390x844-dark.png",
+      "captures/falcon/modules/utilities/sizing/390x844-light.png",
+      "captures/falcon/modules/utilities/sizing/768x1024-dark.png",
+      "captures/falcon/modules/utilities/sizing/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/spacing",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/spacing.html",
+    "captures": [
+      "captures/falcon/modules/utilities/spacing/1366x768-dark.png",
+      "captures/falcon/modules/utilities/spacing/1366x768-light.png",
+      "captures/falcon/modules/utilities/spacing/1440x900-dark.png",
+      "captures/falcon/modules/utilities/spacing/1440x900-light.png",
+      "captures/falcon/modules/utilities/spacing/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/spacing/1920x1080-light.png",
+      "captures/falcon/modules/utilities/spacing/390x844-dark.png",
+      "captures/falcon/modules/utilities/spacing/390x844-light.png",
+      "captures/falcon/modules/utilities/spacing/768x1024-dark.png",
+      "captures/falcon/modules/utilities/spacing/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/stretched-link",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/stretched-link.html",
+    "captures": [
+      "captures/falcon/modules/utilities/stretched-link/1366x768-dark.png",
+      "captures/falcon/modules/utilities/stretched-link/1366x768-light.png",
+      "captures/falcon/modules/utilities/stretched-link/1440x900-dark.png",
+      "captures/falcon/modules/utilities/stretched-link/1440x900-light.png",
+      "captures/falcon/modules/utilities/stretched-link/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/stretched-link/1920x1080-light.png",
+      "captures/falcon/modules/utilities/stretched-link/390x844-dark.png",
+      "captures/falcon/modules/utilities/stretched-link/390x844-light.png",
+      "captures/falcon/modules/utilities/stretched-link/768x1024-dark.png",
+      "captures/falcon/modules/utilities/stretched-link/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/text-truncation",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/text-truncation.html",
+    "captures": [
+      "captures/falcon/modules/utilities/text-truncation/1366x768-dark.png",
+      "captures/falcon/modules/utilities/text-truncation/1366x768-light.png",
+      "captures/falcon/modules/utilities/text-truncation/1440x900-dark.png",
+      "captures/falcon/modules/utilities/text-truncation/1440x900-light.png",
+      "captures/falcon/modules/utilities/text-truncation/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/text-truncation/1920x1080-light.png",
+      "captures/falcon/modules/utilities/text-truncation/390x844-dark.png",
+      "captures/falcon/modules/utilities/text-truncation/390x844-light.png",
+      "captures/falcon/modules/utilities/text-truncation/768x1024-dark.png",
+      "captures/falcon/modules/utilities/text-truncation/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/typography",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/typography.html",
+    "captures": [
+      "captures/falcon/modules/utilities/typography/1366x768-dark.png",
+      "captures/falcon/modules/utilities/typography/1366x768-light.png",
+      "captures/falcon/modules/utilities/typography/1440x900-dark.png",
+      "captures/falcon/modules/utilities/typography/1440x900-light.png",
+      "captures/falcon/modules/utilities/typography/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/typography/1920x1080-light.png",
+      "captures/falcon/modules/utilities/typography/390x844-dark.png",
+      "captures/falcon/modules/utilities/typography/390x844-light.png",
+      "captures/falcon/modules/utilities/typography/768x1024-dark.png",
+      "captures/falcon/modules/utilities/typography/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/vertical-align",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/vertical-align.html",
+    "captures": [
+      "captures/falcon/modules/utilities/vertical-align/1366x768-dark.png",
+      "captures/falcon/modules/utilities/vertical-align/1366x768-light.png",
+      "captures/falcon/modules/utilities/vertical-align/1440x900-dark.png",
+      "captures/falcon/modules/utilities/vertical-align/1440x900-light.png",
+      "captures/falcon/modules/utilities/vertical-align/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/vertical-align/1920x1080-light.png",
+      "captures/falcon/modules/utilities/vertical-align/390x844-dark.png",
+      "captures/falcon/modules/utilities/vertical-align/390x844-light.png",
+      "captures/falcon/modules/utilities/vertical-align/768x1024-dark.png",
+      "captures/falcon/modules/utilities/vertical-align/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/vertical-rule",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/vertical-rule.html",
+    "captures": [
+      "captures/falcon/modules/utilities/vertical-rule/1366x768-dark.png",
+      "captures/falcon/modules/utilities/vertical-rule/1366x768-light.png",
+      "captures/falcon/modules/utilities/vertical-rule/1440x900-dark.png",
+      "captures/falcon/modules/utilities/vertical-rule/1440x900-light.png",
+      "captures/falcon/modules/utilities/vertical-rule/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/vertical-rule/1920x1080-light.png",
+      "captures/falcon/modules/utilities/vertical-rule/390x844-dark.png",
+      "captures/falcon/modules/utilities/vertical-rule/390x844-light.png",
+      "captures/falcon/modules/utilities/vertical-rule/768x1024-dark.png",
+      "captures/falcon/modules/utilities/vertical-rule/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/visibility",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/visibility.html",
+    "captures": [
+      "captures/falcon/modules/utilities/visibility/1366x768-dark.png",
+      "captures/falcon/modules/utilities/visibility/1366x768-light.png",
+      "captures/falcon/modules/utilities/visibility/1440x900-dark.png",
+      "captures/falcon/modules/utilities/visibility/1440x900-light.png",
+      "captures/falcon/modules/utilities/visibility/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/visibility/1920x1080-light.png",
+      "captures/falcon/modules/utilities/visibility/390x844-dark.png",
+      "captures/falcon/modules/utilities/visibility/390x844-light.png",
+      "captures/falcon/modules/utilities/visibility/768x1024-dark.png",
+      "captures/falcon/modules/utilities/visibility/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "modules/utilities/visually-hidden",
+    "url": "https://prium.github.io/falcon/v3.26.0/modules/utilities/visually-hidden.html",
+    "captures": [
+      "captures/falcon/modules/utilities/visually-hidden/1366x768-dark.png",
+      "captures/falcon/modules/utilities/visually-hidden/1366x768-light.png",
+      "captures/falcon/modules/utilities/visually-hidden/1440x900-dark.png",
+      "captures/falcon/modules/utilities/visually-hidden/1440x900-light.png",
+      "captures/falcon/modules/utilities/visually-hidden/1920x1080-dark.png",
+      "captures/falcon/modules/utilities/visually-hidden/1920x1080-light.png",
+      "captures/falcon/modules/utilities/visually-hidden/390x844-dark.png",
+      "captures/falcon/modules/utilities/visually-hidden/390x844-light.png",
+      "captures/falcon/modules/utilities/visually-hidden/768x1024-dark.png",
+      "captures/falcon/modules/utilities/visually-hidden/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/card/confirm-mail",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/card/confirm-mail.html",
+    "captures": [
+      "captures/falcon/pages/authentication/card/confirm-mail/1366x768-dark.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/1366x768-light.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/1440x900-dark.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/1440x900-light.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/1920x1080-light.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/390x844-dark.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/390x844-light.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/768x1024-dark.png",
+      "captures/falcon/pages/authentication/card/confirm-mail/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/card/forgot-password",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/card/forgot-password.html",
+    "captures": [
+      "captures/falcon/pages/authentication/card/forgot-password/1366x768-dark.png",
+      "captures/falcon/pages/authentication/card/forgot-password/1366x768-light.png",
+      "captures/falcon/pages/authentication/card/forgot-password/1440x900-dark.png",
+      "captures/falcon/pages/authentication/card/forgot-password/1440x900-light.png",
+      "captures/falcon/pages/authentication/card/forgot-password/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/card/forgot-password/1920x1080-light.png",
+      "captures/falcon/pages/authentication/card/forgot-password/390x844-dark.png",
+      "captures/falcon/pages/authentication/card/forgot-password/390x844-light.png",
+      "captures/falcon/pages/authentication/card/forgot-password/768x1024-dark.png",
+      "captures/falcon/pages/authentication/card/forgot-password/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/card/lock-screen",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/card/lock-screen.html",
+    "captures": [
+      "captures/falcon/pages/authentication/card/lock-screen/1366x768-dark.png",
+      "captures/falcon/pages/authentication/card/lock-screen/1366x768-light.png",
+      "captures/falcon/pages/authentication/card/lock-screen/1440x900-dark.png",
+      "captures/falcon/pages/authentication/card/lock-screen/1440x900-light.png",
+      "captures/falcon/pages/authentication/card/lock-screen/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/card/lock-screen/1920x1080-light.png",
+      "captures/falcon/pages/authentication/card/lock-screen/390x844-dark.png",
+      "captures/falcon/pages/authentication/card/lock-screen/390x844-light.png",
+      "captures/falcon/pages/authentication/card/lock-screen/768x1024-dark.png",
+      "captures/falcon/pages/authentication/card/lock-screen/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/card/login",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/card/login.html",
+    "captures": [
+      "captures/falcon/pages/authentication/card/login/1366x768-dark.png",
+      "captures/falcon/pages/authentication/card/login/1366x768-light.png",
+      "captures/falcon/pages/authentication/card/login/1440x900-dark.png",
+      "captures/falcon/pages/authentication/card/login/1440x900-light.png",
+      "captures/falcon/pages/authentication/card/login/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/card/login/1920x1080-light.png",
+      "captures/falcon/pages/authentication/card/login/390x844-dark.png",
+      "captures/falcon/pages/authentication/card/login/390x844-light.png",
+      "captures/falcon/pages/authentication/card/login/768x1024-dark.png",
+      "captures/falcon/pages/authentication/card/login/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/card/logout",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/card/logout.html",
+    "captures": [
+      "captures/falcon/pages/authentication/card/logout/1366x768-dark.png",
+      "captures/falcon/pages/authentication/card/logout/1366x768-light.png",
+      "captures/falcon/pages/authentication/card/logout/1440x900-dark.png",
+      "captures/falcon/pages/authentication/card/logout/1440x900-light.png",
+      "captures/falcon/pages/authentication/card/logout/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/card/logout/1920x1080-light.png",
+      "captures/falcon/pages/authentication/card/logout/390x844-dark.png",
+      "captures/falcon/pages/authentication/card/logout/390x844-light.png",
+      "captures/falcon/pages/authentication/card/logout/768x1024-dark.png",
+      "captures/falcon/pages/authentication/card/logout/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/card/register",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/card/register.html",
+    "captures": [
+      "captures/falcon/pages/authentication/card/register/1366x768-dark.png",
+      "captures/falcon/pages/authentication/card/register/1366x768-light.png",
+      "captures/falcon/pages/authentication/card/register/1440x900-dark.png",
+      "captures/falcon/pages/authentication/card/register/1440x900-light.png",
+      "captures/falcon/pages/authentication/card/register/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/card/register/1920x1080-light.png",
+      "captures/falcon/pages/authentication/card/register/390x844-dark.png",
+      "captures/falcon/pages/authentication/card/register/390x844-light.png",
+      "captures/falcon/pages/authentication/card/register/768x1024-dark.png",
+      "captures/falcon/pages/authentication/card/register/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/card/reset-password",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/card/reset-password.html",
+    "captures": [
+      "captures/falcon/pages/authentication/card/reset-password/1366x768-dark.png",
+      "captures/falcon/pages/authentication/card/reset-password/1366x768-light.png",
+      "captures/falcon/pages/authentication/card/reset-password/1440x900-dark.png",
+      "captures/falcon/pages/authentication/card/reset-password/1440x900-light.png",
+      "captures/falcon/pages/authentication/card/reset-password/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/card/reset-password/1920x1080-light.png",
+      "captures/falcon/pages/authentication/card/reset-password/390x844-dark.png",
+      "captures/falcon/pages/authentication/card/reset-password/390x844-light.png",
+      "captures/falcon/pages/authentication/card/reset-password/768x1024-dark.png",
+      "captures/falcon/pages/authentication/card/reset-password/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/simple/confirm-mail",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/confirm-mail.html",
+    "captures": [
+      "captures/falcon/pages/authentication/simple/confirm-mail/1366x768-dark.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/1366x768-light.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/1440x900-dark.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/1440x900-light.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/1920x1080-light.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/390x844-dark.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/390x844-light.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/768x1024-dark.png",
+      "captures/falcon/pages/authentication/simple/confirm-mail/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/simple/forgot-password",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/forgot-password.html",
+    "captures": [
+      "captures/falcon/pages/authentication/simple/forgot-password/1366x768-dark.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/1366x768-light.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/1440x900-dark.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/1440x900-light.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/1920x1080-light.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/390x844-dark.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/390x844-light.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/768x1024-dark.png",
+      "captures/falcon/pages/authentication/simple/forgot-password/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/simple/lock-screen",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/lock-screen.html",
+    "captures": [
+      "captures/falcon/pages/authentication/simple/lock-screen/1366x768-dark.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/1366x768-light.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/1440x900-dark.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/1440x900-light.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/1920x1080-light.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/390x844-dark.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/390x844-light.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/768x1024-dark.png",
+      "captures/falcon/pages/authentication/simple/lock-screen/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/simple/login",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/login.html",
+    "captures": [
+      "captures/falcon/pages/authentication/simple/login/1366x768-dark.png",
+      "captures/falcon/pages/authentication/simple/login/1366x768-light.png",
+      "captures/falcon/pages/authentication/simple/login/1440x900-dark.png",
+      "captures/falcon/pages/authentication/simple/login/1440x900-light.png",
+      "captures/falcon/pages/authentication/simple/login/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/simple/login/1920x1080-light.png",
+      "captures/falcon/pages/authentication/simple/login/390x844-dark.png",
+      "captures/falcon/pages/authentication/simple/login/390x844-light.png",
+      "captures/falcon/pages/authentication/simple/login/768x1024-dark.png",
+      "captures/falcon/pages/authentication/simple/login/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/simple/logout",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/logout.html",
+    "captures": [
+      "captures/falcon/pages/authentication/simple/logout/1366x768-dark.png",
+      "captures/falcon/pages/authentication/simple/logout/1366x768-light.png",
+      "captures/falcon/pages/authentication/simple/logout/1440x900-dark.png",
+      "captures/falcon/pages/authentication/simple/logout/1440x900-light.png",
+      "captures/falcon/pages/authentication/simple/logout/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/simple/logout/1920x1080-light.png",
+      "captures/falcon/pages/authentication/simple/logout/390x844-dark.png",
+      "captures/falcon/pages/authentication/simple/logout/390x844-light.png",
+      "captures/falcon/pages/authentication/simple/logout/768x1024-dark.png",
+      "captures/falcon/pages/authentication/simple/logout/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/simple/register",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/register.html",
+    "captures": [
+      "captures/falcon/pages/authentication/simple/register/1366x768-dark.png",
+      "captures/falcon/pages/authentication/simple/register/1366x768-light.png",
+      "captures/falcon/pages/authentication/simple/register/1440x900-dark.png",
+      "captures/falcon/pages/authentication/simple/register/1440x900-light.png",
+      "captures/falcon/pages/authentication/simple/register/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/simple/register/1920x1080-light.png",
+      "captures/falcon/pages/authentication/simple/register/390x844-dark.png",
+      "captures/falcon/pages/authentication/simple/register/390x844-light.png",
+      "captures/falcon/pages/authentication/simple/register/768x1024-dark.png",
+      "captures/falcon/pages/authentication/simple/register/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/simple/reset-password",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/reset-password.html",
+    "captures": [
+      "captures/falcon/pages/authentication/simple/reset-password/1366x768-dark.png",
+      "captures/falcon/pages/authentication/simple/reset-password/1366x768-light.png",
+      "captures/falcon/pages/authentication/simple/reset-password/1440x900-dark.png",
+      "captures/falcon/pages/authentication/simple/reset-password/1440x900-light.png",
+      "captures/falcon/pages/authentication/simple/reset-password/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/simple/reset-password/1920x1080-light.png",
+      "captures/falcon/pages/authentication/simple/reset-password/390x844-dark.png",
+      "captures/falcon/pages/authentication/simple/reset-password/390x844-light.png",
+      "captures/falcon/pages/authentication/simple/reset-password/768x1024-dark.png",
+      "captures/falcon/pages/authentication/simple/reset-password/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/split/confirm-mail",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/split/confirm-mail.html",
+    "captures": [
+      "captures/falcon/pages/authentication/split/confirm-mail/1366x768-dark.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/1366x768-light.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/1440x900-dark.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/1440x900-light.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/1920x1080-light.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/390x844-dark.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/390x844-light.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/768x1024-dark.png",
+      "captures/falcon/pages/authentication/split/confirm-mail/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/split/forgot-password",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/split/forgot-password.html",
+    "captures": [
+      "captures/falcon/pages/authentication/split/forgot-password/1366x768-dark.png",
+      "captures/falcon/pages/authentication/split/forgot-password/1366x768-light.png",
+      "captures/falcon/pages/authentication/split/forgot-password/1440x900-dark.png",
+      "captures/falcon/pages/authentication/split/forgot-password/1440x900-light.png",
+      "captures/falcon/pages/authentication/split/forgot-password/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/split/forgot-password/1920x1080-light.png",
+      "captures/falcon/pages/authentication/split/forgot-password/390x844-dark.png",
+      "captures/falcon/pages/authentication/split/forgot-password/390x844-light.png",
+      "captures/falcon/pages/authentication/split/forgot-password/768x1024-dark.png",
+      "captures/falcon/pages/authentication/split/forgot-password/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/split/lock-screen",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/split/lock-screen.html",
+    "captures": [
+      "captures/falcon/pages/authentication/split/lock-screen/1366x768-dark.png",
+      "captures/falcon/pages/authentication/split/lock-screen/1366x768-light.png",
+      "captures/falcon/pages/authentication/split/lock-screen/1440x900-dark.png",
+      "captures/falcon/pages/authentication/split/lock-screen/1440x900-light.png",
+      "captures/falcon/pages/authentication/split/lock-screen/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/split/lock-screen/1920x1080-light.png",
+      "captures/falcon/pages/authentication/split/lock-screen/390x844-dark.png",
+      "captures/falcon/pages/authentication/split/lock-screen/390x844-light.png",
+      "captures/falcon/pages/authentication/split/lock-screen/768x1024-dark.png",
+      "captures/falcon/pages/authentication/split/lock-screen/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/split/login",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/split/login.html",
+    "captures": [
+      "captures/falcon/pages/authentication/split/login/1366x768-dark.png",
+      "captures/falcon/pages/authentication/split/login/1366x768-light.png",
+      "captures/falcon/pages/authentication/split/login/1440x900-dark.png",
+      "captures/falcon/pages/authentication/split/login/1440x900-light.png",
+      "captures/falcon/pages/authentication/split/login/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/split/login/1920x1080-light.png",
+      "captures/falcon/pages/authentication/split/login/390x844-dark.png",
+      "captures/falcon/pages/authentication/split/login/390x844-light.png",
+      "captures/falcon/pages/authentication/split/login/768x1024-dark.png",
+      "captures/falcon/pages/authentication/split/login/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/split/logout",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/split/logout.html",
+    "captures": [
+      "captures/falcon/pages/authentication/split/logout/1366x768-dark.png",
+      "captures/falcon/pages/authentication/split/logout/1366x768-light.png",
+      "captures/falcon/pages/authentication/split/logout/1440x900-dark.png",
+      "captures/falcon/pages/authentication/split/logout/1440x900-light.png",
+      "captures/falcon/pages/authentication/split/logout/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/split/logout/1920x1080-light.png",
+      "captures/falcon/pages/authentication/split/logout/390x844-dark.png",
+      "captures/falcon/pages/authentication/split/logout/390x844-light.png",
+      "captures/falcon/pages/authentication/split/logout/768x1024-dark.png",
+      "captures/falcon/pages/authentication/split/logout/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/split/register",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/split/register.html",
+    "captures": [
+      "captures/falcon/pages/authentication/split/register/1366x768-dark.png",
+      "captures/falcon/pages/authentication/split/register/1366x768-light.png",
+      "captures/falcon/pages/authentication/split/register/1440x900-dark.png",
+      "captures/falcon/pages/authentication/split/register/1440x900-light.png",
+      "captures/falcon/pages/authentication/split/register/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/split/register/1920x1080-light.png",
+      "captures/falcon/pages/authentication/split/register/390x844-dark.png",
+      "captures/falcon/pages/authentication/split/register/390x844-light.png",
+      "captures/falcon/pages/authentication/split/register/768x1024-dark.png",
+      "captures/falcon/pages/authentication/split/register/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/split/reset-password",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/split/reset-password.html",
+    "captures": [
+      "captures/falcon/pages/authentication/split/reset-password/1366x768-dark.png",
+      "captures/falcon/pages/authentication/split/reset-password/1366x768-light.png",
+      "captures/falcon/pages/authentication/split/reset-password/1440x900-dark.png",
+      "captures/falcon/pages/authentication/split/reset-password/1440x900-light.png",
+      "captures/falcon/pages/authentication/split/reset-password/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/split/reset-password/1920x1080-light.png",
+      "captures/falcon/pages/authentication/split/reset-password/390x844-dark.png",
+      "captures/falcon/pages/authentication/split/reset-password/390x844-light.png",
+      "captures/falcon/pages/authentication/split/reset-password/768x1024-dark.png",
+      "captures/falcon/pages/authentication/split/reset-password/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/authentication/wizard",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/authentication/wizard.html",
+    "captures": [
+      "captures/falcon/pages/authentication/wizard/1366x768-dark.png",
+      "captures/falcon/pages/authentication/wizard/1366x768-light.png",
+      "captures/falcon/pages/authentication/wizard/1440x900-dark.png",
+      "captures/falcon/pages/authentication/wizard/1440x900-light.png",
+      "captures/falcon/pages/authentication/wizard/1920x1080-dark.png",
+      "captures/falcon/pages/authentication/wizard/1920x1080-light.png",
+      "captures/falcon/pages/authentication/wizard/390x844-dark.png",
+      "captures/falcon/pages/authentication/wizard/390x844-light.png",
+      "captures/falcon/pages/authentication/wizard/768x1024-dark.png",
+      "captures/falcon/pages/authentication/wizard/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/errors/404",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/errors/404.html",
+    "captures": [
+      "captures/falcon/pages/errors/404/1366x768-dark.png",
+      "captures/falcon/pages/errors/404/1366x768-light.png",
+      "captures/falcon/pages/errors/404/1440x900-dark.png",
+      "captures/falcon/pages/errors/404/1440x900-light.png",
+      "captures/falcon/pages/errors/404/1920x1080-dark.png",
+      "captures/falcon/pages/errors/404/1920x1080-light.png",
+      "captures/falcon/pages/errors/404/390x844-dark.png",
+      "captures/falcon/pages/errors/404/390x844-light.png",
+      "captures/falcon/pages/errors/404/768x1024-dark.png",
+      "captures/falcon/pages/errors/404/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/errors/500",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/errors/500.html",
+    "captures": [
+      "captures/falcon/pages/errors/500/1366x768-dark.png",
+      "captures/falcon/pages/errors/500/1366x768-light.png",
+      "captures/falcon/pages/errors/500/1440x900-dark.png",
+      "captures/falcon/pages/errors/500/1440x900-light.png",
+      "captures/falcon/pages/errors/500/1920x1080-dark.png",
+      "captures/falcon/pages/errors/500/1920x1080-light.png",
+      "captures/falcon/pages/errors/500/390x844-dark.png",
+      "captures/falcon/pages/errors/500/390x844-light.png",
+      "captures/falcon/pages/errors/500/768x1024-dark.png",
+      "captures/falcon/pages/errors/500/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/faq/faq-alt",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/faq/faq-alt.html",
+    "captures": [
+      "captures/falcon/pages/faq/faq-alt/1366x768-dark.png",
+      "captures/falcon/pages/faq/faq-alt/1366x768-light.png",
+      "captures/falcon/pages/faq/faq-alt/1440x900-dark.png",
+      "captures/falcon/pages/faq/faq-alt/1440x900-light.png",
+      "captures/falcon/pages/faq/faq-alt/1920x1080-dark.png",
+      "captures/falcon/pages/faq/faq-alt/1920x1080-light.png",
+      "captures/falcon/pages/faq/faq-alt/390x844-dark.png",
+      "captures/falcon/pages/faq/faq-alt/390x844-light.png",
+      "captures/falcon/pages/faq/faq-alt/768x1024-dark.png",
+      "captures/falcon/pages/faq/faq-alt/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/faq/faq-basic",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/faq/faq-basic.html",
+    "captures": [
+      "captures/falcon/pages/faq/faq-basic/1366x768-dark.png",
+      "captures/falcon/pages/faq/faq-basic/1366x768-light.png",
+      "captures/falcon/pages/faq/faq-basic/1440x900-dark.png",
+      "captures/falcon/pages/faq/faq-basic/1440x900-light.png",
+      "captures/falcon/pages/faq/faq-basic/1920x1080-dark.png",
+      "captures/falcon/pages/faq/faq-basic/1920x1080-light.png",
+      "captures/falcon/pages/faq/faq-basic/390x844-dark.png",
+      "captures/falcon/pages/faq/faq-basic/390x844-light.png",
+      "captures/falcon/pages/faq/faq-basic/768x1024-dark.png",
+      "captures/falcon/pages/faq/faq-basic/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/landing",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/landing.html",
+    "captures": [
+      "captures/falcon/pages/landing/1366x768-dark.png",
+      "captures/falcon/pages/landing/1366x768-light.png",
+      "captures/falcon/pages/landing/1440x900-dark.png",
+      "captures/falcon/pages/landing/1440x900-light.png",
+      "captures/falcon/pages/landing/1920x1080-dark.png",
+      "captures/falcon/pages/landing/1920x1080-light.png",
+      "captures/falcon/pages/landing/390x844-dark.png",
+      "captures/falcon/pages/landing/390x844-light.png",
+      "captures/falcon/pages/landing/768x1024-dark.png",
+      "captures/falcon/pages/landing/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/miscellaneous/associations",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/miscellaneous/associations.html",
+    "captures": [
+      "captures/falcon/pages/miscellaneous/associations/1366x768-dark.png",
+      "captures/falcon/pages/miscellaneous/associations/1366x768-light.png",
+      "captures/falcon/pages/miscellaneous/associations/1440x900-dark.png",
+      "captures/falcon/pages/miscellaneous/associations/1440x900-light.png",
+      "captures/falcon/pages/miscellaneous/associations/1920x1080-dark.png",
+      "captures/falcon/pages/miscellaneous/associations/1920x1080-light.png",
+      "captures/falcon/pages/miscellaneous/associations/390x844-dark.png",
+      "captures/falcon/pages/miscellaneous/associations/390x844-light.png",
+      "captures/falcon/pages/miscellaneous/associations/768x1024-dark.png",
+      "captures/falcon/pages/miscellaneous/associations/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/miscellaneous/invite-people",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/miscellaneous/invite-people.html",
+    "captures": [
+      "captures/falcon/pages/miscellaneous/invite-people/1366x768-dark.png",
+      "captures/falcon/pages/miscellaneous/invite-people/1366x768-light.png",
+      "captures/falcon/pages/miscellaneous/invite-people/1440x900-dark.png",
+      "captures/falcon/pages/miscellaneous/invite-people/1440x900-light.png",
+      "captures/falcon/pages/miscellaneous/invite-people/1920x1080-dark.png",
+      "captures/falcon/pages/miscellaneous/invite-people/1920x1080-light.png",
+      "captures/falcon/pages/miscellaneous/invite-people/390x844-dark.png",
+      "captures/falcon/pages/miscellaneous/invite-people/390x844-light.png",
+      "captures/falcon/pages/miscellaneous/invite-people/768x1024-dark.png",
+      "captures/falcon/pages/miscellaneous/invite-people/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/miscellaneous/privacy-policy",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/miscellaneous/privacy-policy.html",
+    "captures": [
+      "captures/falcon/pages/miscellaneous/privacy-policy/1366x768-dark.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/1366x768-light.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/1440x900-dark.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/1440x900-light.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/1920x1080-dark.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/1920x1080-light.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/390x844-dark.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/390x844-light.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/768x1024-dark.png",
+      "captures/falcon/pages/miscellaneous/privacy-policy/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/pricing/pricing-alt",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/pricing/pricing-alt.html",
+    "captures": [
+      "captures/falcon/pages/pricing/pricing-alt/1366x768-dark.png",
+      "captures/falcon/pages/pricing/pricing-alt/1366x768-light.png",
+      "captures/falcon/pages/pricing/pricing-alt/1440x900-dark.png",
+      "captures/falcon/pages/pricing/pricing-alt/1440x900-light.png",
+      "captures/falcon/pages/pricing/pricing-alt/1920x1080-dark.png",
+      "captures/falcon/pages/pricing/pricing-alt/1920x1080-light.png",
+      "captures/falcon/pages/pricing/pricing-alt/390x844-dark.png",
+      "captures/falcon/pages/pricing/pricing-alt/390x844-light.png",
+      "captures/falcon/pages/pricing/pricing-alt/768x1024-dark.png",
+      "captures/falcon/pages/pricing/pricing-alt/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/pricing/pricing-default",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/pricing/pricing-default.html",
+    "captures": [
+      "captures/falcon/pages/pricing/pricing-default/1366x768-dark.png",
+      "captures/falcon/pages/pricing/pricing-default/1366x768-light.png",
+      "captures/falcon/pages/pricing/pricing-default/1440x900-dark.png",
+      "captures/falcon/pages/pricing/pricing-default/1440x900-light.png",
+      "captures/falcon/pages/pricing/pricing-default/1920x1080-dark.png",
+      "captures/falcon/pages/pricing/pricing-default/1920x1080-light.png",
+      "captures/falcon/pages/pricing/pricing-default/390x844-dark.png",
+      "captures/falcon/pages/pricing/pricing-default/390x844-light.png",
+      "captures/falcon/pages/pricing/pricing-default/768x1024-dark.png",
+      "captures/falcon/pages/pricing/pricing-default/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/starter",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/starter.html",
+    "captures": [
+      "captures/falcon/pages/starter/1366x768-dark.png",
+      "captures/falcon/pages/starter/1366x768-light.png",
+      "captures/falcon/pages/starter/1440x900-dark.png",
+      "captures/falcon/pages/starter/1440x900-light.png",
+      "captures/falcon/pages/starter/1920x1080-dark.png",
+      "captures/falcon/pages/starter/1920x1080-light.png",
+      "captures/falcon/pages/starter/390x844-dark.png",
+      "captures/falcon/pages/starter/390x844-light.png",
+      "captures/falcon/pages/starter/768x1024-dark.png",
+      "captures/falcon/pages/starter/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/user/profile",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/user/profile.html",
+    "captures": [
+      "captures/falcon/pages/user/profile/1366x768-dark.png",
+      "captures/falcon/pages/user/profile/1366x768-light.png",
+      "captures/falcon/pages/user/profile/1440x900-dark.png",
+      "captures/falcon/pages/user/profile/1440x900-light.png",
+      "captures/falcon/pages/user/profile/1920x1080-dark.png",
+      "captures/falcon/pages/user/profile/1920x1080-light.png",
+      "captures/falcon/pages/user/profile/390x844-dark.png",
+      "captures/falcon/pages/user/profile/390x844-light.png",
+      "captures/falcon/pages/user/profile/768x1024-dark.png",
+      "captures/falcon/pages/user/profile/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "pages/user/settings",
+    "url": "https://prium.github.io/falcon/v3.26.0/pages/user/settings.html",
+    "captures": [
+      "captures/falcon/pages/user/settings/1366x768-dark.png",
+      "captures/falcon/pages/user/settings/1366x768-light.png",
+      "captures/falcon/pages/user/settings/1440x900-dark.png",
+      "captures/falcon/pages/user/settings/1440x900-light.png",
+      "captures/falcon/pages/user/settings/1920x1080-dark.png",
+      "captures/falcon/pages/user/settings/1920x1080-light.png",
+      "captures/falcon/pages/user/settings/390x844-dark.png",
+      "captures/falcon/pages/user/settings/390x844-light.png",
+      "captures/falcon/pages/user/settings/768x1024-dark.png",
+      "captures/falcon/pages/user/settings/768x1024-light.png"
+    ]
+  },
+  {
+    "id": "widgets",
+    "url": "https://prium.github.io/falcon/v3.26.0/widgets.html",
+    "captures": [
+      "captures/falcon/widgets/1366x768-dark.png",
+      "captures/falcon/widgets/1366x768-light.png",
+      "captures/falcon/widgets/1440x900-dark.png",
+      "captures/falcon/widgets/1440x900-light.png",
+      "captures/falcon/widgets/1920x1080-dark.png",
+      "captures/falcon/widgets/1920x1080-light.png",
+      "captures/falcon/widgets/390x844-dark.png",
+      "captures/falcon/widgets/390x844-light.png",
+      "captures/falcon/widgets/768x1024-dark.png",
+      "captures/falcon/widgets/768x1024-light.png"
+    ]
+  }
+]

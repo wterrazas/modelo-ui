@@ -1,0 +1,385 @@
+function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) {
+  if (page.id.startsWith('nav-')) {
+    banparaNavigationLab(view,page,{card});
+    return;
+  }
+  const media=[
+    {name:'Série mensal',file:'graficos.png',alt:'Gráfico de linhas com filtro de período e de série',route:'grafico-linhas'},
+    {name:'Revisão de formulário',file:'formularios.png',alt:'Resumo do formulário em etapas no celular',route:'wizard'},
+    {name:'Revisão de pedido',file:'pedidos.png',alt:'Tabela de itens e total de um pedido demonstrativo',route:'finalizar-pedido'}
+  ];
+  const sections=[['Visão geral','Consulte os fluxos e componentes disponíveis no catálogo.','catalogo'],
+    ['Operações','Acompanhe a fila de trabalho e o andamento dos chamados.','chamados-cards'],
+    ['Indicadores','Inspecione os valores mensais e exporte os dados do gráfico.','grafico-linhas']];
+  const teams=[['AT','Atendimento'],['OP','Operações'],['TE','Tecnologia']];
+  const button=(label,attributes='')=>`<button class="btn" type="button" ${attributes}>${label}</button>`;
+  const field=(label,control)=>`<label class="lab-field"><span>${label}</span>${control}</label>`;
+  const link=(label,id)=>`<a href="#/${id}">${label}</a>`;
+  const image=item=>`<img src="media/${item.file}" alt="${item.alt}" decoding="async">`;
+  const figure=item=>`<figure class="ui-figure">${image(item)}<figcaption>${item.name} · ${link('Abrir demonstração',item.route)}</figcaption></figure>`;
+  const badges=teams.map(([initials,name])=>`<span class="ui-avatar" aria-hidden="true">${initials}</span><span>${name}</span>`);
+  const outlineContent=()=>sections.map(([title,desc,route],i)=>`<section id="ui-section-${i}" tabindex="-1">
+    <h3>${title}</h3><p>${desc}</p>${link('Abrir '+title.toLowerCase(),route)}</section>`).join('');
+  const outlineLinks=()=>sections.map(([title],i)=>button(title,`data-ui-scroll="${i}"`)).join('');
+  const video=`<video class="ui-video" controls playsinline preload="metadata" poster="media/graficos.png">
+    <source src="media/catalogo.webm" type="video/webm"><track src="media/catalogo.vtt" kind="captions" srclang="pt-BR" label="Português" default>`
+    +'<a href="media/catalogo.webm">Baixar vídeo de demonstração</a></video>';
+  const status='<p id="ui-status" role="status"></p>';
+  const carousel=(touch)=>`<section class="ui-carousel" aria-label="Demonstrações em destaque" aria-roledescription="carrossel" data-touch="${touch}">
+    <div class="library-row">${button('Anterior','id="ui-carousel-prev"')}${button('Próximo','id="ui-carousel-next"')}</div>
+    <div id="ui-slide"></div>${status}</section>`;
+  const screens={
+    ancoras:()=>`<div class="library-row">${outlineLinks()}</div><div class="ui-outline">${outlineContent()}</div>`,
+    'indice-rolagem':()=>`<div class="library-row" role="group" aria-label="Seções da prévia">${outlineLinks()}</div>
+      <div class="ui-outline ui-scrollspy" tabindex="0" role="region" aria-label="Conteúdo com rolagem">${outlineContent()}</div>`,
+    'icones-animados':()=>`<div class="library-row"><span class="ui-animation" id="ui-animation" aria-hidden="true">↻</span>
+      ${button('Animar ícone','id="ui-animate"')}${button('Parar animação','id="ui-stop" disabled')}</div>${status}`,
+    'fundos-componentes':()=>`${field('Fundo','<select id="ui-surface"><option value="plain">Superfície padrão</option><option value="soft">Tonalidade suave</option><option value="gradient">Gradiente</option></select>')}
+      <div class="ui-surface" id="ui-surface-preview"><h3>Canal de atendimento</h3><p>Revise o conteúdo da seção antes de publicá-la.</p>${link('Abrir central de suporte','chamados-cards')}</div>`,
+    'barra-inferior':()=>`<div class="ui-preview-shell"><section><h3>Atalhos no rodapé</h3><p>Use a barra para navegar entre as áreas da demonstração.</p></section>
+      <nav class="library-row ui-bottom" aria-label="Atalhos inferiores">${link('Início','catalogo')}${link('Atividade','atividade-social')}${link('Conta','perfil')}</nav></div>`,
+    trilha:()=>`${field('Nível da navegação','<select id="ui-crumb-level"><option>Visão geral</option><option>Relatórios</option><option>Exportação</option></select>')}
+      <nav aria-label="Trilha demonstrativa" id="ui-crumbs"></nav>`,
+    'calendario-componente':()=>`<div class="library-row">${button('Mês anterior','id="ui-month-prev"')}<strong id="ui-month" role="status"></strong>
+      ${button('Próximo mês','id="ui-month-next"')}</div><div class="library-calendar ui-calendar" id="ui-days"></div>${status}`,
+    carrossel:()=>carousel(false),
+    'carrossel-toque':()=>carousel(true),
+    'aviso-cookies':()=>`<p>Escolha se a demonstração pode guardar uma preferência opcional neste navegador.</p>
+      <div class="ui-surface" id="ui-consent"><h3>Preferência local</h3><p>A escolha pode ser alterada a qualquer momento.</p>
+      <div class="library-row">${button('Apenas essenciais','data-consent="essential"')}${button('Aceitar preferência opcional','data-consent="optional"')}</div></div>
+      ${button('Alterar escolha','id="ui-consent-edit" hidden')}${status}`,
+    'contador-animado':()=>`<div class="ui-surface"><h3>Chamados resolvidos</h3><output class="library-stat" id="ui-count">0</output></div>
+      ${button('Iniciar contagem','id="ui-count-start"')}${status}`,
+    'plugins-legados':()=>`<p>A referência reúne componentes inicializados por plugins. Use este exemplo com controles nativos do navegador.</p>
+      <div class="library-row">${button('Inicializar demonstração','id="ui-init"')}${button('Desativar demonstração','id="ui-disable" disabled')}</div>
+      <details id="ui-legacy-target" hidden><summary>Conteúdo inicializado</summary><p>O painel pode ser aberto pelo teclado.</p></details>${status}`,
+    'lista-grupo':()=>`<div class="ui-group-list">${sections.map(([title],i)=>button(title,`data-ui-item="${i}" aria-pressed="${i===0}"`)).join('')}</div>
+      <div class="ui-surface" id="ui-group-content"></div>`,
+    avatar:()=>`${field('Tamanho','<select id="ui-avatar-size"><option value="small">Pequeno</option><option value="medium" selected>Médio</option><option value="large">Grande</option></select>')}
+      <ul class="ui-avatar-group" id="ui-avatar-group" data-size="medium">${badges.map(badge=>`<li>${badge}</li>`).join('')}</ul>`,
+    figuras:()=>figure(media[0]),
+    'imagem-revelacao':()=>`<div class="ui-reveal">${image(media[0])}
+      ${button('Mostrar informações','id="ui-reveal-toggle" aria-expanded="false" aria-controls="ui-reveal-panel"')}
+      <div class="ui-reveal-panel" id="ui-reveal-panel" hidden><strong>${media[0].name}</strong><p>${media[0].alt}</p>${link('Abrir gráfico',media[0].route)}</div></div>`,
+    imagens:()=>`${field('Encaixe','<select id="ui-image-fit"><option value="contain">Imagem inteira</option><option value="cover">Preencher área</option></select>')}
+      <div class="ui-responsive-photo" id="ui-image-preview">${image(media[2])}</div>`,
+    'galeria-modal':()=>`<div class="library-row">${media.map((item,i)=>button('Ampliar '+item.name,`data-ui-gallery="${i}"`)).join('')}</div>
+      <dialog id="ui-gallery" aria-labelledby="ui-gallery-title"><h3 id="ui-gallery-title">Imagem ampliada</h3>
+      <div id="ui-gallery-pane"></div><form method="dialog"><button class="btn secondary">Fechar galeria</button></form></dialog>`,
+    esqueleto:()=>`${button('Simular carregamento','id="ui-skeleton-start"')}<div class="ui-surface" id="ui-skeleton-area">Nenhuma consulta iniciada.</div>${status}`,
+    popover:()=>`${button('Ver contexto do registro','popovertarget="ui-popover"')}<div popover id="ui-popover" class="ui-popover">
+      <h3>Registro demonstrativo</h3><p>Este registro pertence à fila de atendimento.</p>
+      ${button('Fechar contexto','popovertarget="ui-popover" popovertargetaction="hide"')}</div>`,
+    'busca-componente':()=>`${field('Buscar no catálogo','<input type="search" id="ui-search" placeholder="Ex.: gráfico">')}
+      ${status}<ul id="ui-results"></ul>`,
+    'lista-ordenavel':()=>`<ol id="ui-sort-list" class="ui-sort-list"></ol>${status}`,
+    dicas:()=>`<div class="library-row ui-tooltip-area"><div class="ui-tooltip-host">
+      ${button('Indicador A','aria-describedby="ui-tip-a"')}<span class="ui-tooltip" id="ui-tip-a" role="tooltip">Chamados abertos no período.</span></div>
+      <div class="ui-tooltip-host">${button('Indicador B','aria-describedby="ui-tip-b"')}<span class="ui-tooltip" id="ui-tip-b" role="tooltip">Chamados resolvidos no período.</span></div></div>`,
+    'texto-animado':()=>`<div class="ui-surface"><p id="ui-typed"></p></div>
+      <div class="library-row">${button('Mostrar próxima frase','id="ui-typed-next"')}${button('Parar animação','id="ui-typed-stop" disabled')}</div>${status}`,
+    'video-incorporado':()=>`${video}<details><summary>Descrição das cenas</summary><ol>${media.map(item=>`<li>${item.alt}</li>`).join('')}</ol></details>`,
+    'video-controles':()=>`${video}<div class="library-row">${button('Reproduzir','id="ui-video-play"')}${button('Voltar ao início','id="ui-video-restart"')}
+      ${field('Velocidade','<select id="ui-video-speed"><option value="1">Normal</option><option value="0.75">0,75×</option><option value="1.5">1,5×</option></select>')}</div>${status}`
+  };
+  view.insertAdjacentHTML('beforeend',card('Demonstração',`<div class="lab ui-interface">${screens[page.id]()}</div>`));
+  const root=view.querySelector('.ui-interface');
+  const $=selector=>root.querySelector(selector);
+  const all=selector=>[...root.querySelectorAll(selector)];
+  const announce=message=>{$('#ui-status').textContent=message;};
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motions={
+    ancoras:sectionNavigation,
+    'indice-rolagem':sectionNavigation,
+    'icones-animados'() {
+      const icon=$('#ui-animation'), start=$('#ui-animate'), stop=$('#ui-stop');
+      start.onclick=()=>{
+        if(reduced()) {announce('A preferência por movimento reduzido está ativa.');return;}
+        icon.classList.add('ui-spinning');
+        stop.disabled=false;
+        announce('Animação em andamento.');
+      };
+      stop.onclick=()=>{icon.classList.remove('ui-spinning');start.focus();stop.disabled=true;announce('Animação parada.');};
+    },
+    'fundos-componentes'() {
+      $('#ui-surface').onchange=event=>{$('#ui-surface-preview').dataset.surface=event.target.value;};
+    },
+    trilha() {
+      const select=$('#ui-crumb-level');
+      const draw=()=>{
+        const current=select.selectedIndex;
+        const labels=['Visão geral','Relatórios','Exportação'];
+        const routes=['catalogo','relatorios-suporte'];
+        $('#ui-crumbs').innerHTML=`<ol class="ui-crumbs">${labels.slice(0,current+1).map((label,index)=>
+          `<li>${index===current?`<span aria-current="page">${label}</span>`:link(label,routes[index])}</li>`).join('')}</ol>`;
+      };
+      select.onchange=draw;
+      draw();
+    },
+    'calendario-componente'() {
+      const today=new Date();
+      let shown=new Date(today.getFullYear(),today.getMonth(),1);
+      let selected=today;
+      const dateLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'});
+      const monthLabel=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'});
+      function draw() {
+        $('#ui-month').textContent=monthLabel.format(shown);
+        const last=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
+        $('#ui-days').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(day=>`<span>${day}</span>`).join('')+
+          '<span></span>'.repeat(shown.getDay())+Array.from({length:last},(_,i)=>{
+            const date=new Date(shown.getFullYear(),shown.getMonth(),i+1);
+            return button(i+1,`data-ui-day="${i+1}" aria-pressed="${date.toDateString()===selected.toDateString()}" aria-label="${dateLabel.format(date)}"`);
+          }).join('');
+        announce('Data escolhida: '+dateLabel.format(selected)+'.');
+      }
+      $('#ui-days').onclick=event=>{
+        const item=event.target.closest('[data-ui-day]');
+        if (!item) return;
+        selected=new Date(shown.getFullYear(),shown.getMonth(),Number(item.dataset.uiDay));
+        draw();
+        $('[data-ui-day][aria-pressed=true]').focus();
+      };
+      for(const [selector,step] of [['#ui-month-prev',-1],['#ui-month-next',1]]) $(selector).onclick=()=>{
+        shown=new Date(shown.getFullYear(),shown.getMonth()+step,1);
+        draw();
+      };
+      draw();
+    },
+    carrossel:carouselControls,
+    'carrossel-toque':carouselControls,
+    'aviso-cookies'() {
+      let choice=read('ui-storage-choice','');
+      const panel=$('#ui-consent'), edit=$('#ui-consent-edit');
+      function draw() {
+        panel.hidden=Boolean(choice);
+        edit.hidden=!choice;
+        announce(choice==='optional'?'Preferência opcional aceita.':choice==='essential'?'Apenas armazenamento essencial.':'Selecione uma preferência.');
+      }
+      for(const control of all('[data-consent]')) control.onclick=()=>{
+        if(!save('ui-storage-choice',control.dataset.consent)) return;
+        choice=control.dataset.consent;
+        draw();edit.focus();
+      };
+      edit.onclick=()=>{panel.hidden=false;edit.hidden=true;$('[data-consent]').focus();};
+      draw();
+    },
+    'contador-animado'() {
+      $('#ui-count-start').onclick=event=>{
+        const control=event.currentTarget;
+        const start=performance.now();
+        control.disabled=true;
+        function frame(timestamp) {
+          if(!root.isConnected) return;
+          const fraction=reduced()?1:Math.min((timestamp-start)/650,1);
+          $('#ui-count').textContent=Math.floor(fraction*128);
+          if(fraction<1) requestAnimationFrame(frame);
+          else {control.disabled=false;announce('Contagem concluída: 128 chamados.');}
+        }
+        requestAnimationFrame(frame);
+      };
+    },
+    'plugins-legados'() {
+      const target=$('#ui-legacy-target'), init=$('#ui-init'), stop=$('#ui-disable');
+      function set(enabled) {
+        target.hidden=!enabled;
+        target.open=false;
+        init.disabled=enabled;
+        stop.disabled=!enabled;
+        (enabled?stop:init).focus();
+        announce(enabled?'Demonstração inicializada.':'Demonstração desativada.');
+      }
+      init.onclick=()=>set(true);
+      stop.onclick=()=>set(false);
+    },
+    'lista-grupo'() {
+      function draw(index) {
+        const [title,desc,route]=sections[index];
+        $('#ui-group-content').innerHTML=`<h3>${title}</h3><p>${desc}</p>${link('Abrir seção',route)}`;
+        for(const item of all('[data-ui-item]')) item.setAttribute('aria-pressed',String(Number(item.dataset.uiItem)===index));
+      }
+      for(const item of all('[data-ui-item]')) item.onclick=()=>draw(Number(item.dataset.uiItem));
+      draw(0);
+    },
+    avatar() {$('#ui-avatar-size').onchange=event=>{$('#ui-avatar-group').dataset.size=event.target.value;};},
+    'imagem-revelacao'() {
+      const toggle=$('#ui-reveal-toggle'), panel=$('#ui-reveal-panel');
+      toggle.onclick=()=>{
+        panel.hidden=!panel.hidden;
+        toggle.setAttribute('aria-expanded',String(!panel.hidden));
+        toggle.textContent=panel.hidden?'Mostrar informações':'Ocultar informações';
+      };
+    },
+    imagens() {$('#ui-image-fit').onchange=event=>{$('#ui-image-preview img').style.objectFit=event.target.value;};},
+    'galeria-modal'() {
+      const dialog=$('#ui-gallery');
+      let trigger;
+      for(const control of all('[data-ui-gallery]')) control.onclick=()=>{
+        trigger=control;
+        $('#ui-gallery-pane').innerHTML=figure(media[Number(control.dataset.uiGallery)]);
+        dialog.showModal();
+      };
+      dialog.onclose=()=>{if(trigger?.isConnected)trigger.focus();};
+      $('#ui-gallery-pane').onclick=event=>{if(event.target.closest('a'))dialog.close();};
+    },
+    esqueleto() {
+      $('#ui-skeleton-start').onclick=event=>{
+        const control=event.currentTarget, area=$('#ui-skeleton-area');
+        control.disabled=true;
+        area.setAttribute('aria-busy','true');
+        area.innerHTML='<div class="ui-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>';
+        announce('Carregando registros.');
+        setTimeout(()=>{
+          if(!root.isConnected) return;
+          area.removeAttribute('aria-busy');
+          area.textContent='Consulta concluída. 3 registros carregados.';
+          announce('Registros carregados.');
+          control.disabled=false;
+        },650);
+      };
+    },
+    'busca-componente'() {
+      const control=$('#ui-search');
+      control.oninput=()=>{
+        const term=normalize(control.value);
+        const results=term?pages.filter(item=>normalize(item.title+' '+item.group).includes(term)):pages.slice(0,6);
+        $('#ui-results').innerHTML=results.slice(0,12).map(item=>`<li><a href="${item.route}">${escape(item.title)}</a></li>`).join('') ||
+          '<li>Nenhuma demonstração encontrada.</li>';
+        announce(term?results.length+' demonstrações encontradas.':'Demonstrações selecionadas.');
+      };
+      control.oninput();
+    },
+    'lista-ordenavel'() {
+      const items=['Conferir dados','Analisar solicitação','Comunicar resultado','Arquivar registro'];
+      let dragIndex=null;
+      const list=$('#ui-sort-list');
+      function render() {
+        list.innerHTML=items.map((item,index)=>`<li draggable="true" data-sort-item="${index}"><span>${item}</span>
+          <div class="library-row">
+          ${button('Subir',`data-shift="-1" aria-label="Subir ${item}" ${index===0?'disabled':''}`)}
+          ${button('Descer',`data-shift="1" aria-label="Descer ${item}" ${index===items.length-1?'disabled':''}`)}</div></li>`).join('');
+      }
+      function move(from,to,direction) {
+        if(from===null || from===to || to<0 || to>=items.length) return;
+        const [item]=items.splice(from,1);
+        items.splice(to,0,item);
+        render();
+        const row=$('[data-sort-item="'+to+'"]');
+        (row.querySelector('[data-shift="'+direction+'"]:not(:disabled)') || row.querySelector('button:not(:disabled)')).focus();
+        announce(item+' movido para a posição '+(to+1)+'.');
+      }
+      list.onclick=event=>{
+        const action=event.target.closest('[data-shift]');
+        if(!action)return;
+        const from=Number(action.closest('li').dataset.sortItem), direction=Number(action.dataset.shift);
+        move(from,from+direction,direction);
+      };
+      list.ondragstart=event=>{
+        const row=event.target.closest('[data-sort-item]');
+        if(!row)return;
+        dragIndex=Number(row.dataset.sortItem);
+        event.dataTransfer.setData('text/plain',row.querySelector('span').textContent);
+        event.dataTransfer.effectAllowed='move';
+      };
+      list.ondragover=event=>{if(dragIndex!==null && event.target.closest('[data-sort-item]'))event.preventDefault();};
+      list.ondrop=event=>{
+        const row=event.target.closest('[data-sort-item]');
+        if(!row || dragIndex===null)return;
+        event.preventDefault();
+        const to=Number(row.dataset.sortItem);
+        move(dragIndex,to,Math.sign(to-dragIndex));
+        dragIndex=null;
+      };
+      list.ondragend=()=>{dragIndex=null;};
+      render();
+    },
+    dicas() {
+      for(const host of all('.ui-tooltip-host')) {
+        host.onkeydown=event=>{if(event.key==='Escape')host.classList.add('ui-tip-dismissed');};
+        host.onfocusout=()=>host.classList.remove('ui-tip-dismissed');
+        host.onpointerleave=()=>host.classList.remove('ui-tip-dismissed');
+      }
+    },
+    'texto-animado'() {
+      const texts=['Consulte os componentes.','Acompanhe os indicadores.','Revise os formulários.'];
+      let index=0, animation;
+      const output=$('#ui-typed'), stop=$('#ui-typed-stop');
+      output.textContent=texts[0];
+      function finish() {
+        clearInterval(animation);
+        output.textContent=texts[index];
+        if(document.activeElement===stop)$('#ui-typed-next').focus();
+        stop.disabled=true;
+        announce(texts[index]);
+      }
+      $('#ui-typed-next').onclick=()=>{
+        clearInterval(animation);
+        index=(index+1)%texts.length;
+        if(reduced()){finish();return;}
+        let length=0;
+        stop.disabled=false;
+        output.textContent='';
+        animation=setInterval(()=>{
+          if(!root.isConnected){clearInterval(animation);return;}
+          output.textContent=texts[index].slice(0,++length);
+          if(length===texts[index].length)finish();
+        },25);
+      };
+      stop.onclick=finish;
+    },
+    'video-controles'() {
+      const video=$('video'), control=$('#ui-video-play');
+      control.onclick=async()=>{
+        if(!video.paused){video.pause();return;}
+        try {await video.play();} catch {if(root.isConnected)announce('Não foi possível iniciar a reprodução.');}
+      };
+      const sync=()=>{control.textContent=video.paused?'Reproduzir':'Pausar';};
+      video.onplay=video.onpause=video.onended=sync;
+      $('#ui-video-restart').onclick=()=>{video.currentTime=0;announce('Vídeo no início.');};
+      $('#ui-video-speed').onchange=event=>{video.playbackRate=Number(event.target.value);};
+    }
+  };
+  function carouselControls() {
+    let index=0, pointer=null;
+    const container=$('.ui-carousel');
+    function draw(){
+      $('#ui-slide').innerHTML=figure(media[index]);
+      announce('Slide '+(index+1)+' de '+media.length+' · '+media[index].name);
+    }
+    function move(step){index=(index+step+media.length)%media.length;draw();}
+    $('#ui-carousel-prev').onclick=()=>move(-1);
+    $('#ui-carousel-next').onclick=()=>move(1);
+    container.onkeydown=event=>{
+      if(event.key==='ArrowLeft' || event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1);}
+    };
+    if(container.dataset.touch==='true'){
+      $('#ui-slide').onpointerdown=event=>{if(event.pointerType==='touch')pointer=event.clientX;};
+      $('#ui-slide').onpointerup=event=>{
+        if(pointer!==null && Math.abs(event.clientX-pointer)>42)move(event.clientX>pointer?-1:1);
+        pointer=null;
+      };
+      $('#ui-slide').onpointercancel=()=>{pointer=null;};
+    }
+    draw();
+  }
+  function sectionNavigation() {
+    const panel=$('.ui-outline');
+    const indexButtons=all('[data-ui-scroll]');
+    const blocks=all('.ui-outline section');
+    const visited=index=>indexButtons.forEach((button,i)=>button.setAttribute('aria-current',i===index?'location':'false'));
+    const confined=panel.classList.contains('ui-scrollspy');
+    for(const [index,control] of indexButtons.entries())control.onclick=()=>{
+      visited(index);
+      blocks[index].focus({preventScroll:true});
+      if(confined)panel.scrollTop=blocks[index].offsetTop-panel.offsetTop;
+      else blocks[index].scrollIntoView({block:'start',behavior:'instant'});
+    };
+    if(confined)panel.onscroll=()=>{
+      let index=0;
+      blocks.forEach((section,i)=>{if(section.offsetTop-panel.offsetTop<=panel.scrollTop+8)index=i;});
+      if(panel.scrollTop+panel.clientHeight>=panel.scrollHeight-4)index=blocks.length-1;
+      visited(index);
+    };
+    visited(0);
+  }
+  motions[page.id]?.();
+}

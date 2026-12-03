@@ -1,0 +1,122 @@
+[
+  {
+    "component": "button",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "input",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "select",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "card",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "badge",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "notice",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "modal",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "table",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "progress",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "avatar",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "tabs",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "details",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "component": "button",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "input",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "select",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "card",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "badge",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "notice",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "modal",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "table",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "progress",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "avatar",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "tabs",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "component": "details",
+    "theme": "dark",
+    "violations": []
+  }
+]

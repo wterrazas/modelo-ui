@@ -1,0 +1,32 @@
+{
+  "name": "modelo-banpara-ui",
+  "version": "0.22.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && npm run preview",
+    "build": "node scripts/build.mjs",
+    "preview": "python -m http.server 3000 --bind 127.0.0.1 --directory dist",
+    "test": "npm run build && python scripts/verify.py",
+    "test:e2e": "python scripts/verify.py --mode e2e",
+    "test:visual": "python scripts/verify.py --mode visual",
+    "test:accessibility": "python scripts/verify.py --mode accessibility",
+    "crawl": "python scripts/crawl.py",
+    "report:coverage": "node scripts/coverage.mjs",
+    "test:accessibility:full": "python scripts/verify.py --mode accessibility-full"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "7.1.0",
+    "bootstrap-icons": "1.13.1",
+    "chart.js": "4.5.1",
+    "d3": "7.9.0",
+    "echarts": "6.0.0",
+    "feather-icons": "4.29.2",
+    "material-icons": "1.13.14",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}
