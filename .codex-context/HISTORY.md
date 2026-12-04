@@ -56,4 +56,6 @@
 
 | Colagem de CEP e data | As máscaras mantêm os dígitos excedentes visíveis, e o formulário sinaliza o formato antes da confirmação. |
 
+| Colagem de horários | As máscaras de 12 e 24 horas mantêm dígitos excedentes e permitem editar o horário pelo resumo. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

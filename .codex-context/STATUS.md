@@ -68,3 +68,5 @@ O cancelamento do envio simulado foi exercitado por teclado nas duas modalidades
 A máscara de telefone brasileiro foi exercitada com número excedente, código internacional diferente, correção por colagem integral com +55 e confirmação. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/brazilian-phone-paste.json).
 
 A colagem de CEP e data foi validada com dígitos excedentes, correção pelo resumo e confirmação após edição por teclado. O axe-core não detectou violações em oito cenários de desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/cep-date-paste.json).
+
+A colagem de horários de 12 e 24 horas foi exercitada com dígitos excedentes, correção pelo resumo e confirmação. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/clock-paste.json).

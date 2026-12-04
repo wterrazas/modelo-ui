@@ -709,7 +709,8 @@ function banparaFormLab(view, page, {copy,card}) {
     });
     formatInput($('#lab-mask-date'),digits=>digits
       .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'));
-    const clockTime = digits => digits.slice(0,6).match(/\d{1,2}/g)?.join(':') || '';
+    const clockTime = digits => digits
+      .replace(/^(\d{2})(\d)/,'$1:$2').replace(/^(\d{2}:\d{2})(\d)/,'$1:$2');
     formatInput($('#lab-mask-time'),clockTime);
     formatInput($('#lab-mask-time-12'),value=>{
       const [digits]=value.match(/^\d*/);

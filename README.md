@@ -170,3 +170,5 @@ Durante a simulação, use **Cancelar envio simulado** para interromper a tentat
 Em **Máscaras de entrada**, o telefone fictício com DDD aceita a colagem do número completo com `+55`. Se o número tiver dígitos demais ou outro código internacional explícito, corrija o valor pelo resumo de validação.
 
 Ao colar um CEP ou uma data com dígitos excedentes, o campo preserva o valor e o resumo de validação aponta a correção necessária.
+
+As máscaras de 12 e 24 horas mantêm dígitos excedentes para correção. No formato de 12 horas, a edição dos segundos preserva AM ou PM.

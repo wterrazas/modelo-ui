@@ -1057,6 +1057,10 @@
       "passed": true
     },
     {
+      "id": "Máscaras de hora: colagem, dígitos excedentes e correção",
+      "passed": true
+    },
+    {
       "id": "Máscaras: exclusão junto aos separadores e correção por teclado",
       "passed": true
     },

@@ -1016,6 +1016,48 @@ def e2e(browser):
                     expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
                 finally:
                     tab.close()
+    def masked_clock_paste():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},
+                                     permissions=['clipboard-read','clipboard-write'])
+                try:
+                    tab.goto(base+'/dist/#/mascara')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    tab.locator('#lab-cep').fill('66000123')
+                    tab.locator('#lab-phone').fill('91900001234')
+                    summary=tab.locator('.lab-validation-summary')
+                    submit=tab.get_by_role('button',name='Validar formato')
+                    time24=tab.locator('#lab-mask-time')
+                    time12=tab.locator('#lab-mask-time-12')
+
+                    def paste(control,text):
+                        tab.evaluate('text => navigator.clipboard.writeText(text)',text)
+                        control.press('Control+v')
+
+                    paste(time24,'23:59:590')
+                    paste(time12,'12:00:000 pm')
+                    expect(time24).to_have_value('23:59:590')
+                    expect(time12).to_have_value('12:00:000 PM')
+                    submit.press('Enter')
+                    expect(summary.get_by_role('heading')).to_have_text('Corrija 2 campos')
+                    summary.get_by_role('button',name=re.compile(r'^Hora fictícia \(opcional\)')).press('Enter')
+                    expect(time24).to_be_focused()
+                    time24.press('End')
+                    time24.press('Backspace')
+                    expect(time24).to_have_value('23:59:59')
+                    summary.get_by_role('button',name=re.compile('^Hora fictícia em 12 horas')).press('Enter')
+                    expect(time12).to_be_focused()
+                    time12.press('End')
+                    for _ in range(3):
+                        time12.press('ArrowLeft')
+                    time12.press('Backspace')
+                    expect(time12).to_have_value('12:00:00 PM')
+                    expect(summary).to_be_hidden()
+                    submit.press('Enter')
+                    expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
+                finally:
+                    tab.close()
     def mask_keyboard_correction():
         visit('mascara')
         page.reload()
@@ -1534,6 +1576,7 @@ def e2e(browser):
         ('Máscaras: IPv4, cartão fictício e telefone dos EUA',masked_ipv4_card_and_us_phone),
         ('Telefone brasileiro: colagem de +55 e correção de excedente',brazilian_phone_paste),
         ('Máscaras de CEP e data: colagem, dígitos excedentes e correção',masked_cep_date_paste),
+        ('Máscaras de hora: colagem, dígitos excedentes e correção',masked_clock_paste),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
