@@ -631,6 +631,78 @@ def e2e(browser):
             expect(tab.get_by_label('Fim',exact=True)).to_have_value('')
         finally:
             tab.close()
+    def booking_calendar_limits():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+                try:
+                    tab.clock.set_fixed_time('2028-03-01T02:30:00Z')
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    submit=tab.get_by_role('button',name='Validar agendamento')
+                    form=tab.locator('form').filter(has=submit)
+                    field=form.get_by_label('Data fictícia do agendamento')
+                    errors=form.locator('.lab-validation-summary')
+                    calendar=form.locator('#lab-booking-calendar')
+                    toggle=calendar.locator('summary')
+                    submit.press('Enter')
+                    expect(errors).to_be_visible()
+                    toggle.press('Enter')
+                    first=calendar.locator('[data-date="2028-02-29"]')
+                    previous=calendar.locator('[data-date="2028-02-28"]')
+                    expect(previous).to_have_attribute('aria-disabled','true')
+                    first.press('ArrowLeft')
+                    expect(previous).to_be_focused()
+                    previous.press('Enter')
+                    expect(field).to_have_value('')
+                    expect(calendar.get_by_role('status')).to_contain_text('dentro do período')
+                    first.press('Enter')
+                    expect(toggle).to_be_focused()
+                    expect(field).to_have_value('2028-02-29')
+                    expect(errors).to_be_hidden()
+                    toggle.press('Enter')
+                    expect(first).to_have_attribute('aria-pressed','true')
+                    calendar.get_by_role('button',name='Próximo mês').press('Enter')
+                    last=calendar.locator('[data-date="2028-03-30"]')
+                    after=calendar.locator('[data-date="2028-03-31"]')
+                    expect(after).to_have_attribute('aria-disabled','true')
+                    last.press('Space')
+                    expect(field).to_have_value('2028-03-30')
+                    expect(tab.get_by_label('Início',exact=True)).to_have_value('')
+                    expect(tab.get_by_label('Fim',exact=True)).to_have_value('')
+                    submit.press('Enter')
+                    expect(form.locator('[data-lab-status]')).to_contain_text('validados')
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                finally:
+                    tab.close()
+    def booking_calendar_edit():
+        tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
+        try:
+            tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
+            tab.goto(base+'/dist/#/data')
+            field=tab.get_by_label('Data fictícia do agendamento')
+            booking=tab.locator('#lab-booking-calendar')
+            period=tab.locator('#lab-period-calendar')
+            toggle=booking.locator('summary')
+            field.fill('2028-03-10')
+            toggle.press('Enter')
+            date=booking.locator('[data-date="2028-03-10"]')
+            expect(date).to_have_attribute('aria-pressed','true')
+            booking.get_by_label('Idioma do calendário').select_option('en-GB')
+            expect(date).to_have_accessible_name('Friday, 10 March 2028')
+            date.press('Escape')
+            expect(toggle).to_be_focused()
+            expect(field).to_have_value('2028-03-10')
+            toggle.press('Enter')
+            booking.get_by_role('button',name='Limpar data').press('Enter')
+            expect(field).to_have_value('')
+            expect(booking.locator('[data-date="2028-02-29"]')).to_be_focused()
+            expect(booking.get_by_role('status')).to_have_text('Data de agendamento removida.')
+            expect(booking.get_by_role('button',name='Limpar data')).to_be_disabled()
+            period.locator('summary').press('Enter')
+            expect(period.get_by_label('Idioma do calendário')).to_have_value('pt-BR')
+        finally:
+            tab.close()
     def custom_date_presets():
         visit('data')
         confirm=page.get_by_role('button',name='Validar período',exact=True)
@@ -1760,6 +1832,8 @@ def e2e(browser):
         ('Datas: agendamento com limites inclusivos no fuso local',bounded_booking_date),
         ('Calendário: navegação anual e retorno a hoje',calendar_year_navigation),
         ('Calendário: cancelar seleção e devolver o foco',calendar_cancel_selection),
+        ('Agendamento: limites e seleção única no calendário',booking_calendar_limits),
+        ('Agendamento: edição, limpeza, Escape e idioma independente',booking_calendar_edit),
         ('Datas: criação, reaplicação, atualização e remoção de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),

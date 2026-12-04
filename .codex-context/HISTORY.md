@@ -66,4 +66,6 @@
 
 | Navegação e correção no calendário | A seleção de período ganhou navegação anual, retorno a hoje, cancelamento e fechamento por Escape. Os atalhos personalizados passaram a ter remoção com retorno de foco. |
 
+| Calendário de agendamento | A seleção única passou a respeitar os limites nativos, preservar a edição manual, oferecer limpeza e manter idioma independente do calendário de intervalo. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

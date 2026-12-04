@@ -164,3 +164,9 @@ A revisão visual e o axe-core cobriram erro e correção nos dois temas, em des
 O exemplo **Range** do Falcon é a referência funcional. O calendário Banpará permite voltar à data atual sem modificar os campos, mudar o ano com Shift e Page Up ou Page Down, cancelar um início pendente ou fechar com Escape. O teste de ano bissexto confirma que 29/02 é ajustado para 28/02 ao mudar para um ano comum. A remoção de um atalho do período mantém as datas selecionadas e leva o foco ao atalho vizinho ou ao nome do atalho. A equivalência permanece parcial. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
 
 A revisão visual e o axe-core cobriram seleção pendente, cancelamento e atalho salvo nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos 12 cenários auditados. [Auditoria](calendar-navigation-correction.json)
+
+### Calendário de seleção única no agendamento
+
+O exemplo **Date Picker** do Falcon oferece escolha de um dia. O agendamento Banpará acrescenta limites fictícios inclusivos e reutiliza a navegação por dia, semana, mês e ano. Datas indisponíveis têm estado acessível e a tentativa de selecioná-las mantém o valor. A escolha disponível atualiza o campo nativo e devolve o foco ao controle de abertura. A edição manual, limpeza e Escape permanecem disponíveis. O idioma deste calendário é independente do intervalo. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
+
+A revisão visual e o axe-core cobriram tentativa fora do limite, data selecionada e limpeza em desktop e celular emulado, nos dois temas. O axe-core não apontou violações nos 12 cenários. A verificação dos seletores nativos em aparelho físico e a equivalência integral permanecem abertas. [Auditoria](booking-calendar.json)

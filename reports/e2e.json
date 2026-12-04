@@ -1029,6 +1029,14 @@
       "passed": true
     },
     {
+      "id": "Agendamento: limites e seleção única no calendário",
+      "passed": true
+    },
+    {
+      "id": "Agendamento: edição, limpeza, Escape e idioma independente",
+      "passed": true
+    },
+    {
       "id": "Datas: criação, reaplicação, atualização e remoção de atalhos personalizados",
       "passed": true
     },

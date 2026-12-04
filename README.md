@@ -180,3 +180,5 @@ Em **Máscaras de entrada**, a URL remove espaços externos na colagem, rejeita 
 O exemplo de cartão fictício mantém letras coladas visíveis para correção. No telefone fictício dos EUA, cole um número completo como `1 (202) 555-0100` para obter `+1 202-555-0100`.
 
 Em **Seleção de datas**, use Shift com Page Up ou Page Down para mudar o ano. **Ir para hoje** só move o foco. **Cancelar seleção** descarta o início pendente e Escape fecha o calendário. Em **Períodos personalizados**, use **Remover** ao lado do atalho.
+
+Em **Data de agendamento**, abra **Escolher data de agendamento no calendário**. É possível escolher uma data entre hoje e 30 dias depois, inclusive, limpar a data e alternar o idioma do calendário. A seleção fecha o calendário e preenche o campo nativo.

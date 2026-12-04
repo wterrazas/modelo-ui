@@ -51,6 +51,17 @@
     "example": "#/data"
   },
   {
+    "name": "Agendamento por data",
+    "structure": [
+      "Campo de data",
+      "Limites inclusivos",
+      "Calendário de seleção única",
+      "Limpeza da data",
+      "Confirmação"
+    ],
+    "example": "#/data"
+  },
+  {
     "name": "Alteração em lote",
     "structure": [
       "Filtros",

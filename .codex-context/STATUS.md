@@ -78,3 +78,5 @@ A colagem de URL e IPv4 foi exercitada com porta inválida, parte de IPv4 acima 
 Os exemplos de cartão fictício e telefone dos EUA foram exercitados com colagem inválida, correção pelo resumo e confirmação por teclado. O axe-core não detectou violações nos oito estados auditados nos dois temas em desktop e celular emulado. [Auditoria](../reports/card-us-phone-paste.json).
 
 Em `#/data`, os testes por teclado cobrem navegação anual, retorno a hoje, cancelamento com preservação de datas, fechamento por Escape e remoção de atalhos. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/calendar-navigation-correction.json).
+
+O calendário de agendamento foi exercitado com seleção dos limites inclusivos, tentativa fora da faixa, edição manual, limpeza, Escape e idioma independente. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/booking-calendar.json).

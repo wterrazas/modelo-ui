@@ -799,3 +799,5 @@ body.dark #library-view {
   box-sizing:border-box;
   overflow-wrap:anywhere;
 }
+
+#lab-booking-calendar [aria-disabled=true]{color:var(--muted);cursor:not-allowed}
