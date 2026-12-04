@@ -156,3 +156,5 @@ Os painéis reutilizam o gráfico de evolução do protótipo aprovado, com duas
 O formulário em etapas apresenta progresso, revisão por seção, edição com retorno direto à revisão e confirmação fictícia. A ação de nova solicitação limpa os campos e devolve o foco à primeira etapa.
 
 Em **Seleção de arquivos**, escolha ou arraste até cinco PDFs, PNGs ou JPEGs fictícios de até 5 MiB cada. As imagens recebem miniatura. A lista informa por que cada arquivo foi recusado, e a remoção pode ser feita pelo teclado. A demonstração mantém a seleção apenas na página.
+
+Em **Seleção única**, escolha ou arraste um arquivo para substituir o atual. Se o arquivo for recusado ou o arraste trouxer vários arquivos, a seleção anterior continua disponível. A remoção devolve o foco ao seletor.

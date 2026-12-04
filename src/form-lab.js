@@ -222,20 +222,28 @@ function banparaFormLab(view, page, {copy,card}) {
         ${[['✅','Concluído'],['📌','Marcado'],['💬','Comentário'],['🎉','Celebração']].map(([emoji,title])=>
           `<button type="button" class="btn secondary" data-emoji="${emoji}" aria-label="${title}">${emoji}</button>`).join('')}
       </div></details>`,
-    arquivos: () => `<div id="lab-file-zone" class="lab-file-zone">
-      ${label('Selecionar documentos PDF ou imagens PNG/JPEG','<input id="lab-files" type="file" accept="application/pdf,image/png,image/jpeg" aria-describedby="lab-file-hint" multiple>')}
-      <p id="lab-file-hint">Selecione ou arraste até cinco arquivos de até 5 MiB cada. A seleção fica nesta página e os arquivos não são enviados.</p>
-      </div>${status}
-      <ul id="lab-file-list" class="lab-file-list" aria-label="Arquivos selecionados"></ul>
-      <section class="lab-file-rejections" aria-labelledby="lab-rejections-title" hidden>
-        <h3 id="lab-rejections-title">Arquivos recusados</h3>
-        <ul id="lab-file-rejections"></ul>
-      </section>`,
+    arquivos: () => filePicker('lab-file',false)+filePicker('lab-file-single',true),
     'faixa-dupla': () => `${label('Limite inicial','<input id="lab-min" type="range" min="0" max="100" value="20">')}
       ${label('Limite final','<input id="lab-max" type="range" min="0" max="100" value="80">')}${status}`,
     avaliacao: () => form(`<fieldset><legend>Avalie o atendimento fictício</legend>
       ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
   };
+
+  function filePicker(prefix,single){
+    return `<section data-file-picker aria-labelledby="${prefix}-title">
+      <h3 id="${prefix}-title">${single?'Seleção única':'Seleção múltipla'}</h3>
+      <div id="${prefix}-zone" class="lab-file-zone">
+      ${label(single?'Selecionar um PDF ou uma imagem PNG/JPEG':'Selecionar documentos PDF ou imagens PNG/JPEG',
+        `<input id="${single?prefix:'lab-files'}" type="file" accept="application/pdf,image/png,image/jpeg" aria-describedby="${prefix}-hint"${single?'':' multiple'}>`)}
+      <p id="${prefix}-hint">${single?'Selecione ou arraste um arquivo de até 5 MiB. Um novo arquivo válido substitui o anterior.':'Selecione ou arraste até cinco arquivos de até 5 MiB cada.'} A seleção fica nesta página e os arquivos não são enviados.</p>
+      </div><p ${single?'data-file-status':'data-lab-status'} role="status"></p>
+      <ul id="${prefix}-list" class="lab-file-list" aria-label="Arquivos selecionados"></ul>
+      <section class="lab-file-rejections" aria-labelledby="${prefix}-rejections-title" hidden>
+        <h4 id="${prefix}-rejections-title">Arquivos recusados</h4>
+        <ul id="${prefix}-rejections"></ul>
+      </section>
+    </section>`;
+  }
 
   function validationForm({fields,hint,action,presets,idPrefix='lab-validation',tooltips}){
     return form(`<section class="lab-validation-summary" aria-labelledby="${idPrefix}-title" hidden>
@@ -768,9 +776,12 @@ function banparaFormLab(view, page, {copy,card}) {
       input.focus();
     };
   }
-  if (page.id === 'arquivos') {
-    const input=$('#lab-files'), list=$('#lab-file-list'), zone=$('#lab-file-zone');
-    const rejections=$('#lab-file-rejections');
+  if (page.id === 'arquivos') document.querySelectorAll('[data-file-picker]').forEach(picker=>{
+    const input=picker.querySelector('input'), list=picker.querySelector('.lab-file-list');
+    const zone=picker.querySelector('.lab-file-zone'), rejections=picker.querySelector('.lab-file-rejections ul');
+    const status=picker.querySelector('[role="status"]');
+    const announce=message=>{status.textContent=message;};
+    const single=!input.multiple;
     const files=[];
     const images=new Set(['image/png','image/jpeg']);
     const accepted=new Set(['application/pdf',...images]);
@@ -807,10 +818,11 @@ function banparaFormLab(view, page, {copy,card}) {
       const rejected=[];
       for(const file of selected){
         let reason='';
-        if(!accepted.has(file.type))reason='Use PDF, PNG ou JPEG.';
+        if(single && selected.length>1)reason='Selecione apenas um arquivo por vez.';
+        else if(!accepted.has(file.type))reason='Use PDF, PNG ou JPEG.';
         else if(!file.size)reason='O arquivo está vazio.';
         else if(file.size>5*1024*1024)reason='O arquivo excede 5 MiB.';
-        else if(files.some(({file:existing})=>existing.name===file.name &&
+        else if(!single && files.some(({file:existing})=>existing.name===file.name &&
           existing.size===file.size && existing.lastModified===file.lastModified))reason='O arquivo já foi selecionado.';
         else if(files.length>=5)reason='A seleção já contém cinco arquivos.';
         if(reason){
@@ -818,6 +830,10 @@ function banparaFormLab(view, page, {copy,card}) {
           item.textContent=file.name+': '+reason;
           rejected.push(item);
         } else {
+          if(single){
+            const previous=files.pop();
+            if(previous?.preview)URL.revokeObjectURL(previous.preview);
+          }
           files.push({file,preview:images.has(file.type)?URL.createObjectURL(file):null});
         }
       }
@@ -849,5 +865,5 @@ function banparaFormLab(view, page, {copy,card}) {
     window.addEventListener('hashchange',()=>{
       for(const {preview} of files)if(preview)URL.revokeObjectURL(preview);
     },{once:true});
-  }
+  });
 }

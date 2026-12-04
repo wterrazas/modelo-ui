@@ -85,6 +85,15 @@ Capturas da rejeição após a data máxima no [celular em tema escuro](../captu
 
 ### Seleção múltipla de arquivos
 
-O Falcon 3.26.0 apresenta **Single File Upload** e **Multiple File Upload** com DropzoneJS, área de arraste e miniaturas. A demonstração local em `#/arquivos` usa o seletor nativo e aceita arraste para a lista múltipla. Foram exercitados seleção mista, arquivo vazio, tipo recusado, limite de tamanho, limite da lista, duplicação, miniatura e remoção por teclado. As miniaturas são locais. A demonstração funciona sem envio e a seleção única permanece aberta. [File Uploader](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/file-uploader.html) · [Auditoria dos estados locais](local-file-validation.json)
+O Falcon 3.26.0 apresenta **Single File Upload** e **Multiple File Upload** com DropzoneJS, área de arraste e miniaturas. A demonstração local em `#/arquivos` usa o seletor nativo e aceita arraste para a lista múltipla. Foram exercitados seleção mista, arquivo vazio, tipo recusado, limite de tamanho, limite da lista, duplicação, miniatura e remoção por teclado. As miniaturas são locais. A demonstração funciona sem envio. [File Uploader](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/file-uploader.html) · [Auditoria dos estados locais](local-file-validation.json)
 
 Capturas da seleção e recusa em [celular no tema escuro](../captures/implementation/states/arquivos-selecao-celular.png) e [desktop no tema claro](../captures/implementation/states/arquivos-selecao-desktop.png).
+
+### Seleção única de arquivos
+
+Na revisão da `main` em `298e5b7`, a demonstração Banpará permite acumular até cinco arquivos. O exemplo **Single File Upload** do Falcon 3.26.0 declara `maxFiles: 1`, oferece seleção nativa e arraste e prevê miniatura, remoção, progresso e erro de envio. A revisão foi feita no HTML da referência. [File Uploader do Falcon](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/file-uploader.html)
+
+A página oferece uma seleção única independente com PDF, PNG e JPEG fictícios de até 5 MiB. Um arquivo válido substitui o anterior. Se a nova seleção falhar ou o usuário soltar vários arquivos, a página preserva o arquivo ativo e informa o motivo. A remoção pelo teclado devolve o foco ao seletor. O exemplo mantém o arquivo no navegador durante a visita.
+
+
+O axe-core não detectou violações em quatro estados com arquivo preservado após recusa, em desktop e celular emulado, nos temas claro e escuro. A cobertura segue parcial. Progresso e falha de envio do Falcon e o seletor nativo em aparelho físico seguem abertos. [Auditoria da seleção única](single-file-validation.json)

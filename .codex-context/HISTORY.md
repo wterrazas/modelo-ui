@@ -42,4 +42,6 @@
 
 | Seleção múltipla de arquivos | A comparação com File Uploader levou a arraste local, miniaturas e motivos de recusa por arquivo. A remoção por teclado devolve o foco à ação vizinha ou ao seletor. |
 
+| Seleção única de arquivo | A seleção válida substitui o arquivo anterior. O exemplo preserva o arquivo após recusa e devolve o foco ao seletor após remoção. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

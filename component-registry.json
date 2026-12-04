@@ -153,7 +153,7 @@
   },
   {
     "name": "FileSelection",
-    "purpose": "Seleção, arraste, prévia e remoção de arquivos locais",
+    "purpose": "Seleção única e múltipla, arraste, prévia e remoção de arquivos locais",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],

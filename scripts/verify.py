@@ -1075,6 +1075,45 @@ def e2e(browser):
             assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
         finally:
             tab.close()
+    def single_local_file():
+        for width in (390,1440):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':900},color_scheme=theme)
+                try:
+                    tab.goto(base+'/dist/#/arquivos')
+                    tab.evaluate("(theme) => window.theme(theme === 'dark')",theme)
+                    single=tab.locator('#lab-file-single')
+                    files=tab.locator('#lab-file-single-list')
+                    multi={'name':'lista.pdf','mimeType':'application/pdf','buffer':b'%PDF'}
+                    first={'name':'primeiro.pdf','mimeType':'application/pdf','buffer':b'%PDF'}
+                    tab.locator('#lab-files').set_input_files(multi)
+                    single.set_input_files(first)
+                    expect(files).to_contain_text('primeiro.pdf')
+                    single.set_input_files({'name':'inválido.txt','mimeType':'text/plain','buffer':b'texto'})
+                    expect(tab.locator('#lab-file-single-rejections')).to_contain_text('Use PDF')
+                    expect(files).to_contain_text('primeiro.pdf')
+                    drop=tab.evaluate_handle("""(count) => {
+                        const transfer=new DataTransfer();
+                        const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2b8AAAAASUVORK5CYII='),c=>c.charCodeAt(0));
+                        for(let index=0;index<count;index++)transfer.items.add(new File([bytes],index+'.png',{type:'image/png'}));
+                        return transfer;
+                    }""",2)
+                    zone=tab.locator('#lab-file-single-zone')
+                    zone.dispatch_event('drop',{'dataTransfer':drop})
+                    expect(tab.locator('#lab-file-single-rejections')).to_contain_text('Selecione apenas um')
+                    expect(files).to_contain_text('primeiro.pdf')
+                    drop.evaluate("(transfer) => transfer.items.remove(1)")
+                    zone.dispatch_event('drop',{'dataTransfer':drop})
+                    expect(files.locator('li')).to_have_count(1)
+                    expect(files).to_contain_text('0.png')
+                    expect(files.locator('img')).to_be_visible()
+                    files.get_by_role('button').press('Enter')
+                    expect(single).to_be_focused()
+                    expect(files).to_be_empty()
+                    expect(tab.locator('#lab-file-list')).to_contain_text('lista.pdf')
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                finally:
+                    tab.close()
     def validation_feedback():
         visit('validacao')
         form=page.locator('.lab-form').filter(has=page.get_by_role('button',name='Validar dados'))
@@ -1273,7 +1312,7 @@ def e2e(browser):
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
         ('Validação de formulário: tooltips, correção e confirmação',validation_tooltips),
         ('Datas: hora e data com hora em controles nativos',native_date_time_validation),
-        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files)]:
+        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file)]:
         check(name,exercise)
 
     def interactive_navigation():

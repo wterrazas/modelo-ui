@@ -52,3 +52,5 @@ Na retomada da branch no Cloud, `npm test` passou com 305 verificações, inclui
 Nesta etapa, `npm test` passou com 306 verificações. O exemplo de agendamento passou também em 16 cenários de validação com axe-core, em desktop e celular, nos dois temas. [Resultados da auditoria](../reports/booking-date-validation.json).
 
 A seleção múltipla foi validada com 307 verificações em Chromium e com 12 cenários de acessibilidade em desktop e celular, nos dois temas. O axe-core não detectou violações nesses cenários. [Relatório](../reports/local-file-validation.json).
+
+A seleção única em `#/arquivos` mantém uma lista independente da seleção múltipla. A revisão visual e o axe-core cobriram quatro combinações de tela e tema no estado de recusa com arquivo preservado. [Auditoria](../reports/single-file-validation.json).
