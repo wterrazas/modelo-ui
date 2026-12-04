@@ -499,6 +499,61 @@ def e2e(browser):
             expect(leap).to_have_attribute('aria-pressed','true')
         finally:
             tab.close()
+    def custom_date_presets():
+        visit('data')
+        confirm=page.get_by_role('button',name='Validar período',exact=True)
+        form=page.locator('.lab-form').filter(has=confirm)
+        start=form.get_by_label('Início',exact=True)
+        end=form.get_by_label('Fim',exact=True)
+        name=form.get_by_label('Nome do atalho',exact=True)
+        save=form.get_by_role('button',name='Salvar período como atalho')
+        summary=form.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=form.locator('[data-lab-status]')
+        shortcuts=form.get_by_role('group',name='Atalhos personalizados')
+        form.get_by_text('Períodos personalizados',exact=True).press('Enter')
+
+        start.fill('2028-02-29')
+        end.fill('2028-02-28')
+        save.press('Enter')
+        expect(heading).to_be_focused()
+        expect(end).to_have_accessible_description('A data final deve ser igual ou posterior à inicial.')
+        expect(shortcuts).to_be_hidden()
+        end.fill('2028-02-29')
+        expect(summary).to_be_hidden()
+        save.press('Enter')
+        expect(name).to_be_focused()
+        expect(name).to_have_accessible_description('Informe um nome para o atalho.')
+        name.press_sequentially('Fechamento')
+        name.press('Enter')
+        expect(status).to_have_text('Atalho Fechamento salvo de 29/02/2028 a 29/02/2028.')
+        expect(name).to_have_value('')
+        closing=shortcuts.get_by_role('button',name='Fechamento',exact=True)
+        expect(closing).to_be_visible()
+
+        start.fill('2028-03-01')
+        end.fill('2028-03-08')
+        name.fill('Revisão')
+        save.press('Space')
+        expect(shortcuts.get_by_role('button')).to_have_count(2)
+        closing.press('Enter')
+        expect(closing).to_be_focused()
+        expect(start).to_have_value('2028-02-29')
+        expect(end).to_have_value('2028-02-29')
+        expect(status).to_have_text('Período preenchido de 29/02/2028 a 29/02/2028.')
+        end.fill('2028-03-01')
+        name.fill('Fechamento')
+        save.press('Enter')
+        expect(status).to_have_text('Atalho Fechamento atualizado de 29/02/2028 a 01/03/2028.')
+        expect(shortcuts.get_by_role('button')).to_have_count(2)
+        shortcuts.get_by_role('button',name='Revisão',exact=True).press('Enter')
+        expect(end).to_have_value('2028-03-08')
+        closing.press('Enter')
+        expect(end).to_have_value('2028-03-01')
+        confirm.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        page.reload()
+        expect(shortcuts).to_be_hidden()
     def masked_calendar_date():
         visit('mascara')
         page.get_by_label('CEP fictício',exact=True).fill('66000123')
@@ -1087,6 +1142,7 @@ def e2e(browser):
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
+        ('Datas: criação, reaplicação e atualização de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
         ('Máscara de hora em 12 horas: AM, PM, limites e edição',masked_clock_time_12),

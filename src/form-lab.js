@@ -242,6 +242,15 @@ function banparaFormLab(view, page, {copy,card}) {
           <p id="${idPrefix}-feedback-${name}"${tooltips?' class="lab-validation-tooltip"':''} hidden></p>
           ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`;
       }).join('')}
+      ${presets?`<details class="lab-period-calendar">
+        <summary>Períodos personalizados</summary>
+        <div class="lab-validation-field">
+          ${text('Nome do atalho','id="lab-period-name" maxlength="40" aria-describedby="lab-period-name-error"')}
+          <p id="lab-period-name-error" hidden></p>
+        </div>
+        <div class="library-row"><button type="button" class="btn secondary" id="lab-period-save">Salvar período como atalho</button></div>
+        <div class="library-row" role="group" aria-label="Atalhos personalizados" id="lab-period-shortcuts" hidden></div>
+      </details>`:''}
       ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
   }
   const content=`<div class="lab">${validation?validationForm(validation):sections[page.id]()}</div>`;
@@ -331,19 +340,20 @@ function banparaFormLab(view, page, {copy,card}) {
       if(count)heading.focus();
       else announce('Dados de exemplo validados.');
     };
-    localForm.oninput=()=>{
+    localForm.oninput=event=>{
+      if(event.target.id==='lab-period-name')return;
       announce('');
       if(revalidate)showFeedback();
     };
     if(validation.presets){
-      const dateLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
+      const dateLabel=key=>key.split('-').reverse().join('/');
       const fieldValue=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()]
         .map((part,index)=>String(part).padStart(index===0?4:2,'0')).join('-');
       const applyPeriod=(first,last)=>{
-        start.value=fieldValue(first);
-        end.value=fieldValue(last);
+        start.value=first;
+        end.value=last;
         showFeedback();
-        announce(`Período preenchido de ${dateLabel.format(first)} a ${dateLabel.format(last)}.`);
+        announce(`Período preenchido de ${dateLabel(first)} a ${dateLabel(last)}.`);
       };
       const calendar=$('#lab-period-calendar');
       const days=calendar.querySelector('.library-calendar');
@@ -391,10 +401,59 @@ function banparaFormLab(view, page, {copy,card}) {
       for(const field of [start,end])field.addEventListener('input',resetCalendar);
       localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
         button.onclick=()=>{
-          applyPeriod(...validation.presets[index].range(new Date()));
+          applyPeriod(...validation.presets[index].range(new Date()).map(fieldValue));
           resetCalendar();
         };
       });
+      const name=$('#lab-period-name');
+      const nameError=$('#lab-period-name-error');
+      const save=$('#lab-period-save');
+      const shortcuts=$('#lab-period-shortcuts');
+      const savedPeriods=new Map();
+      function updateNameError(message){
+        nameError.textContent=message;
+        nameError.hidden=!message;
+        if(message)name.setAttribute('aria-invalid','true');
+        else name.removeAttribute('aria-invalid');
+      }
+      name.oninput=()=>updateNameError('');
+      name.onkeydown=event=>{
+        if(event.key!=='Enter' || event.isComposing)return;
+        event.preventDefault();
+        save.click();
+      };
+      save.onclick=()=>{
+        announce('');
+        updateNameError('');
+        if(showFeedback()){
+          revalidate=true;
+          heading.focus();
+          return;
+        }
+        const title=name.value.trim();
+        if(!title){
+          updateNameError('Informe um nome para o atalho.');
+          name.focus();
+          return;
+        }
+        const existing=savedPeriods.has(title);
+        savedPeriods.set(title,[start.value,end.value]);
+        if(!existing){
+          const button=document.createElement('button');
+          button.type='button';
+          button.className='btn secondary';
+          button.textContent=title;
+          button.onclick=()=>{
+            applyPeriod(...savedPeriods.get(title));
+            resetCalendar();
+          };
+          shortcuts.append(button);
+          shortcuts.hidden=false;
+        }
+        name.value='';
+        const action=existing?'atualizado':'salvo';
+        announce(`Atalho ${title} ${action} de ${dateLabel(start.value)} a ${dateLabel(end.value)}.`);
+      };
       function moveMonth(step){
         const day=active.getDate();
         active.setMonth(active.getMonth()+step,1);
@@ -413,13 +472,13 @@ function banparaFormLab(view, page, {copy,card}) {
         if(!button)return;
         active=readDay(button.dataset.date);
         if(pending){
-          applyPeriod(...[pending,active].sort((first,last)=>first-last));
+          applyPeriod(...[pending,active].sort((first,last)=>first-last).map(fieldValue));
           pending=null;
           selection.textContent='';
         } else {
           pending=new Date(active);
           announce('');
-          selection.textContent=`Início em ${dateLabel.format(active)}. Selecione o fim.`;
+          selection.textContent=`Início em ${dateLabel(fieldValue(active))}. Selecione o fim.`;
         }
         drawDays(true);
       };

@@ -34,5 +34,6 @@
 | Hora e data com hora | Em `#/data`, um exemplo independente passou a usar controles nativos com segundos e validação por campo. |
 | Calendário de intervalo | Em `#/data`, o mesmo calendário passou a preencher **Início** e **Fim** com duas escolhas, incluindo ordem inversa, intervalos de um dia e navegação por teclado entre meses. |
 | Validação com tooltips | Em `#/validacao`, um exemplo separado acrescentou balões de erro e sucesso ligados aos campos, com resumo navegável e espaço reservado pelo fluxo da página. |
+| Períodos personalizados | Em `#/data`, um período válido pode ser salvo com nome e reaplicado enquanto a demonstração estiver aberta. Salvar com o mesmo nome atualiza o atalho. |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

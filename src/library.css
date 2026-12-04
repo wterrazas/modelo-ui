@@ -82,6 +82,8 @@ body .badge.gray{color:#4d5a6c}
 .lab-period-calendar{padding:.75rem;border:1px solid var(--line);border-radius:6px}
 .lab-period-calendar summary{cursor:pointer;font-weight:600}
 .lab-period-calendar .library-row{margin-top:.75rem}
+.lab-period-calendar > .lab-validation-field{margin-top:.75rem}
+#lab-period-shortcuts .btn,#library-view .lab-form:has(#lab-period-shortcuts) > [data-lab-status]{max-width:100%;overflow-wrap:anywhere}
 .lab-period-calendar .library-calendar{max-width:23rem;text-align:center}
 .lab-period-calendar [data-period-selection]:empty{position:absolute;margin:0}
 .lab-validation-field[data-valid]{--validation-positive:#006a3b}
