@@ -13,7 +13,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={'width':1440,'height':900})
     def visit(route):
         page.goto(base+route)
-        page.locator('.library-nav').wait_for(state='attached')
+        page.locator('#sidebar nav[data-library-ready]').wait_for(state='attached')
     def snap(name):
         page.screenshot(path=target/(name+'.png'),animations='disabled')
     visit('')

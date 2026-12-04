@@ -8,10 +8,14 @@
 .library-stack{display:grid;gap:16px;min-width:0}
 .library-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .library-links a{display:block;padding:7px 0}
-.library-nav summary{cursor:pointer;color:var(--primary);padding:12px 0;font-weight:650}
-.library-nav{padding:0 12px;margin-top:12px}
-.library-nav details{padding-left:8px}
-.library-nav a{padding:6px 0}
+#sidebar nav .navicon{flex:none}
+#sidebar nav summary{display:flex;gap:12px;align-items:center;color:var(--text);padding:10px 12px;border-radius:6px;font-weight:500;cursor:pointer}
+#sidebar nav summary::-webkit-details-marker{display:none}
+#sidebar nav summary::after{content:'';width:.4em;height:.4em;margin-inline-start:auto;flex:none;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}
+#sidebar nav details[open]>summary::after{transform:rotate(45deg)}
+#sidebar nav summary:hover{background:var(--soft)}
+#sidebar nav :is(a,summary):focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+#sidebar nav .nav-sublinks{margin-inline-start:20px;border-inline-start:1px solid var(--line);padding-inline-start:6px}
 .library-stat{font-size:26px;font-weight:710;margin:8px 0}
 .library-table{margin-top:10px;overflow:auto}
 .library-table th{text-align:left}

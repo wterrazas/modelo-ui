@@ -4,6 +4,7 @@
 
 - Frontend estático em HTML, CSS e JavaScript, sem servidor de aplicação. `scripts/build.mjs` gera `dist/` a partir de [reference/](../reference/), [src/](../src/), [media/](../media/) e dos registros. Ele extrai a marca do HTML aprovado e gera `prototype.css`.
 - `src/library.js` resolve rotas `#/…` pelo `page-registry.json` e chama os montadores. O protótipo permanece na página inicial. Edite os arquivos de origem e reproduza `dist/` pelo build.
+- O menu lateral usa o `nav` do protótipo e monta as opções do registro dentro das seções **Visão geral**, **Biblioteca** e **Desenvolvimento**. Ao adicionar uma categoria ao registro, inclua-a no menu. A suíte verifica que cada rota tem um único link na navegação.
 - `scripts/registry.mjs` e os módulos `*-pages.mjs` registram as páginas de demonstração. `component-registry.json`, `design-tokens.json` e `ui-patterns.json` descrevem a biblioteca.
 
 ## Interface e módulos

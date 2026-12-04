@@ -4,7 +4,7 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 
 | Área | Situação |
 | --- | --- |
-| Biblioteca | 235 rotas locais com entrada direta e navegação por fragmento. |
+| Biblioteca | 235 rotas locais com entrada direta e navegação por fragmento. As rotas e as âncoras ficam reunidas no menu lateral do protótipo. |
 | Referência externa | 208 páginas HTML analisadas com correspondência parcial. A equivalência funcional integral ainda tem zero páginas verificadas. |
 | Revisão estrutural | 208 páginas revisadas no estado inicial em desktop e celular. Há 2.080 capturas do Falcon em cinco resoluções e dois temas. Pares e observações em `reports/`. |
 | Identidade visual | O protótipo aprovado rege a biblioteca. A conferência visual detalhada de cada componente em todos os estados continua em andamento. |
@@ -23,9 +23,11 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 - [Status de cobertura](../coverage.json) e [matriz CSV](../validation-matrix.csv)
 - [Limitações registradas](../LIMITACOES.md)
 
-A comparação de pixels mede a primeira dobra da página inicial. O axe-core verifica regras automatizáveis, e a validação com leitores de tela segue pendente.
+A comparação de pixels mede o conteúdo da primeira dobra da página inicial, fora da faixa do menu lateral. O menu é revisado em capturas de desktop e celular nos dois temas. O axe-core verifica regras automatizáveis, e a validação com leitores de tela segue pendente.
 
 ## Verificações em 04/12/2026
+
+O menu unificado foi exercitado por teclado em 1440 × 900 e em celular emulado a 390 × 844, nos dois temas. A verificação inclui abertura da categoria, foco, indicação de rota atual, navegação direta e fechamento do menu no celular. A suíte confirma um link por rota no menu. Após a mudança, `npm test` passou com 292 verificações, 10 comparações visuais do conteúdo da primeira dobra e 104 combinações na auditoria axe amostral sem violações.
 
 No Cloud, `npm test` passou com 291 verificações na base e 292 após as correções, 10 comparações da primeira dobra e 104 combinações na auditoria axe amostral sem violações. A [revisão dos formulários](../reports/formularios-estados.md) registra as 12 combinações de rota, tamanho e tema exercitadas por teclado.
 

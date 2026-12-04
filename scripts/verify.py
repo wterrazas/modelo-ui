@@ -1666,10 +1666,25 @@ def e2e(browser):
             context.close()
     check('Pedido: entrega, pagamento simulado, cupom e total persistente',checkout_delivery)
     def responsive():
+        navigation=page.locator('#sidebar nav[data-library-ready]')
+        visit('validacao')
+        expect(page.locator('#sidebar nav')).to_have_count(1)
+        links=navigation.locator('a').evaluate_all("links => links.map(link => link.hash)")
+        assert all(links.count(route['route'])==1 for route in registry)
+        expect(navigation.get_by_text('Explorar biblioteca',exact=True)).to_have_count(0)
+        current=navigation.get_by_role('link',name='Validação de formulário',exact=True)
+        expect(current).to_be_visible()
+        expect(current).to_have_attribute('aria-current','page')
+        navigation.locator('summary').filter(has_text=re.compile(r'Gráficos$')).press('Enter')
+        expect(current).to_be_hidden()
+        navigation.get_by_role('link',name='Gráfico de barras',exact=True).press('Enter')
+        expect(page.locator('#library-view h1')).to_be_focused()
+        expect(navigation.get_by_role('link',name='Gráfico de barras',exact=True)).to_have_attribute('aria-current','page')
+
         page.set_viewport_size(dict(width=390,height=844))
         for route in registry:
             page.goto(base+'/dist/'+route['route'])
-            expect(page.locator('.library-nav')).to_have_count(1)
+            expect(navigation).to_have_count(1)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route['id']
         visit('kanban')
         sidebar=page.locator('#sidebar')
@@ -1687,10 +1702,13 @@ def e2e(browser):
         expect(sidebar).to_have_attribute('inert','')
         page.keyboard.press('Space')
         expect(first_link).to_be_focused()
+        navigation.locator('summary').filter(has_text=re.compile(r'Formulários$')).press('Enter')
+        page.keyboard.press('Tab')
+        expect(navigation.get_by_role('link',name='Visão geral',exact=True)).to_be_focused()
         page.keyboard.press('Enter')
         expect(sidebar).not_to_have_class('open')
         expect(menu).to_have_attribute('aria-expanded','false')
-        expect(page.get_by_role('heading',name='Bem-vindo ao Modelo Banpará')).to_be_visible()
+        expect(page).to_have_url(base+'/dist/#formularios')
         page.set_viewport_size(dict(width=1440,height=900))
         expect(sidebar).not_to_have_attribute('inert','')
         expect(first_link).to_be_visible()
@@ -1707,21 +1725,26 @@ def visual(browser):
         for mode in ['light','dark']:
             filename = f'{width}x{height}-{mode}.png'
             captures = []
+            sidebar_edge = 0
             for folder,uri in [('original','/reference/modelo-banpara-hero-original.html'),('implementation','/dist/')]:
                 page.goto(base+uri)
                 if folder == 'implementation':
-                    expect(page.locator('.library-nav')).to_have_count(1)
+                    expect(page.locator('#sidebar nav[data-library-ready]')).to_have_count(1)
+                else:
+                    sidebar_edge=max(0,round(page.locator('#sidebar').evaluate('el => el.getBoundingClientRect().right')))
                 page.evaluate("(mode) => theme(mode === 'dark')",mode)
                 target = Path('captures') / folder / filename
                 target.parent.mkdir(parents=True,exist_ok=True)
                 page.screenshot(path=target, animations='disabled')
                 captures.append(target)
             original, implementation = [Image.open(path).convert('RGB') for path in captures]
-            difference = ImageChops.difference(original,implementation)
+            # A navegação mudou por decisão de design. Compare o conteúdo fora do menu.
+            content = (sidebar_edge,0,width,height)
+            difference = ImageChops.difference(original.crop(content),implementation.crop(content))
             pixels = difference.get_flattened_data() if hasattr(difference,'get_flattened_data') else difference.getdata()
             changed = sum(pixel != (0,0,0) for pixel in pixels)
-            output.append(dict(width=width,height=height,theme=mode,changedPixels=changed,
-                similarity=round(100*(1-changed/(width*height)),4)))
+            output.append(dict(width=width,height=height,theme=mode,excludedSidebarWidth=sidebar_edge,changedPixels=changed,
+                similarity=round(100*(1-changed/((width-sidebar_edge)*height)),4)))
     for path in ['catalogo','analytics','kanban','tabelas','builder','calendario','feedback']:
         page.goto(base+'/dist/#/'+path)
         expect(page.locator('#library-view h1')).to_be_visible()
@@ -1738,7 +1761,7 @@ def accessibility(browser, full=False):
     sample = ['','catalogo','feedback','cadastro','consulta','kanban','builder','playground','login','validacao','wizard','arquivos','rotulo-flutuante','abas','alertas','menus','gaveta','progresso','login-split','redefinicao-card','grafico-velas','grafico-calor','selecao-em-lote','foco','oculto-visual','carrinho','finalizar-pedido','curso-novo','chamado','seguidores','evento-novo','evento','layout-topo-duplo','layout-vertical-invertido','carrossel','galeria-modal','esqueleto','dicas','video-controles','lista-ordenavel','faq-acordeao','convites','painel-widgets','chartjs','mapa-regional','feather','tabela-avancada','grafico-linhas','email','email-redigir','mensagem','social']
     targets = registry if full else [next(item for item in registry if item['id']==(route or 'inicio')) for route in sample]
     page.goto(base+'/dist/')
-    expect(page.locator('.library-nav')).to_have_count(1)
+    expect(page.locator('#sidebar nav[data-library-ready]')).to_have_count(1)
     page.add_script_tag(path=source)
     for target in targets:
         route=target['id']
@@ -1763,7 +1786,7 @@ def performance(browser):
     for route in ['','catalogo','analytics','tabelas','builder']:
         page.goto('about:blank')
         page.goto(base+'/dist/'+('#/'+route if route else ''))
-        expect(page.locator('.library-nav')).to_have_count(1)
+        expect(page.locator('#sidebar nav[data-library-ready]')).to_have_count(1)
         values=page.evaluate("""() => {
           const entry = performance.getEntriesByType('navigation')[0];
           const resources = performance.getEntriesByType('resource');

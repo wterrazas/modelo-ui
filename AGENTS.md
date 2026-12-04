@@ -1,6 +1,7 @@
 # Modelo Banpará - Interactive UI Library
 
 - Trate o protótipo em `reference/` como referência visual aprovada. Preserve o hero, a imagem da marca, a ordem das seções e a hierarquia da página inicial.
+- Reúna as opções em um único menu lateral no padrão do protótipo, com ícones, rótulos de seção e a cor de texto do tema. Use grupos expansíveis dentro desse menu para incluir novas rotas.
 - Consulte `page-registry.json`, `component-registry.json`, `design-tokens.json` e `ui-patterns.json` antes de criar demonstrações.
 - Reutilize os estilos e padrões em `src/`. Use HTML semântico, rótulos de campos, estados de foco e alternativas ao arraste por teclado.
 - Mantenha dados fictícios e valide entradas e importações. Escape dados antes de inseri-los em HTML.

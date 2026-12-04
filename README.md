@@ -1,6 +1,6 @@
 # Modelo Banpará - Interactive UI Library
 
-Biblioteca frontend demonstrativa, construída a partir do HTML aprovado. Abra o **Catálogo de demonstrações** pelo menu **Explorar biblioteca** ou pela pesquisa da barra superior. Use Ctrl + K ou Cmd + K para focar o campo. As rotas internas usam fragmentos para funcionar em hospedagem estática.
+Biblioteca frontend demonstrativa, construída a partir do HTML aprovado. Abra o **Catálogo de demonstrações** em **Visão geral** no menu lateral. Em **Biblioteca**, expanda uma categoria como **Formulários** para ver suas demonstrações. Use Ctrl + K ou Cmd + K para focar a pesquisa da barra superior. As rotas internas usam fragmentos para funcionar em hospedagem estática.
 
 ## Retomar no Codex Cloud
 
@@ -40,7 +40,7 @@ Instale as dependências Python com `python -m pip install -r requirements.txt`.
 | --- | --- |
 | `npm test` | Build, verificação de rotas e fluxos, capturas, axe e medições locais |
 | `npm run test:e2e` | Verificações de navegação e interação |
-| `npm run test:visual` | Comparação por pixels entre o anexo e a página inicial |
+| `npm run test:visual` | Comparação por pixels do conteúdo da primeira dobra da página inicial com o anexo |
 | `npm run test:accessibility` | Amostra de rotas nos temas claro e escuro com axe-core |
 | `npm run test:accessibility:full` | Todas as rotas em dois temas, com resultado em `reports/accessibility-full.json` |
 | `npm run crawl` | Refaz a descoberta de documentos HTML vinculados no Falcon |
