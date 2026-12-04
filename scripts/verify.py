@@ -1964,6 +1964,65 @@ def e2e(browser):
                     assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 finally:
                     tab.close()
+    def localized_datetime_feedback():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+                try:
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    combined=tab.get_by_label('Data e hora de exemplo',exact=True)
+                    combined.fill('2028-02-29T00:03:17')
+                    calendar=tab.locator('#lab-date-time-calendar')
+                    toggle=calendar.locator('summary')
+                    toggle.press('Enter')
+                    expect(calendar.locator('[data-date="2028-02-29"]')).to_have_attribute('aria-pressed','true')
+                    draft=calendar.get_by_label('Hora para a data escolhida')
+                    draft.fill('00:08:17')
+                    locale=calendar.get_by_label('Idioma do calendário')
+                    locale.select_option('en-GB')
+                    preview=calendar.get_by_role('status').locator('time')
+                    expect(preview).to_have_text(re.compile(r'29/02/2028.*00:08:17'))
+                    expect(preview).to_have_attribute('lang','en-GB')
+                    expect(combined).to_have_value('2028-02-29T00:03:17')
+                    locale.select_option('bn-BD')
+                    expect(preview).to_have_attribute('datetime','2028-02-29T00:08:17')
+                    expect(preview).to_have_text(re.compile('২৯'))
+                    expect(draft).to_have_value('00:08:17')
+                    calendar.get_by_role('button',name='Aplicar data e hora').press('Enter')
+                    expect(toggle).to_be_focused()
+                    applied=tab.locator('[data-temporal-preview="dataHora"] time')
+                    expect(applied).to_have_attribute('lang','bn-BD')
+                    expect(applied).to_have_attribute('datetime','2028-02-29T00:08:17')
+                    expect(tab.locator('#lab-calendar-locale')).to_have_value('pt-BR')
+                finally:
+                    tab.close()
+    def localized_time_feedback():
+        for width,height in ((1440,900),(390,844)):
+            tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+            try:
+                tab.goto(base+'/dist/#/data')
+                picker=tab.locator('[data-time-picker]')
+                toggle=picker.locator('summary')
+                hour=tab.get_by_label('Hora de exemplo',exact=True)
+                hour.fill('13:00:17')
+                toggle.press('Enter')
+                locale=picker.get_by_label('Idioma da hora')
+                locale.select_option('bn-BD')
+                draft=picker.get_by_label('Hora a aplicar')
+                expect(draft).to_have_value('13:00:17')
+                picker.get_by_role('button',name=re.compile('Aumentar cinco minutos')).press('Enter')
+                preview=picker.get_by_role('status').locator('time')
+                expect(preview).to_have_attribute('lang','bn-BD')
+                expect(preview).to_have_attribute('datetime','13:05:17')
+                expect(preview).to_have_text(re.compile('০৫'))
+                expect(hour).to_have_value('13:00:17')
+                picker.get_by_role('button',name='Aplicar hora').press('Enter')
+                expect(hour).to_have_value('13:05:17')
+                expect(tab.locator('[data-temporal-preview="horario"] time')).to_have_attribute('lang','bn-BD')
+                expect(tab.locator('#lab-date-time-calendar-locale')).to_have_value('pt-BR')
+            finally:
+                tab.close()
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
@@ -1977,6 +2036,8 @@ def e2e(browser):
         ('Data e hora: edição, descarte e independência de calendário',combined_date_time_correction),
         ('Hora: edição independente, virada do dia e descarte',standalone_time_picker),
         ('Data e hora: ajuste de minutos e limpeza do rascunho',combined_time_adjustments),
+        ('Data e hora: apresentação por idioma e preservação da edição',localized_datetime_feedback),
+        ('Hora: apresentação por idioma e valor independente',localized_time_feedback),
         ('Datas: criação, reaplicação, atualização e remoção de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),

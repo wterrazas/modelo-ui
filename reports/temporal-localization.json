@@ -1,0 +1,194 @@
+[
+  {
+    "seletor": "data e hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "bn-BD",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "bn-BD",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "bn-BD",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "data e hora",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "bn-BD",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "bn-BD",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "bn-BD",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "bn-BD",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "pt-BR",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "en-GB",
+    "violations": []
+  },
+  {
+    "seletor": "hora",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "bn-BD",
+    "violations": []
+  }
+]

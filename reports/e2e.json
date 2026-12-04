@@ -1053,6 +1053,14 @@
       "passed": true
     },
     {
+      "id": "Data e hora: apresentação por idioma e preservação da edição",
+      "passed": true
+    },
+    {
+      "id": "Hora: apresentação por idioma e valor independente",
+      "passed": true
+    },
+    {
       "id": "Datas: criação, reaplicação, atualização e remoção de atalhos personalizados",
       "passed": true
     },

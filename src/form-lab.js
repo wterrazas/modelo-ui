@@ -341,7 +341,28 @@ function banparaFormLab(view, page, {copy,card}) {
     </div>`;
   }
 
-  function bindTimeAdjustments(container,field,status){
+  function temporalPreview(container,label,value,locale){
+    container.replaceChildren();
+    if(!value)return;
+    const time=document.createElement('time');
+    const clockOnly=value.includes(':') && !value.includes('T');
+    const dateOnly=!value.includes(':');
+    const iso=clockOnly?'1970-01-01T'+value:value+(dateOnly?'T12:00:00':'');
+    const date=new Date(iso+'Z');
+    const options={timeZone:'UTC'};
+    if(!clockOnly)options.dateStyle='short';
+    if(!dateOnly)options.timeStyle='medium';
+    time.lang=locale;
+    time.dateTime=value;
+    time.textContent=Number.isNaN(date.getTime())?value:new Intl.DateTimeFormat(locale,options).format(date);
+    container.append(label,time,'.');
+  }
+
+  const calendarLocales=`<option value="pt-BR">Português (Brasil)</option>
+    <option value="en-GB">Inglês (Reino Unido)</option>
+    <option value="bn-BD">Bengali (Bangladesh)</option>`;
+
+  function bindTimeAdjustments(container,field,status,preview){
     container.querySelectorAll('[data-step-time]').forEach(button=>{
       button.onclick=()=>{
         if(!field.value){
@@ -353,7 +374,7 @@ function banparaFormLab(view, page, {copy,card}) {
         const minuteOfDay=(Number(hours)*60+Number(minutes)+Number(button.dataset.stepTime)+1440)%1440;
         const parts=[Math.floor(minuteOfDay/60),minuteOfDay%60,seconds];
         field.value=parts.map(part=>String(part).padStart(2,'0')).join(':');
-        status.textContent='Hora ajustada para '+field.value+'.';
+        preview('Hora ajustada: ');
       };
     });
     container.querySelector('[data-clear-time]').onclick=()=>{
@@ -411,11 +432,14 @@ function banparaFormLab(view, page, {copy,card}) {
         return `<div class="lab-validation-field">
           ${control}
           <p id="${idPrefix}-feedback-${name}"${tooltips?' class="lab-validation-tooltip"':''} hidden></p>
-          ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`;
+          ${hint?`<p id="${id}-hint">${hint}</p>`:''}
+          ${dateTime?`<p data-temporal-preview="${name}" hidden></p>`:''}</div>`;
       }).join('')}
       ${dateTime?`<div class="library-row"><button type="button" class="btn secondary" data-use-local-time>Usar hora local</button></div>
       <details class="lab-period-calendar" data-time-picker>
         <summary>Ajustar hora de exemplo</summary>
+        <label class="lab-field lab-calendar-locale"><span>Idioma da hora</span>
+          <select data-time-locale>${calendarLocales}</select></label>
         <div class="lab-validation-field">
           <label class="lab-field"><span>Hora a aplicar</span>
             <input type="time" step="1" data-calendar-time aria-describedby="lab-time-picker-status"></label>
@@ -542,14 +566,28 @@ function banparaFormLab(view, page, {copy,card}) {
       const draft=picker.querySelector('input');
       const status=picker.querySelector('[role="status"]');
       const apply=picker.querySelector('[data-apply-time]');
-      bindTimeAdjustments(picker,draft,status);
+      const locale=picker.querySelector('[data-time-locale]');
+      const applied=$('[data-temporal-preview="horario"]');
+      const preview=(label='Hora em edição: ')=>temporalPreview(status,label,draft.value,locale.value);
+      function showApplied(){
+        applied.hidden=!localTime.value;
+        temporalPreview(applied,'Hora preenchida: ',localTime.value,locale.value);
+      }
+      bindTimeAdjustments(picker,draft,status,preview);
+      locale.onchange=()=>{
+        preview();
+        showApplied();
+      };
       function resetTimePicker(){
         draft.value=localTime.value;
-        status.textContent='';
+        preview();
       }
       picker.addEventListener('toggle',resetTimePicker);
-      localTime.addEventListener('input',resetTimePicker);
-      draft.oninput=()=>{status.textContent='';};
+      localTime.addEventListener('input',()=>{
+        resetTimePicker();
+        showApplied();
+      });
+      draft.oninput=()=>preview();
       picker.onkeydown=event=>{
         if(event.key!=='Escape' || !picker.open)return;
         event.preventDefault();
@@ -595,6 +633,20 @@ function banparaFormLab(view, page, {copy,card}) {
       const clear=calendar.querySelector('[data-booking-clear]');
       const time=calendar.querySelector('[data-calendar-time]');
       let draftDate='';
+      const applied=dateTime?$('[data-temporal-preview="dataHora"]'):null;
+      function showApplied(){
+        if(!applied)return;
+        applied.hidden=!dateTime.value;
+        temporalPreview(applied,'Data e hora preenchidas: ',dateTime.value,localeControl.value);
+      }
+      function previewDateTime(){
+        if(!draftDate){
+          selection.textContent='Escolha um dia no calendário.';
+          return;
+        }
+        const value=time.value?draftDate+'T'+time.value:draftDate;
+        temporalPreview(selection,time.value?'Data e hora em edição: ':'Data selecionada: ',value,localeControl.value);
+      }
       const summary=calendar.querySelector('summary');
       // Keep the form values in ISO format. Only the calendar uses these locales.
       const firstDays={'pt-BR':0,'en-GB':1,'bn-BD':0};
@@ -662,7 +714,7 @@ function banparaFormLab(view, page, {copy,card}) {
         if(time){
           draftDate=date;
           time.value=hour || '';
-          if(draftDate)selection.textContent='Data selecionada: '+dateLabel(draftDate)+'.';
+          if(draftDate)previewDateTime();
         }
         active=date?readDay(date):new Date();
         if(outsideBooking(fieldValue(active)))active=readDay(booking.min);
@@ -684,16 +736,14 @@ function banparaFormLab(view, page, {copy,card}) {
         selection.textContent='Data de agendamento removida.';
       };
       if(time){
-        bindTimeAdjustments(calendar,time,selection);
+        bindTimeAdjustments(calendar,time,selection,previewDateTime);
         const apply=calendar.querySelector('[data-apply-date-time]');
         time.onkeydown=event=>{
           if(event.key!=='Enter' || event.isComposing)return;
           event.preventDefault();
           apply.click();
         };
-        time.oninput=()=>{
-          selection.textContent=draftDate?'Data selecionada: '+dateLabel(draftDate)+'.':'Escolha um dia no calendário.';
-        };
+        time.oninput=previewDateTime;
         apply.onclick=()=>{
           if(!draftDate){
             selection.textContent='Escolha um dia no calendário.';
@@ -724,7 +774,12 @@ function banparaFormLab(view, page, {copy,card}) {
         updateLocale();
         drawDays();
         announcePending();
+        if(dateTime){
+          if(draftDate || time.value)previewDateTime();
+          showApplied();
+        }
       };
+      if(dateTime)dateTime.addEventListener('input',showApplied);
       for(const field of booking || dateTime?[currentDate]:[start,end])field.addEventListener('input',resetCalendar);
       if(validation.presets){
         localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
@@ -818,7 +873,7 @@ function banparaFormLab(view, page, {copy,card}) {
         active=readDay(button.dataset.date);
         if(dateTime){
           draftDate=button.dataset.date;
-          selection.textContent='Data selecionada: '+dateLabel(draftDate)+'.';
+          previewDateTime();
           drawDays(true);
           return;
         }

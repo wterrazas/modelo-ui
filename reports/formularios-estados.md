@@ -182,3 +182,9 @@ A revisão visual e o axe-core cobriram dia ausente, hora ausente e seleção ap
 O **Time Picker** do Falcon separa a seleção de hora do calendário e declara a apresentação em horas e minutos. O Banpará mantém segundos e usa botões de ajuste em passos de cinco minutos no seletor independente e no combinado. A virada de 24 horas ajusta somente o horário e mantém o dia escolhido. Limpar ou ajustar altera somente a edição pendente até a aplicação. O seletor independente devolve o foco ao controle de abertura ao aplicar ou pressionar Escape. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
 
 A revisão visual e o axe-core cobriram o seletor independente vazio, o horário ajustado e o ajuste combinado em desktop e celular emulado, nos dois temas. O axe-core não apontou violações nos 12 cenários auditados. A equivalência permanece parcial. [Auditoria](time-picker-adjustments.json)
+
+### Apresentação localizada de data e hora
+
+A referência Falcon demonstra **Localization** e seletores de hora. No Banpará, o horário independente ganha idioma próprio, e o combinado usa o idioma do seu calendário. As prévias pendentes e aplicadas informam o idioma assistivo e preservam a data e hora locais ao trocar a apresentação, inclusive perto da meia-noite. Os campos nativos continuam sujeitos à apresentação do navegador. A equivalência permanece parcial. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
+
+A revisão visual e o axe-core cobriram prévias dos dois seletores nos três idiomas, nos dois temas e em desktop e celular emulado. O axe-core não apontou violações nos 24 cenários. [Auditoria](temporal-localization.json)

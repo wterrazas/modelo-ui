@@ -186,3 +186,5 @@ Em **Data de agendamento**, abra **Escolher data de agendamento no calendário**
 Em **Hora e data com hora**, abra **Escolher data e hora no calendário**, escolha um dia, informe a hora e use **Aplicar data e hora**. Escape descarta a edição pendente. **Usar hora local** altera apenas o campo **Hora de exemplo**.
 
 Abra **Ajustar hora de exemplo** para editar a hora separadamente. Os controles **−5 min** e **+5 min** preservam os segundos. **Limpar hora** limpa a edição pendente. Use **Aplicar hora** para confirmar ou Escape para sair sem alterar o valor.
+
+O idioma escolhido em cada seletor de hora determina a apresentação da prévia em edição e do valor preenchido. Os campos nativos conservam a data e hora locais ao trocar o idioma.

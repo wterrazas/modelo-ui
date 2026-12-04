@@ -84,3 +84,7 @@ O calendário de agendamento foi exercitado com seleção dos limites inclusivos
 A seleção combinada de data e hora foi exercitada por teclado com dia ausente, hora ausente, aplicação com segundos, retorno de foco, edição e Escape. O preenchimento da hora local usa o fuso do navegador. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/combined-date-time.json).
 
 O seletor independente de hora e o combinado foram exercitados com passos de cinco minutos, virada de 24 horas com segundos preservados, limpeza e retomada pelo teclado. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/time-picker-adjustments.json).
+
+As prévias localizadas de hora e de data com hora foram exercitadas com troca de idioma durante edição, aplicação e preservação dos valores locais. O axe-core não detectou violações nos 24 estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/temporal-localization.json).
+
+Na execução da base em paralelo, dois testes de abertura dos seletores apresentaram falhas intermitentes de temporização. A suíte da entrega aprovou os dois fluxos e as 328 verificações. Se a intermitência voltar, revise a transição `toggle` dos painéis de agendamento e de hora independente.
