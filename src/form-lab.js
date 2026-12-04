@@ -8,6 +8,7 @@ function banparaFormLab(view, page, {copy,card}) {
   const form = (body, action = 'Simular envio') => `<form class="lab-form">${body}<div>${submit(action)}</div>${status}</form>`;
   const contact = () => text('Nome', 'name="nome" required maxlength="80"') +
     text('E-mail fictício','name="email" type="email" required placeholder="pessoa@example.test"');
+  const currencyValue = value => Number(value.replace(',','.'));
   const validationForms = {
     validacao: {
       title:'Dados de exemplo',
@@ -42,7 +43,7 @@ function banparaFormLab(view, page, {copy,card}) {
       ]
     },
     mascara: {
-      title:'CEP, telefone, data e hora fictícios',
+      title:'CEP, telefone, data, hora e valor fictícios',
       action:'Validar formato',
       fields:[
         {name:'cep',id:'lab-cep',title:'CEP fictício',
@@ -70,7 +71,12 @@ function banparaFormLab(view, page, {copy,card}) {
             const [hours,minutes,seconds]=value.split(':').map(Number);
             return hours>23 || minutes>59 || seconds>59 ?
               'Use horas de 00 a 23 e minutos e segundos de 00 a 59.' : '';
-          }}
+          }},
+        {name:'valor',id:'lab-mask-currency',title:'Valor fictício em reais (opcional)',prefix:'R$',
+          attributes:'inputmode="decimal" autocomplete="off" placeholder="0,00" pattern="(?:[0-9]+(?:,[0-9]{1,2})?|,[0-9]{1,2})"',
+          hint:'Use vírgula para os centavos. Limite de R$ 999,99.',
+          invalid:'Informe um valor positivo ou zero, com até duas casas decimais.',
+          validate:value=>currencyValue(value)>999.99 ? 'Informe um valor de até R$ 999,99.' : ''}
       ]
     }
   };
@@ -150,10 +156,13 @@ function banparaFormLab(view, page, {copy,card}) {
       ${presets?`<fieldset><legend>Períodos predefinidos</legend>
         <div class="library-row">${presets.map(({title})=>`<button type="button" class="btn secondary" data-period-preset>${title}</button>`).join('')}</div>
       </fieldset>`:''}
-      ${fields.map(({name,id=`lab-validation-${name}`,title,attributes,hint})=>`<div class="lab-validation-field">
-        ${text(title,`id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}`)}
-        <p id="lab-validation-feedback-${name}" hidden></p>
-        ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`).join('')}
+      ${fields.map(({name,id=`lab-validation-${name}`,title,attributes,hint,prefix})=>{
+        const input=`<input id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}>`;
+        return `<div class="lab-validation-field">
+          ${label(title,prefix?`<span class="lab-input-group"><span aria-hidden="true">${prefix}</span>${input}</span>`:input)}
+          <p id="lab-validation-feedback-${name}" hidden></p>
+          ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`;
+      }).join('')}
       ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
   }
   const content=`<div class="lab">${validation?validationForm(validation):sections[page.id]()}</div>`;
@@ -200,6 +209,12 @@ function banparaFormLab(view, page, {copy,card}) {
       if(!valid)return rangeUnderflow && underflow?underflow:invalid;
       return field.value && validate ? validate(field.value) : '';
     }
+    const money=fields.find(({field})=>field.id==='lab-mask-currency');
+    const normalizeMoney=()=>{
+      const {field}=money;
+      if(field.value && !fieldError(money))field.value=currencyValue(field.value).toFixed(2).replace('.',',');
+    };
+    money?.field.addEventListener('change',normalizeMoney);
     function showFeedback(){
       syncPeriod?.();
       let count=0;
@@ -229,6 +244,7 @@ function banparaFormLab(view, page, {copy,card}) {
     localForm.onsubmit=event=>{
       event.preventDefault();
       announce('');
+      if(money)normalizeMoney();
       const count=showFeedback();
       revalidate=count>0 || hasSuccessFeedback;
       if(count)heading.focus();
@@ -303,6 +319,19 @@ function banparaFormLab(view, page, {copy,card}) {
     formatInput($('#lab-mask-date'),digits=>digits.slice(0,8)
       .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'));
     formatInput($('#lab-mask-time'),digits=>digits.slice(0,6).match(/\d{1,2}/g)?.join(':') || '');
+    const currency=$('#lab-mask-currency');
+    currency.oninput=()=>{
+      const {value,selectionStart}=currency;
+      const normalize=amount=>amount.replace(/^\s*R\$\s*/,'')
+        .replace(/^(\d{1,3}(?:\.\d{3})+)(?=,)/,group=>group.replace(/\./g,''))
+        .replace(/^(\d*)\.(\d*)$/,'$1,$2');
+      const formatted=normalize(value);
+      if(formatted===value)return;
+      const removed=value.length-formatted.length;
+      const position=Math.max(0,selectionStart-removed);
+      currency.value=formatted;
+      currency.setSelectionRange(position,position);
+    };
   }
   if (page.id === 'wizard') {
     let step=0, reviewing=false;

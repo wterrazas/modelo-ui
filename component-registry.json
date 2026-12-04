@@ -132,7 +132,7 @@
   },
   {
     "name": "InputMask",
-    "purpose": "Máscaras e correção assistida de CEP, telefone, data e hora fictícios",
+    "purpose": "Máscaras e correção assistida de CEP, telefone, data, hora e valor fictícios",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],
@@ -143,6 +143,7 @@
     "events": [
       "beforeinput",
       "input",
+      "change",
       "submit"
     ],
     "example": "<label>CEP <input inputmode=\"numeric\" pattern=\"[0-9]{5}-[0-9]{3}\"></label>",

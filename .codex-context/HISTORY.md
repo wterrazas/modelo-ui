@@ -26,5 +26,6 @@
 | Períodos predefinidos | Em `#/data`, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem as datas locais do período. Os dois campos continuam editáveis e a confirmação passa pela validação da ordem. |
 | Máscara de data | Em `#/mascara`, a data fictícia opcional recebe barras durante a digitação e valida dias, meses e anos bissextos. A correção junto às barras usa o mesmo comportamento de teclado do CEP e do telefone. |
 | Máscara de hora | Em `#/mascara`, a hora fictícia opcional recebe os dois-pontos durante a digitação e valida horas, minutos e segundos no formato de 24 horas. |
+| Máscara monetária | Em `#/mascara`, o valor em reais aceita vírgula ou ponto na digitação, colagem de valores formatados em reais e limite de R$ 999,99. |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

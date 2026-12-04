@@ -13,7 +13,7 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 | Séries dos gráficos | Barras e linhas permitem editar valores fictícios da janela atual. O Canvas, o seletor de ponto, a tabela e o CSV refletem a edição. A suíte verifica limites, atualização e restauração. |
 | Validação de formulário | As demonstrações de validação, datas e máscaras usam resumo navegável, foco e mensagens associadas aos campos. A página de validação também identifica campos válidos após o primeiro envio. A suíte cobre a correção de CEP e telefone junto a separadores e o preenchimento de **Fim** por teclado após erro. [Estados verificados e lacunas](../reports/formularios-estados.md). |
 | Seleção de datas | Hoje, últimos sete dias e mês anterior preenchem as duas datas. A suíte cobre a virada de ano, fevereiro bissexto e a edição manual após um atalho. |
-| Máscaras de entrada | CEP, telefone, data e hora usam formatação durante a digitação. A data e a hora são opcionais. A suíte cobre ano bissexto, os limites do formato de 24 horas e a edição junto às barras e aos dois-pontos. |
+| Máscaras de entrada | CEP, telefone, data, hora e valor em reais têm máscaras. Data, hora e valor são opcionais. A suíte cobre ano bissexto, limites de hora e de valor, edição junto aos separadores e correção de centavos. |
 | Login simulado | A reabertura imediata do diálogo conserva o formulário e os dados preenchidos. A regressão é exercitada nas três variantes móveis. |
 | Publicação anterior | A v0.22.0 de origem está no Site privado do workspace pessoal. A branch de desenvolvimento é a fonte da retomada. |
 

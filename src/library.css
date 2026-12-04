@@ -89,6 +89,7 @@ body.dark .lab-validation-field[data-valid]{--validation-positive:#76e9ba}
 .lab fieldset > label{display:block;margin:.4rem 0}
 .lab-input-group{display:flex;align-items:center}
 .lab-input-group > span{padding:.6rem;background:var(--soft);border-radius:5px 0 0 5px}
+.lab-validation-field .lab-input-group > span{flex:none;white-space:nowrap}
 .lab-preview{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:.75rem;margin-bottom:.75rem}
 .lab-floating{position:relative}
 .lab .lab-floating input{padding:1.35rem .7rem .35rem}

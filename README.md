@@ -125,7 +125,9 @@ Em **Seleção de datas**, os atalhos **Hoje**, **Últimos 7 dias** e **Mês ant
 
 Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Data e hora são opcionais. O formulário confere se a data em **DD/MM/AAAA** existe no calendário e se a hora em **HH:MM:SS** está entre **00:00:00** e **23:59:59**.
 
-Os formatos são aplicados durante a digitação. Ao corrigir um valor, use **Backspace** logo após um separador ou **Delete** logo antes dele para apagar o dígito na direção da tecla. O campo reaplica a máscara e mantém o cursor no ponto da edição.
+O valor em reais também é opcional e aceita de **R$ 0,00** a **R$ 999,99**. Ao digitar, use vírgula ou ponto para separar os centavos. Ao sair do campo ou confirmar, valores válidos ficam com duas casas decimais. Você também pode colar um valor fictício já formatado em reais.
+
+Nas máscaras de CEP, telefone, data e hora, use **Backspace** logo após um separador ou **Delete** logo antes dele para apagar o dígito na direção da tecla. O campo reaplica a máscara e mantém o cursor no ponto da edição.
 
 A [revisão dos formulários](reports/formularios-estados.md) registra os estados exercitados e as lacunas das três rotas.
 

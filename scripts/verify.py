@@ -545,6 +545,58 @@ def e2e(browser):
         time.press('Enter')
         expect(status).to_have_text('Dados de exemplo validados.')
         expect(summary).to_be_hidden()
+    def masked_currency():
+        visit('mascara')
+        page.get_by_label('CEP fictício',exact=True).fill('66000123')
+        page.get_by_label('Telefone fictício com DDD',exact=True).fill('91900001234')
+        money=page.get_by_role('textbox',name='Valor fictício em reais (opcional)',exact=True)
+        summary=page.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=page.locator('[data-lab-status]')
+        confirm=page.get_by_role('button',name='Validar formato')
+        hint='Use vírgula para os centavos. Limite de R$ 999,99.'
+
+        confirm.press('Enter')
+        expect(money).to_have_value('')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        money.press_sequentially('12.5')
+        expect(money).to_have_value('12,5')
+        expect(status).to_be_empty()
+        page.keyboard.press('Tab')
+        expect(confirm).to_be_focused()
+        expect(money).to_have_value('12,50')
+        money.press('End')
+        page.keyboard.press('Backspace')
+        page.keyboard.press('9')
+        expect(money).to_have_value('12,59')
+        money.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+
+        money.fill('R$\u00a01.000,00')
+        expect(money).to_have_value('1000,00')
+        money.press('Enter')
+        expect(heading).to_be_focused()
+        expect(heading).to_have_text('Corrija 1 campo')
+        expect(money).to_have_accessible_description('Informe um valor de até R$ 999,99. '+hint)
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(money).to_be_focused()
+        for key in ('Home','Delete','Enter'):
+            page.keyboard.press(key)
+        expect(money).to_have_value('0,00')
+        expect(summary).to_be_hidden()
+        expect(status).to_have_text('Dados de exemplo validados.')
+
+        for invalid in ('-1,00','0,001'):
+            money.fill(invalid)
+            money.press('Enter')
+            expect(money).to_have_value(invalid)
+            expect(money).to_have_accessible_description('Informe um valor positivo ou zero, com até duas casas decimais. '+hint)
+        money.fill('999,99')
+        money.press('Enter')
+        expect(money).to_have_value('999,99')
+        expect(summary).to_be_hidden()
+        expect(status).to_have_text('Dados de exemplo validados.')
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -699,6 +751,7 @@ def e2e(browser):
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
+        ('Máscara monetária: edição de centavos e limite em reais',masked_currency),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:
