@@ -40,4 +40,6 @@
 
 | Limites de agendamento | A revisão do Date Picker encontrou exemplos sem restrição mínima ou máxima declarada. A página local ganhou um formulário separado para validar datas de hoje até 30 dias depois, com mensagens distintas para cada limite. |
 
+| Seleção múltipla de arquivos | A comparação com File Uploader levou a arraste local, miniaturas e motivos de recusa por arquivo. A remoção por teclado devolve o foco à ação vizinha ou ao seletor. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

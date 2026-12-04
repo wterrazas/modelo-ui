@@ -222,9 +222,15 @@ function banparaFormLab(view, page, {copy,card}) {
         ${[['✅','Concluído'],['📌','Marcado'],['💬','Comentário'],['🎉','Celebração']].map(([emoji,title])=>
           `<button type="button" class="btn secondary" data-emoji="${emoji}" aria-label="${title}">${emoji}</button>`).join('')}
       </div></details>`,
-    arquivos: () => `${label('Selecionar documentos PDF ou imagens PNG/JPEG','<input id="lab-files" type="file" accept="application/pdf,image/png,image/jpeg" multiple>')}
-      <p>Até cinco arquivos de 5 MiB. A seleção fica nesta sessão e não é enviada.</p>
-      <ul id="lab-file-list" aria-label="Arquivos selecionados"></ul>${status}`,
+    arquivos: () => `<div id="lab-file-zone" class="lab-file-zone">
+      ${label('Selecionar documentos PDF ou imagens PNG/JPEG','<input id="lab-files" type="file" accept="application/pdf,image/png,image/jpeg" aria-describedby="lab-file-hint" multiple>')}
+      <p id="lab-file-hint">Selecione ou arraste até cinco arquivos de até 5 MiB cada. A seleção fica nesta página e os arquivos não são enviados.</p>
+      </div>${status}
+      <ul id="lab-file-list" class="lab-file-list" aria-label="Arquivos selecionados"></ul>
+      <section class="lab-file-rejections" aria-labelledby="lab-rejections-title" hidden>
+        <h3 id="lab-rejections-title">Arquivos recusados</h3>
+        <ul id="lab-file-rejections"></ul>
+      </section>`,
     'faixa-dupla': () => `${label('Limite inicial','<input id="lab-min" type="range" min="0" max="100" value="20">')}
       ${label('Limite final','<input id="lab-max" type="range" min="0" max="100" value="80">')}${status}`,
     avaliacao: () => form(`<fieldset><legend>Avalie o atendimento fictício</legend>
@@ -763,12 +769,23 @@ function banparaFormLab(view, page, {copy,card}) {
     };
   }
   if (page.id === 'arquivos') {
-    const input=$('#lab-files'), list=$('#lab-file-list');
-    let files=[];
+    const input=$('#lab-files'), list=$('#lab-file-list'), zone=$('#lab-file-zone');
+    const rejections=$('#lab-file-rejections');
+    const files=[];
+    const images=new Set(['image/png','image/jpeg']);
+    const accepted=new Set(['application/pdf',...images]);
     function draw() {
-      list.replaceChildren(...files.map((file,index)=>{
+      list.replaceChildren(...files.map(({file,preview},index)=>{
         const item=document.createElement('li');
-        item.append(document.createTextNode(file.name+' ('+Math.ceil(file.size/1024)+' KiB) '));
+        if(preview){
+          const image=document.createElement('img');
+          image.src=preview;
+          image.alt='';
+          image.onerror=()=>{image.hidden=true;};
+          item.append(image);
+        }
+        const name=document.createElement('span');
+        name.textContent=file.name+' ('+Math.ceil(file.size/1024)+' KiB)';
         const remove=document.createElement('button');
         remove.type='button';
         remove.className='btn secondary';
@@ -776,26 +793,61 @@ function banparaFormLab(view, page, {copy,card}) {
         remove.setAttribute('aria-label','Remover '+file.name);
         remove.onclick=()=>{
           files.splice(index,1);
+          if(preview)URL.revokeObjectURL(preview);
           draw();
-          announce(files.length+' arquivo(s) selecionado(s).');
-          (list.querySelector('button') || input).focus();
+          announce(file.name+' removido. '+files.length+' arquivo(s) selecionado(s).');
+          const buttons=list.querySelectorAll('button');
+          (buttons[Math.min(index,buttons.length-1)] || input).focus();
         };
-        item.append(remove);
+        item.append(name,remove);
         return item;
       }));
     }
-    input.onchange=()=>{
+    function add(selected) {
       const rejected=[];
-      for (const file of input.files) {
-        if (files.length===5 || !['application/pdf','image/png','image/jpeg'].includes(file.type) || file.size>5*1024*1024) {
-          rejected.push(file.name);
-        } else if (!files.some(existing=>existing.name===file.name && existing.size===file.size && existing.lastModified===file.lastModified)) {
-          files.push(file);
+      for(const file of selected){
+        let reason='';
+        if(!accepted.has(file.type))reason='Use PDF, PNG ou JPEG.';
+        else if(!file.size)reason='O arquivo está vazio.';
+        else if(file.size>5*1024*1024)reason='O arquivo excede 5 MiB.';
+        else if(files.some(({file:existing})=>existing.name===file.name &&
+          existing.size===file.size && existing.lastModified===file.lastModified))reason='O arquivo já foi selecionado.';
+        else if(files.length>=5)reason='A seleção já contém cinco arquivos.';
+        if(reason){
+          const item=document.createElement('li');
+          item.textContent=file.name+': '+reason;
+          rejected.push(item);
+        } else {
+          files.push({file,preview:images.has(file.type)?URL.createObjectURL(file):null});
         }
       }
-      input.value='';
+      rejections.replaceChildren(...rejected);
+      rejections.parentElement.hidden=!rejected.length;
       draw();
-      announce(files.length+' arquivo(s) selecionado(s).'+(rejected.length?' Recusados: '+rejected.join(', ')+'.':''));
+      announce(files.length+' arquivo(s) selecionado(s).'+
+        (rejected.length?' '+rejected.length+' arquivo(s) recusado(s). Confira os motivos abaixo.':''));
+    }
+    input.onchange=()=>{
+      if(input.files.length)add(input.files);
+      input.value='';
     };
+    zone.ondragover=event=>{
+      if(!event.dataTransfer.types.includes('Files'))return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect='copy';
+      zone.classList.add('is-dragging');
+    };
+    zone.ondragleave=event=>{
+      if(!zone.contains(event.relatedTarget))zone.classList.remove('is-dragging');
+    };
+    zone.ondrop=event=>{
+      zone.classList.remove('is-dragging');
+      if(!event.dataTransfer.files.length)return;
+      event.preventDefault();
+      add(event.dataTransfer.files);
+    };
+    window.addEventListener('hashchange',()=>{
+      for(const {preview} of files)if(preview)URL.revokeObjectURL(preview);
+    },{once:true});
   }
 }

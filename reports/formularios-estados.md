@@ -82,3 +82,9 @@ Capturas do calendário em bengali no [celular em tema escuro](../captures/imple
 Os exemplos de Date Picker da referência usam seleção simples, data e hora e intervalo. A página consultada não declara `minDate` ou `maxDate` nesses exemplos. Em `#/data`, a demonstração **Data de agendamento** acrescenta uma regra fictícia independente, de hoje até 30 dias depois, com os dois limites inclusivos. A regra usa datas do calendário no fuso local. A suíte cobre virada de dia entre UTC e Belém, fevereiro bissexto, envio vazio, excesso em ambas as direções, correção pelo resumo e aceitação dos limites. Os campos do formulário de período permanecem independentes. [Auditoria das validações de agendamento](booking-date-validation.json).
 
 Capturas da rejeição após a data máxima no [celular em tema escuro](../captures/implementation/states/agendamento-fora-do-limite-celular.png) e em [desktop em tema claro](../captures/implementation/states/agendamento-fora-do-limite-desktop.png).
+
+### Seleção múltipla de arquivos
+
+O Falcon 3.26.0 apresenta **Single File Upload** e **Multiple File Upload** com DropzoneJS, área de arraste e miniaturas. A demonstração local em `#/arquivos` usa o seletor nativo e aceita arraste para a lista múltipla. Foram exercitados seleção mista, arquivo vazio, tipo recusado, limite de tamanho, limite da lista, duplicação, miniatura e remoção por teclado. As miniaturas são locais. A demonstração funciona sem envio e a seleção única permanece aberta. [File Uploader](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/file-uploader.html) · [Auditoria dos estados locais](local-file-validation.json)
+
+Capturas da seleção e recusa em [celular no tema escuro](../captures/implementation/states/arquivos-selecao-celular.png) e [desktop no tema claro](../captures/implementation/states/arquivos-selecao-desktop.png).

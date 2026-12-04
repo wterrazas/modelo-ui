@@ -730,3 +730,45 @@ body.dark #library-view {
     font-size:12px;
   }
 }
+
+#library-view .lab-file-zone {
+  padding:14px;
+  border:1px dashed var(--line);
+  border-radius:8px;
+}
+#library-view .lab-file-zone.is-dragging {
+  border-color:var(--primary);
+  background:var(--soft);
+}
+#library-view .lab-file-zone p {
+  margin:8px 0 0;
+  font-size:13px;
+}
+#library-view .lab-file-list {
+  list-style:none;
+  padding:0;
+}
+#library-view .lab-file-list li {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  margin:0;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+#library-view .lab-file-list li span {
+  flex:1 1 9rem;
+  min-width:0;
+}
+#library-view .lab-file-list img {
+  width:42px;
+  height:42px;
+  border-radius:6px;
+  object-fit:cover;
+}
+#library-view .lab-file-rejections {
+  border-top:1px solid var(--line);
+  padding-top:10px;
+  font-size:13px;
+}

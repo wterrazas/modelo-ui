@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": "1440x900",
+    "theme": "light",
+    "state": "inicial",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "light",
+    "state": "seleção e recusa",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "light",
+    "state": "remoção por teclado",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "dark",
+    "state": "inicial",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "dark",
+    "state": "seleção e recusa",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "dark",
+    "state": "remoção por teclado",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "state": "inicial",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "state": "seleção e recusa",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "state": "remoção por teclado",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "state": "inicial",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "state": "seleção e recusa",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "state": "remoção por teclado",
+    "violations": []
+  }
+]

@@ -154,3 +154,5 @@ O protótipo em `reference/` é o padrão visual de aceite de todos os component
 Os painéis reutilizam o gráfico de evolução do protótipo aprovado, com duas séries, seleção de período no cabeçalho e dados disponíveis em tabela ou CSV. Os painéis Analytics e SaaS também apresentam a distribuição em rosca acompanhada dos percentuais em texto.
 
 O formulário em etapas apresenta progresso, revisão por seção, edição com retorno direto à revisão e confirmação fictícia. A ação de nova solicitação limpa os campos e devolve o foco à primeira etapa.
+
+Em **Seleção de arquivos**, escolha ou arraste até cinco PDFs, PNGs ou JPEGs fictícios de até 5 MiB cada. As imagens recebem miniatura. A lista informa por que cada arquivo foi recusado, e a remoção pode ser feita pelo teclado. A demonstração mantém a seleção apenas na página.

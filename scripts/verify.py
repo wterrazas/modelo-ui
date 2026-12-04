@@ -1014,7 +1014,7 @@ def e2e(browser):
         page.get_by_role('radio',name='4 estrelas').check()
         page.get_by_role('button',name='Registrar avaliação').click()
         expect(page.locator('[data-lab-status]')).to_contain_text('Avaliação de 4')
-    def editor_files():
+    def editor_emoji():
         visit('editor')
         page.locator('#lab-editor').fill('**Forte** <b>Texto literal</b>')
         expect(page.locator('#lab-preview strong')).to_have_text('Forte')
@@ -1026,13 +1026,55 @@ def e2e(browser):
         page.get_by_text('Inserir emoji').click()
         page.get_by_role('button',name='Concluído').click()
         expect(page.get_by_label('Mensagem')).to_have_value('✅')
-        visit('arquivos')
-        page.locator('#lab-files').set_input_files([
-            {'name':'exemplo.pdf','mimeType':'application/pdf','buffer':b'%PDF'},
-            {'name':'exemplo.txt','mimeType':'text/plain','buffer':b'texto'}])
-        expect(page.locator('[data-lab-status]')).to_contain_text('Recusados: exemplo.txt')
-        page.get_by_role('button',name='Remover exemplo.pdf').click()
-        expect(page.locator('#lab-file-list')).to_be_empty()
+    def local_files():
+        tab=browser.new_page(viewport={'width':390,'height':844})
+        try:
+            tab.goto(base+'/dist/#/arquivos')
+            upload=tab.locator('#lab-files')
+            files=tab.locator('#lab-file-list')
+            recused=tab.locator('#lab-file-rejections')
+            status=tab.locator('[data-lab-status]')
+            upload.set_input_files([
+                {'name':'exemplo.pdf','mimeType':'application/pdf','buffer':b'%PDF'},
+                {'name':'exemplo.txt','mimeType':'text/plain','buffer':b'texto'},
+                {'name':'vazio.pdf','mimeType':'application/pdf','buffer':b''},
+                {'name':'grande.pdf','mimeType':'application/pdf','buffer':b'0'*(5*1024*1024+1)}])
+            expect(status).to_contain_text('3 arquivo(s) recusado(s)')
+            expect(recused).to_contain_text('exemplo.txt: Use PDF, PNG ou JPEG.')
+            expect(recused).to_contain_text('vazio.pdf: O arquivo está vazio.')
+            expect(recused).to_contain_text('grande.pdf: O arquivo excede 5 MiB.')
+            transfer=tab.evaluate_handle("""() => {
+                const transfer=new DataTransfer();
+                const bytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2b8AAAAASUVORK5CYII='),c=>c.charCodeAt(0));
+                const image=new File([bytes],'prévia.png',{type:'image/png',lastModified:1});
+                transfer.items.add(image);
+                transfer.items.add(image);
+                for(let index=1;index<=4;index++){
+                  transfer.items.add(new File(['%PDF'],index+'.pdf',{type:'application/pdf'}));
+                }
+                return transfer;
+            }""")
+            zone=tab.locator('#lab-file-zone')
+            zone.dispatch_event('dragover',{'dataTransfer':transfer})
+            expect(zone).to_have_class(re.compile(r'is-dragging'))
+            zone.dispatch_event('drop',{'dataTransfer':transfer})
+            expect(zone).not_to_have_class(re.compile(r'is-dragging'))
+            expect(files.locator('li')).to_have_count(5)
+            image=files.locator('img')
+            expect(image).to_be_visible()
+            assert image.evaluate('(img) => img.complete && img.naturalWidth === 1')
+            expect(recused).to_contain_text('prévia.png: O arquivo já foi selecionado.')
+            expect(recused).to_contain_text('4.pdf: A seleção já contém cinco arquivos.')
+            tab.get_by_role('button',name='Remover prévia.png').press('Enter')
+            expect(image).to_have_count(0)
+            expect(tab.get_by_role('button',name='Remover 1.pdf')).to_be_focused()
+            for name in ('1.pdf','2.pdf','3.pdf','exemplo.pdf'):
+                tab.get_by_role('button',name='Remover '+name).press('Enter')
+            expect(files).to_be_empty()
+            expect(upload).to_be_focused()
+            assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        finally:
+            tab.close()
     def validation_feedback():
         visit('validacao')
         form=page.locator('.lab-form').filter(has=page.get_by_role('button',name='Validar dados'))
@@ -1231,7 +1273,7 @@ def e2e(browser):
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
         ('Validação de formulário: tooltips, correção e confirmação',validation_tooltips),
         ('Datas: hora e data com hora em controles nativos',native_date_time_validation),
-        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:
+        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files)]:
         check(name,exercise)
 
     def interactive_navigation():

@@ -1073,7 +1073,11 @@
       "passed": true
     },
     {
-      "id": "Editor, emoji e arquivos",
+      "id": "Editor e emoji",
+      "passed": true
+    },
+    {
+      "id": "Arquivos locais: seleção, arraste, prévia e rejeições",
       "passed": true
     },
     {

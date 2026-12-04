@@ -14,6 +14,7 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 | Validação de formulário | Validação, datas e máscaras usam resumo navegável e mensagens por campo. A página de validação inclui exemplos independentes de campos de texto, seleção com aceite obrigatório e tooltips de validação. [Estados verificados e lacunas](../reports/formularios-estados.md). |
 | Seleção de datas | Atalhos predefinidos e personalizados e um calendário de intervalo preenchem as duas datas. O calendário oferece português do Brasil, inglês do Reino Unido e bengali, preservando a seleção durante a troca. Há exemplos separados de hora, data com hora e agendamento com limites inclusivos no fuso do navegador. A suíte cobre fevereiro bissexto, seleção em ordem inversa, navegação por teclado entre meses e reaplicação de atalhos. |
 | Máscaras de entrada | Há exemplos de CEP, telefone, data, hora, valor em reais, URL, IPv4, cartão fictício e telefone dos EUA. A suíte cobre edição de separadores e centavos, ano bissexto, AM e PM, os dois formatos dos EUA e a validação local de URL e IPv4. |
+| Seleção de arquivos | A seleção múltipla local aceita arraste e exibe miniaturas PNG/JPEG. A recusa identifica formato, arquivo vazio, tamanho, duplicação ou limite da lista. A remoção por teclado mantém o foco em um controle disponível. |
 | Login simulado | A reabertura imediata do diálogo conserva o formulário e os dados preenchidos. A regressão é exercitada nas três variantes móveis. |
 | Publicação anterior | A v0.22.0 de origem está no Site privado do workspace pessoal. A branch de desenvolvimento é a fonte da retomada. |
 
@@ -49,3 +50,5 @@ Na verificação anterior, os comandos foram executados no Windows com Node.js 2
 Na retomada da branch no Cloud, `npm test` passou com 305 verificações, incluindo idioma, navegação Home/End e troca de idioma durante a seleção. A [auditoria do calendário localizado](../reports/calendar-localization.json) cobre 12 combinações dos três idiomas em desktop e celular, nos temas claro e escuro, sem violações detectadas. A publicação do novo build ficou pendente de acesso ao Sites do Business nesta sessão.
 
 Nesta etapa, `npm test` passou com 306 verificações. O exemplo de agendamento passou também em 16 cenários de validação com axe-core, em desktop e celular, nos dois temas. [Resultados da auditoria](../reports/booking-date-validation.json).
+
+A seleção múltipla foi validada com 307 verificações em Chromium e com 12 cenários de acessibilidade em desktop e celular, nos dois temas. O axe-core não detectou violações nesses cenários. [Relatório](../reports/local-file-validation.json).
