@@ -14,6 +14,7 @@
 ## Contexto para continuidade
 
 - Ao concluir uma interação com mudanças no projeto, atualize o handoff com o estado verificado, as pendências e o próximo passo. Registre as alterações em um commit e publique no GitHub na branch de trabalho acordada para que outra sessão possa retomar pelo repositório. Se a publicação estiver bloqueada, informe o commit local e o motivo.
+- Quando a entrega mudar o site, publique também o build no mesmo projeto privado do Sites e confirme a conclusão. Reuse o identificador em `.openai/hosting.json` e siga o [guia de publicação](.codex-context/ENVIRONMENT.md#publicação-no-sites).
 
 Leia os documentos nesta ordem para retomar o desenvolvimento:
 

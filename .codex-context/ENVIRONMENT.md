@@ -48,3 +48,9 @@ BANPARA_CAPTURE_URL=http://127.0.0.1:3000/ python scripts/verify-mobile-dialogs.
 ```
 
 Para atualizar o inventário e a matriz, rode `npm run report:coverage` após os testes e confira os arquivos de `captures/`. O crawling e a recaptura da referência usam rede e são trabalhos separados. O [README](../README.md) lista os comandos. Para hospedagem, publique o conteúdo de `dist/` no destino autorizado.
+
+## Publicação no Sites
+
+Ao entregar mudanças no site, sincronize a `main` no GitHub, execute `npm run build` a partir desse commit e atualize o mesmo projeto indicado em [`.openai/hosting.json`](../.openai/hosting.json). Use a skill do Sites para obter acesso ao repositório de publicação e preservar a configuração privada.
+
+No checkout separado do Sites, atualize o manifesto e a distribuição `dist/`. Identifique no commit de distribuição o SHA usado no GitHub. Envie o commit de distribuição para a branch configurada do Sites e publique um arquivo tar com o manifesto e a distribuição desse commit. Aguarde o resultado da publicação e use o URL retornado pelo Sites para o acesso. [Modelo Banpará UI no Sites](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site)

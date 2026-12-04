@@ -25,4 +25,4 @@ Para continuar nos formulários, avalie o feedback positivo por campo em `#/vali
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 
-O repositório Git contém o código de desenvolvimento. A distribuição sai de `npm run build` em `dist/`. O Site privado usado no workspace pessoal é um destino de publicação separado.
+O repositório GitHub contém o código de desenvolvimento. Quando uma entrega mudar o site, publique a `main` no GitHub e atualize a distribuição estática no mesmo [Modelo Banpará UI no Sites](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site). O [guia de publicação](ENVIRONMENT.md#publicação-no-sites) descreve a retomada.
