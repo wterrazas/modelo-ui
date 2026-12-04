@@ -109,6 +109,28 @@ function banparaFormLab(view, page, {copy,card}) {
     }
   };
   const validation=validationForms[page.id];
+  const selectionValidation={
+    title:'Seleção e confirmação',
+    action:'Validar seleção',
+    idPrefix:'lab-selection',
+    fields:[
+      {name:'area',title:'Área fictícia',options:['Atendimento','Operações','Tecnologia'],attributes:'required',
+        missing:'Selecione uma área fictícia.',success:'Área selecionada.'},
+      {name:'aceite',title:'Confirmo o uso de dados fictícios',checkbox:true,attributes:'required',
+        missing:'Confirme o uso de dados fictícios.',success:'Uso de dados fictícios confirmado.'}
+    ]
+  };
+  const dateTimeValidation={
+    title:'Hora e data com hora',
+    action:'Validar horários',
+    idPrefix:'lab-date-time',
+    fields:[
+      {name:'horario',title:'Hora de exemplo',attributes:'type="time" step="1" required',
+        missing:'Informe a hora.',invalid:'Informe uma hora válida.',success:'Hora válida.'},
+      {name:'dataHora',title:'Data e hora de exemplo',attributes:'type="datetime-local" step="1" required',
+        missing:'Informe a data e a hora.',invalid:'Informe uma data e uma hora válidas.',success:'Data e hora válidas.'}
+    ]
+  };
   const sections = {
     campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
       label('Observações','<textarea name="observacoes" maxlength="250"></textarea>')),
@@ -176,19 +198,24 @@ function banparaFormLab(view, page, {copy,card}) {
       ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
   };
 
-  function validationForm({fields,hint,action,presets}){
-    return form(`<section class="lab-validation-summary" aria-labelledby="lab-validation-title" hidden>
-      <h3 id="lab-validation-title" tabindex="-1"></h3>
+  function validationForm({fields,hint,action,presets,idPrefix='lab-validation'}){
+    return form(`<section class="lab-validation-summary" aria-labelledby="${idPrefix}-title" hidden>
+      <h3 id="${idPrefix}-title" tabindex="-1"></h3>
       <ul>${fields.map(({name})=>`<li hidden><button type="button" data-validation-target="${name}"></button></li>`).join('')}</ul>
       </section>
       ${presets?`<fieldset><legend>Períodos predefinidos</legend>
         <div class="library-row">${presets.map(({title})=>`<button type="button" class="btn secondary" data-period-preset>${title}</button>`).join('')}</div>
       </fieldset>`:''}
-      ${fields.map(({name,id=`lab-validation-${name}`,title,attributes,hint,prefix})=>{
-        const input=`<input id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}>`;
+      ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,checkbox})=>{
+        const controlAttributes=`id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}`;
+        const input=options?`<select ${controlAttributes}><option value="">Selecione uma área</option>
+          ${options.map(option=>`<option>${option}</option>`).join('')}</select>`:
+          `<input ${checkbox?'type="checkbox" ':''}${controlAttributes}>`;
+        const control=checkbox?`<label class="lab-validation-check">${input}<span>${title}</span></label>`:
+          label(title,prefix?`<span class="lab-input-group"><span aria-hidden="true">${prefix}</span>${input}</span>`:input);
         return `<div class="lab-validation-field">
-          ${label(title,prefix?`<span class="lab-input-group"><span aria-hidden="true">${prefix}</span>${input}</span>`:input)}
-          <p id="lab-validation-feedback-${name}" hidden></p>
+          ${control}
+          <p id="${idPrefix}-feedback-${name}" hidden></p>
           ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`;
       }).join('')}
       ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
@@ -214,8 +241,10 @@ function banparaFormLab(view, page, {copy,card}) {
     };
   }
 
-  if(validation){
-    const summary=$('.lab-validation-summary'), heading=$('#lab-validation-title');
+  function mountValidation(localForm, validation){
+    const $=selector=>localForm.querySelector(selector);
+    const announce=message=>{$('[data-lab-status]').textContent=message;};
+    const summary=$('.lab-validation-summary'), heading=summary.querySelector('h3');
     const start=$('#lab-start'), end=$('#lab-end');
     const syncPeriod=start?()=>{
       // Reatribuir o mínimo interrompe a edição dos segmentos de data no Chromium.
@@ -224,7 +253,7 @@ function banparaFormLab(view, page, {copy,card}) {
     if(syncPeriod)start.oninput=start.onchange=syncPeriod;
     const fields=validation.fields.map(config=>{
       const field=localForm.elements.namedItem(config.name);
-      const feedback=$(`#lab-validation-feedback-${config.name}`);
+      const feedback=$(`#${validation.idPrefix || 'lab-validation'}-feedback-${config.name}`);
       const jump=$(`[data-validation-target="${config.name}"]`);
       jump.onclick=()=>field.focus();
       return {...config,field,feedback,jump,hint:field.getAttribute('aria-describedby')};
@@ -286,7 +315,7 @@ function banparaFormLab(view, page, {copy,card}) {
       const dateLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
       const fieldValue=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()]
         .map((part,index)=>String(part).padStart(index===0?4:2,'0')).join('-');
-      all('[data-period-preset]').forEach((button,index)=>{
+      localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
         button.onclick=()=>{
           const [first,last]=validation.presets[index].range(new Date());
           start.value=fieldValue(first);
@@ -296,6 +325,12 @@ function banparaFormLab(view, page, {copy,card}) {
         };
       });
     }
+  }
+  if(validation)mountValidation(localForm,validation);
+  const additionalValidation={validacao:selectionValidation,data:dateTimeValidation}[page.id];
+  if(additionalValidation){
+    view.insertAdjacentHTML('beforeend',card(additionalValidation.title,`<div class="lab">${validationForm(additionalValidation)}</div>`));
+    mountValidation(view.lastElementChild.querySelector('form'),additionalValidation);
   }
 
   const updateRange = (control, read) => {

@@ -74,11 +74,14 @@ body .badge.gray{color:#4d5a6c}
 .lab-validation-summary button{border:0;padding:.25rem 0;background:none;color:var(--primary);font:inherit;text-align:start;text-decoration:underline;cursor:pointer}
 .lab-validation-summary :is(h3,button):focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 #library-view .lab-validation-field .lab-field{margin:0}
-#library-view .lab-validation-field input[aria-invalid=true]:not(:focus){border-color:var(--danger,#EA1C24)}
+#library-view .lab-validation-field :is(input,select)[aria-invalid=true]:not(:focus){border-color:var(--danger,#EA1C24)}
 #library-view .lab-validation-field p{margin:.35rem 0 0;color:var(--text);font-size:.85rem}
+.lab-validation-check{display:flex;align-items:center;gap:.5rem}
+.lab-validation-check input[aria-invalid=true]{outline:1px solid var(--danger,#EA1C24);outline-offset:2px}
+.lab-validation-check input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .lab-validation-field[data-valid]{--validation-positive:#006a3b}
 body.dark .lab-validation-field[data-valid]{--validation-positive:#76e9ba}
-#library-view .lab-validation-field[data-valid] input:not(:focus){border-color:var(--validation-positive)}
+#library-view .lab-validation-field[data-valid] :is(input,select):not(:focus){border-color:var(--validation-positive)}
 #library-view .lab-validation-field[data-valid] p{color:var(--validation-positive)}
 .lab :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
   width:100%;min-width:0;padding:.65rem;border:1px solid var(--line);border-radius:5px;

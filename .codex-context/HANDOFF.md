@@ -15,6 +15,7 @@
 | Edição de séries | Em barras ou linhas, abra **Editar valores**. Confira a janela de meses, os limites de 0 a 100, a atualização do gráfico, da tabela e do CSV e a recuperação do valor original. A edição vale até sair da demonstração ou recarregar. |
 | Validação de formulários | Envie os campos vazios ou inválidos nas três demonstrações. Confira o foco no resumo, a navegação até o campo e a remoção das mensagens após a correção. Nas datas, altere o início para conferir a revalidação do fim. |
 | Feedback por campo | Em `#/validacao`, preencha apenas o nome e envie. O nome recebe confirmação e o resumo lista os dois campos pendentes. Corrija os campos, envie e volte a editar o código para conferir a troca imediata da mensagem. |
+| Seleção e aceite | Em `#/validacao`, envie **Seleção e confirmação** em branco. No resumo, escolha a área pelas setas e confirme o uso fictício com Espaço. O teste de dados de exemplo é independente. |
 | Correção por teclado em datas e máscaras | Em `#/data`, envie vazio e preencha **Fim** por teclado. Em `#/mascara`, apague um dígito junto a um separador com Delete ou Backspace, corrija pelo resumo e reenvie. |
 | Máscara de data | Em `#/mascara`, com CEP e telefone fictícios preenchidos, digite `29022027` e valide. Abra o campo pelo resumo e corrija para `29/02/2028`. A data é opcional. |
 | Máscara de hora | Em `#/mascara`, com CEP e telefone fictícios preenchidos, digite `235960` e valide. Abra o campo pelo resumo e corrija para `23:59:59`. A hora é opcional. |
@@ -23,13 +24,14 @@
 | Máscaras adicionais | Valide `192.0.2.256`, corrija para `192.0.2.1` e experimente `0000 0000 0000 0000` e `+1 202-555-0100`. São exemplos opcionais e a validação ocorre no formulário. |
 | Máscara monetária | Em `#/mascara`, digite `12.5` no valor fictício opcional e pressione Tab para conferir `12,50`. Com CEP e telefone preenchidos, cole `R$ 1.000,00` e valide para conferir o limite de `R$ 999,99`. |
 | Períodos predefinidos | Em `#/data`, use **Hoje**, **Últimos 7 dias** ou **Mês anterior**. Confira os valores em **Início** e **Fim**, ajuste as datas por teclado e use **Validar período**. |
+| Hora e data com hora | Em `#/data`, envie **Validar horários** em branco. Use o resumo para localizar os dois campos, complete os segmentos e confirme. O formulário de período é independente. |
 | Login simulado | Abra e reabra rapidamente o diálogo. O formulário, o valor preenchido e o foco devem permanecer disponíveis. A suíte reproduz essa sequência nas três variantes de login. |
 
 ## Próximo recorte do roteiro
 
 A primeira revisão dos estados de `#/validacao`, `#/data` e `#/mascara` foi concluída no Cloud. O `npm test` passou com 292 verificações, e os fluxos locais foram exercitados por teclado em desktop e celular emulado, nos temas claro e escuro. Consulte a [revisão dos formulários](../reports/formularios-estados.md) para ver os critérios cobertos e abertos.
 
-Para continuar nos formulários, avalie a seleção e o aceite obrigatório em `#/validacao` a partir de **Custom Styles** no inventário. Verifique o resumo, a correção e a confirmação por teclado. Os exemplos principais de **Input Mask** já têm demonstrações locais, e as diferenças estão no relatório. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
+Para continuar nos formulários, avalie a seleção de um intervalo no mesmo calendário em `#/data` a partir do exemplo **Range**. Exercite escolha de início e fim, correção, períodos de um dia e alternativa por teclado. As diferenças para os exemplos de validação e máscaras estão no relatório. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 

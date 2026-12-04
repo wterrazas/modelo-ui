@@ -30,5 +30,7 @@
 | Máscara de hora em 12 horas | Em `#/mascara`, o campo opcional de 12 horas formata os dois-pontos e o período em maiúsculas e valida hora, minutos, segundos e AM ou PM. |
 | Validação de URL | Em `#/mascara`, o campo opcional aceita endereços HTTP e HTTPS completos. A validação ocorre no formulário e preserva maiúsculas e minúsculas do endereço. |
 | IPv4, cartão fictício e telefone dos EUA | Em `#/mascara`, o campo IPv4 valida octetos, o cartão fictício agrupa 16 dígitos e o telefone dos EUA aceita os formatos nacional e internacional com +1. |
+| Seleção e aceite obrigatório | Em `#/validacao`, um exemplo independente passou a validar seleção de área e confirmação de uso fictício com resumo navegável e mensagens por campo. |
+| Hora e data com hora | Em `#/data`, um exemplo independente passou a usar controles nativos com segundos e validação por campo. |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

@@ -121,7 +121,11 @@ Em **Validação de formulário**, **Seleção de datas** e **Máscaras de entra
 
 Em **Validação de formulário**, após a primeira tentativa de envio, cada campo recebe uma mensagem de erro ou de formato válido. A mensagem se atualiza durante a edição. Se você voltar a editar após confirmar, a confirmação geral é limpa até o próximo envio.
 
+No exemplo **Seleção e confirmação**, escolha uma área fictícia e marque a confirmação de uso de dados fictícios. Você pode testar esses dois controles sem preencher o exemplo de texto acima.
+
 Em **Seleção de datas**, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem **Início** e **Fim** usando a data local do navegador. Os últimos sete dias incluem hoje. Os campos continuam editáveis e **Validar período** confirma que o fim é igual ou posterior ao início. Alterar o início atualiza a validação do fim.
+
+O exemplo **Hora e data com hora** usa controles nativos com segundos e tem seu próprio botão de validação.
 
 Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Data e hora são opcionais. O formulário confere se a data em **DD/MM/AAAA** existe no calendário. Para a hora, há um campo de 24 horas e outro de 12 horas. No segundo, digite seis dígitos seguidos de AM ou PM. Por exemplo, `120000am` vira `12:00:00 AM`.
 
