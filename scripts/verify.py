@@ -327,13 +327,13 @@ def e2e(browser):
         expect(heading).to_have_text('Corrija 2 campos')
         expect(heading).to_be_focused()
         expect(cep).to_have_accessible_description('Informe o CEP fictício.')
-        expect(phone).to_have_accessible_description('Informe o telefone fictício.')
+        expect(phone).to_have_accessible_description('Informe o telefone fictício. Você também pode colar o número completo com +55.')
         summary.get_by_role('button',name='CEP fictício: Informe o CEP fictício.').press('Enter')
         expect(cep).to_be_focused()
         cep.fill('66000')
         phone.fill('9190000')
         expect(cep).to_have_accessible_description('Informe os oito dígitos do CEP.')
-        expect(phone).to_have_accessible_description('Informe o DDD e um telefone de oito ou nove dígitos.')
+        expect(phone).to_have_accessible_description('Informe o DDD e um telefone de oito ou nove dígitos. Você também pode colar o número completo com +55.')
         cep.fill('66000123')
         expect(cep).to_have_value('66000-123')
         expect(heading).to_have_text('Corrija 1 campo')
@@ -945,6 +945,34 @@ def e2e(browser):
         expect(phone).to_have_value('(202) 555-0100')
         phone.press('Enter')
         expect(status).to_have_text('Dados de exemplo validados.')
+    def brazilian_phone_paste():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height})
+                try:
+                    tab.goto(base+'/dist/#/mascara')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    phone=tab.locator('#lab-phone')
+                    tab.locator('#lab-cep').fill('66000123')
+                    submit=tab.get_by_role('button',name='Validar formato')
+                    phone.fill('919000012345')
+                    submit.press('Enter')
+                    expect(phone).to_have_attribute('aria-invalid','true')
+                    assert re.sub(r'\D','',phone.input_value())=='919000012345'
+                    phone.fill('+1 202-555-0100')
+                    expect(phone).to_have_attribute('aria-invalid','true')
+                    phone.press('Control+a')
+                    assert phone.evaluate("""(input) => {
+                        const clipboardData=new DataTransfer();
+                        clipboardData.setData('text/plain','+55 (91) 90000-1234');
+                        return !input.dispatchEvent(new ClipboardEvent('paste',{clipboardData,bubbles:true,cancelable:true}));
+                    }""")
+                    expect(phone).to_have_value('(91) 90000-1234')
+                    expect(tab.locator('.lab-validation-summary')).to_be_hidden()
+                    submit.press('Enter')
+                    expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
+                finally:
+                    tab.close()
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -985,7 +1013,7 @@ def e2e(browser):
         expect(phone).to_have_value('(93) 234-5678')
         phone.press('Enter')
         expect(heading).to_be_focused()
-        expect(phone).to_have_accessible_description('Informe o DDD e um telefone de oito ou nove dígitos.')
+        expect(phone).to_have_accessible_description('Informe o DDD e um telefone de oito ou nove dígitos. Você também pode colar o número completo com +55.')
         page.keyboard.press('Tab')
         page.keyboard.press('Enter')
         expect(phone).to_be_focused()
@@ -1460,6 +1488,7 @@ def e2e(browser):
         ('Máscara monetária: edição de centavos e limite em reais',masked_currency),
         ('Campo de URL: protocolos, correção e validação local',masked_url),
         ('Máscaras: IPv4, cartão fictício e telefone dos EUA',masked_ipv4_card_and_us_phone),
+        ('Telefone brasileiro: colagem de +55 e correção de excedente',brazilian_phone_paste),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),

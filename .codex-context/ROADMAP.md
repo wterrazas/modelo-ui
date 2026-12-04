@@ -12,3 +12,5 @@ A ordem prioriza os critérios acordados na conversa. Alterações devem continu
 A [revisão dos formulários](../reports/formularios-estados.md) identifica os critérios ainda abertos em validação, datas e máscaras para a próxima rodada de equivalência.
 
 A localização em `#/data` está disponível nos três idiomas do calendário. A página também tem um exemplo independente de agendamento com limites inclusivos. Em `#/arquivos`, as duas seleções locais foram implementadas. A seleção única inclui progresso, falha e nova tentativa. A seleção múltipla também oferece envio simulado em lote. As duas modalidades permitem cancelar uma tentativa em andamento. Confira o seletor nativo em aparelho físico e revise os estados restantes do File Uploader. [Revisão dos formulários](../reports/formularios-estados.md#seleção-única-de-arquivos). A validação de controles nativos em dispositivos físicos segue aberta.
+
+Em `#/mascara`, o telefone brasileiro aceita colagem integral com `+55` e mantém dígitos excedentes para correção. Compare colagem e edição de CEP e data no próximo recorte.

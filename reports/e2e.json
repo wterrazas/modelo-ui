@@ -1049,6 +1049,10 @@
       "passed": true
     },
     {
+      "id": "Telefone brasileiro: colagem de +55 e correção de excedente",
+      "passed": true
+    },
+    {
       "id": "Máscaras: exclusão junto aos separadores e correção por teclado",
       "passed": true
     },

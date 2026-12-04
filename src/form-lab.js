@@ -54,6 +54,7 @@ function banparaFormLab(view, page, {copy,card}) {
           missing:'Informe o CEP fictício.',invalid:'Informe os oito dígitos do CEP.'},
         {name:'telefone',id:'lab-phone',title:'Telefone fictício com DDD',
           attributes:'inputmode="numeric" autocomplete="off" placeholder="(00) 00000-0000" required pattern="\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}"',
+          hint:'Você também pode colar o número completo com +55.',
           missing:'Informe o telefone fictício.',invalid:'Informe o DDD e um telefone de oito ou nove dígitos.'},
         {name:'data',id:'lab-mask-date',title:'Data fictícia (opcional)',
           attributes:'inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA" pattern="[0-9]{2}\\/[0-9]{2}\\/[0-9]{4}"',
@@ -688,12 +689,23 @@ function banparaFormLab(view, page, {copy,card}) {
       };
     }
     formatInput($('#lab-cep'),digits=>digits.slice(0,8).replace(/^(\d{5})(\d)/,'$1-$2'));
-    formatInput($('#lab-phone'),digits=>{
-      const number=digits.slice(0,11);
+    const phone=$('#lab-phone');
+    formatInput(phone,number=>{
+      if(number.includes('+'))return number;
       if (number.length <= 2) return number;
       const area='('+number.slice(0,2)+') ';
       const local=number.slice(2);
       return area+(local.length > 4 ? local.slice(0,-4)+'-'+local.slice(-4) : local);
+    }, /[\d+]/);
+    phone.addEventListener('paste',event=>{
+      if(phone.selectionStart!==0 || phone.selectionEnd!==phone.value.length)return;
+      const international=event.clipboardData?.getData('text/plain').trim().match(/^\+55([\d ().-]+)$/);
+      if(!international)return;
+      const national=international[1].replace(/\D/g,'');
+      if(national.length!==10 && national.length!==11)return;
+      event.preventDefault();
+      phone.setRangeText(national,0,phone.value.length,'end');
+      phone.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertFromPaste'}));
     });
     formatInput($('#lab-mask-date'),digits=>digits.slice(0,8)
       .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'));

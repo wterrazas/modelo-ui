@@ -122,3 +122,9 @@ O axe-core não apontou violações nos 12 estados auditados em desktop e celula
 O controle interrompe a tentativa em andamento, mantém o arquivo selecionado e devolve o foco a **Tentar novamente**. As outras transferências seguem independentes. O lote também pode reiniciar um arquivo cancelado. O fluxo permanece local.
 
 O teste de teclado confirmou cancelamento nas duas modalidades, preservação do arquivo, retorno de foco e retomada em lote. A auditoria visual e com axe-core cobriu andamento, cancelamento e conclusão da seleção múltipla em desktop e celular emulado, nos dois temas. [Auditoria](upload-cancellation.json).
+
+### Colagem de telefone brasileiro
+
+O Falcon documenta exemplos de telefone dos EUA. A máscara brasileira do Banpará tem uma regra local: ao substituir todo o campo por um número com `+55` e 10 ou 11 dígitos nacionais, a colagem conserva DDD e número. Um valor nacional longo permanece visível para correção e um código internacional diferente segue inválido. A cobertura do recorte permanece parcial.
+
+O teste usou um evento de colagem no Chromium após selecionar o campo por teclado. A auditoria com axe-core cobriu os estados excedente e corrigido em desktop e celular emulado, nos dois temas, sem violações detectadas. [Auditoria](brazilian-phone-paste.json)

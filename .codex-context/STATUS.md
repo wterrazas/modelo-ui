@@ -64,3 +64,5 @@ A seleção múltipla em `#/arquivos` tem progresso, falha e nova tentativa por 
 O envio em lote inicia pendências e repete falhas, preservando o progresso dos demais arquivos. A revisão cobriu 12 estados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/batch-upload-simulation.json).
 
 O cancelamento do envio simulado foi exercitado por teclado nas duas modalidades, incluindo retomada em lote e independência entre arquivos. Na seleção múltipla, o axe-core não apontou violações nos 12 estados auditados nos dois temas, em desktop e celular emulado. [Auditoria](../reports/upload-cancellation.json).
+
+A máscara de telefone brasileiro foi exercitada com número excedente, código internacional diferente, correção por colagem integral com +55 e confirmação. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/brazilian-phone-paste.json).
