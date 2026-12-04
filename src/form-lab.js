@@ -94,8 +94,16 @@ function banparaFormLab(view, page, {copy,card}) {
           attributes:'type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://exemplo.test"',
           hint:'Use um endereço completo com http:// ou https://.',
           invalid:'Informe uma URL HTTP ou HTTPS válida.',
-          validate:value=>/^https?:\/\/[^/?#\\\s]+/i.test(value) && !/[\\\s]/.test(value) ?
-            '' : 'Informe uma URL HTTP ou HTTPS válida.'},
+          validate(value){
+            const invalid='Informe uma URL HTTP ou HTTPS válida.';
+            if(!/^https?:\/\/[^/?#\\\s]+/i.test(value) || /[\\\s]/.test(value))return invalid;
+            try {
+              new URL(value);
+              return '';
+            } catch {
+              return invalid;
+            }
+          }},
         {name:'ipv4',id:'lab-mask-ipv4',title:'Endereço IPv4 de exemplo (opcional)',
           attributes:'inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.0.2.1" pattern="(?:0|[1-9][0-9]{0,2})(?:\\.(?:0|[1-9][0-9]{0,2})){3}"',
           hint:'Separe os quatro números com pontos, como em 192.0.2.1.',
@@ -717,12 +725,21 @@ function banparaFormLab(view, page, {copy,card}) {
       const period=value.slice(digits.length).toUpperCase();
       return [clockTime(digits),period].filter(Boolean).join(' ');
     }, /[a-z0-9]/i);
+    const url=$('#lab-mask-url');
+    url.oninput=event=>{
+      if(event.inputType!=='insertFromPaste')return;
+      const trimmed=url.value.trim();
+      if(trimmed!==url.value)url.value=trimmed;
+    };
     const ipv4=$('#lab-mask-ipv4');
-    ipv4.oninput=()=>{
+    ipv4.oninput=event=>{
       const {value,selectionStart,selectionEnd}=ipv4;
-      if(!value.includes(','))return;
-      ipv4.value=value.replace(/,/g,'.');
-      ipv4.setSelectionRange(selectionStart,selectionEnd);
+      const pasted=event.inputType==='insertFromPaste';
+      const leading=pasted?value.length-value.trimStart().length:0;
+      const formatted=(pasted?value.trim():value).replace(/,/g,'.');
+      if(formatted===value)return;
+      ipv4.value=formatted;
+      ipv4.setSelectionRange(Math.max(0,selectionStart-leading),Math.max(0,selectionEnd-leading));
     };
     formatInput($('#lab-mask-card'),digits=>digits.match(/\d{1,4}/g)?.join(' ') || '');
     formatInput($('#lab-mask-us-phone'),value=>{

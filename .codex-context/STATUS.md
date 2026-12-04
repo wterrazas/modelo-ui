@@ -72,3 +72,5 @@ A colagem de CEP e data foi validada com dígitos excedentes, correção pelo re
 A colagem de horários de 12 e 24 horas foi exercitada com dígitos excedentes, correção pelo resumo e confirmação. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/clock-paste.json).
 
 A colagem monetária foi exercitada com milhares, três casas decimais, edição com separador após o cursor e correção pelo resumo. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/currency-paste.json).
+
+A colagem de URL e IPv4 foi exercitada com porta inválida, parte de IPv4 acima do limite, correção pelo resumo e confirmação. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/url-ipv4-paste.json).

@@ -146,3 +146,9 @@ A revisão visual e o axe-core cobriram os estados de excesso e correção em de
 O Falcon configura **Currency** com limite de 999,99 em dólares. O campo em reais reconhece milhares na colagem, aceita o prefixo monetário e mantém o limite local. A remoção de separadores desloca o cursor apenas pelos caracteres removidos antes dele. A suíte usa a área de transferência do Chromium e `Ctrl+V` para conferir excesso de casas decimais, limite de valor, correção pelo resumo e confirmação. A equivalência segue parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
 
 A revisão visual e o axe-core verificaram os estados acima do limite e corrigido nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos oito cenários. [Auditoria](currency-paste.json)
+
+### Colagem e correção de URL e IPv4
+
+A referência Falcon configura conversão para minúsculas na URL e usa uma máscara pontuada para IPv4. No Banpará, o navegador valida a estrutura da URL HTTP ou HTTPS, incluindo a porta, removendo apenas espaços externos na colagem. O IPv4 remove espaços externos ao colar, converte vírgulas em pontos e mantém a validação de faixa e de zeros à esquerda. A suíte exercita `Ctrl+V`, porta inválida, IPv4 acima de 255, correção pelo resumo e confirmação. A equivalência segue parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
+
+A revisão visual e o axe-core cobriram erro e correção nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos oito cenários auditados. [Auditoria](url-ipv4-paste.json)

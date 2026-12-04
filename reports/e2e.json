@@ -1049,6 +1049,10 @@
       "passed": true
     },
     {
+      "id": "URL e IPv4: colagem, porta inválida e correção",
+      "passed": true
+    },
+    {
       "id": "Máscaras: IPv4, cartão fictício e telefone dos EUA",
       "passed": true
     },

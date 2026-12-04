@@ -941,6 +941,47 @@ def e2e(browser):
             assert not requests, requests
         finally:
             page.remove_listener('request',record_request)
+    def masked_url_ipv4_paste():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},
+                                     permissions=['clipboard-read','clipboard-write'])
+                try:
+                    tab.goto(base+'/dist/#/mascara')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    tab.locator('#lab-cep').fill('66000123')
+                    tab.locator('#lab-phone').fill('91900001234')
+                    url=tab.locator('#lab-mask-url')
+                    ip=tab.locator('#lab-mask-ipv4')
+                    summary=tab.locator('.lab-validation-summary')
+                    submit=tab.get_by_role('button',name='Validar formato')
+
+                    def paste(control,text):
+                        tab.evaluate('text => navigator.clipboard.writeText(text)',text)
+                        control.press('Control+v')
+
+                    paste(url,'https://exemplo.test:99999/Produto?Ref=Aa#Detalhes')
+                    paste(ip,'  192,0,2,256  ')
+                    expect(ip).to_have_value('192.0.2.256')
+                    submit.press('Enter')
+                    expect(summary.get_by_role('heading')).to_have_text('Corrija 2 campos')
+                    summary.get_by_role('button',name=re.compile('^URL fictícia')).press('Enter')
+                    expect(url).to_be_focused()
+                    url.press('Control+a')
+                    paste(url,'  https://exemplo.test:8080/Produto?Ref=Aa#Detalhes  ')
+                    expect(url).to_have_value('https://exemplo.test:8080/Produto?Ref=Aa#Detalhes')
+                    summary.get_by_role('button',name=re.compile('^Endereço IPv4')).press('Enter')
+                    expect(ip).to_be_focused()
+                    ip.press('End')
+                    for _ in range(3):
+                        ip.press('Shift+ArrowLeft')
+                    paste(ip,'1')
+                    expect(ip).to_have_value('192.0.2.1')
+                    expect(summary).to_be_hidden()
+                    submit.press('Enter')
+                    expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
+                finally:
+                    tab.close()
     def masked_ipv4_card_and_us_phone():
         visit('mascara')
         page.get_by_label('CEP fictício',exact=True).fill('66000123')
@@ -1618,6 +1659,7 @@ def e2e(browser):
         ('Máscara monetária: edição de centavos e limite em reais',masked_currency),
         ('Máscara monetária: colagem de reais e posição do cursor',masked_currency_paste),
         ('Campo de URL: protocolos, correção e validação local',masked_url),
+        ('URL e IPv4: colagem, porta inválida e correção',masked_url_ipv4_paste),
         ('Máscaras: IPv4, cartão fictício e telefone dos EUA',masked_ipv4_card_and_us_phone),
         ('Telefone brasileiro: colagem de +55 e correção de excedente',brazilian_phone_paste),
         ('Máscaras de CEP e data: colagem, dígitos excedentes e correção',masked_cep_date_paste),

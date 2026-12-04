@@ -174,3 +174,5 @@ Ao colar um CEP ou uma data com dígitos excedentes, o campo preserva o valor e 
 As máscaras de 12 e 24 horas mantêm dígitos excedentes para correção. No formato de 12 horas, a edição dos segundos preserva AM ou PM.
 
 No campo em reais, a colagem aceita valores como `R$ 1.234`. O campo identifica os milhares, conserva a precisão informada e aplica o limite de R$ 999,99 na validação.
+
+Em **Máscaras de entrada**, a URL remove espaços externos na colagem, rejeita portas inválidas e conserva maiúsculas no caminho, na consulta e no fragmento. O IPv4 aceita espaços externos e vírgulas na colagem, com a faixa de 0 a 255 por parte validada no formulário.
