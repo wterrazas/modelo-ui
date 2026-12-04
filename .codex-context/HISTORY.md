@@ -58,4 +58,6 @@
 
 | Colagem de horários | As máscaras de 12 e 24 horas mantêm dígitos excedentes e permitem editar o horário pelo resumo. |
 
+| Colagem de valores em reais | O campo monetário reconhece milhares e mantém a posição do cursor em relação aos caracteres preservados. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

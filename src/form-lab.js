@@ -736,17 +736,31 @@ function banparaFormLab(view, page, {copy,card}) {
       return exchange?'('+area+') '+exchange+(number?'-'+number:''):area;
     }, /[\d+]/);
     const currency=$('#lab-mask-currency');
-    currency.oninput=()=>{
-      const {value,selectionStart}=currency;
-      const normalize=amount=>amount.replace(/^\s*R\$\s*/,'')
-        .replace(/^(\d{1,3}(?:\.\d{3})+)(?=,)/,group=>group.replace(/\./g,''))
-        .replace(/^(\d*)\.(\d*)$/,'$1,$2');
-      const formatted=normalize(value);
-      if(formatted===value)return;
-      const removed=value.length-formatted.length;
-      const position=Math.max(0,selectionStart-removed);
-      currency.value=formatted;
-      currency.setSelectionRange(position,position);
+    currency.oninput=event=>{
+      let {value,selectionStart,selectionEnd}=currency;
+      const remove=(start,length)=>{
+        value=value.slice(0,start)+value.slice(start+length);
+        selectionStart-=Math.max(0,Math.min(length,selectionStart-start));
+        selectionEnd-=Math.max(0,Math.min(length,selectionEnd-start));
+      };
+      const pasted=event.inputType==='insertFromPaste';
+      const prefix=value.match(/^\s*R\$\s*/);
+      if(prefix)remove(0,prefix[0].length);
+      if(pasted){
+        const trailing=value.length-value.trimEnd().length;
+        remove(value.length-trailing,trailing);
+        remove(0,value.length-value.trimStart().length);
+      }
+      const grouped=value.match(/^\d{1,3}(?:\.\d{3})+(?=,|$)/)?.[0];
+      if(grouped && (prefix || value.includes(',') || (pasted && !grouped.startsWith('0')))){
+        for(let index=grouped.length-1;index>=0;index--){
+          if(grouped[index]==='.')remove(index,1);
+        }
+      }
+      value=value.replace(/^(\d*)\.(\d*)$/,'$1,$2');
+      if(value===currency.value)return;
+      currency.value=value;
+      currency.setSelectionRange(selectionStart,selectionEnd);
     };
   }
   if (page.id === 'wizard') {

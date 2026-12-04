@@ -140,3 +140,9 @@ A revisão visual e o axe-core cobriram os estados de excesso e correção em de
 O Falcon configura exemplos de 12 e 24 horas com a máscara de data e hora. No Banpará, a colagem com dígitos excedentes passou a manter o valor visível. O teste usa a área de transferência do Chromium e `Ctrl+V`, confirma os erros pelo resumo, corrige os segundos sem remover PM e valida os campos. A equivalência permanece parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
 
 A revisão visual e o axe-core cobriram os estados de excesso e correção em desktop e celular emulado, nos temas claro e escuro. O axe-core não apontou violações nos oito cenários. [Auditoria](clock-paste.json)
+
+### Colagem e edição de valores em reais
+
+O Falcon configura **Currency** com limite de 999,99 em dólares. O campo em reais reconhece milhares na colagem, aceita o prefixo monetário e mantém o limite local. A remoção de separadores desloca o cursor apenas pelos caracteres removidos antes dele. A suíte usa a área de transferência do Chromium e `Ctrl+V` para conferir excesso de casas decimais, limite de valor, correção pelo resumo e confirmação. A equivalência segue parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
+
+A revisão visual e o axe-core verificaram os estados acima do limite e corrigido nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos oito cenários. [Auditoria](currency-paste.json)

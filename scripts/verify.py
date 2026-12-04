@@ -849,6 +849,50 @@ def e2e(browser):
         expect(money).to_have_value('999,99')
         expect(summary).to_be_hidden()
         expect(status).to_have_text('Dados de exemplo validados.')
+    def masked_currency_paste():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},
+                                     permissions=['clipboard-read','clipboard-write'])
+                try:
+                    tab.goto(base+'/dist/#/mascara')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    tab.locator('#lab-cep').fill('66000123')
+                    tab.locator('#lab-phone').fill('91900001234')
+                    money=tab.locator('#lab-mask-currency')
+                    summary=tab.locator('.lab-validation-summary')
+                    submit=tab.get_by_role('button',name='Validar formato')
+
+                    def paste(text):
+                        tab.evaluate('text => navigator.clipboard.writeText(text)',text)
+                        money.press('Control+v')
+
+                    paste('0.001')
+                    expect(money).to_have_value('0,001')
+                    submit.press('Enter')
+                    expect(money).to_have_attribute('aria-invalid','true')
+                    money.press('Control+a')
+                    paste('  R$ 1.234  ')
+                    expect(money).to_have_value('1234')
+                    submit.press('Enter')
+                    expect(summary.get_by_role('button',name=re.compile(r'até R\$ 999,99'))).to_be_visible()
+                    money.fill('12x.345,67')
+                    money.press('Home')
+                    for _ in range(3):
+                        money.press('ArrowRight')
+                    money.press('Backspace')
+                    expect(money).to_have_value('12345,67')
+                    assert money.evaluate('(input) => input.selectionStart')==2
+                    summary.get_by_role('button',name=re.compile(r'até R\$ 999,99')).press('Enter')
+                    expect(money).to_be_focused()
+                    money.press('Control+a')
+                    paste('  R$ 123,45  ')
+                    expect(money).to_have_value('123,45')
+                    expect(summary).to_be_hidden()
+                    submit.press('Enter')
+                    expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
+                finally:
+                    tab.close()
     def masked_url():
         visit('mascara')
         page.get_by_label('CEP fictício',exact=True).fill('66000123')
@@ -1572,6 +1616,7 @@ def e2e(browser):
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
         ('Máscara de hora em 12 horas: AM, PM, limites e edição',masked_clock_time_12),
         ('Máscara monetária: edição de centavos e limite em reais',masked_currency),
+        ('Máscara monetária: colagem de reais e posição do cursor',masked_currency_paste),
         ('Campo de URL: protocolos, correção e validação local',masked_url),
         ('Máscaras: IPv4, cartão fictício e telefone dos EUA',masked_ipv4_card_and_us_phone),
         ('Telefone brasileiro: colagem de +55 e correção de excedente',brazilian_phone_paste),
