@@ -72,6 +72,16 @@
     "example": "#/data"
   },
   {
+    "name": "Seletor de hora",
+    "structure": [
+      "Hora com segundos",
+      "Ajuste de minutos",
+      "Limpeza da seleção",
+      "Aplicação explícita"
+    ],
+    "example": "#/data"
+  },
+  {
     "name": "Alteração em lote",
     "structure": [
       "Filtros",

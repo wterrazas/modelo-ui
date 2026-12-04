@@ -70,4 +70,6 @@
 
 | Seletor combinado de data e hora | O calendário prepara dia e horário com segundos antes de aplicar. A hora local preenche o campo independente. |
 
+| Seletor de hora | A hora independente ganhou seleção com aplicação explícita e Escape. Os dois seletores passaram a oferecer ajuste em passos de cinco minutos e limpeza. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

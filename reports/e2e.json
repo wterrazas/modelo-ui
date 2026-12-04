@@ -1045,6 +1045,14 @@
       "passed": true
     },
     {
+      "id": "Hora: edição independente, virada do dia e descarte",
+      "passed": true
+    },
+    {
+      "id": "Data e hora: ajuste de minutos e limpeza do rascunho",
+      "passed": true
+    },
+    {
       "id": "Datas: criação, reaplicação, atualização e remoção de atalhos personalizados",
       "passed": true
     },

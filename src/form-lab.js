@@ -333,6 +333,36 @@ function banparaFormLab(view, page, {copy,card}) {
     return reset;
   }
 
+  function timeAdjustments(){
+    return `<div class="library-row" role="group" aria-label="Ajustes da hora">
+      <button type="button" class="btn secondary" data-step-time="-5" aria-label="−5 min: Diminuir cinco minutos">−5 min</button>
+      <button type="button" class="btn secondary" data-step-time="5" aria-label="+5 min: Aumentar cinco minutos">+5 min</button>
+      <button type="button" class="btn secondary" data-clear-time>Limpar hora</button>
+    </div>`;
+  }
+
+  function bindTimeAdjustments(container,field,status){
+    container.querySelectorAll('[data-step-time]').forEach(button=>{
+      button.onclick=()=>{
+        if(!field.value){
+          status.textContent='Informe a hora antes de ajustar os minutos.';
+          field.focus();
+          return;
+        }
+        const [hours,minutes,seconds='00']=field.value.split(':');
+        const minuteOfDay=(Number(hours)*60+Number(minutes)+Number(button.dataset.stepTime)+1440)%1440;
+        const parts=[Math.floor(minuteOfDay/60),minuteOfDay%60,seconds];
+        field.value=parts.map(part=>String(part).padStart(2,'0')).join(':');
+        status.textContent='Hora ajustada para '+field.value+'.';
+      };
+    });
+    container.querySelector('[data-clear-time]').onclick=()=>{
+      field.value='';
+      status.textContent='Hora removida da seleção.';
+      field.focus();
+    };
+  }
+
   function validationForm({fields,hint,action,presets,singleDate,dateTime,idPrefix='lab-validation',tooltips}){
     const calendarId=dateTime?'lab-date-time-calendar':singleDate?'lab-booking-calendar':'lab-period-calendar';
     const instructionId=calendarId+'-instruction';
@@ -368,6 +398,7 @@ function banparaFormLab(view, page, {copy,card}) {
           <label class="lab-field"><span>Hora para a data escolhida</span>
             <input type="time" step="1" data-calendar-time aria-describedby="${calendarId}-selection"></label>
         </div>
+        ${timeAdjustments()}
         <div class="library-row"><button type="button" class="btn secondary" data-apply-date-time>Aplicar data e hora</button></div>`:''}
       </details>`:''}
       ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,checkbox})=>{
@@ -382,7 +413,17 @@ function banparaFormLab(view, page, {copy,card}) {
           <p id="${idPrefix}-feedback-${name}"${tooltips?' class="lab-validation-tooltip"':''} hidden></p>
           ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`;
       }).join('')}
-      ${dateTime?`<div class="library-row"><button type="button" class="btn secondary" data-use-local-time>Usar hora local</button></div>`:''}
+      ${dateTime?`<div class="library-row"><button type="button" class="btn secondary" data-use-local-time>Usar hora local</button></div>
+      <details class="lab-period-calendar" data-time-picker>
+        <summary>Ajustar hora de exemplo</summary>
+        <div class="lab-validation-field">
+          <label class="lab-field"><span>Hora a aplicar</span>
+            <input type="time" step="1" data-calendar-time aria-describedby="lab-time-picker-status"></label>
+        </div>
+        ${timeAdjustments()}
+        <p id="lab-time-picker-status" role="status"></p>
+        <button type="button" class="btn secondary" data-apply-time>Aplicar hora</button>
+      </details>`:''}
       ${presets?`<details class="lab-period-calendar">
         <summary>Períodos personalizados</summary>
         <div class="lab-validation-field">
@@ -496,6 +537,43 @@ function banparaFormLab(view, page, {copy,card}) {
         localTime.dispatchEvent(new Event('input',{bubbles:true}));
         announce('Hora local preenchida.');
       };
+      const picker=$('[data-time-picker]');
+      const toggle=picker.querySelector('summary');
+      const draft=picker.querySelector('input');
+      const status=picker.querySelector('[role="status"]');
+      const apply=picker.querySelector('[data-apply-time]');
+      bindTimeAdjustments(picker,draft,status);
+      function resetTimePicker(){
+        draft.value=localTime.value;
+        status.textContent='';
+      }
+      picker.addEventListener('toggle',resetTimePicker);
+      localTime.addEventListener('input',resetTimePicker);
+      draft.oninput=()=>{status.textContent='';};
+      picker.onkeydown=event=>{
+        if(event.key!=='Escape' || !picker.open)return;
+        event.preventDefault();
+        picker.open=false;
+        toggle.focus();
+      };
+      draft.onkeydown=event=>{
+        if(event.key!=='Enter' || event.isComposing)return;
+        event.preventDefault();
+        apply.click();
+      };
+      apply.onclick=()=>{
+        if(!draft.value){
+          status.textContent='Informe a hora a aplicar.';
+          draft.focus();
+          return;
+        }
+        localTime.value=draft.value;
+        localTime.dispatchEvent(new Event('input',{bubbles:true}));
+        picker.open=false;
+        toggle.focus();
+        announce('Hora de exemplo preenchida.');
+      };
+
     }
     if(validation.presets || validation.singleDate || validation.dateTime){
       const booking=validation.singleDate?localForm.elements.namedItem('data'):null;
@@ -606,6 +684,7 @@ function banparaFormLab(view, page, {copy,card}) {
         selection.textContent='Data de agendamento removida.';
       };
       if(time){
+        bindTimeAdjustments(calendar,time,selection);
         const apply=calendar.querySelector('[data-apply-date-time]');
         time.onkeydown=event=>{
           if(event.key!=='Enter' || event.isComposing)return;

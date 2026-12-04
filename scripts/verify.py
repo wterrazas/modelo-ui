@@ -1897,6 +1897,73 @@ def e2e(browser):
             expect(tab.locator('#lab-calendar-locale')).to_have_value('pt-BR')
         finally:
             tab.close()
+    def standalone_time_picker():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height})
+                try:
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    hour=tab.get_by_label('Hora de exemplo',exact=True)
+                    combined=tab.get_by_label('Data e hora de exemplo',exact=True)
+                    picker=tab.locator('[data-time-picker]')
+                    summary=picker.locator('summary')
+                    draft=picker.get_by_label('Hora a aplicar')
+                    plus=picker.get_by_role('button',name='Aumentar cinco minutos')
+                    minus=picker.get_by_role('button',name='Diminuir cinco minutos')
+                    summary.press('Enter')
+                    plus.press('Enter')
+                    expect(draft).to_be_focused()
+                    expect(picker.get_by_role('status')).to_contain_text('Informe a hora')
+                    draft.fill('23:58:17')
+                    plus.press('Enter')
+                    expect(draft).to_have_value('00:03:17')
+                    expect(plus).to_be_focused()
+                    minus.press('Enter')
+                    expect(draft).to_have_value('23:58:17')
+                    expect(hour).to_have_value('')
+                    draft.press('Enter')
+                    expect(hour).to_have_value('23:58:17')
+                    expect(combined).to_have_value('')
+                    expect(summary).to_be_focused()
+                    summary.press('Enter')
+                    expect(draft).to_have_value('23:58:17')
+                    picker.get_by_role('button',name='Limpar hora').press('Enter')
+                    expect(draft).to_be_focused()
+                    expect(draft).to_have_value('')
+                    draft.press('Escape')
+                    expect(summary).to_be_focused()
+                    expect(hour).to_have_value('23:58:17')
+                finally:
+                    tab.close()
+    def combined_time_adjustments():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height})
+                try:
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    hour=tab.get_by_label('Hora de exemplo',exact=True)
+                    combined=tab.get_by_label('Data e hora de exemplo',exact=True)
+                    combined.fill('2028-02-29T23:59:23')
+                    calendar=tab.locator('#lab-date-time-calendar')
+                    calendar.locator('summary').press('Enter')
+                    draft=calendar.get_by_label('Hora para a data escolhida')
+                    calendar.get_by_role('button',name='Aumentar cinco minutos').press('Enter')
+                    expect(draft).to_have_value('00:04:23')
+                    expect(calendar.locator('[data-date="2028-02-29"]')).to_have_attribute('aria-pressed','true')
+                    expect(combined).to_have_value('2028-02-29T23:59:23')
+                    calendar.get_by_role('button',name='Limpar hora').press('Enter')
+                    calendar.get_by_role('button',name='Aplicar data e hora').press('Enter')
+                    expect(draft).to_be_focused()
+                    expect(calendar.get_by_role('status')).to_contain_text('Informe a hora')
+                    draft.fill('00:04:23')
+                    draft.press('Enter')
+                    expect(combined).to_have_value('2028-02-29T00:04:23')
+                    expect(hour).to_have_value('')
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                finally:
+                    tab.close()
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
@@ -1908,6 +1975,8 @@ def e2e(browser):
         ('Agendamento: edição, limpeza, Escape e idioma independente',booking_calendar_edit),
         ('Data e hora: calendário, segundos e hora local por teclado',combined_date_time_calendar),
         ('Data e hora: edição, descarte e independência de calendário',combined_date_time_correction),
+        ('Hora: edição independente, virada do dia e descarte',standalone_time_picker),
+        ('Data e hora: ajuste de minutos e limpeza do rascunho',combined_time_adjustments),
         ('Datas: criação, reaplicação, atualização e remoção de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),

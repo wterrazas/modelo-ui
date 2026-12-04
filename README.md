@@ -184,3 +184,5 @@ Em **Seleção de datas**, use Shift com Page Up ou Page Down para mudar o ano. 
 Em **Data de agendamento**, abra **Escolher data de agendamento no calendário**. É possível escolher uma data entre hoje e 30 dias depois, inclusive, limpar a data e alternar o idioma do calendário. A seleção fecha o calendário e preenche o campo nativo.
 
 Em **Hora e data com hora**, abra **Escolher data e hora no calendário**, escolha um dia, informe a hora e use **Aplicar data e hora**. Escape descarta a edição pendente. **Usar hora local** altera apenas o campo **Hora de exemplo**.
+
+Abra **Ajustar hora de exemplo** para editar a hora separadamente. Os controles **−5 min** e **+5 min** preservam os segundos. **Limpar hora** limpa a edição pendente. Use **Aplicar hora** para confirmar ou Escape para sair sem alterar o valor.
