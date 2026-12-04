@@ -33,5 +33,6 @@
 | Seleção e aceite obrigatório | Em `#/validacao`, um exemplo independente passou a validar seleção de área e confirmação de uso fictício com resumo navegável e mensagens por campo. |
 | Hora e data com hora | Em `#/data`, um exemplo independente passou a usar controles nativos com segundos e validação por campo. |
 | Calendário de intervalo | Em `#/data`, o mesmo calendário passou a preencher **Início** e **Fim** com duas escolhas, incluindo ordem inversa, intervalos de um dia e navegação por teclado entre meses. |
+| Validação com tooltips | Em `#/validacao`, um exemplo separado acrescentou balões de erro e sucesso ligados aos campos, com resumo navegável e espaço reservado pelo fluxo da página. |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

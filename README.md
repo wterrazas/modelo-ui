@@ -123,6 +123,8 @@ Em **Validação de formulário**, após a primeira tentativa de envio, cada cam
 
 No exemplo **Seleção e confirmação**, escolha uma área fictícia e marque a confirmação de uso de dados fictícios. Você pode testar esses dois controles sem preencher o exemplo de texto acima.
 
+Em **Validação com tooltips**, envie um identificador com espaço para ver o balão de erro. Ao trocar o espaço por um sublinhado, o balão confirma a correção junto ao campo.
+
 Em **Seleção de datas**, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem **Início** e **Fim** usando a data local do navegador. Os últimos sete dias incluem hoje. Os campos continuam editáveis e **Validar período** confirma que o fim é igual ou posterior ao início. Alterar o início atualiza a validação do fim.
 
 Em **Escolher no calendário**, selecione dois dias para preencher o período. Para um período de um dia, selecione a mesma data duas vezes. Use as setas para percorrer dias e Page Up ou Page Down para mudar de mês.

@@ -88,6 +88,18 @@ body .badge.gray{color:#4d5a6c}
 body.dark .lab-validation-field[data-valid]{--validation-positive:#76e9ba}
 #library-view .lab-validation-field[data-valid] :is(input,select):not(:focus){border-color:var(--validation-positive)}
 #library-view .lab-validation-field[data-valid] p{color:var(--validation-positive)}
+#library-view .lab-validation-field .lab-validation-tooltip{
+  --tooltip-accent:#ae1720;
+  position:relative;width:fit-content;max-width:100%;margin:.65rem 0 0;
+  padding:.4rem .65rem;border-radius:6px;border-inline-start:3px solid var(--tooltip-accent);
+  background:var(--soft);overflow-wrap:anywhere
+}
+#library-view .lab-validation-field[data-valid] .lab-validation-tooltip{--tooltip-accent:var(--validation-positive)}
+body.dark #library-view .lab-validation-field:not([data-valid]) .lab-validation-tooltip{--tooltip-accent:#ff8f96}
+.lab-validation-tooltip::before{
+  content:'';position:absolute;bottom:100%;inset-inline-start:.6rem;
+  border:6px solid transparent;border-block-end-color:var(--soft)
+}
 .lab :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
   width:100%;min-width:0;padding:.65rem;border:1px solid var(--line);border-radius:5px;
   background:var(--card);color:var(--text);font:inherit;

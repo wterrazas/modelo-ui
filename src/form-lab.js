@@ -131,6 +131,19 @@ function banparaFormLab(view, page, {copy,card}) {
         missing:'Informe a data e a hora.',invalid:'Informe uma data e uma hora válidas.',success:'Data e hora válidas.'}
     ]
   };
+  const tooltipValidation={
+    title:'Validação com tooltips',
+    action:'Validar campos com tooltips',
+    idPrefix:'lab-tooltip',
+    tooltips:true,
+    fields:[
+      {name:'identificador',title:'Identificador fictício',attributes:'required pattern="[A-Za-z0-9_]+"',
+        hint:'Use letras, números ou sublinhado.',missing:'Informe um identificador fictício.',
+        invalid:'O identificador deve conter apenas letras, números ou sublinhado.',success:'Identificador válido.'},
+      {name:'cidade',title:'Cidade de exemplo',attributes:'required maxlength="80"',trim:true,
+        missing:'Informe uma cidade de exemplo.',invalid:'Use até 80 caracteres.',success:'Cidade preenchida.'}
+    ]
+  };
   const sections = {
     campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
       label('Observações','<textarea name="observacoes" maxlength="250"></textarea>')),
@@ -198,7 +211,7 @@ function banparaFormLab(view, page, {copy,card}) {
       ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
   };
 
-  function validationForm({fields,hint,action,presets,idPrefix='lab-validation'}){
+  function validationForm({fields,hint,action,presets,idPrefix='lab-validation',tooltips}){
     return form(`<section class="lab-validation-summary" aria-labelledby="${idPrefix}-title" hidden>
       <h3 id="${idPrefix}-title" tabindex="-1"></h3>
       <ul>${fields.map(({name})=>`<li hidden><button type="button" data-validation-target="${name}"></button></li>`).join('')}</ul>
@@ -226,7 +239,7 @@ function banparaFormLab(view, page, {copy,card}) {
           label(title,prefix?`<span class="lab-input-group"><span aria-hidden="true">${prefix}</span>${input}</span>`:input);
         return `<div class="lab-validation-field">
           ${control}
-          <p id="${idPrefix}-feedback-${name}" hidden></p>
+          <p id="${idPrefix}-feedback-${name}"${tooltips?' class="lab-validation-tooltip"':''} hidden></p>
           ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`;
       }).join('')}
       ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
@@ -424,8 +437,8 @@ function banparaFormLab(view, page, {copy,card}) {
     }
   }
   if(validation)mountValidation(localForm,validation);
-  const additionalValidation={validacao:selectionValidation,data:dateTimeValidation}[page.id];
-  if(additionalValidation){
+  const additionalForms={validacao:[selectionValidation,tooltipValidation],data:[dateTimeValidation]}[page.id] || [];
+  for(const additionalValidation of additionalForms){
     view.insertAdjacentHTML('beforeend',card(additionalValidation.title,`<div class="lab">${validationForm(additionalValidation)}</div>`));
     mountValidation(view.lastElementChild.querySelector('form'),additionalValidation);
   }

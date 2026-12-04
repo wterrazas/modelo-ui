@@ -1005,6 +1005,49 @@ def e2e(browser):
         expect(acceptance).to_be_focused()
         expect(acceptance).to_have_accessible_description('Confirme o uso de dados fictícios.')
         expect(heading).to_have_text('Corrija 1 campo')
+    def validation_tooltips():
+        visit('validacao')
+        submit=page.get_by_role('button',name='Validar campos com tooltips')
+        form=page.locator('.lab-form').filter(has=submit)
+        identifier=form.get_by_label('Identificador fictício',exact=True)
+        city=form.get_by_label('Cidade de exemplo',exact=True)
+        summary=form.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        feedback=form.locator('.lab-validation-tooltip')
+        status=form.locator('[data-lab-status]')
+        hint='Use letras, números ou sublinhado.'
+
+        identifier.fill('equipe teste')
+        expect(feedback.first).to_be_hidden()
+        submit.press('Enter')
+        expect(heading).to_be_focused()
+        expect(heading).to_have_text('Corrija 2 campos')
+        expect(feedback.first).to_be_visible()
+        expect(feedback.last).to_be_visible()
+        expect(identifier).to_have_accessible_description(
+            'O identificador deve conter apenas letras, números ou sublinhado. '+hint)
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(identifier).to_be_focused()
+        identifier.press('Control+a')
+        identifier.press_sequentially('equipe_teste')
+        expect(feedback.first).to_have_text('Identificador válido.')
+        expect(identifier).to_have_accessible_description('Identificador válido. '+hint)
+        expect(heading).to_have_text('Corrija 1 campo')
+        page.keyboard.press('Tab')
+        expect(city).to_be_focused()
+        city.press_sequentially('   ')
+        expect(city).to_have_accessible_description('Informe uma cidade de exemplo.')
+        city.press_sequentially('Cidade Exemplo')
+        expect(city).to_have_accessible_description('Cidade preenchida.')
+        expect(summary).to_be_hidden()
+        city.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        identifier.press('End')
+        page.keyboard.press('Space')
+        expect(identifier).to_be_focused()
+        expect(heading).to_have_text('Corrija 1 campo')
+        expect(status).to_be_empty()
     def native_date_time_validation():
         visit('data')
         form=page.locator('.lab-form').filter(has=page.get_by_role('button',name='Validar horários'))
@@ -1053,6 +1096,7 @@ def e2e(browser):
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
+        ('Validação de formulário: tooltips, correção e confirmação',validation_tooltips),
         ('Datas: hora e data com hora em controles nativos',native_date_time_validation),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:
         check(name,exercise)

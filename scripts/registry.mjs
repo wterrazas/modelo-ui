@@ -47,7 +47,7 @@ const examples = [
   demoRoute:'#/'+id,related:[]
 }));
 const laboratoryExamples = [
-  ['FormValidation','Resumo de erros, confirmação por campo e foco para correção','validacao','<label>Código de exemplo <input aria-invalid="true" aria-describedby="code-error"></label><p id="code-error">Use quatro dígitos.</p>','form-lab',['aria-invalid','aria-describedby'],['submit','input']],
+  ['FormValidation','Resumo de erros, confirmação por campo e mensagens em tooltip','validacao','<label>Código de exemplo <input aria-invalid="true" aria-describedby="code-error"></label><p id="code-error">Use quatro dígitos.</p>','form-lab',['aria-invalid','aria-describedby'],['submit','input']],
   ['FormWizard','Etapas sequenciais com validação e revisão','wizard','<form><fieldset><legend>Dados de contato</legend></fieldset></form>','form-lab',['disabled','hidden'],['submit']],
   ['InputMask','Máscaras de dados fictícios e validação local de URL e IPv4','mascara','<label>CEP <input inputmode="numeric" pattern="[0-9]{5}-[0-9]{3}"></label>','form-lab',['inputmode','pattern','type'],['beforeinput','input','change','submit']],
   ['FileSelection','Seleção, validação e remoção de arquivos locais','arquivos','<label>Selecionar PDF <input type="file" accept="application/pdf" multiple></label>','form-lab',['accept','multiple'],['change']],
