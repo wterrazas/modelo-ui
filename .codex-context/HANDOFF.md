@@ -18,6 +18,7 @@
 | Correção por teclado em datas e máscaras | Em `#/data`, envie vazio e preencha **Fim** por teclado. Em `#/mascara`, apague um dígito junto a um separador com Delete ou Backspace, corrija pelo resumo e reenvie. |
 | Máscara de data | Em `#/mascara`, com CEP e telefone fictícios preenchidos, digite `29022027` e valide. Abra o campo pelo resumo e corrija para `29/02/2028`. A data é opcional. |
 | Máscara de hora | Em `#/mascara`, com CEP e telefone fictícios preenchidos, digite `235960` e valide. Abra o campo pelo resumo e corrija para `23:59:59`. A hora é opcional. |
+| Máscara de hora em 12 horas | Em `#/mascara`, digite `120000am` no campo opcional para obter `12:00:00 AM`. Com CEP e telefone preenchidos, valide, retire a letra A com Delete junto ao espaço e corrija o período para PM. |
 | Máscara monetária | Em `#/mascara`, digite `12.5` no valor fictício opcional e pressione Tab para conferir `12,50`. Com CEP e telefone preenchidos, cole `R$ 1.000,00` e valide para conferir o limite de `R$ 999,99`. |
 | Períodos predefinidos | Em `#/data`, use **Hoje**, **Últimos 7 dias** ou **Mês anterior**. Confira os valores em **Início** e **Fim**, ajuste as datas por teclado e use **Validar período**. |
 | Login simulado | Abra e reabra rapidamente o diálogo. O formulário, o valor preenchido e o foco devem permanecer disponíveis. A suíte reproduz essa sequência nas três variantes de login. |
@@ -26,7 +27,7 @@
 
 A primeira revisão dos estados de `#/validacao`, `#/data` e `#/mascara` foi concluída no Cloud. O `npm test` passou com 292 verificações, e os fluxos locais foram exercitados por teclado em desktop e celular emulado, nos temas claro e escuro. Consulte a [revisão dos formulários](../reports/formularios-estados.md) para ver os critérios cobertos e abertos.
 
-Para continuar nos formulários, avalie a opção de horário em 12 horas em `#/mascara` a partir do exemplo **Time (12-hour format)** de **Input Mask** no inventário. Exercite as indicações AM e PM e os limites de hora, minuto e segundo. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
+Para continuar nos formulários, avalie o campo de URL em `#/mascara` a partir do exemplo **URL** de **Input Mask** no inventário. Exercite URLs fictícias com HTTP e HTTPS, valores incompletos e a correção sem navegar para os endereços digitados. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 

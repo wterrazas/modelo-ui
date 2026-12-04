@@ -132,7 +132,7 @@
   },
   {
     "name": "InputMask",
-    "purpose": "Máscaras e correção assistida de CEP, telefone, data, hora e valor fictícios",
+    "purpose": "Máscaras de CEP, telefone, data, hora em 12 e 24 horas e valor em reais",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],

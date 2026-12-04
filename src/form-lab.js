@@ -72,6 +72,15 @@ function banparaFormLab(view, page, {copy,card}) {
             return hours>23 || minutes>59 || seconds>59 ?
               'Use horas de 00 a 23 e minutos e segundos de 00 a 59.' : '';
           }},
+        {name:'hora12',id:'lab-mask-time-12',title:'Hora fictícia em 12 horas (opcional)',
+          attributes:'autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HH:MM:SS AM" pattern="[0-9]{2}:[0-9]{2}:[0-9]{2} (?:AM|PM)"',
+          hint:'Use HH:MM:SS seguido de AM ou PM.',
+          invalid:'Informe a hora completa e acrescente AM ou PM.',
+          validate(value){
+            const [hours,minutes,seconds]=value.slice(0,8).split(':').map(Number);
+            return hours<1 || hours>12 || minutes>59 || seconds>59 ?
+              'Use horas de 01 a 12 e minutos e segundos de 00 a 59.' : '';
+          }},
         {name:'valor',id:'lab-mask-currency',title:'Valor fictício em reais (opcional)',prefix:'R$',
           attributes:'inputmode="decimal" autocomplete="off" placeholder="0,00" pattern="(?:[0-9]+(?:,[0-9]{1,2})?|,[0-9]{1,2})"',
           hint:'Use vírgula para os centavos. Limite de R$ 999,99.',
@@ -284,27 +293,28 @@ function banparaFormLab(view, page, {copy,card}) {
     announce(interval());
   }
   if (page.id === 'mascara') {
-    function formatInput(control, format) {
+    function formatInput(control, format, editable = /\d/) {
+      const editableCharacters = value => [...value].filter(character => editable.test(character)).join('');
       control.addEventListener('beforeinput', event => {
         const {value, selectionStart, selectionEnd} = control;
         if (selectionStart !== selectionEnd) return;
         // Passe pelos separadores gerados antes de deixar o navegador apagar o dígito.
         let position = selectionStart;
         if (event.inputType === 'deleteContentBackward') {
-          while (position > 0 && /\D/.test(value[position - 1])) position--;
+          while (position > 0 && !editable.test(value[position - 1])) position--;
         } else if (event.inputType === 'deleteContentForward') {
-          while (position < value.length && /\D/.test(value[position])) position++;
+          while (position < value.length && !editable.test(value[position])) position++;
         }
         if (position !== selectionStart) control.setSelectionRange(position, position);
       });
       control.oninput = () => {
-        const value = format(control.value.replace(/\D/g,''));
+        const value = format(editableCharacters(control.value));
         if (value === control.value) return;
         const position = control.selectionStart;
-        const digitsBefore = control.value.slice(0, position).replace(/\D/g,'').length;
+        const charactersBefore = editableCharacters(control.value.slice(0, position)).length;
         control.value=value;
         let offset=0;
-        for (let count=0; offset<value.length && count<digitsBefore; offset++) if (/\d/.test(value[offset])) count++;
+        for (let count=0; offset<value.length && count<charactersBefore; offset++) if (editable.test(value[offset])) count++;
         control.setSelectionRange(offset,offset);
       };
     }
@@ -318,7 +328,13 @@ function banparaFormLab(view, page, {copy,card}) {
     });
     formatInput($('#lab-mask-date'),digits=>digits.slice(0,8)
       .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'));
-    formatInput($('#lab-mask-time'),digits=>digits.slice(0,6).match(/\d{1,2}/g)?.join(':') || '');
+    const clockTime = digits => digits.slice(0,6).match(/\d{1,2}/g)?.join(':') || '';
+    formatInput($('#lab-mask-time'),clockTime);
+    formatInput($('#lab-mask-time-12'),value=>{
+      const [digits]=value.match(/^\d*/);
+      const period=value.slice(digits.length).toUpperCase();
+      return [clockTime(digits),period].filter(Boolean).join(' ');
+    }, /[a-z0-9]/i);
     const currency=$('#lab-mask-currency');
     currency.oninput=()=>{
       const {value,selectionStart}=currency;

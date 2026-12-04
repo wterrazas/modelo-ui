@@ -123,7 +123,7 @@ Em **Validação de formulário**, após a primeira tentativa de envio, cada cam
 
 Em **Seleção de datas**, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem **Início** e **Fim** usando a data local do navegador. Os últimos sete dias incluem hoje. Os campos continuam editáveis e **Validar período** confirma que o fim é igual ou posterior ao início. Alterar o início atualiza a validação do fim.
 
-Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Data e hora são opcionais. O formulário confere se a data em **DD/MM/AAAA** existe no calendário e se a hora em **HH:MM:SS** está entre **00:00:00** e **23:59:59**.
+Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Data e hora são opcionais. O formulário confere se a data em **DD/MM/AAAA** existe no calendário. Para a hora, há um campo de 24 horas e outro de 12 horas. No segundo, digite seis dígitos seguidos de AM ou PM. Por exemplo, `120000am` vira `12:00:00 AM`.
 
 O valor em reais também é opcional e aceita de **R$ 0,00** a **R$ 999,99**. Ao digitar, use vírgula ou ponto para separar os centavos. Ao sair do campo ou confirmar, valores válidos ficam com duas casas decimais. Você também pode colar um valor fictício já formatado em reais.
 

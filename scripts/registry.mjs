@@ -49,7 +49,7 @@ const examples = [
 const laboratoryExamples = [
   ['FormValidation','Resumo de erros, confirmação por campo e foco para correção','validacao','<label>Código de exemplo <input aria-invalid="true" aria-describedby="code-error"></label><p id="code-error">Use quatro dígitos.</p>','form-lab',['aria-invalid','aria-describedby'],['submit','input']],
   ['FormWizard','Etapas sequenciais com validação e revisão','wizard','<form><fieldset><legend>Dados de contato</legend></fieldset></form>','form-lab',['disabled','hidden'],['submit']],
-  ['InputMask','Máscaras e correção assistida de CEP, telefone, data, hora e valor fictícios','mascara','<label>CEP <input inputmode="numeric" pattern="[0-9]{5}-[0-9]{3}"></label>','form-lab',['inputmode','pattern'],['beforeinput','input','change','submit']],
+  ['InputMask','Máscaras de CEP, telefone, data, hora em 12 e 24 horas e valor em reais','mascara','<label>CEP <input inputmode="numeric" pattern="[0-9]{5}-[0-9]{3}"></label>','form-lab',['inputmode','pattern'],['beforeinput','input','change','submit']],
   ['FileSelection','Seleção, validação e remoção de arquivos locais','arquivos','<label>Selecionar PDF <input type="file" accept="application/pdf" multiple></label>','form-lab',['accept','multiple'],['change']],
   ['Tabs','Alternância de painéis por clique e teclado','abas','<div role="tablist" aria-label="Solicitação"><button role="tab" aria-selected="true">Resumo</button></div>','component-lab',['aria-selected','aria-controls','tabindex'],['click','keydown']],
   ['Offcanvas','Painel lateral modal com retorno de foco','gaveta','<dialog aria-label="Detalhes"><form method="dialog"><button>Fechar</button></form></dialog>','component-lab',['open'],['close','cancel']],

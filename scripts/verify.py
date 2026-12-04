@@ -545,6 +545,69 @@ def e2e(browser):
         time.press('Enter')
         expect(status).to_have_text('Dados de exemplo validados.')
         expect(summary).to_be_hidden()
+    def masked_clock_time_12():
+        visit('mascara')
+        page.get_by_label('CEP fictício',exact=True).fill('66000123')
+        page.get_by_label('Telefone fictício com DDD',exact=True).fill('91900001234')
+        time=page.get_by_label('Hora fictícia em 12 horas (opcional)',exact=True)
+        summary=page.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=page.locator('[data-lab-status]')
+        confirm=page.get_by_role('button',name='Validar formato')
+        hint='Use HH:MM:SS seguido de AM ou PM.'
+        format_error='Informe a hora completa e acrescente AM ou PM. '+hint
+        range_error='Use horas de 01 a 12 e minutos e segundos de 00 a 59. '+hint
+
+        confirm.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        time.press_sequentially('000000am')
+        expect(time).to_have_value('00:00:00 AM')
+        expect(status).to_be_empty()
+        time.press('Enter')
+        expect(heading).to_be_focused()
+        expect(heading).to_have_text('Corrija 1 campo')
+        expect(time).to_have_accessible_description(range_error)
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(time).to_be_focused()
+        for key in ('Home','Shift+ArrowRight','Shift+ArrowRight','1','2'):
+            page.keyboard.press(key)
+        expect(time).to_have_value('12:00:00 AM')
+        expect(summary).to_be_hidden()
+        time.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+
+        time.press('Home')
+        for _ in range(8):
+            page.keyboard.press('ArrowRight')
+        page.keyboard.press('Delete')
+        expect(time).to_have_value('12:00:00 M')
+        time.press('Enter')
+        expect(time).to_have_accessible_description(format_error)
+        summary.get_by_role('button',name=re.compile('Hora fictícia em 12 horas')).press('Enter')
+        for key in ('Home',*('ArrowRight',)*9,'p'):
+            page.keyboard.press(key)
+        expect(time).to_have_value('12:00:00 PM')
+        expect(summary).to_be_hidden()
+        for key in ('Home','ArrowRight','ArrowRight','ArrowRight','Backspace'):
+            page.keyboard.press(key)
+        expect(time).to_have_value('10:00:0 PM')
+        expect(time).to_have_accessible_description(format_error)
+        page.keyboard.press('2')
+        expect(time).to_have_value('12:00:00 PM')
+        expect(summary).to_be_hidden()
+
+        for invalid in ('13:00:00 AM','11:60:00 PM','11:59:60 PM'):
+            time.fill(invalid)
+            expect(time).to_have_accessible_description(range_error)
+        for invalid in ('11:59:59','11:59:59 XM'):
+            time.fill(invalid)
+            expect(time).to_have_accessible_description(format_error)
+        time.fill('01:59:59 pm')
+        expect(time).to_have_value('01:59:59 PM')
+        time.press('Enter')
+        expect(summary).to_be_hidden()
+        expect(status).to_have_text('Dados de exemplo validados.')
     def masked_currency():
         visit('mascara')
         page.get_by_label('CEP fictício',exact=True).fill('66000123')
@@ -751,6 +814,7 @@ def e2e(browser):
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
+        ('Máscara de hora em 12 horas: AM, PM, limites e edição',masked_clock_time_12),
         ('Máscara monetária: edição de centavos e limite em reais',masked_currency),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
