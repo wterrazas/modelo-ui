@@ -440,6 +440,56 @@ def e2e(browser):
             expect(status).to_have_text('Dados de exemplo validados.')
         finally:
             tab.close()
+    def masked_calendar_date():
+        visit('mascara')
+        page.get_by_label('CEP fictício',exact=True).fill('66000123')
+        page.get_by_label('Telefone fictício com DDD',exact=True).fill('91900001234')
+        date=page.get_by_label('Data fictícia (opcional)',exact=True)
+        summary=page.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=page.locator('[data-lab-status]')
+        confirm=page.get_by_role('button',name='Validar formato')
+        hint='Use DD/MM/AAAA para a data fictícia.'
+
+        confirm.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        date.press_sequentially('29022027')
+        expect(date).to_have_value('29/02/2027')
+        expect(status).to_be_empty()
+        date.press('Enter')
+        expect(heading).to_be_focused()
+        expect(heading).to_have_text('Corrija 1 campo')
+        expect(date).to_have_accessible_description('Informe uma data que exista no calendário. '+hint)
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(date).to_be_focused()
+        for key in ('End','Backspace','8'):
+            page.keyboard.press(key)
+        expect(date).to_have_value('29/02/2028')
+        expect(summary).to_be_hidden()
+        expect(date).to_have_accessible_description(hint)
+
+        for position,key,partial,digit in [
+            (2,'Delete','29/22/028','0'),
+            (6,'Backspace','29/02/028','2')
+        ]:
+            date.press('Home')
+            for _ in range(position):
+                page.keyboard.press('ArrowRight')
+            page.keyboard.press(key)
+            expect(date).to_have_value(partial)
+            expect(date).to_have_accessible_description('Informe a data completa no formato DD/MM/AAAA. '+hint)
+            page.keyboard.press(digit)
+            expect(date).to_have_value('29/02/2028')
+            expect(summary).to_be_hidden()
+
+        for value in ('31/04/2028','29/02/1900','01/01/0000'):
+            date.fill(value)
+            expect(date).to_have_accessible_description('Informe uma data que exista no calendário. '+hint)
+        date.fill('29/02/2000')
+        date.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        expect(summary).to_be_hidden()
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -592,6 +642,7 @@ def e2e(browser):
         expect(summary.get_by_role('button')).to_have_count(1)
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
+        ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:

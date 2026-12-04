@@ -42,15 +42,26 @@ function banparaFormLab(view, page, {copy,card}) {
       ]
     },
     mascara: {
-      title:'CEP e telefone fictícios',
+      title:'CEP, telefone e data fictícios',
       action:'Validar formato',
+      hint:'Use DD/MM/AAAA para a data fictícia.',
       fields:[
         {name:'cep',id:'lab-cep',title:'CEP fictício',
           attributes:'inputmode="numeric" autocomplete="off" placeholder="00000-000" required pattern="[0-9]{5}-[0-9]{3}"',
           missing:'Informe o CEP fictício.',invalid:'Informe os oito dígitos do CEP.'},
         {name:'telefone',id:'lab-phone',title:'Telefone fictício com DDD',
           attributes:'inputmode="numeric" autocomplete="off" placeholder="(00) 00000-0000" required pattern="\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}"',
-          missing:'Informe o telefone fictício.',invalid:'Informe o DDD e um telefone de oito ou nove dígitos.'}
+          missing:'Informe o telefone fictício.',invalid:'Informe o DDD e um telefone de oito ou nove dígitos.'},
+        {name:'data',id:'lab-mask-date',title:'Data fictícia (opcional)',
+          attributes:'inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA" pattern="[0-9]{2}\\/[0-9]{2}\\/[0-9]{4}" aria-describedby="lab-hint"',
+          invalid:'Informe a data completa no formato DD/MM/AAAA.',
+          validate(value){
+            const [day,month,year]=value.split('/').map(Number);
+            const date=new Date(0);
+            date.setUTCFullYear(year,month-1,day);
+            return year>0 && date.getUTCFullYear()===year &&
+              date.getUTCMonth()===month-1 && date.getUTCDate()===day ? '' : 'Informe uma data que exista no calendário.';
+          }}
       ]
     }
   };
@@ -173,11 +184,11 @@ function banparaFormLab(view, page, {copy,card}) {
     });
     const hasSuccessFeedback=fields.some(({success})=>success);
     let revalidate=false;
-    function fieldError({field,trim,missing,invalid,underflow}){
+    function fieldError({field,trim,missing,invalid,underflow,validate}){
       const {badInput,valueMissing,rangeUnderflow,valid}=field.validity;
       if(!badInput && (valueMissing || (trim && !field.value.trim())))return missing;
       if(!valid)return rangeUnderflow && underflow?underflow:invalid;
-      return '';
+      return field.value && validate ? validate(field.value) : '';
     }
     function showFeedback(){
       syncPeriod?.();
@@ -279,6 +290,8 @@ function banparaFormLab(view, page, {copy,card}) {
       const local=number.slice(2);
       return area+(local.length > 4 ? local.slice(0,-4)+'-'+local.slice(-4) : local);
     });
+    formatInput($('#lab-mask-date'),digits=>digits.slice(0,8)
+      .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'));
   }
   if (page.id === 'wizard') {
     let step=0, reviewing=false;

@@ -123,7 +123,9 @@ Em **Validação de formulário**, após a primeira tentativa de envio, cada cam
 
 Em **Seleção de datas**, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem **Início** e **Fim** usando a data local do navegador. Os últimos sete dias incluem hoje. Os campos continuam editáveis e **Validar período** confirma que o fim é igual ou posterior ao início. Alterar o início atualiza a validação do fim.
 
-Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Os formatos são aplicados durante a digitação. Ao corrigir um valor, use **Backspace** logo após um separador ou **Delete** logo antes dele para apagar o dígito na direção da tecla. O campo reaplica a máscara e mantém o cursor no ponto da edição.
+Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. A data é opcional. Digite oito dígitos para aplicar o formato **DD/MM/AAAA**. Se preencher a data, o formulário confere se ela existe no calendário, incluindo a regra de ano bissexto.
+
+Os formatos são aplicados durante a digitação. Ao corrigir um valor, use **Backspace** logo após um separador ou **Delete** logo antes dele para apagar o dígito na direção da tecla. O campo reaplica a máscara e mantém o cursor no ponto da edição.
 
 A [revisão dos formulários](reports/formularios-estados.md) registra os estados exercitados e as lacunas das três rotas.
 
