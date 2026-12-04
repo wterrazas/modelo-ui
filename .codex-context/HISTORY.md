@@ -62,4 +62,6 @@
 
 | Colagem de URL e IPv4 | A URL valida a estrutura e remove espaços externos na colagem. O IPv4 remove espaços externos e converte vírgulas em pontos. |
 
+| Colagem de cartão fictício e telefone dos EUA | O cartão preserva letras para correção, e o telefone reconhece o prefixo 1 em números completos colados. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

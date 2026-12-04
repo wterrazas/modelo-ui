@@ -1030,6 +1030,47 @@ def e2e(browser):
         expect(phone).to_have_value('(202) 555-0100')
         phone.press('Enter')
         expect(status).to_have_text('Dados de exemplo validados.')
+    def masked_card_us_phone_paste():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},
+                                     permissions=['clipboard-read','clipboard-write'])
+                try:
+                    tab.goto(base+'/dist/#/mascara')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    tab.locator('#lab-cep').fill('66000123')
+                    tab.locator('#lab-phone').fill('91900001234')
+                    card=tab.locator('#lab-mask-card')
+                    phone=tab.locator('#lab-mask-us-phone')
+                    summary=tab.locator('.lab-validation-summary')
+                    submit=tab.get_by_role('button',name='Validar formato')
+
+                    def paste(control,text):
+                        tab.evaluate('text => navigator.clipboard.writeText(text)',text)
+                        control.press('Control+v')
+
+                    paste(card,'0000-0000X-0000-0000')
+                    paste(phone,'+44 20 7946 0000')
+                    expect(card).to_have_value('0000 0000 X000 0000 0')
+                    submit.press('Enter')
+                    expect(summary.get_by_role('heading')).to_have_text('Corrija 2 campos')
+                    summary.get_by_role('button',name=re.compile('^Número de cartão fictício')).press('Enter')
+                    expect(card).to_be_focused()
+                    card.press('Home')
+                    for _ in range(10):
+                        card.press('ArrowRight')
+                    card.press('Delete')
+                    expect(card).to_have_value('0000 0000 0000 0000')
+                    summary.get_by_role('button',name=re.compile('^Telefone fictício dos EUA')).press('Enter')
+                    expect(phone).to_be_focused()
+                    phone.press('Control+a')
+                    paste(phone,'1 (202) 555-0100')
+                    expect(phone).to_have_value('+1 202-555-0100')
+                    expect(summary).to_be_hidden()
+                    submit.press('Enter')
+                    expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
+                finally:
+                    tab.close()
     def brazilian_phone_paste():
         for width,height in ((1440,900),(390,844)):
             for theme in ('light','dark'):
@@ -1660,6 +1701,7 @@ def e2e(browser):
         ('Máscara monetária: colagem de reais e posição do cursor',masked_currency_paste),
         ('Campo de URL: protocolos, correção e validação local',masked_url),
         ('URL e IPv4: colagem, porta inválida e correção',masked_url_ipv4_paste),
+        ('Cartão fictício e telefone dos EUA: colagem e correção',masked_card_us_phone_paste),
         ('Máscaras: IPv4, cartão fictício e telefone dos EUA',masked_ipv4_card_and_us_phone),
         ('Telefone brasileiro: colagem de +55 e correção de excedente',brazilian_phone_paste),
         ('Máscaras de CEP e data: colagem, dígitos excedentes e correção',masked_cep_date_paste),

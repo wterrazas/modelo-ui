@@ -741,8 +741,9 @@ function banparaFormLab(view, page, {copy,card}) {
       ipv4.value=formatted;
       ipv4.setSelectionRange(Math.max(0,selectionStart-leading),Math.max(0,selectionEnd-leading));
     };
-    formatInput($('#lab-mask-card'),digits=>digits.match(/\d{1,4}/g)?.join(' ') || '');
-    formatInput($('#lab-mask-us-phone'),value=>{
+    formatInput($('#lab-mask-card'),value=>value.match(/[a-z0-9]{1,4}/gi)?.join(' ') || '', /[a-z0-9]/i);
+    const usPhone=$('#lab-mask-us-phone');
+    formatInput(usPhone,value=>{
       if(value.startsWith('+1') && !value.slice(1).includes('+')){
         const [,area,exchange,number]=value.match(/^\+1(\d{0,3})(\d{0,3})(\d*)$/);
         const local=[area,exchange,number].filter(Boolean).join('-');
@@ -752,6 +753,16 @@ function banparaFormLab(view, page, {copy,card}) {
       const [area,exchange,number]=[value.slice(0,3),value.slice(3,6),value.slice(6)];
       return exchange?'('+area+') '+exchange+(number?'-'+number:''):area;
     }, /[\d+]/);
+    usPhone.addEventListener('paste',event=>{
+      if(usPhone.selectionStart!==0 || usPhone.selectionEnd!==usPhone.value.length)return;
+      const text=event.clipboardData?.getData('text/plain').trim();
+      if(!text || !/^1[\d ().-]+$/.test(text))return;
+      const digits=text.replace(/\D/g,'');
+      if(digits.length!==11)return;
+      event.preventDefault();
+      usPhone.setRangeText('+'+digits,0,usPhone.value.length,'end');
+      usPhone.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertFromPaste'}));
+    });
     const currency=$('#lab-mask-currency');
     currency.oninput=event=>{
       let {value,selectionStart,selectionEnd}=currency;

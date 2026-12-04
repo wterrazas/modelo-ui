@@ -74,3 +74,5 @@ A colagem de horários de 12 e 24 horas foi exercitada com dígitos excedentes, 
 A colagem monetária foi exercitada com milhares, três casas decimais, edição com separador após o cursor e correção pelo resumo. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/currency-paste.json).
 
 A colagem de URL e IPv4 foi exercitada com porta inválida, parte de IPv4 acima do limite, correção pelo resumo e confirmação. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/url-ipv4-paste.json).
+
+Os exemplos de cartão fictício e telefone dos EUA foram exercitados com colagem inválida, correção pelo resumo e confirmação por teclado. O axe-core não detectou violações nos oito estados auditados nos dois temas em desktop e celular emulado. [Auditoria](../reports/card-us-phone-paste.json).

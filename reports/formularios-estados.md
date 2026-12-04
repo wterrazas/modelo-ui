@@ -152,3 +152,9 @@ A revisão visual e o axe-core verificaram os estados acima do limite e corrigid
 A referência Falcon configura conversão para minúsculas na URL e usa uma máscara pontuada para IPv4. No Banpará, o navegador valida a estrutura da URL HTTP ou HTTPS, incluindo a porta, removendo apenas espaços externos na colagem. O IPv4 remove espaços externos ao colar, converte vírgulas em pontos e mantém a validação de faixa e de zeros à esquerda. A suíte exercita `Ctrl+V`, porta inválida, IPv4 acima de 255, correção pelo resumo e confirmação. A equivalência segue parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
 
 A revisão visual e o axe-core cobriram erro e correção nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos oito cenários auditados. [Auditoria](url-ipv4-paste.json)
+
+### Colagem de cartão fictício e telefone dos EUA
+
+O Falcon configura o cartão em quatro grupos de quatro dígitos e oferece dois exemplos de telefone dos EUA. No Banpará, letras coladas no cartão ficam disponíveis para correção no resumo, e a colagem integral de um telefone dos EUA com prefixo 1 e dez dígitos reconhece o código +1. A suíte usa `Ctrl+V`, corrige os dois campos por teclado e confirma a validação com dados fictícios. A equivalência permanece parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
+
+A revisão visual e o axe-core cobriram erro e correção nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos oito cenários auditados. [Auditoria](card-us-phone-paste.json)

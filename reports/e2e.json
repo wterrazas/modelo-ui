@@ -1053,6 +1053,10 @@
       "passed": true
     },
     {
+      "id": "Cartão fictício e telefone dos EUA: colagem e correção",
+      "passed": true
+    },
+    {
       "id": "Máscaras: IPv4, cartão fictício e telefone dos EUA",
       "passed": true
     },
