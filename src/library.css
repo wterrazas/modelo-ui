@@ -772,3 +772,23 @@ body.dark #library-view {
   padding-top:10px;
   font-size:13px;
 }
+#library-view .lab-file-simulation label {
+  margin-bottom:12px;
+}
+#library-view .lab-file-progress:not([hidden]) {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+}
+#library-view .lab-file-progress progress {
+  flex:1;
+  min-width:0;
+  accent-color:var(--primary);
+}
+#library-view [data-file-send][aria-disabled=true] {
+  cursor:wait;
+}
+#library-view [data-file-send-status]:empty {
+  margin:0;
+}

@@ -44,4 +44,6 @@
 
 | Seleção única de arquivo | A seleção válida substitui o arquivo anterior. O exemplo preserva o arquivo após recusa e devolve o foco ao seletor após remoção. |
 
+| Envio simulado | A seleção única passou a demonstrar progresso, falha reproduzível e nova tentativa. A substituição ou remoção do arquivo encerra a tentativa em andamento. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

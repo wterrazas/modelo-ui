@@ -1085,6 +1085,10 @@
       "passed": true
     },
     {
+      "id": "Envio simulado: progresso, falha, nova tentativa e reinício",
+      "passed": true
+    },
+    {
       "id": "Abas, menu, painel lateral e hierarquia",
       "passed": true
     },

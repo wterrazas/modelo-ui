@@ -54,3 +54,7 @@ Nesta etapa, `npm test` passou com 306 verificações. O exemplo de agendamento 
 A seleção múltipla foi validada com 307 verificações em Chromium e com 12 cenários de acessibilidade em desktop e celular, nos dois temas. O axe-core não detectou violações nesses cenários. [Relatório](../reports/local-file-validation.json).
 
 A seleção única em `#/arquivos` mantém uma lista independente da seleção múltipla. A revisão visual e o axe-core cobriram quatro combinações de tela e tema no estado de recusa com arquivo preservado. [Auditoria](../reports/single-file-validation.json).
+
+O envio simulado da seleção única em `#/arquivos` cobre andamento, falha reproduzível, nova tentativa e conclusão. A revisão visual e o axe-core cobriram 12 estados em desktop e celular emulado, nos temas claro e escuro, sem violações detectadas. [Auditoria](../reports/file-upload-simulation.json).
+
+A suíte em Chromium registrou 309 verificações aprovadas, incluindo progresso, falha, nova tentativa e reinício ao substituir ou remover o arquivo. [Resultado](../reports/e2e.json).

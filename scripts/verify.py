@@ -1114,6 +1114,55 @@ def e2e(browser):
                     assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 finally:
                     tab.close()
+    def file_upload_simulation():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},color_scheme=theme)
+                try:
+                    tab.goto(base+'/dist/#/arquivos')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    tab.clock.install()
+                    upload=tab.locator('#lab-file-single')
+                    send=tab.locator('[data-file-send]')
+                    failure=tab.get_by_label('Simular falha nesta tentativa')
+                    progress=tab.get_by_role('progressbar',name='Progresso do envio simulado')
+                    status=tab.locator('[data-file-send-status]')
+                    expect(send).to_be_disabled()
+                    upload.set_input_files({'name':'simulacao.pdf','mimeType':'application/pdf','buffer':b'%PDF'})
+                    failure.press('Space')
+                    send.press('Enter')
+                    expect(send).to_be_focused()
+                    expect(send).to_have_attribute('aria-disabled','true')
+                    expect(status).to_contain_text('em andamento')
+                    tab.clock.run_for(360)
+                    assert 0<progress.evaluate('(bar) => bar.value')<60
+                    tab.clock.run_for(1000)
+                    expect(progress).to_have_attribute('value','60')
+                    expect(status).to_contain_text('Falha no envio simulado')
+                    expect(tab.locator('#lab-file-single-list')).to_contain_text('simulacao.pdf')
+                    expect(failure).not_to_be_checked()
+                    expect(send).to_have_text('Tentar novamente')
+                    send.press('Enter')
+                    tab.clock.run_for(1800)
+                    expect(progress).to_have_attribute('value','100')
+                    expect(status).to_have_text('Envio simulado concluído.')
+                    send.press('Enter')
+                    upload.set_input_files({'name':'substituicao.pdf','mimeType':'application/pdf','buffer':b'%PDF'})
+                    tab.clock.run_for(1800)
+                    expect(progress).to_be_hidden()
+                    expect(status).to_be_empty()
+                    send.press('Enter')
+                    tab.get_by_role('button',name='Remover substituicao.pdf').press('Enter')
+                    tab.clock.run_for(1800)
+                    expect(send).to_be_disabled()
+                    expect(upload).to_be_focused()
+                    expect(status).to_be_empty()
+                    send_request=tab.evaluate("""() => performance.getEntriesByType('resource')
+                        .some(entry=>['fetch','xmlhttprequest'].includes(entry.initiatorType)
+                            && !entry.name.endsWith('.json'))""")
+                    assert not send_request
+                finally:
+                    tab.close()
     def validation_feedback():
         visit('validacao')
         form=page.locator('.lab-form').filter(has=page.get_by_role('button',name='Validar dados'))
@@ -1312,7 +1361,7 @@ def e2e(browser):
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
         ('Validação de formulário: tooltips, correção e confirmação',validation_tooltips),
         ('Datas: hora e data com hora em controles nativos',native_date_time_validation),
-        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file)]:
+        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file),('Envio simulado: progresso, falha, nova tentativa e reinício',file_upload_simulation)]:
         check(name,exercise)
 
     def interactive_navigation():

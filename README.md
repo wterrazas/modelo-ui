@@ -158,3 +158,5 @@ O formulário em etapas apresenta progresso, revisão por seção, edição com 
 Em **Seleção de arquivos**, escolha ou arraste até cinco PDFs, PNGs ou JPEGs fictícios de até 5 MiB cada. As imagens recebem miniatura. A lista informa por que cada arquivo foi recusado, e a remoção pode ser feita pelo teclado. A demonstração mantém a seleção apenas na página.
 
 Em **Seleção única**, escolha ou arraste um arquivo para substituir o atual. Se o arquivo for recusado ou o arraste trouxer vários arquivos, a seleção anterior continua disponível. A remoção devolve o foco ao seletor.
+
+Ainda em **Seleção única**, marque **Simular falha nesta tentativa** e acione **Simular envio**. A barra para em 60% e **Tentar novamente** permite concluir a simulação usando o mesmo arquivo local.

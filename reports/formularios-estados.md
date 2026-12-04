@@ -96,4 +96,11 @@ Na revisão da `main` em `298e5b7`, a demonstração Banpará permite acumular a
 A página oferece uma seleção única independente com PDF, PNG e JPEG fictícios de até 5 MiB. Um arquivo válido substitui o anterior. Se a nova seleção falhar ou o usuário soltar vários arquivos, a página preserva o arquivo ativo e informa o motivo. A remoção pelo teclado devolve o foco ao seletor. O exemplo mantém o arquivo no navegador durante a visita.
 
 
-O axe-core não detectou violações em quatro estados com arquivo preservado após recusa, em desktop e celular emulado, nos temas claro e escuro. A cobertura segue parcial. Progresso e falha de envio do Falcon e o seletor nativo em aparelho físico seguem abertos. [Auditoria da seleção única](single-file-validation.json)
+O axe-core não detectou violações em quatro estados com arquivo preservado após recusa, em desktop e celular emulado, nos temas claro e escuro. A cobertura segue parcial. Transmissão de arquivos, progresso por arquivo na seleção múltipla e seletor nativo em aparelho físico seguem abertos. [Auditoria da seleção única](single-file-validation.json)
+
+
+### Envio simulado na seleção única
+
+Na referência **Single File Upload**, o HTML inclui barra de progresso e mensagem de erro vinculadas ao DropzoneJS. Na demonstração Banpará, **Envio simulado** usa um arquivo local. Marcando **Simular falha nesta tentativa**, o progresso para em 60% e a ação muda para **Tentar novamente**. O arquivo permanece selecionado, e a tentativa seguinte pode chegar a 100%. Substituir ou remover o arquivo durante a simulação encerra a tentativa. Todo o fluxo funciona no navegador.
+
+A revisão visual e o axe-core cobriram andamento, falha e conclusão em desktop e celular emulado, nos temas claro e escuro. O axe-core não apontou violações nos 12 estados auditados. [Auditoria do envio simulado](file-upload-simulation.json)
