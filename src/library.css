@@ -433,6 +433,10 @@ body.dark #library-view {
 #library-view .lab-form > [data-lab-status]:empty {
   display:none;
 }
+#library-view .lab-form:has([data-period-preset]) > [data-lab-status]:empty {
+  display:block;
+  position:absolute;
+}
 #library-view .library-table caption {
   padding:8px 0 10px;
   text-align:left;

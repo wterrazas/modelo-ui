@@ -25,6 +25,14 @@ function banparaFormLab(view, page, {copy,card}) {
     data: {
       title:'Datas do período',
       action:'Validar período',
+      presets:[
+        {title:'Hoje',range:today=>[today,today]},
+        {title:'Últimos 7 dias',range:today=>[
+          new Date(today.getFullYear(),today.getMonth(),today.getDate()-6),today]},
+        {title:'Mês anterior',range:today=>[
+          new Date(today.getFullYear(),today.getMonth()-1,1),
+          new Date(today.getFullYear(),today.getMonth(),0)]}
+      ],
       fields:[
         {name:'inicio',id:'lab-start',title:'Início',attributes:'type="date" required',
           missing:'Informe a data inicial.',invalid:'Informe uma data inicial válida.'},
@@ -114,11 +122,14 @@ function banparaFormLab(view, page, {copy,card}) {
       ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
   };
 
-  function validationForm({fields,hint,action}){
+  function validationForm({fields,hint,action,presets}){
     return form(`<section class="lab-validation-summary" aria-labelledby="lab-validation-title" hidden>
       <h3 id="lab-validation-title" tabindex="-1"></h3>
       <ul>${fields.map(({name})=>`<li hidden><button type="button" data-validation-target="${name}"></button></li>`).join('')}</ul>
       </section>
+      ${presets?`<fieldset><legend>Períodos predefinidos</legend>
+        <div class="library-row">${presets.map(({title})=>`<button type="button" class="btn secondary" data-period-preset>${title}</button>`).join('')}</div>
+      </fieldset>`:''}
       ${fields.map(({name,id=`lab-validation-${name}`,title,attributes})=>`<div class="lab-validation-field">
         ${text(title,`id="${id}" name="${name}" ${attributes}`)}
         <p id="lab-validation-feedback-${name}" hidden></p></div>`).join('')}
@@ -206,6 +217,20 @@ function banparaFormLab(view, page, {copy,card}) {
       announce('');
       if(revalidate)showFeedback();
     };
+    if(validation.presets){
+      const dateLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
+      const fieldValue=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()]
+        .map((part,index)=>String(part).padStart(index===0?4:2,'0')).join('-');
+      all('[data-period-preset]').forEach((button,index)=>{
+        button.onclick=()=>{
+          const [first,last]=validation.presets[index].range(new Date());
+          start.value=fieldValue(first);
+          end.value=fieldValue(last);
+          showFeedback();
+          announce(`Período preenchido de ${dateLabel.format(first)} a ${dateLabel.format(last)}.`);
+        };
+      });
+    }
   }
 
   const updateRange = (control, read) => {

@@ -121,7 +121,7 @@ Em **Validação de formulário**, **Seleção de datas** e **Máscaras de entra
 
 Em **Validação de formulário**, após a primeira tentativa de envio, cada campo recebe uma mensagem de erro ou de formato válido. A mensagem se atualiza durante a edição. Se você voltar a editar após confirmar, a confirmação geral é limpa até o próximo envio.
 
-Em **Seleção de datas**, o fim deve ser igual ou posterior ao início. Alterar a data inicial atualiza a validação do fim. No Chromium, é possível completar os segmentos de **Fim** por teclado após um envio com erro.
+Em **Seleção de datas**, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem **Início** e **Fim** usando a data local do navegador. Os últimos sete dias incluem hoje. Os campos continuam editáveis e **Validar período** confirma que o fim é igual ou posterior ao início. Alterar o início atualiza a validação do fim.
 
 Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Os formatos são aplicados durante a digitação. Ao corrigir um valor, use **Backspace** logo após um separador ou **Delete** logo antes dele para apagar o dígito na direção da tecla. O campo reaplica a máscara e mantém o cursor no ponto da edição.
 

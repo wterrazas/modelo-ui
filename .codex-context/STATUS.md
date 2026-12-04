@@ -12,6 +12,7 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 | Agenda | As vistas diária e semanal ajustam o término por arraste ou teclado. A vista semanal agrupa compromissos por dia e permite arrastar um compromisso para outra data. Os dois ajustes foram exercitados em Chromium, incluindo teclado e toque em emulação de celular. |
 | Séries dos gráficos | Barras e linhas permitem editar valores fictícios da janela atual. O Canvas, o seletor de ponto, a tabela e o CSV refletem a edição. A suíte verifica limites, atualização e restauração. |
 | Validação de formulário | As demonstrações de validação, datas e máscaras usam resumo navegável, foco e mensagens associadas aos campos. A página de validação também identifica campos válidos após o primeiro envio. A suíte cobre a correção de CEP e telefone junto a separadores e o preenchimento de **Fim** por teclado após erro. [Estados verificados e lacunas](../reports/formularios-estados.md). |
+| Seleção de datas | Hoje, últimos sete dias e mês anterior preenchem as duas datas. A suíte cobre a virada de ano, fevereiro bissexto e a edição manual após um atalho. |
 | Login simulado | A reabertura imediata do diálogo conserva o formulário e os dados preenchidos. A regressão é exercitada nas três variantes móveis. |
 | Publicação anterior | A v0.22.0 de origem está no Site privado do workspace pessoal. A branch de desenvolvimento é a fonte da retomada. |
 

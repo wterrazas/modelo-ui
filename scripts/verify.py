@@ -384,6 +384,62 @@ def e2e(browser):
         expect(start).to_have_accessible_description('Informe a data inicial.')
         expect(end).not_to_have_attribute('aria-invalid','true')
         expect(status).to_be_empty()
+    def date_presets():
+        tab=browser.new_page(timezone_id='America/Belem')
+        try:
+            tab.clock.set_fixed_time('2027-01-05T02:30:00Z')
+            tab.goto(base+'/dist/#/data')
+            start=tab.get_by_label('Início',exact=True)
+            end=tab.get_by_label('Fim',exact=True)
+            presets=tab.get_by_role('group',name='Períodos predefinidos')
+            today=presets.get_by_role('button',name='Hoje',exact=True)
+            week=presets.get_by_role('button',name='Últimos 7 dias',exact=True)
+            month=presets.get_by_role('button',name='Mês anterior',exact=True)
+            confirm=tab.get_by_role('button',name='Validar período')
+            summary=tab.locator('.lab-validation-summary')
+            status=tab.locator('[data-lab-status]')
+
+            confirm.press('Enter')
+            expect(summary.get_by_role('heading')).to_be_focused()
+            today.press('Enter')
+            expect(today).to_be_focused()
+            expect(start).to_have_value('2027-01-04')
+            expect(end).to_have_value('2027-01-04')
+            expect(summary).to_be_hidden()
+            expect(status).to_have_text('Período preenchido de 04/01/2027 a 04/01/2027.')
+
+            tab.keyboard.press('Tab')
+            expect(week).to_be_focused()
+            tab.keyboard.press('Space')
+            expect(start).to_have_value('2026-12-29')
+            expect(end).to_have_value('2027-01-04')
+            expect(end).to_have_attribute('min','2026-12-29')
+
+            tab.keyboard.press('Tab')
+            expect(month).to_be_focused()
+            tab.keyboard.press('Enter')
+            expect(start).to_have_value('2026-12-01')
+            expect(end).to_have_value('2026-12-31')
+            confirm.press('Enter')
+            expect(status).to_have_text('Dados de exemplo validados.')
+
+            tab.clock.set_fixed_time('2028-03-01T15:00:00Z')
+            month.press('Enter')
+            expect(start).to_have_value('2028-02-01')
+            expect(end).to_have_value('2028-02-29')
+            expect(status).to_have_text('Período preenchido de 01/02/2028 a 29/02/2028.')
+            start.fill('2028-02-15')
+            expect(status).to_be_empty()
+            expect(end).to_have_attribute('min','2028-02-15')
+            end.fill('2028-02-14')
+            confirm.press('Enter')
+            expect(end).to_have_accessible_description('A data final deve ser igual ou posterior à inicial.')
+            end.fill('2028-02-15')
+            expect(summary).to_be_hidden()
+            confirm.press('Enter')
+            expect(status).to_have_text('Dados de exemplo validados.')
+        finally:
+            tab.close()
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -535,6 +591,7 @@ def e2e(browser):
         expect(heading).to_have_text('Corrija 1 campo')
         expect(summary.get_by_role('button')).to_have_count(1)
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
+        ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:

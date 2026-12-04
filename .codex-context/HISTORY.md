@@ -23,5 +23,6 @@
 | Menu lateral unificado | A navegação passou a reunir as rotas e as âncoras no menu do protótipo, com ícones, cor de texto do tema e grupos expansíveis. O menu abre a categoria da rota atual. |
 | Ícones do menu lateral | Cada categoria, rota e âncora passou a usar um ícone relacionado ao seu assunto, com a fonte Bootstrap Icons local. |
 | Feedback positivo em validação | Em `#/validacao`, a primeira tentativa de envio ativa as mensagens por campo. As mensagens acompanham as correções e as edições seguintes, e a confirmação geral é limpa quando um valor muda. |
+| Períodos predefinidos | Em `#/data`, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem as datas locais do período. Os dois campos continuam editáveis e a confirmação passa pela validação da ordem. |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.
