@@ -490,6 +490,61 @@ def e2e(browser):
         date.press('Enter')
         expect(status).to_have_text('Dados de exemplo validados.')
         expect(summary).to_be_hidden()
+    def masked_clock_time():
+        visit('mascara')
+        page.get_by_label('CEP fictício',exact=True).fill('66000123')
+        page.get_by_label('Telefone fictício com DDD',exact=True).fill('91900001234')
+        time=page.get_by_label('Hora fictícia (opcional)',exact=True)
+        summary=page.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=page.locator('[data-lab-status]')
+        confirm=page.get_by_role('button',name='Validar formato')
+        hint='Use HH:MM:SS no formato de 24 horas.'
+        range_error='Use horas de 00 a 23 e minutos e segundos de 00 a 59. '+hint
+
+        confirm.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        time.press_sequentially('235960')
+        expect(time).to_have_value('23:59:60')
+        expect(status).to_be_empty()
+        time.press('Enter')
+        expect(heading).to_be_focused()
+        expect(heading).to_have_text('Corrija 1 campo')
+        expect(time).to_have_accessible_description(range_error)
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(time).to_be_focused()
+        for key in ('End','Shift+ArrowLeft','Shift+ArrowLeft','5','9'):
+            page.keyboard.press(key)
+        expect(time).to_have_value('23:59:59')
+        expect(summary).to_be_hidden()
+        expect(time).to_have_accessible_description(hint)
+
+        for position,key,partial,digit in [
+            (2,'Delete','23:95:9','5'),
+            (6,'Backspace','23:55:9','9')
+        ]:
+            time.press('Home')
+            for _ in range(position):
+                page.keyboard.press('ArrowRight')
+            page.keyboard.press(key)
+            expect(time).to_have_value(partial)
+            expect(time).to_have_accessible_description('Informe a hora completa no formato HH:MM:SS. '+hint)
+            page.keyboard.press(digit)
+            expect(time).to_have_value('23:59:59')
+            expect(summary).to_be_hidden()
+        time.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+
+        time.fill('24:00:00')
+        time.press('Enter')
+        expect(time).to_have_accessible_description(range_error)
+        time.fill('00:60:00')
+        expect(time).to_have_accessible_description(range_error)
+        time.fill('00:00:00')
+        time.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        expect(summary).to_be_hidden()
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -643,6 +698,7 @@ def e2e(browser):
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
+        ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:

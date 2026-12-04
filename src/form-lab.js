@@ -42,9 +42,8 @@ function banparaFormLab(view, page, {copy,card}) {
       ]
     },
     mascara: {
-      title:'CEP, telefone e data fictícios',
+      title:'CEP, telefone, data e hora fictícios',
       action:'Validar formato',
-      hint:'Use DD/MM/AAAA para a data fictícia.',
       fields:[
         {name:'cep',id:'lab-cep',title:'CEP fictício',
           attributes:'inputmode="numeric" autocomplete="off" placeholder="00000-000" required pattern="[0-9]{5}-[0-9]{3}"',
@@ -53,7 +52,8 @@ function banparaFormLab(view, page, {copy,card}) {
           attributes:'inputmode="numeric" autocomplete="off" placeholder="(00) 00000-0000" required pattern="\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}"',
           missing:'Informe o telefone fictício.',invalid:'Informe o DDD e um telefone de oito ou nove dígitos.'},
         {name:'data',id:'lab-mask-date',title:'Data fictícia (opcional)',
-          attributes:'inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA" pattern="[0-9]{2}\\/[0-9]{2}\\/[0-9]{4}" aria-describedby="lab-hint"',
+          attributes:'inputmode="numeric" autocomplete="off" placeholder="DD/MM/AAAA" pattern="[0-9]{2}\\/[0-9]{2}\\/[0-9]{4}"',
+          hint:'Use DD/MM/AAAA para a data fictícia.',
           invalid:'Informe a data completa no formato DD/MM/AAAA.',
           validate(value){
             const [day,month,year]=value.split('/').map(Number);
@@ -61,6 +61,15 @@ function banparaFormLab(view, page, {copy,card}) {
             date.setUTCFullYear(year,month-1,day);
             return year>0 && date.getUTCFullYear()===year &&
               date.getUTCMonth()===month-1 && date.getUTCDate()===day ? '' : 'Informe uma data que exista no calendário.';
+          }},
+        {name:'hora',id:'lab-mask-time',title:'Hora fictícia (opcional)',
+          attributes:'inputmode="numeric" autocomplete="off" placeholder="HH:MM:SS" pattern="[0-9]{2}:[0-9]{2}:[0-9]{2}"',
+          hint:'Use HH:MM:SS no formato de 24 horas.',
+          invalid:'Informe a hora completa no formato HH:MM:SS.',
+          validate(value){
+            const [hours,minutes,seconds]=value.split(':').map(Number);
+            return hours>23 || minutes>59 || seconds>59 ?
+              'Use horas de 00 a 23 e minutos e segundos de 00 a 59.' : '';
           }}
       ]
     }
@@ -141,9 +150,10 @@ function banparaFormLab(view, page, {copy,card}) {
       ${presets?`<fieldset><legend>Períodos predefinidos</legend>
         <div class="library-row">${presets.map(({title})=>`<button type="button" class="btn secondary" data-period-preset>${title}</button>`).join('')}</div>
       </fieldset>`:''}
-      ${fields.map(({name,id=`lab-validation-${name}`,title,attributes})=>`<div class="lab-validation-field">
-        ${text(title,`id="${id}" name="${name}" ${attributes}`)}
-        <p id="lab-validation-feedback-${name}" hidden></p></div>`).join('')}
+      ${fields.map(({name,id=`lab-validation-${name}`,title,attributes,hint})=>`<div class="lab-validation-field">
+        ${text(title,`id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}`)}
+        <p id="lab-validation-feedback-${name}" hidden></p>
+        ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`).join('')}
       ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
   }
   const content=`<div class="lab">${validation?validationForm(validation):sections[page.id]()}</div>`;
@@ -292,6 +302,7 @@ function banparaFormLab(view, page, {copy,card}) {
     });
     formatInput($('#lab-mask-date'),digits=>digits.slice(0,8)
       .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'));
+    formatInput($('#lab-mask-time'),digits=>digits.slice(0,6).match(/\d{1,2}/g)?.join(':') || '');
   }
   if (page.id === 'wizard') {
     let step=0, reviewing=false;

@@ -132,7 +132,7 @@
   },
   {
     "name": "InputMask",
-    "purpose": "Máscaras e correção assistida de CEP, telefone e data fictícios",
+    "purpose": "Máscaras e correção assistida de CEP, telefone, data e hora fictícios",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],

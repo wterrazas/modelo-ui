@@ -17,6 +17,7 @@
 | Feedback por campo | Em `#/validacao`, preencha apenas o nome e envie. O nome recebe confirmação e o resumo lista os dois campos pendentes. Corrija os campos, envie e volte a editar o código para conferir a troca imediata da mensagem. |
 | Correção por teclado em datas e máscaras | Em `#/data`, envie vazio e preencha **Fim** por teclado. Em `#/mascara`, apague um dígito junto a um separador com Delete ou Backspace, corrija pelo resumo e reenvie. |
 | Máscara de data | Em `#/mascara`, com CEP e telefone fictícios preenchidos, digite `29022027` e valide. Abra o campo pelo resumo e corrija para `29/02/2028`. A data é opcional. |
+| Máscara de hora | Em `#/mascara`, com CEP e telefone fictícios preenchidos, digite `235960` e valide. Abra o campo pelo resumo e corrija para `23:59:59`. A hora é opcional. |
 | Períodos predefinidos | Em `#/data`, use **Hoje**, **Últimos 7 dias** ou **Mês anterior**. Confira os valores em **Início** e **Fim**, ajuste as datas por teclado e use **Validar período**. |
 | Login simulado | Abra e reabra rapidamente o diálogo. O formulário, o valor preenchido e o foco devem permanecer disponíveis. A suíte reproduz essa sequência nas três variantes de login. |
 
@@ -24,7 +25,7 @@
 
 A primeira revisão dos estados de `#/validacao`, `#/data` e `#/mascara` foi concluída no Cloud. O `npm test` passou com 292 verificações, e os fluxos locais foram exercitados por teclado em desktop e celular emulado, nos temas claro e escuro. Consulte a [revisão dos formulários](../reports/formularios-estados.md) para ver os critérios cobertos e abertos.
 
-Para continuar nos formulários, avalie a máscara de hora em 24 horas em `#/mascara` a partir de **Time (24-hour format)** de **Input Mask** no inventário. Exercite a digitação, a correção junto aos separadores e os limites de horas, minutos e segundos. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
+Para continuar nos formulários, avalie a máscara monetária em reais em `#/mascara` a partir do exemplo **Currency** de **Input Mask** no inventário. Exercite a entrada e a edição de centavos, o separador decimal e a validação dos limites. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 
