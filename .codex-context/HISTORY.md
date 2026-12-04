@@ -21,5 +21,6 @@
 | Retomada no Codex Cloud | A base de desenvolvimento passou a reunir os avanços do Business na branch `main`. O guia documenta a instalação e a primeira tarefa. Os testes e capturas compartilham a seleção de Chromium e a validação de retomada fica registrada em `reports/`. |
 | Correção por teclado em máscaras e datas | CEP e telefone passaram a apagar o dígito adjacente ao separador na direção de Backspace ou Delete. A edição do campo **Fim** deixou de reatribuir a data mínima a cada tecla. Os três formulários foram exercitados em dois tamanhos e nos dois temas e seguem com correspondência parcial. [Revisão dos estados](../reports/formularios-estados.md). |
 | Menu lateral unificado | A navegação passou a reunir as rotas e as âncoras no menu do protótipo, com ícones, cor de texto do tema e grupos expansíveis. O menu abre a categoria da rota atual. |
+| Ícones do menu lateral | Cada categoria, rota e âncora passou a usar um ícone relacionado ao seu assunto, com a fonte Bootstrap Icons local. |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

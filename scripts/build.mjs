@@ -18,6 +18,19 @@ await writeFile('dist/marca.png', Buffer.from(logo.split(',')[1], 'base64'));
 for (const filename of ['library.css', 'library.js', 'form-lab.js', 'component-lab.js', 'chart-lab.js', 'utility-lab.js', 'commerce.js', 'learning.js', 'support-flow.js', 'collaboration.js', 'interface-lab.js', 'navigation-lab.js', 'supporting-pages.js', 'external-lab.js', 'mailbox.js', 'social-feed.js', 'page-builder.js', 'playground.js', 'board.js', 'agenda.js', 'chat.js']) await cp('src/' + filename, 'dist/' + filename);
 for (const filename of ['coverage.json','coverage-pages.json','validation-matrix.csv','design-tokens.json','page-registry.json','component-registry.json','ui-patterns.json','llms.txt']) await cp(filename, 'dist/' + filename);
 
+const sidebarIcons = JSON.parse(await readFile('src/sidebar-icons.json', 'utf8'));
+const pages = JSON.parse(await readFile('page-registry.json', 'utf8'));
+const bootstrapIcons = JSON.parse(await readFile('node_modules/bootstrap-icons/font/bootstrap-icons.json', 'utf8'));
+for (const {id} of pages) {
+  if (!Object.hasOwn(sidebarIcons, id)) throw new Error(`Ícone do menu ausente para a rota ${id}`);
+}
+const sidebarGlyphs = Object.entries(sidebarIcons).map(([item, name]) => {
+  const glyph = bootstrapIcons[name];
+  if (!Number.isInteger(glyph)) throw new Error(`Ícone Bootstrap desconhecido para ${item}: ${name}`);
+  return [item, glyph];
+});
+await writeFile('dist/sidebar-icons.json', JSON.stringify(Object.fromEntries(sidebarGlyphs)));
+
 await cp('media','dist/media',{recursive:true});
 
 const vendorAssets = {

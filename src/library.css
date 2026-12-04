@@ -9,6 +9,7 @@
 .library-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .library-links a{display:block;padding:7px 0}
 #sidebar nav .navicon{flex:none}
+#sidebar nav .sidebar-icon{font-family:BanparaBootstrapIcons;font-size:16px;line-height:1}
 #sidebar nav summary{display:flex;gap:12px;align-items:center;color:var(--text);padding:10px 12px;border-radius:6px;font-weight:500;cursor:pointer}
 #sidebar nav summary::-webkit-details-marker{display:none}
 #sidebar nav summary::after{content:'';width:.4em;height:.4em;margin-inline-start:auto;flex:none;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}

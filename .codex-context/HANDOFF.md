@@ -10,7 +10,7 @@
 
 | Área | Como conferir |
 | --- | --- |
-| Menu lateral | Abra **Formulários** dentro de **Biblioteca** e escolha **Validação de formulário**. O menu usa o padrão do protótipo para todas as rotas. Em celular, a seleção fecha o painel. Ao entrar por um link direto, a categoria correspondente se abre e a rota recebe destaque. |
+| Menu lateral | Abra **Formulários** dentro de **Biblioteca** e escolha **Validação de formulário**. As categorias e opções usam ícones que representam seus assuntos. Em celular, a seleção fecha o painel. Ao entrar por um link direto, a categoria correspondente se abre e a rota recebe destaque. |
 | Agenda diária e semanal | Cadastre um compromisso com início e fim. Ajuste o término com mouse, toque ou teclado. Na semana, mova o compromisso para outra data e confira que o horário foi preservado. |
 | Edição de séries | Em barras ou linhas, abra **Editar valores**. Confira a janela de meses, os limites de 0 a 100, a atualização do gráfico, da tabela e do CSV e a recuperação do valor original. A edição vale até sair da demonstração ou recarregar. |
 | Validação de formulários | Envie os campos vazios ou inválidos nas três demonstrações. Confira o foco no resumo, a navegação até o campo e a remoção das mensagens após a correção. Nas datas, altere o início para conferir a revalidação do fim. |

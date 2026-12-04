@@ -832,14 +832,18 @@
     collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:serviceMap, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),
     messages:()=>banparaChat(view,{card,button,escape,read,save,normalize}), mail:page=>banparaMailbox(view,page,{card,escape,read,save,normalize}), builder:()=>banparaPageBuilder(view,{card,escape,read,save,copy,download,tokens}), playground:()=>banparaPlayground(view,{card,escape,copy,download,tokens}), tokens:tokensPage, catalog, coverage};
 
-  function mountSidebar(navigation) {
+  function mountSidebar(navigation, icons) {
     const groups = Object.groupBy(pages, page => page.group);
-    const icon = glyph => `<span class="navicon" aria-hidden="true">${glyph}</span>`;
-    const section = (title, glyph, entries) => `<details name="sidebar-sections">
-      <summary>${icon(glyph)}<span>${escape(title)}</span></summary>
+    const icon = key => {
+      const glyph = icons[key];
+      return Number.isInteger(glyph) ? `<span class="navicon sidebar-icon" aria-hidden="true">${String.fromCodePoint(glyph)}</span>` : '';
+    };
+    const menuLink = ({id, route, title}) => `<a href="${route}">${icon(id)}<span>${escape(title)}</span></a>`;
+    const section = (title, key, entries) => `<details name="sidebar-sections">
+      <summary>${icon(key)}<span>${escape(title)}</span></summary>
       <div class="nav-sublinks">${entries}</div>
     </details>`;
-    const group = (name, glyph, title = name) => section(title, glyph, groups[name].map(link).join(''));
+    const group = (name, title = name) => section(title, name, groups[name].map(menuLink).join(''));
     const [, library, development] = navigation.querySelectorAll('.navlabel');
     const libraryPages = groups.Biblioteca.filter(page => !['formularios','tabelas','graficos'].includes(page.id));
 
@@ -850,24 +854,26 @@
       ['graficos','Gráficos',[pages.find(page=>page.id==='graficos'),...groups.Gráficos]]
     ]) {
       const original = navigation.querySelector(`a[href="#${id}"]`);
-      const glyph = original.querySelector('.navicon').textContent;
-      original.outerHTML = section(title, glyph,
-        `<a href="#${id}">Visão geral</a>` + entries.map(link).join(''));
+      original.outerHTML = section(title, id,
+        menuLink({id, route:`#${id}`, title:'Visão geral'}) + entries.map(menuLink).join(''));
     }
     navigation.setAttribute('aria-label','Menu principal');
     library.insertAdjacentHTML('beforebegin', [
-      ...groups['Visão geral'].filter(page=>page.kind!=='home').map(page=>
-        `<a href="${page.route}">${icon(page.kind==='catalog'?'▦':'◫')}${escape(page.title)}</a>`),
-      group('Dashboards','◈'), group('Aplicações','▣')
+      ...groups['Visão geral'].filter(page=>page.kind!=='home').map(menuLink),
+      group('Dashboards'), group('Aplicações')
     ].join(''));
     development.insertAdjacentHTML('beforebegin', [
-      group('Componentes de interface','▦'),group('Páginas e layouts','▥'),
-      group('Templates corporativos','▤'),group('Autenticação','◉'),
-      group('Utilitários CSS','◫'),group('Loja demonstrativa','▣'),
-      group('Aprendizagem','▱'),group('Central de suporte','◈'),group('Ícones','◇')
+      group('Componentes de interface'),group('Páginas e layouts'),
+      group('Templates corporativos'),group('Autenticação'),
+      group('Utilitários CSS'),group('Loja demonstrativa'),
+      group('Aprendizagem'),group('Central de suporte'),group('Ícones')
     ].join(''));
-    navigation.insertAdjacentHTML('beforeend',group('Desenvolvimento','⌘','Ferramentas e guias'));
-    navigation.querySelectorAll('.navicon').forEach(element=>element.setAttribute('aria-hidden','true'));
+    navigation.insertAdjacentHTML('beforeend',group('Desenvolvimento','Ferramentas e guias'));
+    navigation.querySelectorAll('a > .navicon:not(.sidebar-icon)').forEach(element=>{
+      element.setAttribute('aria-hidden','true');
+      const glyph = icon(element.parentElement.hash.slice(1));
+      if (glyph) element.outerHTML = glyph;
+    });
   }
 
   function route(focusHeading = true) {
@@ -901,11 +907,13 @@
   }
 
   async function start() {
-    [pages,tokens,components,coverageData]=await Promise.all([
-      asset('page-registry.json'),asset('design-tokens.json'),asset('component-registry.json'),asset('coverage.json').catch(()=>null)]);
+    let sidebarIcons;
+    [pages,tokens,components,coverageData,sidebarIcons]=await Promise.all([
+      asset('page-registry.json'),asset('design-tokens.json'),asset('component-registry.json'),
+      asset('coverage.json').catch(()=>null),asset('sidebar-icons.json').catch(()=>({}))]);
     const navigation=document.querySelector('#sidebar nav');
     const originalLinks=[...navigation.querySelectorAll('a')].map(anchor=>({title:anchor.textContent.trim(),route:anchor.hash}));
-    mountSidebar(navigation);
+    mountSidebar(navigation, sidebarIcons);
     const entries=[...originalLinks,...pages];
     const aliases={calendario:'calendar agenda',tabelas:'table grid registros',formularios:'form validation',botoes:'button actions',
       cadastro:'registration',consulta:'search records',preferencias:'settings theme dark claro escuro',
