@@ -41,6 +41,7 @@
     "name": "Período de datas",
     "structure": [
       "Períodos predefinidos",
+      "Calendário de intervalo",
       "Data inicial",
       "Data final",
       "Validação de ordem",

@@ -205,7 +205,18 @@ function banparaFormLab(view, page, {copy,card}) {
       </section>
       ${presets?`<fieldset><legend>Períodos predefinidos</legend>
         <div class="library-row">${presets.map(({title})=>`<button type="button" class="btn secondary" data-period-preset>${title}</button>`).join('')}</div>
-      </fieldset>`:''}
+      </fieldset>
+      <details id="lab-period-calendar" class="lab-period-calendar">
+        <summary>Escolher no calendário</summary>
+        <div class="library-row">
+          <button type="button" class="btn secondary" data-period-month="-1">Mês anterior</button>
+          <strong data-period-month-label aria-live="polite"></strong>
+          <button type="button" class="btn secondary" data-period-month="1">Próximo mês</button>
+        </div>
+        <p id="lab-period-instruction">Use as setas para percorrer os dias. Selecione o início e o fim.</p>
+        <div class="library-calendar ui-calendar" role="group" aria-label="Dias do mês" aria-describedby="lab-period-instruction"></div>
+        <p role="status" data-period-selection></p>
+      </details>`:''}
       ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,checkbox})=>{
         const controlAttributes=`id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}`;
         const input=options?`<select ${controlAttributes}><option value="">Selecione uma área</option>
@@ -315,15 +326,101 @@ function banparaFormLab(view, page, {copy,card}) {
       const dateLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short'});
       const fieldValue=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()]
         .map((part,index)=>String(part).padStart(index===0?4:2,'0')).join('-');
+      const applyPeriod=(first,last)=>{
+        start.value=fieldValue(first);
+        end.value=fieldValue(last);
+        showFeedback();
+        announce(`Período preenchido de ${dateLabel.format(first)} a ${dateLabel.format(last)}.`);
+      };
+      const calendar=$('#lab-period-calendar');
+      const days=calendar.querySelector('.library-calendar');
+      const monthLabel=calendar.querySelector('[data-period-month-label]');
+      const selection=calendar.querySelector('[data-period-selection]');
+      const monthFormat=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'});
+      const dayFormat=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'});
+      let active=new Date();
+      let pending=null;
+      function readDay(key){
+        const [year,month,day]=key.split('-').map(Number);
+        const date=new Date();
+        date.setHours(12,0,0,0);
+        date.setFullYear(year,month-1,day);
+        return Number.isNaN(date.getTime())?new Date():date;
+      }
+      function drawDays(moveFocus=false){
+        const first=new Date(active);
+        first.setDate(1);
+        const last=new Date(first);
+        last.setMonth(last.getMonth()+1,0);
+        const month=monthFormat.format(first);
+        if(monthLabel.textContent!==month)monthLabel.textContent=month;
+        const activeKey=fieldValue(active);
+        const pendingKey=pending && fieldValue(pending);
+        days.innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(day=>`<span aria-hidden="true">${day}</span>`).join('')+
+          '<span></span>'.repeat(first.getDay())+Array.from({length:last.getDate()},(_,index)=>{
+            const day=new Date(first);
+            day.setDate(index+1);
+            const key=fieldValue(day);
+            const selected=pendingKey ? key===pendingKey : Boolean(start.value && end.value && key>=start.value && key<=end.value);
+            return `<button type="button" class="btn secondary" data-date="${key}" tabindex="${key===activeKey?0:-1}"
+              aria-label="${dayFormat.format(day)}" aria-pressed="${selected}">${index+1}</button>`;
+          }).join('');
+        if(moveFocus)days.querySelector('[tabindex="0"]').focus();
+      }
+      function resetCalendar(){
+        pending=null;
+        selection.textContent='';
+        if(!calendar.open)return;
+        active=start.value?readDay(start.value):new Date();
+        drawDays();
+      }
+      calendar.addEventListener('toggle',resetCalendar);
+      for(const field of [start,end])field.addEventListener('input',resetCalendar);
       localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
         button.onclick=()=>{
-          const [first,last]=validation.presets[index].range(new Date());
-          start.value=fieldValue(first);
-          end.value=fieldValue(last);
-          showFeedback();
-          announce(`Período preenchido de ${dateLabel.format(first)} a ${dateLabel.format(last)}.`);
+          applyPeriod(...validation.presets[index].range(new Date()));
+          resetCalendar();
         };
       });
+      function moveMonth(step){
+        const day=active.getDate();
+        active.setMonth(active.getMonth()+step,1);
+        const last=new Date(active);
+        last.setMonth(last.getMonth()+1,0);
+        active.setDate(Math.min(day,last.getDate()));
+      }
+      calendar.querySelectorAll('[data-period-month]').forEach(button=>{
+        button.onclick=()=>{
+          moveMonth(Number(button.dataset.periodMonth));
+          drawDays();
+        };
+      });
+      days.onclick=event=>{
+        const button=event.target.closest('[data-date]');
+        if(!button)return;
+        active=readDay(button.dataset.date);
+        if(pending){
+          applyPeriod(...[pending,active].sort((first,last)=>first-last));
+          pending=null;
+          selection.textContent='';
+        } else {
+          pending=new Date(active);
+          announce('');
+          selection.textContent=`Início em ${dateLabel.format(active)}. Selecione o fim.`;
+        }
+        drawDays(true);
+      };
+      days.onkeydown=event=>{
+        const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,
+          Home:-active.getDay(),End:6-active.getDay()};
+        if(event.key==='PageUp' || event.key==='PageDown')moveMonth(event.key==='PageUp'?-1:1);
+        else if(Object.hasOwn(offsets,event.key)){
+          active=new Date(active);
+          active.setDate(active.getDate()+offsets[event.key]);
+        } else return;
+        event.preventDefault();
+        drawDays(true);
+      };
     }
   }
   if(validation)mountValidation(localForm,validation);

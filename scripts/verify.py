@@ -445,6 +445,60 @@ def e2e(browser):
             expect(status).to_have_text('Dados de exemplo validados.')
         finally:
             tab.close()
+    def date_range_calendar():
+        tab=browser.new_page(timezone_id='America/Belem')
+        try:
+            tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
+            tab.goto(base+'/dist/#/data')
+            start=tab.get_by_label('Início',exact=True)
+            end=tab.get_by_label('Fim',exact=True)
+            calendar=tab.locator('#lab-period-calendar')
+            toggle=calendar.get_by_text('Escolher no calendário',exact=True)
+            confirm=tab.get_by_role('button',name='Validar período',exact=True)
+            status=tab.locator('.lab-form').filter(has=confirm).locator('[data-lab-status]')
+            leap=calendar.locator('[data-date="2028-02-29"]')
+            march=calendar.locator('[data-date="2028-03-01"]')
+            february=calendar.locator('[data-date="2028-02-28"]')
+
+            toggle.press('Enter')
+            expect(leap).to_have_attribute('tabindex','0')
+            leap.press('Enter')
+            expect(calendar.get_by_role('status')).to_contain_text('Selecione o fim')
+            expect(start).to_have_value('')
+            expect(leap).to_be_focused()
+            tab.keyboard.press('Enter')
+            expect(start).to_have_value('2028-02-29')
+            expect(end).to_have_value('2028-02-29')
+            expect(leap).to_have_attribute('aria-pressed','true')
+
+            tab.keyboard.press('ArrowRight')
+            expect(march).to_be_focused()
+            tab.keyboard.press('Space')
+            expect(end).to_have_value('2028-02-29')
+            tab.keyboard.press('ArrowLeft')
+            tab.keyboard.press('ArrowLeft')
+            expect(february).to_be_focused()
+            tab.keyboard.press('Enter')
+            expect(start).to_have_value('2028-02-28')
+            expect(end).to_have_value('2028-03-01')
+            expect(leap).to_have_attribute('aria-pressed','true')
+            expect(status).to_have_text('Período preenchido de 28/02/2028 a 01/03/2028.')
+            confirm.press('Enter')
+            expect(status).to_have_text('Dados de exemplo validados.')
+
+            february.press('Enter')
+            tab.keyboard.press('PageDown')
+            march28=calendar.locator('[data-date="2028-03-28"]')
+            expect(march28).to_be_focused()
+            tab.keyboard.press('Enter')
+            expect(start).to_have_value('2028-02-28')
+            expect(end).to_have_value('2028-03-28')
+            tab.get_by_role('button',name='Hoje',exact=True).press('Enter')
+            expect(start).to_have_value('2028-02-29')
+            expect(end).to_have_value('2028-02-29')
+            expect(leap).to_have_attribute('aria-pressed','true')
+        finally:
+            tab.close()
     def masked_calendar_date():
         visit('mascara')
         page.get_by_label('CEP fictício',exact=True).fill('66000123')
@@ -989,6 +1043,7 @@ def e2e(browser):
         expect(status).to_have_text('Dados de exemplo validados.')
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
+        ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
         ('Máscara de hora em 12 horas: AM, PM, limites e edição',masked_clock_time_12),

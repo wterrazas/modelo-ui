@@ -125,6 +125,8 @@ No exemplo **Seleção e confirmação**, escolha uma área fictícia e marque a
 
 Em **Seleção de datas**, os atalhos **Hoje**, **Últimos 7 dias** e **Mês anterior** preenchem **Início** e **Fim** usando a data local do navegador. Os últimos sete dias incluem hoje. Os campos continuam editáveis e **Validar período** confirma que o fim é igual ou posterior ao início. Alterar o início atualiza a validação do fim.
 
+Em **Escolher no calendário**, selecione dois dias para preencher o período. Para um período de um dia, selecione a mesma data duas vezes. Use as setas para percorrer dias e Page Up ou Page Down para mudar de mês.
+
 O exemplo **Hora e data com hora** usa controles nativos com segundos e tem seu próprio botão de validação.
 
 Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Data e hora são opcionais. O formulário confere se a data em **DD/MM/AAAA** existe no calendário. Para a hora, há um campo de 24 horas e outro de 12 horas. No segundo, digite seis dígitos seguidos de AM ou PM. Por exemplo, `120000am` vira `12:00:00 AM`.
