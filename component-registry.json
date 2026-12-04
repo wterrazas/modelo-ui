@@ -141,6 +141,7 @@
       "pattern"
     ],
     "events": [
+      "beforeinput",
       "input",
       "submit"
     ],

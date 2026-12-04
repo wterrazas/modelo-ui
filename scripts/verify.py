@@ -21,7 +21,7 @@ viewports = [(1920,1080),(1440,900),(1366,768),(768,1024),(390,844)]
 
 def e2e(browser):
     results = []
-    page = browser.new_page(accept_downloads=True)
+    page = browser.new_page(accept_downloads=True,locale='en-US')
     errors = []
     failed_resources = []
     registered_routes = {route["route"] for route in registry}
@@ -358,7 +358,11 @@ def e2e(browser):
         expect(heading).to_have_text('Corrija 2 campos')
         expect(heading).to_be_focused()
         start.fill('2026-12-10')
-        end.fill('2026-12-09')
+        summary.get_by_role('button',name='Fim: Informe a data final.').press('Enter')
+        expect(end).to_be_focused()
+        for digit in '12092026':
+            page.keyboard.press(digit)
+        expect(end).to_have_value('2026-12-09')
         expect(end).to_have_attribute('min','2026-12-10')
         assert end.evaluate('(field) => field.validity.rangeUnderflow')
         expect(heading).to_have_text('Corrija 1 campo')
@@ -380,6 +384,55 @@ def e2e(browser):
         expect(start).to_have_accessible_description('Informe a data inicial.')
         expect(end).not_to_have_attribute('aria-invalid','true')
         expect(status).to_be_empty()
+    def mask_keyboard_correction():
+        visit('mascara')
+        cep=page.get_by_label('CEP fictício',exact=True)
+        phone=page.get_by_label('Telefone fictício com DDD',exact=True)
+        summary=page.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=page.locator('[data-lab-status]')
+
+        def move_caret(field, position):
+            field.press('Home')
+            for _ in range(position):
+                page.keyboard.press('ArrowRight')
+
+        cep.press_sequentially('66000123')
+        page.keyboard.press('Tab')
+        expect(phone).to_be_focused()
+        phone.press_sequentially('9132345678')
+        phone.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+
+        move_caret(cep, 5)
+        page.keyboard.press('Delete')
+        expect(cep).to_have_value('66000-23')
+        expect(status).to_be_empty()
+        cep.press('Enter')
+        expect(heading).to_be_focused()
+        expect(heading).to_have_text('Corrija 1 campo')
+        expect(cep).to_have_accessible_description('Informe os oito dígitos do CEP.')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(cep).to_be_focused()
+        page.keyboard.press('1')
+        expect(cep).to_have_value('66000-123')
+        expect(summary).to_be_hidden()
+
+        move_caret(phone, 5)
+        page.keyboard.press('Backspace')
+        expect(phone).to_have_value('(93) 234-5678')
+        phone.press('Enter')
+        expect(heading).to_be_focused()
+        expect(phone).to_have_accessible_description('Informe o DDD e um telefone de oito ou nove dígitos.')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(phone).to_be_focused()
+        page.keyboard.press('1')
+        expect(phone).to_have_value('(91) 3234-5678')
+        expect(summary).to_be_hidden()
+        phone.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
     def selections_and_ranges():
         visit('marcacao')
         page.get_by_role('checkbox',name='Portal').check()
@@ -472,6 +525,7 @@ def e2e(browser):
         expect(heading).to_be_focused()
         expect(heading).to_have_text('Corrija 1 campo')
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
+        ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:
         check(name,exercise)

@@ -12,6 +12,8 @@
 
 ## Contexto para continuidade
 
+- Ao concluir uma interação com mudanças no projeto, atualize o handoff com o estado verificado, as pendências e o próximo passo. Registre as alterações em um commit e publique no GitHub na branch de trabalho acordada para que outra sessão possa retomar pelo repositório. Se a publicação estiver bloqueada, informe o commit local e o motivo.
+
 Leia os documentos nesta ordem para retomar o desenvolvimento:
 
 - [Instruções de transferência](.codex-context/HANDOFF.md)

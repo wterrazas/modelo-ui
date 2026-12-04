@@ -11,7 +11,7 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 | Wizard | Progresso acessível, revisão por seção, edição com retorno à revisão, confirmação fictícia e reinício. |
 | Agenda | As vistas diária e semanal ajustam o término por arraste ou teclado. A vista semanal agrupa compromissos por dia e permite arrastar um compromisso para outra data. Os dois ajustes foram exercitados em Chromium, incluindo teclado e toque em emulação de celular. |
 | Séries dos gráficos | Barras e linhas permitem editar valores fictícios da janela atual. O Canvas, o seletor de ponto, a tabela e o CSV refletem a edição. A suíte verifica limites, atualização e restauração. |
-| Validação de formulário | As demonstrações de validação, datas e máscaras usam resumo navegável, foco e mensagens associadas aos campos. A suíte cobre campos vazios, formatos inválidos, correção, datas no mesmo dia e revalidação do fim ao alterar o início. |
+| Validação de formulário | As demonstrações de validação, datas e máscaras usam resumo navegável, foco e mensagens associadas aos campos. A suíte também cobre a correção de CEP e telefone junto a separadores e o preenchimento de **Fim** por teclado após erro. [Estados verificados e lacunas](../reports/formularios-estados.md). |
 | Login simulado | A reabertura imediata do diálogo conserva o formulário e os dados preenchidos. A regressão é exercitada nas três variantes móveis. |
 | Publicação anterior | A v0.22.0 de origem está no Site privado do workspace pessoal. A branch de desenvolvimento é a fonte da retomada. |
 
@@ -25,9 +25,11 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 
 A comparação de pixels mede a primeira dobra da página inicial. O axe-core verifica regras automatizáveis, e a validação com leitores de tela segue pendente.
 
-## Última verificação em 04/12/2026
+## Verificações em 04/12/2026
 
-Os comandos de verificação foram executados no Windows com Node.js 22, Python 3.10 e o Chromium instalado pelo Playwright.
+No Cloud, `npm test` passou com 291 verificações na base e 292 após as correções, 10 comparações da primeira dobra e 104 combinações na auditoria axe amostral sem violações. A [revisão dos formulários](../reports/formularios-estados.md) registra as 12 combinações de rota, tamanho e tema exercitadas por teclado.
+
+Na verificação anterior, os comandos foram executados no Windows com Node.js 22, Python 3.10 e o Chromium instalado pelo Playwright.
 
 | Verificação | Resultado |
 | --- | --- |

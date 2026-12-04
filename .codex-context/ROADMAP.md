@@ -8,3 +8,5 @@
 6. **Performance.** Meça o build publicado com Lighthouse em rotas representativas. Compare com a meta de 90 nas categorias aplicáveis e documente medidas antes e depois.
 
 A ordem prioriza os critérios acordados na conversa. Alterações devem continuar seguindo o padrão visual aprovado.
+
+A [revisão dos formulários](../reports/formularios-estados.md) identifica os critérios ainda abertos em validação, datas e máscaras para a próxima rodada de equivalência.

@@ -13,11 +13,14 @@
 | Agenda diária e semanal | Cadastre um compromisso com início e fim. Ajuste o término com mouse, toque ou teclado. Na semana, mova o compromisso para outra data e confira que o horário foi preservado. |
 | Edição de séries | Em barras ou linhas, abra **Editar valores**. Confira a janela de meses, os limites de 0 a 100, a atualização do gráfico, da tabela e do CSV e a recuperação do valor original. A edição vale até sair da demonstração ou recarregar. |
 | Validação de formulários | Envie os campos vazios ou inválidos nas três demonstrações. Confira o foco no resumo, a navegação até o campo e a remoção das mensagens após a correção. Nas datas, altere o início para conferir a revalidação do fim. |
+| Correção por teclado em datas e máscaras | Em `#/data`, envie vazio e preencha **Fim** por teclado. Em `#/mascara`, apague um dígito junto a um separador com Delete ou Backspace, corrija pelo resumo e reenvie. |
 | Login simulado | Abra e reabra rapidamente o diálogo. O formulário, o valor preenchido e o foco devem permanecer disponíveis. A suíte reproduz essa sequência nas três variantes de login. |
 
 ## Próximo recorte do roteiro
 
-Comece pelos estados de formulário. Use o inventário para comparar os fluxos de `#/validacao`, `#/data` e `#/mascara` com suas referências. Registre, por página, quais estados foram observados, quais critérios foram verificados e quais lacunas ainda exigem implementação. Exercite cada fluxo por teclado e revise desktop e celular nos dois temas. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
+A primeira revisão dos estados de `#/validacao`, `#/data` e `#/mascara` foi concluída no Cloud. O `npm test` passou com 292 verificações, e os fluxos locais foram exercitados por teclado em desktop e celular emulado, nos temas claro e escuro. Consulte a [revisão dos formulários](../reports/formularios-estados.md) para ver os critérios cobertos e abertos.
+
+Para continuar nos formulários, avalie o feedback positivo por campo em `#/validacao` a partir do exemplo **Custom Styles** do inventário. Verifique a passagem de erro para correção e confirmação com teclado, nos dois tamanhos e temas. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 

@@ -119,7 +119,11 @@ As três variantes de acesso oferecem formulário em diálogo. A suíte testa lo
 
 Em **Validação de formulário**, **Seleção de datas** e **Máscaras de entrada**, envie os campos vazios ou com valores inválidos para ver o resumo de erros. O foco vai para o resumo. Use Tab para percorrer os itens e Enter para ir ao campo correspondente. As mensagens aparecem junto aos campos e desaparecem à medida que os valores são corrigidos. O envio usa dados fictícios.
 
-Em **Seleção de datas**, o fim deve ser igual ou posterior ao início. Alterar a data inicial atualiza a validação do fim. Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Os formatos são aplicados durante a digitação.
+Em **Seleção de datas**, o fim deve ser igual ou posterior ao início. Alterar a data inicial atualiza a validação do fim. No Chromium, é possível completar os segmentos de **Fim** por teclado após um envio com erro.
+
+Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Os formatos são aplicados durante a digitação. Ao corrigir um valor, use **Backspace** logo após um separador ou **Delete** logo antes dele para apagar o dígito na direção da tecla. O campo reaplica a máscara e mantém o cursor no ponto da edição.
+
+A [revisão dos formulários](reports/formularios-estados.md) registra os estados exercitados e as lacunas das três rotas.
 
 ### Critério visual da biblioteca
 

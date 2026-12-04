@@ -19,5 +19,6 @@
 | Validação de formulário | A página de validação ganhou resumo de erros com foco, atalhos para os campos e mensagens associadas que desaparecem após a correção. A reabertura imediata do diálogo de acesso passou a conservar o formulário e os dados preenchidos. |
 | Validação de datas e máscaras | Seleção de datas e máscaras de CEP e telefone passaram a reutilizar o resumo de erros. A data final é revalidada quando a inicial muda. A suíte cobre períodos de um dia e telefones com oito ou nove dígitos após o DDD. |
 | Retomada no Codex Cloud | A base de desenvolvimento passou a reunir os avanços do Business na branch `main`. O guia documenta a instalação e a primeira tarefa. Os testes e capturas compartilham a seleção de Chromium e a validação de retomada fica registrada em `reports/`. |
+| Correção por teclado em máscaras e datas | CEP e telefone passaram a apagar o dígito adjacente ao separador na direção de Backspace ou Delete. A edição do campo **Fim** deixou de reatribuir a data mínima a cada tecla. Os três formulários foram exercitados em dois tamanhos e nos dois temas e seguem com correspondência parcial. [Revisão dos estados](../reports/formularios-estados.md). |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

@@ -148,7 +148,10 @@ function banparaFormLab(view, page, {copy,card}) {
   if(validation){
     const summary=$('.lab-validation-summary'), heading=$('#lab-validation-title');
     const start=$('#lab-start'), end=$('#lab-end');
-    const syncPeriod=start?()=>{end.min=start.value;}:null;
+    const syncPeriod=start?()=>{
+      // Reatribuir o mínimo interrompe a edição dos segmentos de data no Chromium.
+      if(end.getAttribute('min')!==start.value)end.min=start.value;
+    }:null;
     if(syncPeriod)start.oninput=start.onchange=syncPeriod;
     const fields=validation.fields.map(config=>{
       const field=localForm.elements.namedItem(config.name);
@@ -216,10 +219,23 @@ function banparaFormLab(view, page, {copy,card}) {
   }
   if (page.id === 'mascara') {
     function formatInput(control, format) {
+      control.addEventListener('beforeinput', event => {
+        const {value, selectionStart, selectionEnd} = control;
+        if (selectionStart !== selectionEnd) return;
+        // Passe pelos separadores gerados antes de deixar o navegador apagar o dígito.
+        let position = selectionStart;
+        if (event.inputType === 'deleteContentBackward') {
+          while (position > 0 && /\D/.test(value[position - 1])) position--;
+        } else if (event.inputType === 'deleteContentForward') {
+          while (position < value.length && /\D/.test(value[position])) position++;
+        }
+        if (position !== selectionStart) control.setSelectionRange(position, position);
+      });
       control.oninput = () => {
+        const value = format(control.value.replace(/\D/g,''));
+        if (value === control.value) return;
         const position = control.selectionStart;
         const digitsBefore = control.value.slice(0, position).replace(/\D/g,'').length;
-        const value = format(control.value.replace(/\D/g,''));
         control.value=value;
         let offset=0;
         for (let count=0; offset<value.length && count<digitsBefore; offset++) if (/\d/.test(value[offset])) count++;
