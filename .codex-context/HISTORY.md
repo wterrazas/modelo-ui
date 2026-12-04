@@ -76,4 +76,6 @@
 
 | Abertura e correção dos seletores | A abertura passou a preparar o estado antes da primeira interação. Os campos de hora e data com hora ganharam limpeza independente com retorno de foco. |
 
+| Ações de período e agendamento | O período passou a oferecer inversão, redução a um dia, limpeza e duração inclusiva. O calendário de agendamento ganhou navegação ao limite final sem aplicar a data. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

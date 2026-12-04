@@ -194,3 +194,9 @@ A revisão visual e o axe-core cobriram prévias dos dois seletores nos três id
 A abertura agora carrega o valor do formulário antes da primeira interação. Os testes reproduzem, no mesmo ciclo, abertura e ajuste de cinco minutos, além de abertura e seleção no agendamento. A limpeza dos campos nativos de hora e data com hora mantém o outro valor, remove a prévia correspondente e devolve o foco ao campo limpo. Após validação, o resumo leva ao controle para corrigir e confirmar. A equivalência segue parcial e os controles nativos ainda precisam ser verificados em aparelhos físicos.
 
 O teste de abertura imediata falhou na base ao perder o primeiro ajuste e passou com a inicialização síncrona. A revisão visual e o axe-core cobriram preenchimento, limpeza e correção em desktop e celular emulado, nos dois temas, sem violações detectadas. [Auditoria](native-time-correction.json)
+
+### Ações de período e navegação no agendamento
+
+O Banpará oferece inversão para datas fora de ordem, preenchimento de um único dia, limpeza e duração inclusiva. O cálculo usa dias de calendário e a suíte inclui um intervalo que cruza a mudança de horário de verão em Nova York. No agendamento, ir ao último dia disponível preserva a seleção até a confirmação por teclado. Esses controles foram acrescentados à demonstração local. A comparação com **Range** e **Date Picker** do Falcon segue parcial. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
+
+A revisão visual e o axe-core cobriram ordem incorreta, período corrigido e foco no último dia disponível em desktop e celular emulado, nos dois temas. O axe-core não apontou violações nos 12 cenários. [Auditoria](period-actions.json)

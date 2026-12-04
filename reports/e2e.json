@@ -1069,6 +1069,14 @@
       "passed": true
     },
     {
+      "id": "Período: inverter, reduzir a um dia, medir duração e limpar",
+      "passed": true
+    },
+    {
+      "id": "Agendamento: navegar ao último dia antes de escolher",
+      "passed": true
+    },
+    {
       "id": "Datas: criação, reaplicação, atualização e remoção de atalhos personalizados",
       "passed": true
     },

@@ -2093,6 +2093,74 @@ def e2e(browser):
                     expect(errors).to_be_hidden()
                 finally:
                     tab.close()
+    def period_correction_actions():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/New_York')
+                try:
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    submit=tab.get_by_role('button',name='Validar período',exact=True)
+                    form=tab.locator('form').filter(has=submit)
+                    start=form.get_by_label('Início',exact=True)
+                    end=form.get_by_label('Fim',exact=True)
+                    swap=form.get_by_role('button',name='Inverter datas')
+                    single=form.get_by_role('button',name='Usar início como fim')
+                    clear=form.get_by_role('button',name='Limpar período')
+                    duration=form.locator('[data-period-duration]')
+                    errors=form.locator('.lab-validation-summary')
+                    expect(clear).to_be_disabled()
+                    start.fill('2028-03-13')
+                    end.fill('2028-03-11')
+                    submit.press('Enter')
+                    expect(errors).to_contain_text('A data final deve ser igual ou posterior')
+                    expect(duration).to_be_hidden()
+                    swap.press('Enter')
+                    expect(end).to_be_focused()
+                    expect(start).to_have_value('2028-03-11')
+                    expect(end).to_have_value('2028-03-13')
+                    expect(duration).to_have_text('Duração: 3 dias.')
+                    expect(errors).to_be_hidden()
+                    single.press('Enter')
+                    expect(end).to_be_focused()
+                    expect(end).to_have_value('2028-03-11')
+                    expect(duration).to_have_text('Duração: 1 dia.')
+                    expect(single).to_be_disabled()
+                    clear.press('Enter')
+                    expect(start).to_be_focused()
+                    expect(start).to_have_value('')
+                    expect(end).to_have_value('')
+                    expect(end).to_have_attribute('min','')
+                    expect(duration).to_be_hidden()
+                    expect(form.locator('[data-lab-status]')).to_have_text('Período removido.')
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                finally:
+                    tab.close()
+    def booking_calendar_last_day():
+        for width,height in ((1440,900),(390,844)):
+            tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+            try:
+                tab.clock.set_fixed_time('2028-03-01T02:30:00Z')
+                tab.goto(base+'/dist/#/data')
+                field=tab.get_by_label('Data fictícia do agendamento')
+                calendar=tab.locator('#lab-booking-calendar')
+                toggle=calendar.locator('summary')
+                field.fill('2028-02-29')
+                toggle.press('Enter')
+                calendar.get_by_role('button',name='Ir ao último dia disponível').press('Enter')
+                last=calendar.locator('[data-date="2028-03-30"]')
+                expect(last).to_be_focused()
+                expect(field).to_have_value('2028-02-29')
+                last.press('ArrowRight')
+                unavailable=calendar.locator('[data-date="2028-03-31"]')
+                expect(unavailable).to_have_attribute('aria-disabled','true')
+                unavailable.press('Enter')
+                expect(field).to_have_value('2028-02-29')
+                last.press('Enter')
+                expect(field).to_have_value('2028-03-30')
+                expect(toggle).to_be_focused()
+            finally:
+                tab.close()
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
@@ -2110,6 +2178,8 @@ def e2e(browser):
         ('Hora: apresentação por idioma e valor independente',localized_time_feedback),
         ('Seletores: abertura e edição imediata sem perder o valor',date_picker_rapid_open),
         ('Controles nativos: limpeza independente e correção pelo resumo',native_time_clear_and_correct),
+        ('Período: inverter, reduzir a um dia, medir duração e limpar',period_correction_actions),
+        ('Agendamento: navegar ao último dia antes de escolher',booking_calendar_last_day),
         ('Datas: criação, reaplicação, atualização e remoção de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),

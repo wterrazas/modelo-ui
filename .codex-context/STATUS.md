@@ -90,3 +90,5 @@ As prévias localizadas de hora e de data com hora foram exercitadas com troca d
 Na execução da base em paralelo, dois testes de abertura dos seletores apresentaram falhas intermitentes de temporização. A suíte da entrega aprovou os dois fluxos e as 328 verificações. Se a intermitência voltar, revise a transição `toggle` dos painéis de agendamento e de hora independente.
 
 O teste de abertura imediata reproduziu a perda do primeiro ajuste na base e passou após a inicialização síncrona. A limpeza e a correção dos campos nativos também passaram. O axe-core não detectou violações nos 12 estados auditados nos dois temas, em desktop e celular emulado. [Auditoria](../reports/native-time-correction.json).
+
+Os controles de período foram exercitados com inversão, redução a um dia, limpeza, duração inclusiva e retorno de foco. O agendamento ganhou salto ao último dia sem alterar o campo até a escolha. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/period-actions.json).

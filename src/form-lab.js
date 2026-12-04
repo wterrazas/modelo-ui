@@ -411,7 +411,8 @@ function banparaFormLab(view, page, {copy,card}) {
         <div class="library-calendar ui-calendar" role="group" aria-label="Dias do mês" aria-describedby="${instructionId}"></div>
         <div class="library-row">
           <button type="button" class="btn secondary" data-period-today>Ir para hoje</button>
-          ${dateTime?'':singleDate?`<button type="button" class="btn secondary" data-booking-clear disabled>Limpar data</button>`:
+          ${dateTime?'':singleDate?`<button type="button" class="btn secondary" data-booking-last>Ir ao último dia disponível</button>
+            <button type="button" class="btn secondary" data-booking-clear disabled>Limpar data</button>`:
             `<button type="button" class="btn secondary" data-period-cancel hidden>Cancelar seleção</button>`}
         </div>
         <p id="${calendarId}-selection" role="status" data-period-selection></p>
@@ -450,7 +451,13 @@ function banparaFormLab(view, page, {copy,card}) {
         <p id="lab-time-picker-status" role="status"></p>
         <button type="button" class="btn secondary" data-apply-time>Aplicar hora</button>
       </details>`:''}
-      ${presets?`<details class="lab-period-calendar">
+      ${presets?`<div class="library-row" role="group" aria-label="Ações do período">
+        <button type="button" class="btn secondary" data-period-swap disabled>Inverter datas</button>
+        <button type="button" class="btn secondary" data-period-single disabled>Usar início como fim</button>
+        <button type="button" class="btn secondary" data-period-clear disabled>Limpar período</button>
+      </div>
+      <p data-period-duration hidden></p>
+      <details class="lab-period-calendar">
         <summary>Períodos personalizados</summary>
         <div class="lab-validation-field">
           ${text('Nome do atalho','id="lab-period-name" maxlength="40" aria-describedby="lab-period-name-error"')}
@@ -638,6 +645,7 @@ function banparaFormLab(view, page, {copy,card}) {
         start.value=first;
         end.value=last;
         showFeedback();
+        updatePeriodActions();
         announce(`Período preenchido de ${dateLabel(first)} a ${dateLabel(last)}.`);
       };
       const calendar=$(dateTime?'#lab-date-time-calendar':booking?'#lab-booking-calendar':'#lab-period-calendar');
@@ -740,6 +748,10 @@ function banparaFormLab(view, page, {copy,card}) {
         active=new Date();
         drawDays(true);
       };
+      if(booking)calendar.querySelector('[data-booking-last]').onclick=()=>{
+        active=readDay(booking.max);
+        drawDays(true);
+      };
       if(cancel)cancel.onclick=()=>{
         pending=null;
         selection.textContent='Seleção cancelada.';
@@ -799,7 +811,41 @@ function banparaFormLab(view, page, {copy,card}) {
       };
       if(dateTime)dateTime.addEventListener('input',showApplied);
       for(const field of booking || dateTime?[currentDate]:[start,end])field.addEventListener('input',()=>resetCalendar());
+      const swap=$('[data-period-swap]');
+      const single=$('[data-period-single]');
+      const clearPeriod=$('[data-period-clear]');
+      const duration=$('[data-period-duration]');
+      function updatePeriodActions(){
+        swap.disabled=!end.validity.rangeUnderflow;
+        single.disabled=!start.value || end.value===start.value;
+        clearPeriod.disabled=!(start.value || end.value || start.validity.badInput || end.validity.badInput);
+        const count=(end.valueAsNumber-start.valueAsNumber)/86400000+1;
+        duration.hidden=!(count>0);
+        duration.textContent=duration.hidden?'':count===1?'Duração: 1 dia.':`Duração: ${count} dias.`;
+      }
       if(validation.presets){
+        for(const field of [start,end])field.addEventListener('input',updatePeriodActions);
+        swap.onclick=()=>{
+          applyPeriod(end.value,start.value);
+          resetCalendar();
+          end.focus();
+        };
+        single.onclick=()=>{
+          applyPeriod(start.value,start.value);
+          resetCalendar();
+          end.focus();
+        };
+        clearPeriod.onclick=()=>{
+          start.value='';
+          end.value='';
+          syncPeriod();
+          if(revalidate)showFeedback();
+          updatePeriodActions();
+          resetCalendar();
+          start.focus();
+          announce('Período removido.');
+        };
+        updatePeriodActions();
         localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
           button.onclick=()=>{
             applyPeriod(...validation.presets[index].range(new Date()).map(fieldValue));

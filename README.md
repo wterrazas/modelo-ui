@@ -190,3 +190,5 @@ Abra **Ajustar hora de exemplo** para editar a hora separadamente. Os controles 
 O idioma escolhido em cada seletor de hora determina a apresentação da prévia em edição e do valor preenchido. Os campos nativos conservam a data e hora locais ao trocar o idioma.
 
 Em **Hora e data com hora**, **Limpar hora de exemplo** e **Limpar data e hora** atuam apenas no campo correspondente. O foco volta ao campo limpo para permitir a correção pelo teclado.
+
+Em **Datas do período**, use **Inverter datas** para corrigir um fim anterior ao início, **Usar início como fim** para preencher um dia e **Limpar período** para apagar as duas datas. A duração inclui os extremos. No agendamento, **Ir ao último dia disponível** move o foco sem alterar a data preenchida.
