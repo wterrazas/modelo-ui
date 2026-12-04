@@ -81,6 +81,12 @@ body .badge.gray{color:#4d5a6c}
 .lab-validation-check input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .lab-period-calendar{padding:.75rem;border:1px solid var(--line);border-radius:6px}
 .lab-period-calendar summary{cursor:pointer;font-weight:600}
+.lab-calendar-locale{max-width:23rem;margin-top:.75rem}
+.lab-period-calendar [data-calendar-weekday]{min-width:0;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
+@media(max-width:520px){
+  .lab-month-navigation{display:grid;grid-template-columns:max-content max-content}
+  .lab-month-navigation [data-period-month-label]{grid-column:1/-1;grid-row:1}
+}
 .lab-period-calendar .library-row{margin-top:.75rem}
 .lab-period-calendar > .lab-validation-field{margin-top:.75rem}
 #lab-period-shortcuts .btn,#library-view .lab-form:has(#lab-period-shortcuts) > [data-lab-status]{max-width:100%;overflow-wrap:anywhere}

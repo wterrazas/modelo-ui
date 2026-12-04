@@ -10,3 +10,5 @@
 A ordem prioriza os critérios acordados na conversa. Alterações devem continuar seguindo o padrão visual aprovado.
 
 A [revisão dos formulários](../reports/formularios-estados.md) identifica os critérios ainda abertos em validação, datas e máscaras para a próxima rodada de equivalência.
+
+A localização em `#/data` está disponível nos três idiomas do calendário. O próximo recorte dos formulários é revisar os comportamentos de seleção e limites da referência e os controles nativos em dispositivos físicos.

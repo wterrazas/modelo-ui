@@ -221,7 +221,13 @@ function banparaFormLab(view, page, {copy,card}) {
       </fieldset>
       <details id="lab-period-calendar" class="lab-period-calendar">
         <summary>Escolher no calendário</summary>
-        <div class="library-row">
+        <label class="lab-field lab-calendar-locale"><span>Idioma do calendário</span>
+          <select id="lab-calendar-locale">
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="en-GB">Inglês (Reino Unido)</option>
+            <option value="bn-BD">Bengali (Bangladesh)</option>
+          </select></label>
+        <div class="library-row lab-month-navigation">
           <button type="button" class="btn secondary" data-period-month="-1">Mês anterior</button>
           <strong data-period-month-label aria-live="polite"></strong>
           <button type="button" class="btn secondary" data-period-month="1">Próximo mês</button>
@@ -359,8 +365,29 @@ function banparaFormLab(view, page, {copy,card}) {
       const days=calendar.querySelector('.library-calendar');
       const monthLabel=calendar.querySelector('[data-period-month-label]');
       const selection=calendar.querySelector('[data-period-selection]');
-      const monthFormat=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'});
-      const dayFormat=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'});
+      const localeControl=$('#lab-calendar-locale');
+      // Keep the form values in ISO format. Only the calendar uses these locales.
+      const firstDays={'pt-BR':0,'en-GB':1,'bn-BD':0};
+      let locale, monthFormat, dayFormat, weekdayFormat, dateFormat, dayNumber;
+      function updateLocale(){
+        locale=localeControl.value;
+        monthFormat=new Intl.DateTimeFormat(locale,{month:'long',year:'numeric'});
+        dayFormat=new Intl.DateTimeFormat(locale,{dateStyle:'full'});
+        weekdayFormat=new Intl.DateTimeFormat(locale,{weekday:'short'});
+        dateFormat=new Intl.DateTimeFormat(locale,{dateStyle:'short'});
+        dayNumber=new Intl.NumberFormat(locale);
+        monthLabel.lang=locale;
+      }
+      updateLocale();
+      const weekdayOffset=date=>(date.getDay()-firstDays[locale]+7)%7;
+      function announcePending(){
+        if(!pending)return;
+        const date=document.createElement('time');
+        date.lang=locale;
+        date.dateTime=fieldValue(pending);
+        date.textContent=dateFormat.format(pending);
+        selection.replaceChildren('Início em ',date,'. Selecione o fim.');
+      }
       let active=new Date();
       let pending=null;
       function readDay(key){
@@ -379,14 +406,18 @@ function banparaFormLab(view, page, {copy,card}) {
         if(monthLabel.textContent!==month)monthLabel.textContent=month;
         const activeKey=fieldValue(active);
         const pendingKey=pending && fieldValue(pending);
-        days.innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(day=>`<span aria-hidden="true">${day}</span>`).join('')+
-          '<span></span>'.repeat(first.getDay())+Array.from({length:last.getDate()},(_,index)=>{
+        const weekdayHeaders=Array.from({length:7},(_,index)=>{
+          const day=new Date(2024,0,7+firstDays[locale]+index,12);
+          return `<span aria-hidden="true" data-calendar-weekday>${weekdayFormat.format(day)}</span>`;
+        }).join('');
+        days.innerHTML=weekdayHeaders+'<span></span>'.repeat(weekdayOffset(first))+
+          Array.from({length:last.getDate()},(_,index)=>{
             const day=new Date(first);
             day.setDate(index+1);
             const key=fieldValue(day);
             const selected=pendingKey ? key===pendingKey : Boolean(start.value && end.value && key>=start.value && key<=end.value);
             return `<button type="button" class="btn secondary" data-date="${key}" tabindex="${key===activeKey?0:-1}"
-              aria-label="${dayFormat.format(day)}" aria-pressed="${selected}">${index+1}</button>`;
+              lang="${locale}" aria-label="${dayFormat.format(day)}" aria-pressed="${selected}">${dayNumber.format(index+1)}</button>`;
           }).join('');
         if(moveFocus)days.querySelector('[tabindex="0"]').focus();
       }
@@ -398,6 +429,11 @@ function banparaFormLab(view, page, {copy,card}) {
         drawDays();
       }
       calendar.addEventListener('toggle',resetCalendar);
+      localeControl.onchange=()=>{
+        updateLocale();
+        drawDays();
+        announcePending();
+      };
       for(const field of [start,end])field.addEventListener('input',resetCalendar);
       localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
         button.onclick=()=>{
@@ -478,13 +514,13 @@ function banparaFormLab(view, page, {copy,card}) {
         } else {
           pending=new Date(active);
           announce('');
-          selection.textContent=`Início em ${dateLabel(fieldValue(active))}. Selecione o fim.`;
+          announcePending();
         }
         drawDays(true);
       };
       days.onkeydown=event=>{
         const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,
-          Home:-active.getDay(),End:6-active.getDay()};
+          Home:-weekdayOffset(active),End:6-weekdayOffset(active)};
         if(event.key==='PageUp' || event.key==='PageDown')moveMonth(event.key==='PageUp'?-1:1);
         else if(Object.hasOwn(offsets,event.key)){
           active=new Date(active);

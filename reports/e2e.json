@@ -1001,7 +1001,67 @@
       "passed": true
     },
     {
-      "id": "Máscaras e datas",
+      "id": "CEP, telefone e datas: máscaras, validação e correção",
+      "passed": true
+    },
+    {
+      "id": "Datas: períodos predefinidos, virada de ano e edição manual",
+      "passed": true
+    },
+    {
+      "id": "Datas: intervalo por teclado em um único calendário",
+      "passed": true
+    },
+    {
+      "id": "Datas: localização, semana e preservação do intervalo",
+      "passed": true
+    },
+    {
+      "id": "Datas: criação, reaplicação e atualização de atalhos personalizados",
+      "passed": true
+    },
+    {
+      "id": "Máscara de data: calendário, ano bissexto e edição junto às barras",
+      "passed": true
+    },
+    {
+      "id": "Máscara de hora: limites e edição junto aos dois-pontos",
+      "passed": true
+    },
+    {
+      "id": "Máscara de hora em 12 horas: AM, PM, limites e edição",
+      "passed": true
+    },
+    {
+      "id": "Máscara monetária: edição de centavos e limite em reais",
+      "passed": true
+    },
+    {
+      "id": "Campo de URL: protocolos, correção e validação local",
+      "passed": true
+    },
+    {
+      "id": "Máscaras: IPv4, cartão fictício e telefone dos EUA",
+      "passed": true
+    },
+    {
+      "id": "Máscaras: exclusão junto aos separadores e correção por teclado",
+      "passed": true
+    },
+    {
+      "id": "Validação de formulário: resumo, foco e correção",
+      "passed": true
+    },
+    {
+      "id": "Validação de formulário: seleção e aceite obrigatório por teclado",
+      "passed": true
+    },
+    {
+      "id": "Validação de formulário: tooltips, correção e confirmação",
+      "passed": true
+    },
+    {
+      "id": "Datas: hora e data com hora em controles nativos",
       "passed": true
     },
     {
@@ -1034,6 +1094,10 @@
     },
     {
       "id": "Gráficos: zoom, navegação, legenda e dica contextual",
+      "passed": true
+    },
+    {
+      "id": "Gráficos de barras e linhas: edição, validação, CSV e restauração",
       "passed": true
     },
     {
@@ -1137,7 +1201,7 @@
       "passed": true
     },
     {
-      "id": "Agenda: visualizações, filtros, edição, arraste e exclusão",
+      "id": "Agenda: visualizações, filtros, edição, duração, arraste e exclusão",
       "passed": true
     },
     {

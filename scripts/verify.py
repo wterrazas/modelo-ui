@@ -499,6 +499,48 @@ def e2e(browser):
             expect(leap).to_have_attribute('aria-pressed','true')
         finally:
             tab.close()
+    def localized_date_calendar():
+        tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
+        try:
+            tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
+            tab.goto(base+'/dist/#/data')
+            calendar=tab.locator('#lab-period-calendar')
+            calendar.get_by_text('Escolher no calendário',exact=True).press('Enter')
+            locale=calendar.get_by_label('Idioma do calendário')
+            month=calendar.locator('[data-period-month-label]')
+            weekdays=calendar.locator('[data-calendar-weekday]')
+            leap=calendar.locator('[data-date="2028-02-29"]')
+            march=calendar.locator('[data-date="2028-03-01"]')
+            expect(month).to_have_text('fevereiro de 2028')
+            expect(weekdays.first).to_contain_text('dom')
+            leap.press('Enter')
+            locale.select_option('en-GB')
+            expect(month).to_have_text('February 2028')
+            expect(month).to_have_attribute('lang','en-GB')
+            expect(weekdays.first).to_have_text('Mon')
+            expect(leap).to_have_accessible_name('Tuesday, 29 February 2028')
+            expect(leap).to_have_attribute('aria-pressed','true')
+            expect(calendar.locator('time')).to_have_text('29/02/2028')
+            expect(calendar.locator('time')).to_have_attribute('lang','en-GB')
+            leap.press('Home')
+            expect(calendar.locator('[data-date="2028-02-28"]')).to_be_focused()
+            tab.keyboard.press('End')
+            expect(calendar.locator('[data-date="2028-03-05"]')).to_be_focused()
+
+            locale.select_option('bn-BD')
+            expect(month).to_have_text('মার্চ ২০২৮')
+            expect(march).to_have_text('১')
+            expect(march).to_have_attribute('lang','bn-BD')
+            expect(calendar.locator('time')).to_have_text('২৯/২/২৮')
+            march.press('Enter')
+            expect(tab.get_by_label('Início',exact=True)).to_have_value('2028-02-29')
+            expect(tab.get_by_label('Fim',exact=True)).to_have_value('2028-03-01')
+            locale.select_option('pt-BR')
+            expect(march).to_have_attribute('aria-pressed','true')
+            expect(march).to_have_attribute('tabindex','0')
+            assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        finally:
+            tab.close()
     def custom_date_presets():
         visit('data')
         confirm=page.get_by_role('button',name='Validar período',exact=True)
@@ -1142,6 +1184,7 @@ def e2e(browser):
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
+        ('Datas: localização, semana e preservação do intervalo',localized_date_calendar),
         ('Datas: criação, reaplicação e atualização de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),

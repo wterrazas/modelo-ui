@@ -12,7 +12,7 @@ A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços fei
 | Agenda | As vistas diária e semanal ajustam o término por arraste ou teclado. A vista semanal agrupa compromissos por dia e permite arrastar um compromisso para outra data. Os dois ajustes foram exercitados em Chromium, incluindo teclado e toque em emulação de celular. |
 | Séries dos gráficos | Barras e linhas permitem editar valores fictícios da janela atual. O Canvas, o seletor de ponto, a tabela e o CSV refletem a edição. A suíte verifica limites, atualização e restauração. |
 | Validação de formulário | Validação, datas e máscaras usam resumo navegável e mensagens por campo. A página de validação inclui exemplos independentes de campos de texto, seleção com aceite obrigatório e tooltips de validação. [Estados verificados e lacunas](../reports/formularios-estados.md). |
-| Seleção de datas | Atalhos predefinidos e personalizados e um calendário de intervalo preenchem as duas datas. Há um exemplo separado de hora e data com hora. A suíte cobre fevereiro bissexto, seleção em ordem inversa, navegação por teclado entre meses e reaplicação de atalhos. |
+| Seleção de datas | Atalhos predefinidos e personalizados e um calendário de intervalo preenchem as duas datas. O calendário oferece português do Brasil, inglês do Reino Unido e bengali, preservando a seleção durante a troca. Há um exemplo separado de hora e data com hora. A suíte cobre fevereiro bissexto, seleção em ordem inversa, navegação por teclado entre meses e reaplicação de atalhos. |
 | Máscaras de entrada | Há exemplos de CEP, telefone, data, hora, valor em reais, URL, IPv4, cartão fictício e telefone dos EUA. A suíte cobre edição de separadores e centavos, ano bissexto, AM e PM, os dois formatos dos EUA e a validação local de URL e IPv4. |
 | Login simulado | A reabertura imediata do diálogo conserva o formulário e os dados preenchidos. A regressão é exercitada nas três variantes móveis. |
 | Publicação anterior | A v0.22.0 de origem está no Site privado do workspace pessoal. A branch de desenvolvimento é a fonte da retomada. |
@@ -45,3 +45,5 @@ Na verificação anterior, os comandos foram executados no Windows com Node.js 2
 | Axe de todas as rotas | 470 combinações de rota e tema, sem violações detectadas. |
 | Playground | 24 combinações de componente e tema, sem violações detectadas. |
 | Diálogos móveis | 12 combinações de rota e tema, com teclado e sem violações detectadas. |
+
+Na retomada da branch no Cloud, `npm test` passou com 305 verificações, incluindo idioma, navegação Home/End e troca de idioma durante a seleção. A [auditoria do calendário localizado](../reports/calendar-localization.json) cobre 12 combinações dos três idiomas em desktop e celular, nos temas claro e escuro, sem violações detectadas. A publicação do novo build ficou pendente de acesso ao Sites do Business nesta sessão.

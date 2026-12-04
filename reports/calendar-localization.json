@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": "1440x900",
+    "theme": "light",
+    "locale": "pt-BR",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "light",
+    "locale": "en-GB",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "light",
+    "locale": "bn-BD",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "dark",
+    "locale": "pt-BR",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "dark",
+    "locale": "en-GB",
+    "violations": []
+  },
+  {
+    "viewport": "1440x900",
+    "theme": "dark",
+    "locale": "bn-BD",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "locale": "pt-BR",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "locale": "en-GB",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "light",
+    "locale": "bn-BD",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "locale": "pt-BR",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "locale": "en-GB",
+    "violations": []
+  },
+  {
+    "viewport": "390x844",
+    "theme": "dark",
+    "locale": "bn-BD",
+    "violations": []
+  }
+]

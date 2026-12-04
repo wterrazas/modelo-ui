@@ -27,6 +27,7 @@
 | Períodos predefinidos | Em `#/data`, use **Hoje**, **Últimos 7 dias** ou **Mês anterior**. Confira os valores em **Início** e **Fim**, ajuste as datas por teclado e use **Validar período**. |
 | Calendário de intervalo | Em `#/data`, abra **Escolher no calendário**. Selecione duas datas com as setas e Enter. Confira os campos **Início** e **Fim**, inclusive ao escolher em ordem inversa ou selecionar o mesmo dia duas vezes. |
 | Atalhos personalizados | Em `#/data`, preencha as datas e abra **Períodos personalizados**. Salve um atalho com nome, altere as datas e reaplique o atalho. Salvar com o mesmo nome atualiza o período durante a visita à demonstração. |
+| Localização do calendário | Em `#/data`, abra **Escolher no calendário** e alterne entre Português (Brasil), Inglês (Reino Unido) e Bengali (Bangladesh). Confira cabeçalhos, números, nomes acessíveis e a preservação da primeira data durante a troca. No inglês, Home e End vão para segunda-feira e domingo. |
 | Hora e data com hora | Em `#/data`, envie **Validar horários** em branco. Use o resumo para localizar os dois campos, complete os segmentos e confirme. O formulário de período é independente. |
 | Login simulado | Abra e reabra rapidamente o diálogo. O formulário, o valor preenchido e o foco devem permanecer disponíveis. A suíte reproduz essa sequência nas três variantes de login. |
 
@@ -34,8 +35,10 @@
 
 A primeira revisão dos estados de `#/validacao`, `#/data` e `#/mascara` foi concluída no Cloud. O `npm test` passou com 292 verificações, e os fluxos locais foram exercitados por teclado em desktop e celular emulado, nos temas claro e escuro. Consulte a [revisão dos formulários](../reports/formularios-estados.md) para ver os critérios cobertos e abertos.
 
-Para continuar nos formulários, compare a localização do calendário em `#/data` com o exemplo **Localization**. Confira nomes de meses, dias da semana, ordem da data e indicações para leitores de tela, considerando como o navegador apresenta os campos nativos. As diferenças nos exemplos de datas, validação e máscaras estão no relatório. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
+A localização do calendário de intervalo foi comparada com **Localization** e validada com a suíte de 305 verificações e [12 estados de calendário aberto](../reports/calendar-localization.json). O próximo recorte é verificar os estados do exemplo de seleção de datas e limites da referência e listar os comportamentos que ainda faltam, incluindo seletores nativos com teclado virtual. Confira as diferenças na [revisão dos formulários](../reports/formularios-estados.md) antes de implementar. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. A equivalência integral só avança após a verificação dos critérios completos da página.
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 
 O repositório GitHub contém o código de desenvolvimento. Quando uma entrega mudar o site, publique a `main` no GitHub e atualize a distribuição estática no mesmo [Modelo Banpará UI no Sites](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site). O [guia de publicação](ENVIRONMENT.md#publicação-no-sites) descreve a retomada.
+
+Nesta retomada, o Sites retornou `Sites project not found` ao solicitar a credencial de escrita do projeto Business. Retome a publicação pelo workspace **Time de Desenvolvimento**, usando o projeto já registrado e o commit mais recente da `main`.

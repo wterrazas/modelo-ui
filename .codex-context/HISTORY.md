@@ -36,4 +36,6 @@
 | Validação com tooltips | Em `#/validacao`, um exemplo separado acrescentou balões de erro e sucesso ligados aos campos, com resumo navegável e espaço reservado pelo fluxo da página. |
 | Períodos personalizados | Em `#/data`, um período válido pode ser salvo com nome e reaplicado enquanto a demonstração estiver aberta. Salvar com o mesmo nome atualiza o atalho. |
 
+| Localização do calendário | O calendário de intervalo passou a exibir português do Brasil, inglês do Reino Unido e bengali, com semana, dias e nomes acessíveis localizados. A troca preserva o intervalo e os valores internos. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.
