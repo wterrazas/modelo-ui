@@ -1018,6 +1018,7 @@ def e2e(browser):
                     tab.close()
     def mask_keyboard_correction():
         visit('mascara')
+        page.reload()
         cep=page.get_by_label('CEP fictício',exact=True)
         phone=page.get_by_label('Telefone fictício com DDD',exact=True)
         summary=page.locator('.lab-validation-summary')
