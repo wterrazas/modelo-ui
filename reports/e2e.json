@@ -1097,6 +1097,10 @@
       "passed": true
     },
     {
+      "id": "Envio simulado: cancelamento por teclado e retomada em lote",
+      "passed": true
+    },
+    {
       "id": "Abas, menu, painel lateral e hierarquia",
       "passed": true
     },

@@ -164,3 +164,5 @@ Ainda em **Seleção única**, marque **Simular falha nesta tentativa** e acione
 Em **Seleção múltipla**, cada arquivo tem controles próprios de envio simulado. É possível provocar falha em um arquivo, concluir outro e refazer apenas a tentativa que falhou.
 
 Use **Simular envio em lote** para iniciar os arquivos pendentes e repetir os que falharam. Arquivos em andamento ou concluídos preservam seu progresso.
+
+Durante a simulação, use **Cancelar envio simulado** para interromper a tentativa e conservar o arquivo. O foco retorna a **Tentar novamente**. Na lista múltipla, **Simular envio em lote** também pode retomar a tentativa cancelada.

@@ -116,3 +116,9 @@ A revisão visual e o axe-core cobriram progresso, falha e conclusão em desktop
 A ação inicia os arquivos pendentes e repete tentativas que falharam. As transferências em andamento ou concluídas são preservadas. O teste por teclado cobre início, falha, nova tentativa, preservação de progresso e remoção de todos os arquivos. A transmissão real e o seletor nativo em aparelho físico seguem pendentes.
 
 O axe-core não apontou violações nos 12 estados auditados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](batch-upload-simulation.json)
+
+### Cancelamento do envio simulado
+
+O controle interrompe a tentativa em andamento, mantém o arquivo selecionado e devolve o foco a **Tentar novamente**. As outras transferências seguem independentes. O lote também pode reiniciar um arquivo cancelado. O fluxo permanece local.
+
+O teste de teclado confirmou cancelamento nas duas modalidades, preservação do arquivo, retorno de foco e retomada em lote. A auditoria visual e com axe-core cobriu andamento, cancelamento e conclusão da seleção múltipla em desktop e celular emulado, nos dois temas. [Auditoria](upload-cancellation.json).

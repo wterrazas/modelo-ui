@@ -253,6 +253,7 @@ function banparaFormLab(view, page, {copy,card}) {
         <legend>Envio simulado</legend>
         <label><input type="checkbox" data-file-fail> Simular falha nesta tentativa</label>
         <button class="btn secondary" type="button" ${single?'disabled':''} data-file-send>Simular envio</button>
+        <button class="btn secondary" type="button" hidden data-file-cancel>Cancelar envio simulado</button>
         <div class="lab-file-progress" hidden>
           <progress aria-label="Progresso do envio simulado" max="100" value="0"></progress>
           <span aria-hidden="true">0%</span>
@@ -264,17 +265,24 @@ function banparaFormLab(view, page, {copy,card}) {
   function bindFileSimulation(picker,filename){
     const button=picker.querySelector('[data-file-send]');
     const fail=picker.querySelector('[data-file-fail]');
+    const cancel=picker.querySelector('[data-file-cancel]');
     const status=picker.querySelector('[data-file-send-status]');
     const progress=picker.querySelector('progress');
     const percentage=progress.nextElementSibling;
     if(filename)progress.setAttribute('aria-label','Progresso do envio simulado de '+filename);
     let timer;
 
-    function reset(available){
+    function finish(label){
       clearInterval(timer);
-      button.disabled=!available;
       button.removeAttribute('aria-disabled');
-      button.textContent='Simular envio';
+      button.textContent=label;
+      if(document.activeElement===cancel)button.focus();
+      cancel.hidden=true;
+    }
+
+    function reset(available){
+      finish('Simular envio');
+      button.disabled=!available;
       progress.parentElement.hidden=true;
       status.textContent='';
     }
@@ -284,12 +292,20 @@ function banparaFormLab(view, page, {copy,card}) {
       percentage.textContent=value+'%';
     }
 
+    cancel.onclick=()=>{
+      finish('Tentar novamente');
+      showProgress(0);
+      progress.parentElement.hidden=true;
+      status.textContent=(filename?filename+': ':'')+'Envio simulado cancelado. O arquivo continua selecionado.';
+    };
+
     button.onclick=()=>{
       if(button.hasAttribute('aria-disabled'))return;
       const simulateFailure=fail.checked;
       fail.checked=false;
       button.setAttribute('aria-disabled','true');
       button.textContent='Simulando envio';
+      cancel.hidden=false;
       progress.parentElement.hidden=false;
       showProgress(0);
       status.textContent=(filename?filename+': ':'')+'Envio simulado em andamento.';
@@ -298,9 +314,7 @@ function banparaFormLab(view, page, {copy,card}) {
         showProgress(value);
         const failed=simulateFailure && value===60;
         if(!failed && value<100)return;
-        clearInterval(timer);
-        button.removeAttribute('aria-disabled');
-        button.textContent=failed?'Tentar novamente':'Simular envio';
+        finish(failed?'Tentar novamente':'Simular envio');
         status.textContent=(filename?filename+': ':'')+(failed?'Falha no envio simulado. O arquivo continua selecionado.':
           'Envio simulado concluído.');
       },320);

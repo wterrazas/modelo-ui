@@ -50,4 +50,6 @@
 
 | Envio simulado em lote | O comando da seleção múltipla inicia pendências e repete falhas, preservando arquivos em andamento e concluídos. |
 
+| Cancelamento do envio simulado | Uma tentativa pode ser encerrada com o arquivo ainda selecionado e o foco retorna à ação de nova tentativa. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

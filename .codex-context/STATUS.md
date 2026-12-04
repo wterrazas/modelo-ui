@@ -62,3 +62,5 @@ A suíte em Chromium registrou 309 verificações aprovadas, incluindo progresso
 A seleção múltipla em `#/arquivos` tem progresso, falha e nova tentativa por arquivo. A revisão visual e o axe-core cobriram 12 estados nos dois temas em desktop e celular emulado. [Auditoria](../reports/multiple-upload-simulation.json).
 
 O envio em lote inicia pendências e repete falhas, preservando o progresso dos demais arquivos. A revisão cobriu 12 estados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/batch-upload-simulation.json).
+
+O cancelamento do envio simulado foi exercitado por teclado nas duas modalidades, incluindo retomada em lote e independência entre arquivos. Na seleção múltipla, o axe-core não apontou violações nos 12 estados auditados nos dois temas, em desktop e celular emulado. [Auditoria](../reports/upload-cancellation.json).

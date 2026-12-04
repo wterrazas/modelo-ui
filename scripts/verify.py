@@ -1230,6 +1230,43 @@ def e2e(browser):
                     assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 finally:
                     tab.close()
+    def cancel_upload_simulation():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height})
+                try:
+                    tab.goto(base+'/dist/#/arquivos')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    tab.clock.install()
+                    tab.locator('#lab-files').set_input_files([
+                        {'name':name+'.pdf','mimeType':'application/pdf','buffer':b'%PDF'}
+                        for name in ('cancelavel','paralelo')])
+                    first=tab.get_by_role('group',name='Envio simulado de cancelavel.pdf')
+                    other=tab.get_by_role('group',name='Envio simulado de paralelo.pdf')
+                    batch=tab.get_by_role('button',name='Simular envio em lote')
+                    batch.press('Enter')
+                    tab.clock.run_for(360)
+                    cancel=first.get_by_role('button',name='Cancelar envio simulado')
+                    cancel.press('Enter')
+                    expect(first.get_by_role('button',name='Tentar novamente')).to_be_focused()
+                    expect(first.get_by_role('status')).to_contain_text('cancelado')
+                    expect(first.get_by_role('progressbar')).to_be_hidden()
+                    tab.clock.run_for(1800)
+                    expect(first.get_by_role('status')).to_contain_text('cancelado')
+                    expect(other.get_by_role('progressbar')).to_have_attribute('value','100')
+                    batch.press('Enter')
+                    expect(other.get_by_role('progressbar')).to_have_attribute('value','100')
+                    tab.clock.run_for(1800)
+                    expect(first.get_by_role('progressbar')).to_have_attribute('value','100')
+                    tab.locator('#lab-file-single').set_input_files(
+                        {'name':'unico.pdf','mimeType':'application/pdf','buffer':b'%PDF'})
+                    single=tab.get_by_role('group',name='Envio simulado',exact=True)
+                    single.get_by_role('button',name='Simular envio',exact=True).press('Enter')
+                    single.get_by_role('button',name='Cancelar envio simulado').press('Enter')
+                    expect(single.get_by_role('button',name='Tentar novamente')).to_be_focused()
+                    expect(tab.locator('#lab-file-single-list')).to_contain_text('unico.pdf')
+                finally:
+                    tab.close()
     def validation_feedback():
         visit('validacao')
         form=page.locator('.lab-form').filter(has=page.get_by_role('button',name='Validar dados'))
@@ -1428,7 +1465,7 @@ def e2e(browser):
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
         ('Validação de formulário: tooltips, correção e confirmação',validation_tooltips),
         ('Datas: hora e data com hora em controles nativos',native_date_time_validation),
-        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file),('Envio simulado: progresso, falha, nova tentativa e reinício',file_upload_simulation),('Envio múltiplo simulado: estados por arquivo e remoção',multiple_upload_simulation),('Envio em lote: pendentes, falhas e preservação de progresso',batch_upload_simulation)]:
+        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file),('Envio simulado: progresso, falha, nova tentativa e reinício',file_upload_simulation),('Envio múltiplo simulado: estados por arquivo e remoção',multiple_upload_simulation),('Envio em lote: pendentes, falhas e preservação de progresso',batch_upload_simulation),('Envio simulado: cancelamento por teclado e retomada em lote',cancel_upload_simulation)]:
         check(name,exercise)
 
     def interactive_navigation():
