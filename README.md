@@ -117,7 +117,9 @@ As três variantes de acesso oferecem formulário em diálogo. A suíte testa lo
 
 ### Validação de formulário
 
-Em **Validação de formulário**, **Seleção de datas** e **Máscaras de entrada**, envie os campos vazios ou com valores inválidos para ver o resumo de erros. O foco vai para o resumo. Use Tab para percorrer os itens e Enter para ir ao campo correspondente. As mensagens aparecem junto aos campos e desaparecem à medida que os valores são corrigidos. O envio usa dados fictícios.
+Em **Validação de formulário**, **Seleção de datas** e **Máscaras de entrada**, envie os campos vazios ou com valores inválidos para ver o resumo de erros. O foco vai para o resumo. Use Tab para percorrer os itens e Enter para ir ao campo correspondente. As mensagens de erro desaparecem à medida que os valores são corrigidos. O envio usa dados fictícios.
+
+Em **Validação de formulário**, após a primeira tentativa de envio, cada campo recebe uma mensagem de erro ou de formato válido. A mensagem se atualiza durante a edição. Se você voltar a editar após confirmar, a confirmação geral é limpa até o próximo envio.
 
 Em **Seleção de datas**, o fim deve ser igual ou posterior ao início. Alterar a data inicial atualiza a validação do fim. No Chromium, é possível completar os segmentos de **Fim** por teclado após um envio com erro.
 

@@ -47,7 +47,7 @@ const examples = [
   demoRoute:'#/'+id,related:[]
 }));
 const laboratoryExamples = [
-  ['FormValidation','Resumo de erros, mensagens junto aos campos e foco para correção','validacao','<label>Código de exemplo <input aria-invalid="true" aria-describedby="code-error"></label><p id="code-error">Use quatro dígitos.</p>','form-lab',['aria-invalid','aria-describedby'],['submit','input']],
+  ['FormValidation','Resumo de erros, confirmação por campo e foco para correção','validacao','<label>Código de exemplo <input aria-invalid="true" aria-describedby="code-error"></label><p id="code-error">Use quatro dígitos.</p>','form-lab',['aria-invalid','aria-describedby'],['submit','input']],
   ['FormWizard','Etapas sequenciais com validação e revisão','wizard','<form><fieldset><legend>Dados de contato</legend></fieldset></form>','form-lab',['disabled','hidden'],['submit']],
   ['InputMask','Máscaras e correção assistida de CEP e telefone fictícios','mascara','<label>CEP <input inputmode="numeric" pattern="[0-9]{5}-[0-9]{3}"></label>','form-lab',['inputmode','pattern'],['beforeinput','input','submit']],
   ['FileSelection','Seleção, validação e remoção de arquivos locais','arquivos','<label>Selecionar PDF <input type="file" accept="application/pdf" multiple></label>','form-lab',['accept','multiple'],['change']],
@@ -64,7 +64,7 @@ for (const [file,data] of Object.entries({'page-registry':pages,'design-tokens':
   {name:'Página interna',structure:['Breadcrumb','Título','Conteúdo em cards'],example:'#/catalogo'},
   {name:'Consulta',structure:['Filtro','Tabela','Paginação','Exportação'],example:'#/consulta'},
   {name:'Confirmação',structure:['Ação','Diálogo','Resultado'],example:'#/feedback'},
-  {name:'Validação de formulário',structure:['Rótulos e instruções','Resumo de erros com foco','Mensagem junto ao campo','Confirmação'],example:'#/validacao'},
+  {name:'Validação de formulário',structure:['Rótulos e instruções','Resumo de erros com foco','Mensagens de erro e sucesso junto ao campo','Confirmação'],example:'#/validacao'},
   {name:'Período de datas',structure:['Data inicial','Data final','Validação de ordem','Confirmação'],example:'#/data'},
   {name:'Alteração em lote',structure:['Filtros','Seleção','Revisão','Confirmação'],example:'#/selecao-em-lote'},
   {name:'Gráfico acessível',structure:['Filtro de período','Visualização','Tabela de dados','Edição de valores em barras e linhas','Exportação'],example:'#/grafico-linhas'},

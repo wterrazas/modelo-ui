@@ -15,11 +15,11 @@ function banparaFormLab(view, page, {copy,card}) {
       hint:'Informe um código com quatro dígitos, por exemplo 1234.',
       fields:[
         {name:'nome',title:'Nome',attributes:'required maxlength="80"',trim:true,
-          missing:'Informe um nome fictício.',invalid:'Use até 80 caracteres.'},
+          missing:'Informe um nome fictício.',invalid:'Use até 80 caracteres.',success:'Nome válido.'},
         {name:'email',title:'E-mail fictício',attributes:'type="email" required placeholder="pessoa@example.test"',
-          missing:'Informe um e-mail fictício.',invalid:'Use um e-mail no formato pessoa@example.test.'},
+          missing:'Informe um e-mail fictício.',invalid:'Use um e-mail no formato pessoa@example.test.',success:'Formato de e-mail válido.'},
         {name:'codigo',title:'Código de exemplo',attributes:'inputmode="numeric" pattern="[0-9]{4}" required aria-describedby="lab-hint"',
-          missing:'Informe o código de exemplo.',invalid:'Use exatamente quatro dígitos.'}
+          missing:'Informe o código de exemplo.',invalid:'Use exatamente quatro dígitos.',success:'Código válido.'}
       ]
     },
     data: {
@@ -121,7 +121,7 @@ function banparaFormLab(view, page, {copy,card}) {
       </section>
       ${fields.map(({name,id=`lab-validation-${name}`,title,attributes})=>`<div class="lab-validation-field">
         ${text(title,`id="${id}" name="${name}" ${attributes}`)}
-        <p id="lab-validation-error-${name}" hidden></p></div>`).join('')}
+        <p id="lab-validation-feedback-${name}" hidden></p></div>`).join('')}
       ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
   }
   const content=`<div class="lab">${validation?validationForm(validation):sections[page.id]()}</div>`;
@@ -155,33 +155,36 @@ function banparaFormLab(view, page, {copy,card}) {
     if(syncPeriod)start.oninput=start.onchange=syncPeriod;
     const fields=validation.fields.map(config=>{
       const field=localForm.elements.namedItem(config.name);
-      const error=$(`#lab-validation-error-${config.name}`);
+      const feedback=$(`#lab-validation-feedback-${config.name}`);
       const jump=$(`[data-validation-target="${config.name}"]`);
       jump.onclick=()=>field.focus();
-      return {...config,field,error,jump,hint:field.getAttribute('aria-describedby')};
+      return {...config,field,feedback,jump,hint:field.getAttribute('aria-describedby')};
     });
-    let submitted=false;
+    const hasSuccessFeedback=fields.some(({success})=>success);
+    let revalidate=false;
     function fieldError({field,trim,missing,invalid,underflow}){
       const {badInput,valueMissing,rangeUnderflow,valid}=field.validity;
       if(!badInput && (valueMissing || (trim && !field.value.trim())))return missing;
       if(!valid)return rangeUnderflow && underflow?underflow:invalid;
       return '';
     }
-    function showErrors(){
+    function showFeedback(){
       syncPeriod?.();
       let count=0;
       for(const entry of fields){
-        const {title,field,error,jump,hint}=entry;
-        const message=fieldError(entry);
-        if(message)count++;
-        if(error.textContent===message)continue;
-        error.textContent=message;
-        error.hidden=!message;
-        jump.parentElement.hidden=!message;
-        jump.textContent=message?title+': '+message:'';
-        if(message)field.setAttribute('aria-invalid','true');
+        const {title,field,feedback,jump,hint,success}=entry;
+        const error=fieldError(entry);
+        if(error)count++;
+        const message=error || success || '';
+        if(feedback.textContent===message)continue;
+        feedback.textContent=message;
+        feedback.hidden=!message;
+        feedback.parentElement.toggleAttribute('data-valid', !error && Boolean(success));
+        jump.parentElement.hidden=!error;
+        jump.textContent=error?title+': '+error:'';
+        if(error)field.setAttribute('aria-invalid','true');
         else field.removeAttribute('aria-invalid');
-        const description=[message?error.id:null,hint].filter(Boolean).join(' ');
+        const description=[message?feedback.id:null,hint].filter(Boolean).join(' ');
         if(description)field.setAttribute('aria-describedby',description);
         else field.removeAttribute('aria-describedby');
       }
@@ -194,13 +197,14 @@ function banparaFormLab(view, page, {copy,card}) {
     localForm.onsubmit=event=>{
       event.preventDefault();
       announce('');
-      submitted=showErrors()>0;
-      if(submitted)heading.focus();
+      const count=showFeedback();
+      revalidate=count>0 || hasSuccessFeedback;
+      if(count)heading.focus();
       else announce('Dados de exemplo validados.');
     };
     localForm.oninput=()=>{
       announce('');
-      if(submitted)showErrors();
+      if(revalidate)showFeedback();
     };
   }
 

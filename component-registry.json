@@ -97,7 +97,7 @@
   },
   {
     "name": "FormValidation",
-    "purpose": "Resumo de erros, mensagens junto aos campos e foco para correção",
+    "purpose": "Resumo de erros, confirmação por campo e foco para correção",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],

@@ -32,7 +32,7 @@
     "structure": [
       "Rótulos e instruções",
       "Resumo de erros com foco",
-      "Mensagem junto ao campo",
+      "Mensagens de erro e sucesso junto ao campo",
       "Confirmação"
     ],
     "example": "#/validacao"
