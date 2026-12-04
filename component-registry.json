@@ -153,7 +153,7 @@
   },
   {
     "name": "FileSelection",
-    "purpose": "Seleção local de arquivos com arraste, prévia, remoção e envio simulado por arquivo",
+    "purpose": "Seleção local de arquivos com arraste, prévia, remoção e envio simulado por arquivo e em lote",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],

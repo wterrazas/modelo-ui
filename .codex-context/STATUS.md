@@ -60,3 +60,5 @@ O envio simulado da seleção única em `#/arquivos` cobre andamento, falha repr
 A suíte em Chromium registrou 309 verificações aprovadas, incluindo progresso, falha, nova tentativa e reinício ao substituir ou remover o arquivo. [Resultado](../reports/e2e.json).
 
 A seleção múltipla em `#/arquivos` tem progresso, falha e nova tentativa por arquivo. A revisão visual e o axe-core cobriram 12 estados nos dois temas em desktop e celular emulado. [Auditoria](../reports/multiple-upload-simulation.json).
+
+O envio em lote inicia pendências e repete falhas, preservando o progresso dos demais arquivos. A revisão cobriu 12 estados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/batch-upload-simulation.json).

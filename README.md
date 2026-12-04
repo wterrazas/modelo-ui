@@ -162,3 +162,5 @@ Em **Seleção única**, escolha ou arraste um arquivo para substituir o atual. 
 Ainda em **Seleção única**, marque **Simular falha nesta tentativa** e acione **Simular envio**. A barra para em 60% e **Tentar novamente** permite concluir a simulação usando o mesmo arquivo local.
 
 Em **Seleção múltipla**, cada arquivo tem controles próprios de envio simulado. É possível provocar falha em um arquivo, concluir outro e refazer apenas a tentativa que falhou.
+
+Use **Simular envio em lote** para iniciar os arquivos pendentes e repetir os que falharam. Arquivos em andamento ou concluídos preservam seu progresso.

@@ -231,15 +231,17 @@ function banparaFormLab(view, page, {copy,card}) {
 
   function filePicker(prefix,single){
     return `<section data-file-picker aria-labelledby="${prefix}-title">
-      <h3 id="${prefix}-title">${single?'Seleção única':'Seleção múltipla'}</h3>
+      <h2 id="${prefix}-title">${single?'Seleção única':'Seleção múltipla'}</h2>
       <div id="${prefix}-zone" class="lab-file-zone">
       ${label(single?'Selecionar um PDF ou uma imagem PNG/JPEG':'Selecionar documentos PDF ou imagens PNG/JPEG',
         `<input id="${single?prefix:'lab-files'}" type="file" accept="application/pdf,image/png,image/jpeg" aria-describedby="${prefix}-hint"${single?'':' multiple'}>`)}
       <p id="${prefix}-hint">${single?'Selecione ou arraste um arquivo de até 5 MiB. Um novo arquivo válido substitui o anterior.':'Selecione ou arraste até cinco arquivos de até 5 MiB cada.'} A seleção fica nesta página e os arquivos não são enviados.</p>
       </div><p ${single?'data-file-status':'data-lab-status'} role="status"></p>
+      ${single?'':`<button class="btn secondary" type="button" disabled data-file-batch>Simular envio em lote</button>
+      <p data-file-batch-status role="status"></p>`}
       <ul id="${prefix}-list" class="lab-file-list" aria-label="Arquivos selecionados"></ul>
       <section class="lab-file-rejections" aria-labelledby="${prefix}-rejections-title" hidden>
-        <h4 id="${prefix}-rejections-title">Arquivos recusados</h4>
+        <h3 id="${prefix}-rejections-title">Arquivos recusados</h3>
         <ul id="${prefix}-rejections"></ul>
       </section>
       ${single?fileSimulation(true):''}
@@ -845,6 +847,16 @@ function banparaFormLab(view, page, {copy,card}) {
     const single=!input.multiple;
     const resetSimulation=single?bindFileSimulation(picker):null;
     const files=[];
+    const batch=picker.querySelector('[data-file-batch]');
+    if(batch)batch.onclick=()=>{
+      const pending=files.filter(({simulation})=>
+        !simulation.querySelector('[data-file-send]').hasAttribute('aria-disabled') &&
+        simulation.querySelector('progress').value<100);
+      for(const {simulation} of pending)simulation.querySelector('[data-file-send]').click();
+      picker.querySelector('[data-file-batch-status]').textContent=pending.length
+        ? 'Simulação iniciada para '+pending.length+(pending.length===1?' arquivo.':' arquivos.')
+        : 'Todos os arquivos já estão em andamento ou concluídos.';
+    };
     const images=new Set(['image/png','image/jpeg']);
     const accepted=new Set(['application/pdf',...images]);
     function draw() {
@@ -872,6 +884,7 @@ function banparaFormLab(view, page, {copy,card}) {
           files.splice(index,1);
           entry.reset?.(false);
           item.remove();
+          if(batch)batch.disabled=!files.length;
           resetSimulation?.(false);
           if(preview)URL.revokeObjectURL(preview);
           announce(file.name+' removido. '+files.length+' arquivo(s) selecionado(s).');
@@ -883,6 +896,7 @@ function banparaFormLab(view, page, {copy,card}) {
           item.insertAdjacentHTML('beforeend',fileSimulation(false));
           const simulation=item.querySelector('fieldset');
           simulation.querySelector('legend').textContent='Envio simulado de '+file.name;
+          entry.simulation=simulation;
           entry.reset=bindFileSimulation(simulation,file.name);
         }
         entry.item=item;
@@ -917,6 +931,7 @@ function banparaFormLab(view, page, {copy,card}) {
       rejections.replaceChildren(...rejected);
       rejections.parentElement.hidden=!rejected.length;
       draw();
+      if(batch)batch.disabled=!files.length;
       announce(files.length+' arquivo(s) selecionado(s).'+
         (rejected.length?' '+rejected.length+' arquivo(s) recusado(s). Confira os motivos abaixo.':''));
     }

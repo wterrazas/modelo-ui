@@ -46,6 +46,8 @@
 
 | Envio simulado | A seleção única passou a demonstrar progresso, falha reproduzível e nova tentativa. A substituição ou remoção do arquivo encerra a tentativa em andamento. |
 
-Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.
-
 | Envio simulado por arquivo | A seleção múltipla passou a exibir progresso independente. Uma falha ou remoção mantém o estado dos outros arquivos. |
+
+| Envio simulado em lote | O comando da seleção múltipla inicia pendências e repete falhas, preservando arquivos em andamento e concluídos. |
+
+Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

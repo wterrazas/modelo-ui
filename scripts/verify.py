@@ -1192,6 +1192,44 @@ def e2e(browser):
                     assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 finally:
                     tab.close()
+    def batch_upload_simulation():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height})
+                try:
+                    tab.goto(base+'/dist/#/arquivos')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    tab.clock.install()
+                    batch=tab.get_by_role('button',name='Simular envio em lote')
+                    expect(batch).to_be_disabled()
+                    tab.locator('#lab-files').set_input_files([
+                        {'name':name+'.pdf','mimeType':'application/pdf','buffer':b'%PDF'}
+                        for name in ('falha','ativo','concluido')])
+                    failed=tab.get_by_role('group',name='Envio simulado de falha.pdf')
+                    active=tab.get_by_role('group',name='Envio simulado de ativo.pdf')
+                    done=tab.get_by_role('group',name='Envio simulado de concluido.pdf')
+                    done.get_by_role('button').press('Enter')
+                    tab.clock.run_for(1700)
+                    active.get_by_role('button').press('Enter')
+                    tab.clock.run_for(360)
+                    failed.get_by_role('checkbox').press('Space')
+                    batch.press('Enter')
+                    expect(batch).to_be_focused()
+                    assert active.get_by_role('progressbar').evaluate('(bar) => bar.value')>0
+                    expect(done.get_by_role('progressbar')).to_have_attribute('value','100')
+                    tab.clock.run_for(1800)
+                    expect(failed.get_by_role('status')).to_contain_text('Falha no envio')
+                    expect(active.get_by_role('progressbar')).to_have_attribute('value','100')
+                    batch.press('Enter')
+                    expect(done.get_by_role('progressbar')).to_have_attribute('value','100')
+                    tab.clock.run_for(1800)
+                    expect(failed.get_by_role('progressbar')).to_have_attribute('value','100')
+                    for name in ('falha','ativo','concluido'):
+                        tab.get_by_role('button',name='Remover '+name+'.pdf').press('Enter')
+                    expect(batch).to_be_disabled()
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                finally:
+                    tab.close()
     def validation_feedback():
         visit('validacao')
         form=page.locator('.lab-form').filter(has=page.get_by_role('button',name='Validar dados'))
@@ -1390,7 +1428,7 @@ def e2e(browser):
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
         ('Validação de formulário: tooltips, correção e confirmação',validation_tooltips),
         ('Datas: hora e data com hora em controles nativos',native_date_time_validation),
-        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file),('Envio simulado: progresso, falha, nova tentativa e reinício',file_upload_simulation),('Envio múltiplo simulado: estados por arquivo e remoção',multiple_upload_simulation)]:
+        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file),('Envio simulado: progresso, falha, nova tentativa e reinício',file_upload_simulation),('Envio múltiplo simulado: estados por arquivo e remoção',multiple_upload_simulation),('Envio em lote: pendentes, falhas e preservação de progresso',batch_upload_simulation)]:
         check(name,exercise)
 
     def interactive_navigation():

@@ -96,7 +96,7 @@ Na revisão da `main` em `298e5b7`, a demonstração Banpará permite acumular a
 A página oferece uma seleção única independente com PDF, PNG e JPEG fictícios de até 5 MiB. Um arquivo válido substitui o anterior. Se a nova seleção falhar ou o usuário soltar vários arquivos, a página preserva o arquivo ativo e informa o motivo. A remoção pelo teclado devolve o foco ao seletor. O exemplo mantém o arquivo no navegador durante a visita.
 
 
-O axe-core não detectou violações em quatro estados com arquivo preservado após recusa, em desktop e celular emulado, nos temas claro e escuro. A cobertura segue parcial. Transmissão de arquivos, envio em lote e seletor nativo em aparelho físico seguem abertos. [Auditoria da seleção única](single-file-validation.json)
+O axe-core não detectou violações em quatro estados com arquivo preservado após recusa, em desktop e celular emulado, nos temas claro e escuro. A cobertura segue parcial. Transmissão de arquivos e seletor nativo em aparelho físico seguem abertos. [Auditoria da seleção única](single-file-validation.json)
 
 
 ### Envio simulado na seleção única
@@ -110,3 +110,9 @@ A revisão visual e o axe-core cobriram andamento, falha e conclusão em desktop
 A lista local oferece progresso, falha e nova tentativa independentes por arquivo. Remover um arquivo cancela a simulação correspondente e transfere o foco para a próxima remoção disponível ou para o seletor. As operações permanecem no navegador.
 
 A revisão visual e o axe-core cobriram progresso, falha e conclusão em desktop e celular emulado, nos temas claro e escuro. Foram 12 estados auditados sem violações detectadas. [Auditoria](multiple-upload-simulation.json).
+
+### Envio simulado em lote
+
+A ação inicia os arquivos pendentes e repete tentativas que falharam. As transferências em andamento ou concluídas são preservadas. O teste por teclado cobre início, falha, nova tentativa, preservação de progresso e remoção de todos os arquivos. A transmissão real e o seletor nativo em aparelho físico seguem pendentes.
+
+O axe-core não apontou violações nos 12 estados auditados em desktop e celular emulado, nos temas claro e escuro. [Auditoria](batch-upload-simulation.json)

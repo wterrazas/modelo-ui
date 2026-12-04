@@ -1093,6 +1093,10 @@
       "passed": true
     },
     {
+      "id": "Envio em lote: pendentes, falhas e preservação de progresso",
+      "passed": true
+    },
+    {
       "id": "Abas, menu, painel lateral e hierarquia",
       "passed": true
     },
