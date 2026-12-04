@@ -68,4 +68,6 @@
 
 | Calendário de agendamento | A seleção única passou a respeitar os limites nativos, preservar a edição manual, oferecer limpeza e manter idioma independente do calendário de intervalo. |
 
+| Seletor combinado de data e hora | O calendário prepara dia e horário com segundos antes de aplicar. A hora local preenche o campo independente. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

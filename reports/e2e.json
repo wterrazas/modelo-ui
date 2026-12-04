@@ -1037,6 +1037,14 @@
       "passed": true
     },
     {
+      "id": "Data e hora: calendário, segundos e hora local por teclado",
+      "passed": true
+    },
+    {
+      "id": "Data e hora: edição, descarte e independência de calendário",
+      "passed": true
+    },
+    {
       "id": "Datas: criação, reaplicação, atualização e remoção de atalhos personalizados",
       "passed": true
     },

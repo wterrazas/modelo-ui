@@ -182,3 +182,5 @@ O exemplo de cartão fictício mantém letras coladas visíveis para correção.
 Em **Seleção de datas**, use Shift com Page Up ou Page Down para mudar o ano. **Ir para hoje** só move o foco. **Cancelar seleção** descarta o início pendente e Escape fecha o calendário. Em **Períodos personalizados**, use **Remover** ao lado do atalho.
 
 Em **Data de agendamento**, abra **Escolher data de agendamento no calendário**. É possível escolher uma data entre hoje e 30 dias depois, inclusive, limpar a data e alternar o idioma do calendário. A seleção fecha o calendário e preenche o campo nativo.
+
+Em **Hora e data com hora**, abra **Escolher data e hora no calendário**, escolha um dia, informe a hora e use **Aplicar data e hora**. Escape descarta a edição pendente. **Usar hora local** altera apenas o campo **Hora de exemplo**.

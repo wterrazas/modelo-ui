@@ -67,6 +67,7 @@ for (const [file,data] of Object.entries({'page-registry':pages,'design-tokens':
   {name:'Validação de formulário',structure:['Rótulos e instruções','Resumo de erros com foco','Mensagens de erro e sucesso junto ao campo','Confirmação'],example:'#/validacao'},
   {name:'Período de datas',structure:['Períodos predefinidos','Calendário de intervalo','Data inicial','Data final','Atalhos personalizados','Validação de ordem','Confirmação'],example:'#/data'},
   {name:'Agendamento por data',structure:['Campo de data','Limites inclusivos','Calendário de seleção única','Limpeza da data','Confirmação'],example:'#/data'},
+  {name:'Seleção combinada de data e hora',structure:['Calendário de seleção única','Hora com segundos','Aplicação explícita','Validação no formulário'],example:'#/data'},
   {name:'Alteração em lote',structure:['Filtros','Seleção','Revisão','Confirmação'],example:'#/selecao-em-lote'},
   {name:'Gráfico acessível',structure:['Filtro de período','Visualização','Tabela de dados','Edição de valores em barras e linhas','Exportação'],example:'#/grafico-linhas'},
   {name:'Pedido simulado',structure:['Catálogo','Carrinho','Revisão','Confirmação','Fatura'],example:'#/loja'},

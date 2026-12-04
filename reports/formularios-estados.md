@@ -170,3 +170,9 @@ A revisão visual e o axe-core cobriram seleção pendente, cancelamento e atalh
 O exemplo **Date Picker** do Falcon oferece escolha de um dia. O agendamento Banpará acrescenta limites fictícios inclusivos e reutiliza a navegação por dia, semana, mês e ano. Datas indisponíveis têm estado acessível e a tentativa de selecioná-las mantém o valor. A escolha disponível atualiza o campo nativo e devolve o foco ao controle de abertura. A edição manual, limpeza e Escape permanecem disponíveis. O idioma deste calendário é independente do intervalo. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
 
 A revisão visual e o axe-core cobriram tentativa fora do limite, data selecionada e limpeza em desktop e celular emulado, nos dois temas. O axe-core não apontou violações nos 12 cenários. A verificação dos seletores nativos em aparelho físico e a equivalência integral permanecem abertas. [Auditoria](booking-calendar.json)
+
+### Seleção combinada de data e hora
+
+O **Date & Time Picker** do Falcon oferece um calendário com controle de horário. No Banpará, o calendário permite escolher um dia e preparar a hora com segundos antes de aplicar ao campo nativo. A aplicação exige dia e hora, atualiza a validação e devolve o foco ao controle de abertura. A edição manual pode ser reaberta no calendário, e Escape descarta mudanças pendentes. **Usar hora local** preenche independentemente **Hora de exemplo**. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
+
+A revisão visual e o axe-core cobriram dia ausente, hora ausente e seleção aplicada em desktop e celular emulado, nos temas claro e escuro. O axe-core não apontou violações nos 12 cenários. A equivalência integral e a validação em aparelhos físicos seguem abertas. [Auditoria](combined-date-time.json)

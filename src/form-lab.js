@@ -136,6 +136,7 @@ function banparaFormLab(view, page, {copy,card}) {
     title:'Hora e data com hora',
     action:'Validar horários',
     idPrefix:'lab-date-time',
+    dateTime:true,
     fields:[
       {name:'horario',title:'Hora de exemplo',attributes:'type="time" step="1" required',
         missing:'Informe a hora.',invalid:'Informe uma hora válida.',success:'Hora válida.'},
@@ -332,9 +333,9 @@ function banparaFormLab(view, page, {copy,card}) {
     return reset;
   }
 
-  function validationForm({fields,hint,action,presets,singleDate,idPrefix='lab-validation',tooltips}){
-    const calendarId=singleDate?'lab-booking-calendar':'lab-period-calendar';
-    const instructionId=singleDate?'lab-booking-instruction':'lab-period-instruction';
+  function validationForm({fields,hint,action,presets,singleDate,dateTime,idPrefix='lab-validation',tooltips}){
+    const calendarId=dateTime?'lab-date-time-calendar':singleDate?'lab-booking-calendar':'lab-period-calendar';
+    const instructionId=calendarId+'-instruction';
     return form(`<section class="lab-validation-summary" aria-labelledby="${idPrefix}-title" hidden>
       <h3 id="${idPrefix}-title" tabindex="-1"></h3>
       <ul>${fields.map(({name})=>`<li hidden><button type="button" data-validation-target="${name}"></button></li>`).join('')}</ul>
@@ -342,10 +343,10 @@ function banparaFormLab(view, page, {copy,card}) {
       ${presets?`<fieldset><legend>Períodos predefinidos</legend>
         <div class="library-row">${presets.map(({title})=>`<button type="button" class="btn secondary" data-period-preset>${title}</button>`).join('')}</div>
       </fieldset>`:''}
-      ${presets || singleDate?`<details id="${calendarId}" class="lab-period-calendar">
-        <summary>${singleDate?'Escolher data de agendamento no calendário':'Escolher no calendário'}</summary>
+      ${presets || singleDate || dateTime?`<details id="${calendarId}" class="lab-period-calendar">
+        <summary>${dateTime?'Escolher data e hora no calendário':singleDate?'Escolher data de agendamento no calendário':'Escolher no calendário'}</summary>
         <label class="lab-field lab-calendar-locale"><span>Idioma do calendário</span>
-          <select id="${singleDate?'lab-booking-calendar-locale':'lab-calendar-locale'}">
+          <select id="${dateTime?'lab-date-time-calendar-locale':singleDate?'lab-booking-calendar-locale':'lab-calendar-locale'}">
             <option value="pt-BR">Português (Brasil)</option>
             <option value="en-GB">Inglês (Reino Unido)</option>
             <option value="bn-BD">Bengali (Bangladesh)</option>
@@ -355,14 +356,19 @@ function banparaFormLab(view, page, {copy,card}) {
           <strong data-period-month-label aria-live="polite"></strong>
           <button type="button" class="btn secondary" data-period-month="1">Próximo mês</button>
         </div>
-        <p id="${instructionId}">Use as setas para percorrer os dias. Page Up e Page Down mudam o mês. Com Shift, mudam o ano. ${singleDate?'Escolha uma data disponível.':'Selecione o início e o fim.'}</p>
+        <p id="${instructionId}">Use as setas para percorrer os dias. Page Up e Page Down mudam o mês. Com Shift, mudam o ano. ${dateTime?'Escolha um dia e informe a hora.':singleDate?'Escolha uma data disponível.':'Selecione o início e o fim.'}</p>
         <div class="library-calendar ui-calendar" role="group" aria-label="Dias do mês" aria-describedby="${instructionId}"></div>
         <div class="library-row">
           <button type="button" class="btn secondary" data-period-today>Ir para hoje</button>
-          ${singleDate?`<button type="button" class="btn secondary" data-booking-clear disabled>Limpar data</button>`:
+          ${dateTime?'':singleDate?`<button type="button" class="btn secondary" data-booking-clear disabled>Limpar data</button>`:
             `<button type="button" class="btn secondary" data-period-cancel hidden>Cancelar seleção</button>`}
         </div>
-        <p role="status" data-period-selection></p>
+        <p id="${calendarId}-selection" role="status" data-period-selection></p>
+        ${dateTime?`<div class="lab-validation-field">
+          <label class="lab-field"><span>Hora para a data escolhida</span>
+            <input type="time" step="1" data-calendar-time aria-describedby="${calendarId}-selection"></label>
+        </div>
+        <div class="library-row"><button type="button" class="btn secondary" data-apply-date-time>Aplicar data e hora</button></div>`:''}
       </details>`:''}
       ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,checkbox})=>{
         const controlAttributes=`id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}`;
@@ -376,6 +382,7 @@ function banparaFormLab(view, page, {copy,card}) {
           <p id="${idPrefix}-feedback-${name}"${tooltips?' class="lab-validation-tooltip"':''} hidden></p>
           ${hint?`<p id="${id}-hint">${hint}</p>`:''}</div>`;
       }).join('')}
+      ${dateTime?`<div class="library-row"><button type="button" class="btn secondary" data-use-local-time>Usar hora local</button></div>`:''}
       ${presets?`<details class="lab-period-calendar">
         <summary>Períodos personalizados</summary>
         <div class="lab-validation-field">
@@ -477,13 +484,23 @@ function banparaFormLab(view, page, {copy,card}) {
       else announce('Dados de exemplo validados.');
     };
     localForm.oninput=event=>{
-      if(event.target.id==='lab-period-name')return;
+      if(event.target.id==='lab-period-name' || event.target.hasAttribute('data-calendar-time'))return;
       announce('');
       if(revalidate)showFeedback();
     };
-    if(validation.presets || validation.singleDate){
+    if(validation.dateTime){
+      const localTime=localForm.elements.namedItem('horario');
+      $('[data-use-local-time]').onclick=()=>{
+        const now=new Date();
+        localTime.value=[now.getHours(),now.getMinutes(),now.getSeconds()].map(part=>String(part).padStart(2,'0')).join(':');
+        localTime.dispatchEvent(new Event('input',{bubbles:true}));
+        announce('Hora local preenchida.');
+      };
+    }
+    if(validation.presets || validation.singleDate || validation.dateTime){
       const booking=validation.singleDate?localForm.elements.namedItem('data'):null;
-      const currentDate=booking || start;
+      const dateTime=validation.dateTime?localForm.elements.namedItem('dataHora'):null;
+      const currentDate=booking || dateTime || start;
       const outsideBooking=key=>booking && (key<booking.min || key>booking.max);
       const applyPeriod=(first,last)=>{
         start.value=first;
@@ -491,13 +508,15 @@ function banparaFormLab(view, page, {copy,card}) {
         showFeedback();
         announce(`Período preenchido de ${dateLabel(first)} a ${dateLabel(last)}.`);
       };
-      const calendar=$(booking?'#lab-booking-calendar':'#lab-period-calendar');
+      const calendar=$(dateTime?'#lab-date-time-calendar':booking?'#lab-booking-calendar':'#lab-period-calendar');
       const days=calendar.querySelector('.library-calendar');
       const monthLabel=calendar.querySelector('[data-period-month-label]');
       const selection=calendar.querySelector('[data-period-selection]');
       const localeControl=calendar.querySelector('select');
       const cancel=calendar.querySelector('[data-period-cancel]');
       const clear=calendar.querySelector('[data-booking-clear]');
+      const time=calendar.querySelector('[data-calendar-time]');
+      let draftDate='';
       const summary=calendar.querySelector('summary');
       // Keep the form values in ISO format. Only the calendar uses these locales.
       const firstDays={'pt-BR':0,'en-GB':1,'bn-BD':0};
@@ -551,7 +570,7 @@ function banparaFormLab(view, page, {copy,card}) {
             const day=new Date(first);
             day.setDate(index+1);
             const key=fieldValue(day);
-            const selected=booking?key===booking.value:pendingKey ? key===pendingKey : Boolean(start.value && end.value && key>=start.value && key<=end.value);
+            const selected=dateTime?key===draftDate:booking?key===booking.value:pendingKey ? key===pendingKey : Boolean(start.value && end.value && key>=start.value && key<=end.value);
             return `<button type="button" class="btn secondary" data-date="${key}" tabindex="${key===activeKey?0:-1}"
               lang="${locale}" aria-label="${dayFormat.format(day)}" ${key===todayKey?'aria-current="date"':''} ${outsideBooking(key)?'aria-disabled="true"':''} aria-pressed="${selected}">${dayNumber.format(index+1)}</button>`;
           }).join('');
@@ -561,7 +580,13 @@ function banparaFormLab(view, page, {copy,card}) {
         pending=null;
         selection.textContent='';
         if(!calendar.open)return;
-        active=currentDate.value?readDay(currentDate.value):new Date();
+        const [date,hour]=currentDate.value.split('T');
+        if(time){
+          draftDate=date;
+          time.value=hour || '';
+          if(draftDate)selection.textContent='Data selecionada: '+dateLabel(draftDate)+'.';
+        }
+        active=date?readDay(date):new Date();
         if(outsideBooking(fieldValue(active)))active=readDay(booking.min);
         drawDays();
       }
@@ -580,6 +605,34 @@ function banparaFormLab(view, page, {copy,card}) {
         drawDays(true);
         selection.textContent='Data de agendamento removida.';
       };
+      if(time){
+        const apply=calendar.querySelector('[data-apply-date-time]');
+        time.onkeydown=event=>{
+          if(event.key!=='Enter' || event.isComposing)return;
+          event.preventDefault();
+          apply.click();
+        };
+        time.oninput=()=>{
+          selection.textContent=draftDate?'Data selecionada: '+dateLabel(draftDate)+'.':'Escolha um dia no calendário.';
+        };
+        apply.onclick=()=>{
+          if(!draftDate){
+            selection.textContent='Escolha um dia no calendário.';
+            drawDays(true);
+            return;
+          }
+          if(!time.value){
+            selection.textContent='Informe a hora para a data escolhida.';
+            time.focus();
+            return;
+          }
+          dateTime.value=`${draftDate}T${time.value}`;
+          dateTime.dispatchEvent(new Event('input',{bubbles:true}));
+          calendar.open=false;
+          summary.focus();
+          announce('Data e hora preenchidas.');
+        };
+      }
       calendar.onkeydown=event=>{
         if(event.key!=='Escape' || !calendar.open)return;
         event.preventDefault();
@@ -593,7 +646,7 @@ function banparaFormLab(view, page, {copy,card}) {
         drawDays();
         announcePending();
       };
-      for(const field of booking?[booking]:[start,end])field.addEventListener('input',resetCalendar);
+      for(const field of booking || dateTime?[currentDate]:[start,end])field.addEventListener('input',resetCalendar);
       if(validation.presets){
         localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
           button.onclick=()=>{
@@ -684,6 +737,12 @@ function banparaFormLab(view, page, {copy,card}) {
         const button=event.target.closest('[data-date]');
         if(!button)return;
         active=readDay(button.dataset.date);
+        if(dateTime){
+          draftDate=button.dataset.date;
+          selection.textContent='Data selecionada: '+dateLabel(draftDate)+'.';
+          drawDays(true);
+          return;
+        }
         if(booking){
           if(outsideBooking(button.dataset.date)){
             selection.textContent='Escolha uma data dentro do período de agendamento.';

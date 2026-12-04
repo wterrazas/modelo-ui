@@ -1825,6 +1825,78 @@ def e2e(browser):
         expect(status).to_be_empty()
         submit.press('Enter')
         expect(status).to_have_text('Dados de exemplo validados.')
+    def combined_date_time_calendar():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+                try:
+                    tab.clock.set_fixed_time('2028-02-29T15:30:45Z')
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    submit=tab.get_by_role('button',name='Validar horários')
+                    form=tab.locator('form').filter(has=submit)
+                    calendar=form.locator('#lab-date-time-calendar')
+                    toggle=calendar.locator('summary')
+                    hour=form.get_by_label('Hora de exemplo',exact=True)
+                    combined=form.get_by_label('Data e hora de exemplo',exact=True)
+                    draft=calendar.get_by_label('Hora para a data escolhida')
+                    apply=calendar.get_by_role('button',name='Aplicar data e hora')
+                    status=calendar.get_by_role('status')
+                    submit.press('Enter')
+                    expect(form.locator('.lab-validation-summary h3')).to_have_text('Corrija 2 campos')
+                    form.get_by_role('button',name='Usar hora local').press('Enter')
+                    expect(hour).to_have_value('12:30:45')
+                    toggle.press('Enter')
+                    apply.press('Enter')
+                    expect(status).to_contain_text('Escolha um dia')
+                    today=calendar.locator('[data-date="2028-02-29"]')
+                    expect(today).to_be_focused()
+                    today.press('Enter')
+                    expect(combined).to_have_value('')
+                    apply.press('Enter')
+                    expect(status).to_contain_text('Informe a hora')
+                    expect(draft).to_be_focused()
+                    draft.fill('08:30:15')
+                    draft.press('Enter')
+                    expect(combined).to_have_value('2028-02-29T08:30:15')
+                    expect(toggle).to_be_focused()
+                    expect(hour).to_have_value('12:30:45')
+                    submit.press('Enter')
+                    expect(form.locator('[data-lab-status]')).to_have_text('Dados de exemplo validados.')
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                finally:
+                    tab.close()
+    def combined_date_time_correction():
+        tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
+        try:
+            tab.goto(base+'/dist/#/data')
+            form=tab.locator('form').filter(has=tab.get_by_role('button',name='Validar horários'))
+            combined=form.get_by_label('Data e hora de exemplo',exact=True)
+            field=tab.get_by_label('Data fictícia do agendamento')
+            combined.fill('2028-03-10T14:25:10')
+            calendar=form.locator('#lab-date-time-calendar')
+            draft=calendar.get_by_label('Hora para a data escolhida')
+            toggle=calendar.locator('summary')
+            toggle.press('Enter')
+            date=calendar.locator('[data-date="2028-03-10"]')
+            expect(date).to_have_attribute('aria-pressed','true')
+            expect(draft).to_have_value('14:25:10')
+            calendar.get_by_label('Idioma do calendário').select_option('en-GB')
+            expect(date).to_have_accessible_name('Friday, 10 March 2028')
+            draft.fill('16:00:17')
+            draft.press('Escape')
+            expect(toggle).to_be_focused()
+            expect(combined).to_have_value('2028-03-10T14:25:10')
+            toggle.press('Enter')
+            expect(draft).to_have_value('14:25:10')
+            date.press('ArrowRight')
+            tab.keyboard.press('Enter')
+            calendar.get_by_role('button',name='Aplicar data e hora').press('Enter')
+            expect(combined).to_have_value('2028-03-11T14:25:10')
+            expect(field).to_have_value('')
+            expect(tab.locator('#lab-calendar-locale')).to_have_value('pt-BR')
+        finally:
+            tab.close()
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
@@ -1834,6 +1906,8 @@ def e2e(browser):
         ('Calendário: cancelar seleção e devolver o foco',calendar_cancel_selection),
         ('Agendamento: limites e seleção única no calendário',booking_calendar_limits),
         ('Agendamento: edição, limpeza, Escape e idioma independente',booking_calendar_edit),
+        ('Data e hora: calendário, segundos e hora local por teclado',combined_date_time_calendar),
+        ('Data e hora: edição, descarte e independência de calendário',combined_date_time_correction),
         ('Datas: criação, reaplicação, atualização e remoção de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),

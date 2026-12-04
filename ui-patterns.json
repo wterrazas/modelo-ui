@@ -62,6 +62,16 @@
     "example": "#/data"
   },
   {
+    "name": "Seleção combinada de data e hora",
+    "structure": [
+      "Calendário de seleção única",
+      "Hora com segundos",
+      "Aplicação explícita",
+      "Validação no formulário"
+    ],
+    "example": "#/data"
+  },
+  {
     "name": "Alteração em lote",
     "structure": [
       "Filtros",
