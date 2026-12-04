@@ -11,4 +11,4 @@ A ordem prioriza os critérios acordados na conversa. Alterações devem continu
 
 A [revisão dos formulários](../reports/formularios-estados.md) identifica os critérios ainda abertos em validação, datas e máscaras para a próxima rodada de equivalência.
 
-A localização em `#/data` está disponível nos três idiomas do calendário. O próximo recorte dos formulários é revisar os comportamentos de seleção e limites da referência e os controles nativos em dispositivos físicos.
+A localização em `#/data` está disponível nos três idiomas do calendário. A página também tem um exemplo independente de agendamento com limites inclusivos. O próximo recorte dos formulários é comparar a seleção, a remoção e as rejeições de arquivos em `#/arquivos` com o File Uploader do Falcon. A validação de controles nativos em dispositivos físicos segue aberta.

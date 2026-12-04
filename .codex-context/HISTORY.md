@@ -38,4 +38,6 @@
 
 | Localização do calendário | O calendário de intervalo passou a exibir português do Brasil, inglês do Reino Unido e bengali, com semana, dias e nomes acessíveis localizados. A troca preserva o intervalo e os valores internos. |
 
+| Limites de agendamento | A revisão do Date Picker encontrou exemplos sem restrição mínima ou máxima declarada. A página local ganhou um formulário separado para validar datas de hoje até 30 dias depois, com mensagens distintas para cada limite. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

@@ -131,6 +131,8 @@ Em **Escolher no calendário**, selecione dois dias para preencher o período. P
 
 Em **Períodos personalizados**, preencha **Início** e **Fim**, dê um nome ao atalho e use **Salvar período como atalho**. Clique no novo atalho para reaplicar as datas. Salvar com o mesmo nome atualiza o período. Os atalhos ficam disponíveis enquanto a demonstração estiver aberta.
 
+Em **Data de agendamento**, escolha uma data de hoje até 30 dias à frente, no fuso do navegador. Os dois limites são aceitos. O resumo indica datas fora da janela, e o campo nativo usa o formato de exibição do navegador. Esse formulário é separado do calendário de intervalo.
+
 O exemplo **Hora e data com hora** usa controles nativos com segundos e tem seu próprio botão de validação.
 
 Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Data e hora são opcionais. O formulário confere se a data em **DD/MM/AAAA** existe no calendário. Para a hora, há um campo de 24 horas e outro de 12 horas. No segundo, digite seis dígitos seguidos de AM ou PM. Por exemplo, `120000am` vira `12:00:00 AM`.

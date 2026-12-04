@@ -1017,6 +1017,10 @@
       "passed": true
     },
     {
+      "id": "Datas: agendamento com limites inclusivos no fuso local",
+      "passed": true
+    },
+    {
       "id": "Datas: criação, reaplicação e atualização de atalhos personalizados",
       "passed": true
     },

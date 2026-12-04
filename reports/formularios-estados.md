@@ -76,3 +76,9 @@ Em `#/data`, a referência configura nome e datas no exemplo. A demonstração l
 O exemplo **Localization** da referência inclui um calendário de intervalo em Bengali. No Modelo Banpará, a preferência é aplicada ao calendário em `#/data`, com português do Brasil por padrão, inglês do Reino Unido e bengali. Foram exercitados nomes de meses e de dias, números bengalis, semana iniciada na segunda-feira em inglês, Home e End, e preservação da data inicial enquanto o idioma muda. Os campos do formulário conservam as datas selecionadas. [Auditoria dos 12 estados abertos](calendar-localization.json). A escolha de idioma vale durante a visita à demonstração.
 
 Capturas do calendário em bengali no [celular em tema escuro](../captures/implementation/states/calendario-bengali-celular.png) e em [desktop em tema claro](../captures/implementation/states/calendario-bengali-desktop.png).
+
+### Seleção de data com limites
+
+Os exemplos de Date Picker da referência usam seleção simples, data e hora e intervalo. A página consultada não declara `minDate` ou `maxDate` nesses exemplos. Em `#/data`, a demonstração **Data de agendamento** acrescenta uma regra fictícia independente, de hoje até 30 dias depois, com os dois limites inclusivos. A regra usa datas do calendário no fuso local. A suíte cobre virada de dia entre UTC e Belém, fevereiro bissexto, envio vazio, excesso em ambas as direções, correção pelo resumo e aceitação dos limites. Os campos do formulário de período permanecem independentes. [Auditoria das validações de agendamento](booking-date-validation.json).
+
+Capturas da rejeição após a data máxima no [celular em tema escuro](../captures/implementation/states/agendamento-fora-do-limite-celular.png) e em [desktop em tema claro](../captures/implementation/states/agendamento-fora-do-limite-desktop.png).

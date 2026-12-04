@@ -9,6 +9,9 @@ function banparaFormLab(view, page, {copy,card}) {
   const contact = () => text('Nome', 'name="nome" required maxlength="80"') +
     text('E-mail fictício','name="email" type="email" required placeholder="pessoa@example.test"');
   const currencyValue = value => Number(value.replace(',','.'));
+  const dateLabel=key=>key.split('-').reverse().join('/');
+  const fieldValue=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()]
+    .map((part,index)=>String(part).padStart(index===0?4:2,'0')).join('-');
   const validationForms = {
     validacao: {
       title:'Dados de exemplo',
@@ -131,6 +134,23 @@ function banparaFormLab(view, page, {copy,card}) {
         missing:'Informe a data e a hora.',invalid:'Informe uma data e uma hora válidas.',success:'Data e hora válidas.'}
     ]
   };
+  function bookingDateValidation(today){
+    const last=new Date(today);
+    last.setDate(last.getDate()+30);
+    const min=fieldValue(today), max=fieldValue(last);
+    return {
+      title:'Data de agendamento',
+      action:'Validar agendamento',
+      idPrefix:'lab-booking',
+      fields:[{name:'data',title:'Data fictícia do agendamento',
+        attributes:`type="date" required min="${min}" max="${max}"`,
+        hint:`Escolha de ${dateLabel(min)} a ${dateLabel(max)}, incluindo os dois limites.`,
+        missing:'Informe a data fictícia do agendamento.',
+        invalid:'Informe uma data válida.',
+        underflow:`Escolha uma data a partir de ${dateLabel(min)}.`,
+        overflow:`Escolha uma data até ${dateLabel(max)}.`}]
+    };
+  }
   const tooltipValidation={
     title:'Validação com tooltips',
     action:'Validar campos com tooltips',
@@ -299,10 +319,12 @@ function banparaFormLab(view, page, {copy,card}) {
     });
     const hasSuccessFeedback=fields.some(({success})=>success);
     let revalidate=false;
-    function fieldError({field,trim,missing,invalid,underflow,validate}){
-      const {badInput,valueMissing,rangeUnderflow,valid}=field.validity;
+    function fieldError({field,trim,missing,invalid,underflow,overflow,validate}){
+      const {badInput,valueMissing,rangeUnderflow,rangeOverflow,valid}=field.validity;
       if(!badInput && (valueMissing || (trim && !field.value.trim())))return missing;
-      if(!valid)return rangeUnderflow && underflow?underflow:invalid;
+      if(rangeUnderflow && underflow)return underflow;
+      if(rangeOverflow && overflow)return overflow;
+      if(!valid)return invalid;
       return field.value && validate ? validate(field.value) : '';
     }
     const money=fields.find(({field})=>field.id==='lab-mask-currency');
@@ -352,9 +374,6 @@ function banparaFormLab(view, page, {copy,card}) {
       if(revalidate)showFeedback();
     };
     if(validation.presets){
-      const dateLabel=key=>key.split('-').reverse().join('/');
-      const fieldValue=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()]
-        .map((part,index)=>String(part).padStart(index===0?4:2,'0')).join('-');
       const applyPeriod=(first,last)=>{
         start.value=first;
         end.value=last;
@@ -532,7 +551,7 @@ function banparaFormLab(view, page, {copy,card}) {
     }
   }
   if(validation)mountValidation(localForm,validation);
-  const additionalForms={validacao:[selectionValidation,tooltipValidation],data:[dateTimeValidation]}[page.id] || [];
+  const additionalForms={validacao:[selectionValidation,tooltipValidation],data:[dateTimeValidation,bookingDateValidation(new Date())]}[page.id] || [];
   for(const additionalValidation of additionalForms){
     view.insertAdjacentHTML('beforeend',card(additionalValidation.title,`<div class="lab">${validationForm(additionalValidation)}</div>`));
     mountValidation(view.lastElementChild.querySelector('form'),additionalValidation);

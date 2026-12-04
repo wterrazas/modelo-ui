@@ -541,6 +541,39 @@ def e2e(browser):
             assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
         finally:
             tab.close()
+    def bounded_booking_date():
+        tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
+        try:
+            # After midnight UTC, it is still February 29 in Belém.
+            tab.clock.set_fixed_time('2028-03-01T02:30:00Z')
+            tab.goto(base+'/dist/#/data')
+            submit=tab.get_by_role('button',name='Validar agendamento')
+            form=tab.locator('form.lab-form').filter(has=submit)
+            field=form.get_by_label('Data fictícia do agendamento')
+            summary=form.locator('.lab-validation-summary')
+            heading=summary.get_by_role('heading')
+            status=form.locator('[data-lab-status]')
+            expect(field).to_have_attribute('min','2028-02-29')
+            expect(field).to_have_attribute('max','2028-03-30')
+            expect(field).to_have_accessible_description(
+                'Escolha de 29/02/2028 a 30/03/2028, incluindo os dois limites.')
+            submit.press('Enter')
+            expect(heading).to_be_focused()
+            summary.get_by_role('button',name=re.compile('Informe a data fictícia')).press('Enter')
+            expect(field).to_be_focused()
+            field.fill('2028-02-28')
+            expect(summary).to_contain_text('a partir de 29/02/2028')
+            field.fill('2028-03-31')
+            expect(summary).to_contain_text('até 30/03/2028')
+            for value in ('2028-02-29','2028-03-30'):
+                field.fill(value)
+                submit.press('Enter')
+                expect(summary).to_be_hidden()
+                expect(status).to_have_text('Dados de exemplo validados.')
+            expect(tab.get_by_label('Início',exact=True)).to_have_value('')
+            expect(tab.get_by_label('Fim',exact=True)).to_have_value('')
+        finally:
+            tab.close()
     def custom_date_presets():
         visit('data')
         confirm=page.get_by_role('button',name='Validar período',exact=True)
@@ -1185,6 +1218,7 @@ def e2e(browser):
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
         ('Datas: localização, semana e preservação do intervalo',localized_date_calendar),
+        ('Datas: agendamento com limites inclusivos no fuso local',bounded_booking_date),
         ('Datas: criação, reaplicação e atualização de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
