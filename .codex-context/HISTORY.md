@@ -64,4 +64,6 @@
 
 | Colagem de cartão fictício e telefone dos EUA | O cartão preserva letras para correção, e o telefone reconhece o prefixo 1 em números completos colados. |
 
+| Navegação e correção no calendário | A seleção de período ganhou navegação anual, retorno a hoje, cancelamento e fechamento por Escape. Os atalhos personalizados passaram a ter remoção com retorno de foco. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

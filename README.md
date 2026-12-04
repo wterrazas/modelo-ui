@@ -178,3 +178,5 @@ No campo em reais, a colagem aceita valores como `R$ 1.234`. O campo identifica 
 Em **Máscaras de entrada**, a URL remove espaços externos na colagem, rejeita portas inválidas e conserva maiúsculas no caminho, na consulta e no fragmento. O IPv4 aceita espaços externos e vírgulas na colagem, com a faixa de 0 a 255 por parte validada no formulário.
 
 O exemplo de cartão fictício mantém letras coladas visíveis para correção. No telefone fictício dos EUA, cole um número completo como `1 (202) 555-0100` para obter `+1 202-555-0100`.
+
+Em **Seleção de datas**, use Shift com Page Up ou Page Down para mudar o ano. **Ir para hoje** só move o foco. **Cancelar seleção** descarta o início pendente e Escape fecha o calendário. Em **Períodos personalizados**, use **Remover** ao lado do atalho.

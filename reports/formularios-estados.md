@@ -158,3 +158,9 @@ A revisão visual e o axe-core cobriram erro e correção nos dois temas, em des
 O Falcon configura o cartão em quatro grupos de quatro dígitos e oferece dois exemplos de telefone dos EUA. No Banpará, letras coladas no cartão ficam disponíveis para correção no resumo, e a colagem integral de um telefone dos EUA com prefixo 1 e dez dígitos reconhece o código +1. A suíte usa `Ctrl+V`, corrige os dois campos por teclado e confirma a validação com dados fictícios. A equivalência permanece parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
 
 A revisão visual e o axe-core cobriram erro e correção nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos oito cenários auditados. [Auditoria](card-us-phone-paste.json)
+
+### Navegação e correção no calendário de intervalo
+
+O exemplo **Range** do Falcon é a referência funcional. O calendário Banpará permite voltar à data atual sem modificar os campos, mudar o ano com Shift e Page Up ou Page Down, cancelar um início pendente ou fechar com Escape. O teste de ano bissexto confirma que 29/02 é ajustado para 28/02 ao mudar para um ano comum. A remoção de um atalho do período mantém as datas selecionadas e leva o foco ao atalho vizinho ou ao nome do atalho. A equivalência permanece parcial. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
+
+A revisão visual e o axe-core cobriram seleção pendente, cancelamento e atalho salvo nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos 12 cenários auditados. [Auditoria](calendar-navigation-correction.json)

@@ -352,8 +352,12 @@ function banparaFormLab(view, page, {copy,card}) {
           <strong data-period-month-label aria-live="polite"></strong>
           <button type="button" class="btn secondary" data-period-month="1">Próximo mês</button>
         </div>
-        <p id="lab-period-instruction">Use as setas para percorrer os dias. Selecione o início e o fim.</p>
+        <p id="lab-period-instruction">Use as setas para percorrer os dias. Page Up e Page Down mudam o mês. Com Shift, mudam o ano. Selecione o início e o fim.</p>
         <div class="library-calendar ui-calendar" role="group" aria-label="Dias do mês" aria-describedby="lab-period-instruction"></div>
+        <div class="library-row">
+          <button type="button" class="btn secondary" data-period-today>Ir para hoje</button>
+          <button type="button" class="btn secondary" data-period-cancel hidden>Cancelar seleção</button>
+        </div>
         <p role="status" data-period-selection></p>
       </details>`:''}
       ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,checkbox})=>{
@@ -485,6 +489,8 @@ function banparaFormLab(view, page, {copy,card}) {
       const monthLabel=calendar.querySelector('[data-period-month-label]');
       const selection=calendar.querySelector('[data-period-selection]');
       const localeControl=$('#lab-calendar-locale');
+      const cancel=calendar.querySelector('[data-period-cancel]');
+      const summary=calendar.querySelector('summary');
       // Keep the form values in ISO format. Only the calendar uses these locales.
       const firstDays={'pt-BR':0,'en-GB':1,'bn-BD':0};
       let locale, monthFormat, dayFormat, weekdayFormat, dateFormat, dayNumber;
@@ -524,6 +530,8 @@ function banparaFormLab(view, page, {copy,card}) {
         const month=monthFormat.format(first);
         if(monthLabel.textContent!==month)monthLabel.textContent=month;
         const activeKey=fieldValue(active);
+        const todayKey=fieldValue(new Date());
+        cancel.hidden=!pending;
         const pendingKey=pending && fieldValue(pending);
         const weekdayHeaders=Array.from({length:7},(_,index)=>{
           const day=new Date(2024,0,7+firstDays[locale]+index,12);
@@ -536,7 +544,7 @@ function banparaFormLab(view, page, {copy,card}) {
             const key=fieldValue(day);
             const selected=pendingKey ? key===pendingKey : Boolean(start.value && end.value && key>=start.value && key<=end.value);
             return `<button type="button" class="btn secondary" data-date="${key}" tabindex="${key===activeKey?0:-1}"
-              lang="${locale}" aria-label="${dayFormat.format(day)}" aria-pressed="${selected}">${dayNumber.format(index+1)}</button>`;
+              lang="${locale}" aria-label="${dayFormat.format(day)}" ${key===todayKey?'aria-current="date"':''} aria-pressed="${selected}">${dayNumber.format(index+1)}</button>`;
           }).join('');
         if(moveFocus)days.querySelector('[tabindex="0"]').focus();
       }
@@ -547,6 +555,22 @@ function banparaFormLab(view, page, {copy,card}) {
         active=start.value?readDay(start.value):new Date();
         drawDays();
       }
+      calendar.querySelector('[data-period-today]').onclick=()=>{
+        active=new Date();
+        drawDays(true);
+      };
+      cancel.onclick=()=>{
+        pending=null;
+        selection.textContent='Seleção cancelada.';
+        drawDays(true);
+      };
+      calendar.onkeydown=event=>{
+        if(event.key!=='Escape' || !calendar.open)return;
+        event.preventDefault();
+        resetCalendar();
+        calendar.open=false;
+        summary.focus();
+      };
       calendar.addEventListener('toggle',resetCalendar);
       localeControl.onchange=()=>{
         updateLocale();
@@ -602,7 +626,23 @@ function banparaFormLab(view, page, {copy,card}) {
             applyPeriod(...savedPeriods.get(title));
             resetCalendar();
           };
-          shortcuts.append(button);
+          const item=document.createElement('div');
+          item.className='lab-period-shortcut';
+          const remove=document.createElement('button');
+          remove.type='button';
+          remove.className='btn secondary';
+          remove.textContent='Remover';
+          remove.setAttribute('aria-label','Remover atalho '+title);
+          remove.onclick=()=>{
+            const next=item.nextElementSibling || item.previousElementSibling;
+            savedPeriods.delete(title);
+            item.remove();
+            shortcuts.hidden=!savedPeriods.size;
+            (next?.querySelector('button') || name).focus();
+            announce(`Atalho ${title} removido.`);
+          };
+          item.append(button,remove);
+          shortcuts.append(item);
           shortcuts.hidden=false;
         }
         name.value='';
@@ -640,7 +680,7 @@ function banparaFormLab(view, page, {copy,card}) {
       days.onkeydown=event=>{
         const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,
           Home:-weekdayOffset(active),End:6-weekdayOffset(active)};
-        if(event.key==='PageUp' || event.key==='PageDown')moveMonth(event.key==='PageUp'?-1:1);
+        if(event.key==='PageUp' || event.key==='PageDown')moveMonth((event.key==='PageUp'?-1:1)*(event.shiftKey?12:1));
         else if(Object.hasOwn(offsets,event.key)){
           active=new Date(active);
           active.setDate(active.getDate()+offsets[event.key]);

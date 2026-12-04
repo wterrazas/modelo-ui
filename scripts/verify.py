@@ -499,6 +499,63 @@ def e2e(browser):
             expect(leap).to_have_attribute('aria-pressed','true')
         finally:
             tab.close()
+    def calendar_year_navigation():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+                try:
+                    tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    calendar=tab.locator('#lab-period-calendar')
+                    calendar.locator('summary').press('Enter')
+                    today=calendar.locator('[data-date="2028-02-29"]')
+                    expect(today).to_have_attribute('aria-current','date')
+                    today.press('Shift+PageDown')
+                    next_year=calendar.locator('[data-date="2029-02-28"]')
+                    expect(next_year).to_be_focused()
+                    next_year.press('Shift+PageUp')
+                    expect(calendar.locator('[data-date="2028-02-28"]')).to_be_focused()
+                    calendar.get_by_role('button',name='Ir para hoje').press('Enter')
+                    expect(today).to_be_focused()
+                    expect(tab.get_by_label('Início',exact=True)).to_have_value('')
+                    expect(tab.get_by_label('Fim',exact=True)).to_have_value('')
+                finally:
+                    tab.close()
+    def calendar_cancel_selection():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+                try:
+                    tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    start=tab.get_by_label('Início',exact=True)
+                    end=tab.get_by_label('Fim',exact=True)
+                    start.fill('2028-02-20')
+                    end.fill('2028-02-21')
+                    calendar=tab.locator('#lab-period-calendar')
+                    summary=calendar.locator('summary')
+                    summary.press('Enter')
+                    today=calendar.locator('[data-date="2028-02-29"]')
+                    today.press('Enter')
+                    calendar.get_by_role('button',name='Cancelar seleção').press('Enter')
+                    expect(today).to_be_focused()
+                    expect(calendar.get_by_role('status')).to_have_text('Seleção cancelada.')
+                    expect(start).to_have_value('2028-02-20')
+                    expect(end).to_have_value('2028-02-21')
+                    expect(calendar.locator('[data-date="2028-02-20"]')).to_have_attribute('aria-pressed','true')
+                    today.press('Enter')
+                    today.press('Escape')
+                    expect(summary).to_be_focused()
+                    expect(calendar).not_to_have_attribute('open','')
+                    summary.press('Enter')
+                    expect(calendar.get_by_role('button',name='Cancelar seleção')).to_be_hidden()
+                    expect(start).to_have_value('2028-02-20')
+                    expect(end).to_have_value('2028-02-21')
+                    assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                finally:
+                    tab.close()
     def localized_date_calendar():
         tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
         try:
@@ -610,7 +667,7 @@ def e2e(browser):
         end.fill('2028-03-08')
         name.fill('Revisão')
         save.press('Space')
-        expect(shortcuts.get_by_role('button')).to_have_count(2)
+        expect(shortcuts.get_by_role('button')).to_have_count(4)
         closing.press('Enter')
         expect(closing).to_be_focused()
         expect(start).to_have_value('2028-02-29')
@@ -620,13 +677,21 @@ def e2e(browser):
         name.fill('Fechamento')
         save.press('Enter')
         expect(status).to_have_text('Atalho Fechamento atualizado de 29/02/2028 a 01/03/2028.')
-        expect(shortcuts.get_by_role('button')).to_have_count(2)
+        expect(shortcuts.get_by_role('button')).to_have_count(4)
         shortcuts.get_by_role('button',name='Revisão',exact=True).press('Enter')
         expect(end).to_have_value('2028-03-08')
         closing.press('Enter')
         expect(end).to_have_value('2028-03-01')
         confirm.press('Enter')
         expect(status).to_have_text('Dados de exemplo validados.')
+        shortcuts.get_by_role('button',name='Remover atalho Fechamento').press('Enter')
+        expect(shortcuts.get_by_role('button',name='Revisão',exact=True)).to_be_focused()
+        expect(closing).to_have_count(0)
+        expect(end).to_have_value('2028-03-01')
+        expect(status).to_have_text('Atalho Fechamento removido.')
+        shortcuts.get_by_role('button',name='Remover atalho Revisão').press('Enter')
+        expect(name).to_be_focused()
+        expect(shortcuts).to_be_hidden()
         page.reload()
         expect(shortcuts).to_be_hidden()
     def masked_calendar_date():
@@ -1693,7 +1758,9 @@ def e2e(browser):
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
         ('Datas: localização, semana e preservação do intervalo',localized_date_calendar),
         ('Datas: agendamento com limites inclusivos no fuso local',bounded_booking_date),
-        ('Datas: criação, reaplicação e atualização de atalhos personalizados',custom_date_presets),
+        ('Calendário: navegação anual e retorno a hoje',calendar_year_navigation),
+        ('Calendário: cancelar seleção e devolver o foco',calendar_cancel_selection),
+        ('Datas: criação, reaplicação, atualização e remoção de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
         ('Máscara de hora em 12 horas: AM, PM, limites e edição',masked_clock_time_12),

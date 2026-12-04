@@ -1021,7 +1021,15 @@
       "passed": true
     },
     {
-      "id": "Datas: criação, reaplicação e atualização de atalhos personalizados",
+      "id": "Calendário: navegação anual e retorno a hoje",
+      "passed": true
+    },
+    {
+      "id": "Calendário: cancelar seleção e devolver o foco",
+      "passed": true
+    },
+    {
+      "id": "Datas: criação, reaplicação, atualização e remoção de atalhos personalizados",
       "passed": true
     },
     {
