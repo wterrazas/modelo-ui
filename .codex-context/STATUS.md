@@ -66,3 +66,5 @@ O envio em lote inicia pendências e repete falhas, preservando o progresso dos 
 O cancelamento do envio simulado foi exercitado por teclado nas duas modalidades, incluindo retomada em lote e independência entre arquivos. Na seleção múltipla, o axe-core não apontou violações nos 12 estados auditados nos dois temas, em desktop e celular emulado. [Auditoria](../reports/upload-cancellation.json).
 
 A máscara de telefone brasileiro foi exercitada com número excedente, código internacional diferente, correção por colagem integral com +55 e confirmação. O axe-core não detectou violações nos oito estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/brazilian-phone-paste.json).
+
+A colagem de CEP e data foi validada com dígitos excedentes, correção pelo resumo e confirmação após edição por teclado. O axe-core não detectou violações em oito cenários de desktop e celular emulado, nos temas claro e escuro. [Auditoria](../reports/cep-date-paste.json).

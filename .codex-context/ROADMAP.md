@@ -13,4 +13,4 @@ A [revisão dos formulários](../reports/formularios-estados.md) identifica os c
 
 A localização em `#/data` está disponível nos três idiomas do calendário. A página também tem um exemplo independente de agendamento com limites inclusivos. Em `#/arquivos`, as duas seleções locais foram implementadas. A seleção única inclui progresso, falha e nova tentativa. A seleção múltipla também oferece envio simulado em lote. As duas modalidades permitem cancelar uma tentativa em andamento. Confira o seletor nativo em aparelho físico e revise os estados restantes do File Uploader. [Revisão dos formulários](../reports/formularios-estados.md#seleção-única-de-arquivos). A validação de controles nativos em dispositivos físicos segue aberta.
 
-Em `#/mascara`, o telefone brasileiro aceita colagem integral com `+55` e mantém dígitos excedentes para correção. Compare colagem e edição de CEP e data no próximo recorte.
+Em `#/mascara`, o telefone brasileiro aceita colagem integral com `+55` e mantém dígitos excedentes para correção. CEP e data preservam os dígitos excedentes para correção. No próximo recorte, compare colagem e comprimentos dos horários de 12 e 24 horas.

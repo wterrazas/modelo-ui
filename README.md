@@ -168,3 +168,5 @@ Use **Simular envio em lote** para iniciar os arquivos pendentes e repetir os qu
 Durante a simulação, use **Cancelar envio simulado** para interromper a tentativa e conservar o arquivo. O foco retorna a **Tentar novamente**. Na lista múltipla, **Simular envio em lote** também pode retomar a tentativa cancelada.
 
 Em **Máscaras de entrada**, o telefone fictício com DDD aceita a colagem do número completo com `+55`. Se o número tiver dígitos demais ou outro código internacional explícito, corrija o valor pelo resumo de validação.
+
+Ao colar um CEP ou uma data com dígitos excedentes, o campo preserva o valor e o resumo de validação aponta a correção necessária.

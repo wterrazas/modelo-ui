@@ -688,7 +688,7 @@ function banparaFormLab(view, page, {copy,card}) {
         control.setSelectionRange(offset,offset);
       };
     }
-    formatInput($('#lab-cep'),digits=>digits.slice(0,8).replace(/^(\d{5})(\d)/,'$1-$2'));
+    formatInput($('#lab-cep'),digits=>digits.replace(/^(\d{5})(\d)/,'$1-$2'));
     const phone=$('#lab-phone');
     formatInput(phone,number=>{
       if(number.includes('+'))return number;
@@ -707,7 +707,7 @@ function banparaFormLab(view, page, {copy,card}) {
       phone.setRangeText(national,0,phone.value.length,'end');
       phone.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertFromPaste'}));
     });
-    formatInput($('#lab-mask-date'),digits=>digits.slice(0,8)
+    formatInput($('#lab-mask-date'),digits=>digits
       .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2'));
     const clockTime = digits => digits.slice(0,6).match(/\d{1,2}/g)?.join(':') || '';
     formatInput($('#lab-mask-time'),clockTime);

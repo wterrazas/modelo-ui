@@ -128,3 +128,9 @@ O teste de teclado confirmou cancelamento nas duas modalidades, preservação do
 O Falcon documenta exemplos de telefone dos EUA. A máscara brasileira do Banpará tem uma regra local: ao substituir todo o campo por um número com `+55` e 10 ou 11 dígitos nacionais, a colagem conserva DDD e número. Um valor nacional longo permanece visível para correção e um código internacional diferente segue inválido. A cobertura do recorte permanece parcial.
 
 O teste usou um evento de colagem no Chromium após selecionar o campo por teclado. A auditoria com axe-core cobriu os estados excedente e corrigido em desktop e celular emulado, nos dois temas, sem violações detectadas. [Auditoria](brazilian-phone-paste.json)
+
+### Colagem e correção de CEP e data
+
+O Falcon configura **ZIP Code** com cinco e três dígitos separados por hífen e **Date** com uma máscara de data. O Banpará preserva todos os dígitos, inclusive excedentes, para que o usuário corrija um valor que seria truncado para um CEP ou uma data aparentemente válida. O teste usa a área de transferência do Chromium e `Ctrl+V`, corrige pelo resumo e confirma os campos após trocar a data de um ano não bissexto pelo ano bissexto. A equivalência segue parcial. [Input Mask](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/input-mask.html)
+
+A revisão visual e o axe-core cobriram os estados de excesso e correção em desktop e celular emulado, nos temas claro e escuro. O axe-core não apontou violações nos oito cenários. [Auditoria](cep-date-paste.json)

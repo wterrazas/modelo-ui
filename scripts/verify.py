@@ -973,6 +973,49 @@ def e2e(browser):
                     expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
                 finally:
                     tab.close()
+    def masked_cep_date_paste():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},
+                                     permissions=['clipboard-read','clipboard-write'])
+                try:
+                    tab.goto(base+'/dist/#/mascara')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    cep=tab.locator('#lab-cep')
+                    date=tab.locator('#lab-mask-date')
+                    submit=tab.get_by_role('button',name='Validar formato')
+                    summary=tab.locator('.lab-validation-summary')
+                    tab.locator('#lab-phone').fill('91900001234')
+
+                    def paste(control,text):
+                        tab.evaluate('text => navigator.clipboard.writeText(text)',text)
+                        control.press('Control+v')
+
+                    paste(cep,'66000-1234')
+                    paste(date,'29/02/20280')
+                    expect(cep).to_have_value('66000-1234')
+                    expect(date).to_have_value('29/02/20280')
+                    submit.press('Enter')
+                    expect(summary.get_by_role('heading')).to_have_text('Corrija 2 campos')
+                    summary.get_by_role('button',name=re.compile('^CEP fictício')).press('Enter')
+                    expect(cep).to_be_focused()
+                    cep.press('End')
+                    cep.press('Backspace')
+                    expect(cep).to_have_value('66000-123')
+                    summary.get_by_role('button',name=re.compile('^Data fictícia')).press('Enter')
+                    expect(date).to_be_focused()
+                    date.press('Control+a')
+                    paste(date,'29/02/2027')
+                    expect(date).to_have_attribute('aria-invalid','true')
+                    date.press('End')
+                    date.press('Shift+ArrowLeft')
+                    paste(date,'8')
+                    expect(date).to_have_value('29/02/2028')
+                    expect(summary).to_be_hidden()
+                    submit.press('Enter')
+                    expect(tab.locator('[data-lab-status]')).to_contain_text('validados')
+                finally:
+                    tab.close()
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -1489,6 +1532,7 @@ def e2e(browser):
         ('Campo de URL: protocolos, correção e validação local',masked_url),
         ('Máscaras: IPv4, cartão fictício e telefone dos EUA',masked_ipv4_card_and_us_phone),
         ('Telefone brasileiro: colagem de +55 e correção de excedente',brazilian_phone_paste),
+        ('Máscaras de CEP e data: colagem, dígitos excedentes e correção',masked_cep_date_paste),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
