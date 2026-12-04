@@ -626,7 +626,7 @@ def e2e(browser):
         expect(money).to_have_value('12,5')
         expect(status).to_be_empty()
         page.keyboard.press('Tab')
-        expect(confirm).to_be_focused()
+        expect(page.get_by_label('URL fictícia (opcional)',exact=True)).to_be_focused()
         expect(money).to_have_value('12,50')
         money.press('End')
         page.keyboard.press('Backspace')
@@ -660,6 +660,54 @@ def e2e(browser):
         expect(money).to_have_value('999,99')
         expect(summary).to_be_hidden()
         expect(status).to_have_text('Dados de exemplo validados.')
+    def masked_url():
+        visit('mascara')
+        page.get_by_label('CEP fictício',exact=True).fill('66000123')
+        page.get_by_label('Telefone fictício com DDD',exact=True).fill('91900001234')
+        url=page.get_by_label('URL fictícia (opcional)',exact=True)
+        summary=page.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=page.locator('[data-lab-status]')
+        confirm=page.get_by_role('button',name='Validar formato')
+        hint='Use um endereço completo com http:// ou https://.'
+        message='Informe uma URL HTTP ou HTTPS válida. '+hint
+        requests=[]
+        def record_request(request):
+            requests.append(request.url)
+        page.on('request',record_request)
+        try:
+            confirm.press('Enter')
+            expect(status).to_have_text('Dados de exemplo validados.')
+            url.press_sequentially('exemplo.test/Produto?Ref=Aa#Detalhes')
+            expect(status).to_be_empty()
+            url.press('Enter')
+            expect(heading).to_have_text('Corrija 1 campo')
+            expect(heading).to_be_focused()
+            expect(url).to_have_accessible_description(message)
+            page.keyboard.press('Tab')
+            page.keyboard.press('Enter')
+            expect(url).to_be_focused()
+            page.keyboard.press('Home')
+            url.press_sequentially('https://')
+            expect(url).to_have_value('https://exemplo.test/Produto?Ref=Aa#Detalhes')
+            expect(summary).to_be_hidden()
+            expect(url).to_have_accessible_description(hint)
+            url.press('Enter')
+            expect(status).to_have_text('Dados de exemplo validados.')
+
+            for invalid in ('https://','https:exemplo.test','https:///exemplo.test',
+                            'ftp://exemplo.test','https://exemplo.test/Rota com espaço'):
+                url.fill(invalid)
+                url.press('Enter')
+                expect(url).to_have_accessible_description(message)
+            url.fill('http://exemplo.test:8080/Produto')
+            url.press('Enter')
+            expect(summary).to_be_hidden()
+            expect(status).to_have_text('Dados de exemplo validados.')
+            expect(page).to_have_url(base+'/dist/#/mascara')
+            assert not requests, requests
+        finally:
+            page.remove_listener('request',record_request)
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -816,6 +864,7 @@ def e2e(browser):
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),
         ('Máscara de hora em 12 horas: AM, PM, limites e edição',masked_clock_time_12),
         ('Máscara monetária: edição de centavos e limite em reais',masked_currency),
+        ('Campo de URL: protocolos, correção e validação local',masked_url),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:

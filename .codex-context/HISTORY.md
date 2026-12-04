@@ -28,5 +28,6 @@
 | Máscara de hora | Em `#/mascara`, a hora fictícia opcional recebe os dois-pontos durante a digitação e valida horas, minutos e segundos no formato de 24 horas. |
 | Máscara monetária | Em `#/mascara`, o valor em reais aceita vírgula ou ponto na digitação, colagem de valores formatados em reais e limite de R$ 999,99. |
 | Máscara de hora em 12 horas | Em `#/mascara`, o campo opcional de 12 horas formata os dois-pontos e o período em maiúsculas e valida hora, minutos, segundos e AM ou PM. |
+| Validação de URL | Em `#/mascara`, o campo opcional aceita endereços HTTP e HTTPS completos. A validação ocorre no formulário e preserva maiúsculas e minúsculas do endereço. |
 
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

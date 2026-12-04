@@ -43,7 +43,7 @@ function banparaFormLab(view, page, {copy,card}) {
       ]
     },
     mascara: {
-      title:'CEP, telefone, data, hora e valor fictícios',
+      title:'Dados fictícios',
       action:'Validar formato',
       fields:[
         {name:'cep',id:'lab-cep',title:'CEP fictício',
@@ -85,7 +85,13 @@ function banparaFormLab(view, page, {copy,card}) {
           attributes:'inputmode="decimal" autocomplete="off" placeholder="0,00" pattern="(?:[0-9]+(?:,[0-9]{1,2})?|,[0-9]{1,2})"',
           hint:'Use vírgula para os centavos. Limite de R$ 999,99.',
           invalid:'Informe um valor positivo ou zero, com até duas casas decimais.',
-          validate:value=>currencyValue(value)>999.99 ? 'Informe um valor de até R$ 999,99.' : ''}
+          validate:value=>currencyValue(value)>999.99 ? 'Informe um valor de até R$ 999,99.' : ''},
+        {name:'url',id:'lab-mask-url',title:'URL fictícia (opcional)',
+          attributes:'type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://exemplo.test"',
+          hint:'Use um endereço completo com http:// ou https://.',
+          invalid:'Informe uma URL HTTP ou HTTPS válida.',
+          validate:value=>/^https?:\/\/[^/?#\\\s]+/i.test(value) && !/[\\\s]/.test(value) ?
+            '' : 'Informe uma URL HTTP ou HTTPS válida.'}
       ]
     }
   };

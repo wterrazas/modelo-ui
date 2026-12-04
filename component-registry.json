@@ -132,13 +132,14 @@
   },
   {
     "name": "InputMask",
-    "purpose": "Máscaras de CEP, telefone, data, hora em 12 e 24 horas e valor em reais",
+    "purpose": "Máscaras de CEP, telefone, data, hora e valor em reais, além de validação de URL",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],
     "properties": [
       "inputmode",
-      "pattern"
+      "pattern",
+      "type"
     ],
     "events": [
       "beforeinput",
