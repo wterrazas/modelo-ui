@@ -1,6 +1,7 @@
 function banparaChartLab(view, page, {card, download, csvField}) {
   const months = ['Jan','Fev','Mar','Abr','Mai','Jun'];
-  const series = [[48, 61, 56, 73, 79, 86], [33, 38, 46, 41, 57, 64]];
+  const initialSeries = [[48, 61, 56, 73, 79, 86], [33, 38, 46, 41, 57, 64]];
+  const series = initialSeries.map(values=>[...values]);
   const areas = ['Operações','Atendimento'];
   const period = ['1º semestre','2º trimestre'];
   const labelsByType = {
@@ -15,6 +16,7 @@ function banparaChartLab(view, page, {card, download, csvField}) {
   };
   const type = page.type;
   const multiSeries = ['bar','line','radar'].includes(type);
+  const editable = type==='bar'||type==='line';
   const inspectable = ['bar','line','area','stacked','combined','candlestick','waterfall'].includes(type);
   const zoomable = inspectable || type==='time';
   const periodControl = `<label class="chart-period"><span class="util-sr-only">Período</span>
@@ -35,8 +37,26 @@ function banparaChartLab(view, page, {card, download, csvField}) {
           <button type="button" class="btn secondary" id="chart-pan-next">Janela seguinte</button>
           <button type="button" class="btn secondary" id="chart-reset">Restaurar intervalo</button></div>`:''}
       </details>`:''}
-      <button class="btn secondary" id="chart-export" type="button">Exportar CSV</button>
+      <div class="library-row">
+        ${editable?'<button class="btn secondary" id="chart-edit" type="button" aria-haspopup="dialog" aria-controls="chart-editor">Editar valores</button>':''}
+        <button class="btn secondary" id="chart-export" type="button">Exportar CSV</button>
+      </div>
     </div>
+    ${editable?`<p id="chart-edit-status" role="status"></p>
+    <dialog id="chart-editor" aria-labelledby="chart-editor-title">
+      <div class="head"><h2 id="chart-editor-title">Editar dados simulados</h2></div>
+      <form class="pad lab-form">
+        <label class="lab-field">Mês <select name="month" autofocus></select></label>
+        <label class="lab-field">Série <select name="area">${areas.map((area,index)=>`<option value="${index}">${area}</option>`).join('')}</select></label>
+        <label class="lab-field">Valor <input name="amount" type="number" min="0" max="100" step="1" required aria-describedby="chart-edit-hint"></label>
+        <p id="chart-edit-hint">Use um inteiro de 0 a 100. A edição vale até sair da demonstração ou recarregar a página.</p>
+        <div class="library-row">
+          <button class="btn" type="submit">Aplicar valor</button>
+          <button class="btn secondary" type="button" id="chart-edit-original">Usar valor original</button>
+          <button class="btn secondary" type="button" id="chart-edit-cancel">Cancelar</button>
+        </div>
+      </form>
+    </dialog>`:''}
     ${inspectable?`<div class="chart-inspector"><label>Ponto do gráfico <select id="chart-point"></select></label>
     <p id="chart-point-data" role="status"></p></div>`:''}
     <div class="library-table"><table><caption>Dados do gráfico</caption><thead><tr>${labelsByType[type].map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
@@ -409,6 +429,37 @@ function banparaChartLab(view, page, {card, download, csvField}) {
       tooltip.style.left=Math.max(0,Math.min(event.clientX-box.left+8,box.width-tooltip.offsetWidth))+'px';
     };
     canvas.onpointerleave=()=>{$('#chart-hover').hidden=true;};
+  }
+  if(editable){
+    const dialog=$('#chart-editor'), opener=$('#chart-edit');
+    const form=dialog.querySelector('form');
+    const {month,area,amount}=form.elements;
+    function fillValue(source=series){
+      amount.value=source[Number(area.value)][Number(month.value)];
+    }
+    opener.onclick=()=>{
+      const start=Number(limit.value)+windowStart;
+      month.replaceChildren(...months.slice(start,start+windowSize).map((label,index)=>new Option(label,String(start+index))));
+      month.value=String(start+Number(pointControl.value));
+      area.value=seriesControl.value||'0';
+      fillValue();
+      dialog.showModal();
+    };
+    month.onchange=area.onchange=()=>fillValue();
+    $('#chart-edit-original').onclick=()=>fillValue(initialSeries);
+    $('#chart-edit-cancel').onclick=()=>dialog.close();
+    dialog.onclose=()=>opener.focus();
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const monthIndex=Number(month.value), areaIndex=Number(area.value);
+      const value=amount.valueAsNumber;
+      if(!Number.isInteger(value)||value<0||value>100)return;
+      series[areaIndex][monthIndex]=value;
+      dialog.close();
+      redraw();
+      showPoint(monthIndex-Number(limit.value)-windowStart);
+      $('#chart-edit-status').textContent=`${areas[areaIndex]} em ${months[monthIndex]}: ${value}.`;
+    };
   }
   limit.onchange=()=>{setWindowOptions();redraw();};
   if (seriesControl) seriesControl.onchange=redraw;

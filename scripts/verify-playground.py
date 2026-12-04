@@ -4,10 +4,12 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from browser import launch_chromium
+
 url = os.environ.get('BANPARA_PLAYGROUND_URL','http://127.0.0.1:3000/#/playground')
 rows = []
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'), args=['--no-sandbox'])
+    browser = launch_chromium(playwright)
     page = browser.new_page()
     page.goto(url)
     kind = page.locator('#pg-kind')

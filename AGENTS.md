@@ -12,12 +12,12 @@
 
 ## Contexto para continuidade
 
-Antes de retomar o projeto em outra sessão, leia:
+Leia os documentos nesta ordem para retomar o desenvolvimento:
 
+- [Instruções de transferência](.codex-context/HANDOFF.md)
+- [Estado atual](.codex-context/STATUS.md)
+- [Roteiro de desenvolvimento](.codex-context/ROADMAP.md)
 - [Contexto e requisitos](.codex-context/CONTEXT.md)
 - [Histórico das decisões](.codex-context/HISTORY.md)
 - [Arquitetura](.codex-context/ARCHITECTURE.md)
-- [Estado atual](.codex-context/STATUS.md)
-- [Roteiro de desenvolvimento](.codex-context/ROADMAP.md)
 - [Preparação do ambiente](.codex-context/ENVIRONMENT.md)
-- [Instruções de transferência](.codex-context/HANDOFF.md)

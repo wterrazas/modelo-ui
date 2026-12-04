@@ -8,6 +8,45 @@ function banparaFormLab(view, page, {copy,card}) {
   const form = (body, action = 'Simular envio') => `<form class="lab-form">${body}<div>${submit(action)}</div>${status}</form>`;
   const contact = () => text('Nome', 'name="nome" required maxlength="80"') +
     text('E-mail fictício','name="email" type="email" required placeholder="pessoa@example.test"');
+  const validationForms = {
+    validacao: {
+      title:'Dados de exemplo',
+      action:'Validar dados',
+      hint:'Informe um código com quatro dígitos, por exemplo 1234.',
+      fields:[
+        {name:'nome',title:'Nome',attributes:'required maxlength="80"',trim:true,
+          missing:'Informe um nome fictício.',invalid:'Use até 80 caracteres.'},
+        {name:'email',title:'E-mail fictício',attributes:'type="email" required placeholder="pessoa@example.test"',
+          missing:'Informe um e-mail fictício.',invalid:'Use um e-mail no formato pessoa@example.test.'},
+        {name:'codigo',title:'Código de exemplo',attributes:'inputmode="numeric" pattern="[0-9]{4}" required aria-describedby="lab-hint"',
+          missing:'Informe o código de exemplo.',invalid:'Use exatamente quatro dígitos.'}
+      ]
+    },
+    data: {
+      title:'Datas do período',
+      action:'Validar período',
+      fields:[
+        {name:'inicio',id:'lab-start',title:'Início',attributes:'type="date" required',
+          missing:'Informe a data inicial.',invalid:'Informe uma data inicial válida.'},
+        {name:'fim',id:'lab-end',title:'Fim',attributes:'type="date" required',
+          missing:'Informe a data final.',invalid:'Informe uma data final válida.',
+          underflow:'A data final deve ser igual ou posterior à inicial.'}
+      ]
+    },
+    mascara: {
+      title:'CEP e telefone fictícios',
+      action:'Validar formato',
+      fields:[
+        {name:'cep',id:'lab-cep',title:'CEP fictício',
+          attributes:'inputmode="numeric" autocomplete="off" placeholder="00000-000" required pattern="[0-9]{5}-[0-9]{3}"',
+          missing:'Informe o CEP fictício.',invalid:'Informe os oito dígitos do CEP.'},
+        {name:'telefone',id:'lab-phone',title:'Telefone fictício com DDD',
+          attributes:'inputmode="numeric" autocomplete="off" placeholder="(00) 00000-0000" required pattern="\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}"',
+          missing:'Informe o telefone fictício.',invalid:'Informe o DDD e um telefone de oito ou nove dígitos.'}
+      ]
+    }
+  };
+  const validation=validationForms[page.id];
   const sections = {
     campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
       label('Observações','<textarea name="observacoes" maxlength="250"></textarea>')),
@@ -30,8 +69,6 @@ function banparaFormLab(view, page, {copy,card}) {
       '<small id="lab-hint">Use Ctrl, Cmd ou Shift para selecionar mais de uma unidade.</small>'),
     'rotulo-flutuante': () => form(`<div class="lab-floating"><input id="lab-float" name="email" type="email" placeholder=" " required>
       <label for="lab-float">E-mail fictício</label></div>`),
-    validacao: () => form(contact()+text('Código de exemplo','name="codigo" pattern="[0-9]{4}" required aria-describedby="lab-hint"')+
-      '<small id="lab-hint">Informe um código com quatro dígitos, por exemplo 1234.</small>','Validar dados'),
     wizard: () => `<div class="wizard-progress">
       <p id="lab-step" class="muted" role="status"></p>
       <ol aria-label="Etapas da solicitação">${['Contato','Solicitação','Revisão'].map((title,index)=>
@@ -59,8 +96,6 @@ function banparaFormLab(view, page, {copy,card}) {
       <fieldset id="lab-options"><legend>Resultados</legend>${['Belém','Marabá','Santarém','Castanhal','Altamira'].map(city=>
         `<label><input type="checkbox" value="${city}"> ${city}</label>`).join('')}</fieldset>
       <p id="lab-no-matches" hidden>Nenhuma unidade encontrada.</p><ul id="lab-selection" aria-label="Unidades selecionadas"></ul>${status}`,
-    data: () => form(text('Início','id="lab-start" name="inicio" type="date" required')+
-      text('Fim','id="lab-end" name="fim" type="date" required'),'Validar período'),
     editor: () => `<div class="library-row"><button type="button" class="btn secondary" data-format="**">Negrito</button>
       <button type="button" class="btn secondary" data-format="_">Itálico</button></div>
       ${label('Texto em Markdown','<textarea id="lab-editor" maxlength="2000">Selecione este texto para formatar.</textarea>')}
@@ -73,23 +108,31 @@ function banparaFormLab(view, page, {copy,card}) {
     arquivos: () => `${label('Selecionar documentos PDF ou imagens PNG/JPEG','<input id="lab-files" type="file" accept="application/pdf,image/png,image/jpeg" multiple>')}
       <p>Até cinco arquivos de 5 MiB. A seleção fica nesta sessão e não é enviada.</p>
       <ul id="lab-file-list" aria-label="Arquivos selecionados"></ul>${status}`,
-    mascara: () => form(text('CEP fictício','id="lab-cep" name="cep" inputmode="numeric" autocomplete="off" placeholder="00000-000" required pattern="[0-9]{5}-[0-9]{3}"')+
-      text('Telefone fictício com DDD','id="lab-phone" name="telefone" inputmode="numeric" autocomplete="off" placeholder="(00) 00000-0000" required pattern="\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}"'), 'Validar formato'),
     'faixa-dupla': () => `${label('Limite inicial','<input id="lab-min" type="range" min="0" max="100" value="20">')}
       ${label('Limite final','<input id="lab-max" type="range" min="0" max="100" value="80">')}${status}`,
     avaliacao: () => form(`<fieldset><legend>Avalie o atendimento fictício</legend>
       ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
   };
 
-  const content=`<div class="lab">${sections[page.id]()}</div>`;
-  view.insertAdjacentHTML('beforeend',page.id==='wizard'?card('Registro demonstrativo',content):
-    `<section class="card pad">${content}</section>`);
+  function validationForm({fields,hint,action}){
+    return form(`<section class="lab-validation-summary" aria-labelledby="lab-validation-title" hidden>
+      <h3 id="lab-validation-title" tabindex="-1"></h3>
+      <ul>${fields.map(({name})=>`<li hidden><button type="button" data-validation-target="${name}"></button></li>`).join('')}</ul>
+      </section>
+      ${fields.map(({name,id=`lab-validation-${name}`,title,attributes})=>`<div class="lab-validation-field">
+        ${text(title,`id="${id}" name="${name}" ${attributes}`)}
+        <p id="lab-validation-error-${name}" hidden></p></div>`).join('')}
+      ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
+  }
+  const content=`<div class="lab">${validation?validationForm(validation):sections[page.id]()}</div>`;
+  const cardTitle=validation?.title || (page.id==='wizard'?'Registro demonstrativo':'');
+  view.insertAdjacentHTML('beforeend',cardTitle?card(cardTitle,content):`<section class="card pad">${content}</section>`);
   const lab = view.querySelector('.lab');
   const $ = selector => lab.querySelector(selector);
   const all = selector => [...lab.querySelectorAll(selector)];
   const announce = message => {$('[data-lab-status]').textContent = message;};
   const localForm = $('form');
-  if (localForm) {
+  if (localForm && !validation) {
     localForm.onsubmit = event => {
       event.preventDefault();
       const values = new FormData(localForm);
@@ -99,6 +142,62 @@ function banparaFormLab(view, page, {copy,card}) {
       else if (values.has('frequencia')) announce('Frequência '+values.get('frequencia').toLowerCase()+'. Canais: '+(selections.join(', ') || 'nenhum')+'.');
       else if (values.has('area') && page.id === 'selecao') announce('Área: '+values.get('area')+'. Unidades: '+(units.join(', ') || 'nenhuma')+'.');
       else announce('Dados de exemplo validados.');
+    };
+  }
+
+  if(validation){
+    const summary=$('.lab-validation-summary'), heading=$('#lab-validation-title');
+    const start=$('#lab-start'), end=$('#lab-end');
+    const syncPeriod=start?()=>{end.min=start.value;}:null;
+    if(syncPeriod)start.oninput=start.onchange=syncPeriod;
+    const fields=validation.fields.map(config=>{
+      const field=localForm.elements.namedItem(config.name);
+      const error=$(`#lab-validation-error-${config.name}`);
+      const jump=$(`[data-validation-target="${config.name}"]`);
+      jump.onclick=()=>field.focus();
+      return {...config,field,error,jump,hint:field.getAttribute('aria-describedby')};
+    });
+    let submitted=false;
+    function fieldError({field,trim,missing,invalid,underflow}){
+      const {badInput,valueMissing,rangeUnderflow,valid}=field.validity;
+      if(!badInput && (valueMissing || (trim && !field.value.trim())))return missing;
+      if(!valid)return rangeUnderflow && underflow?underflow:invalid;
+      return '';
+    }
+    function showErrors(){
+      syncPeriod?.();
+      let count=0;
+      for(const entry of fields){
+        const {title,field,error,jump,hint}=entry;
+        const message=fieldError(entry);
+        if(message)count++;
+        if(error.textContent===message)continue;
+        error.textContent=message;
+        error.hidden=!message;
+        jump.parentElement.hidden=!message;
+        jump.textContent=message?title+': '+message:'';
+        if(message)field.setAttribute('aria-invalid','true');
+        else field.removeAttribute('aria-invalid');
+        const description=[message?error.id:null,hint].filter(Boolean).join(' ');
+        if(description)field.setAttribute('aria-describedby',description);
+        else field.removeAttribute('aria-describedby');
+      }
+      summary.hidden=count===0;
+      const title=count===1?'Corrija 1 campo':'Corrija '+count+' campos';
+      if(count && heading.textContent!==title)heading.textContent=title;
+      return count;
+    }
+    localForm.noValidate=true;
+    localForm.onsubmit=event=>{
+      event.preventDefault();
+      announce('');
+      submitted=showErrors()>0;
+      if(submitted)heading.focus();
+      else announce('Dados de exemplo validados.');
+    };
+    localForm.oninput=()=>{
+      announce('');
+      if(submitted)showErrors();
     };
   }
 
@@ -114,10 +213,6 @@ function banparaFormLab(view, page, {copy,card}) {
     min.oninput = () => {if (+min.value > +max.value) min.value=max.value; announce(interval());};
     max.oninput = () => {if (+max.value < +min.value) max.value=min.value; announce(interval());};
     announce(interval());
-  }
-  if (page.id === 'data') {
-    const start = $('#lab-start'), end = $('#lab-end');
-    start.onchange = () => {end.min=start.value;};
   }
   if (page.id === 'mascara') {
     function formatInput(control, format) {

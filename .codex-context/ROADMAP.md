@@ -3,7 +3,7 @@
 1. **Cobertura funcional.** Identifique fluxos, estados e rotas que surgem durante a interação na referência. Priorize as lacunas por funcionalidade. Use o inventário e as evidências para definir critérios verificáveis para cada demonstração. Mantenha o status de correspondência parcial até concluir os critérios da página.
 2. **Acessibilidade em uso.** Valide manualmente com leitores de tela, foco e teclado nos fluxos principais. Amplie a cobertura de estados abertos, alertas, erros, carregamento e operações de arraste. O ambiente pessoal usado no desenvolvimento não tinha leitor de tela disponível.
 3. **Consistência visual.** Revise cada família de componentes e estados com o protótipo aprovado. Desktop e celular já têm revisão estrutural da abertura. A auditoria de acabamento e estados interativos é um trabalho distinto. Preserve hierarquia e acesso às ações.
-4. **Lacunas específicas.** Revise as capacidades pendentes de formulários, gráficos, filtros, edição, navegação e aplicações. Exemplos atuais incluem ajuste de duração por arraste na agenda e cobertura das coleções de gráficos. Consulte [limitações](../LIMITACOES.md).
+4. **Lacunas específicas.** Revise as capacidades pendentes de formulários, gráficos, filtros, edição, navegação e aplicações. Exemplos atuais incluem cobertura das coleções de gráficos e dos estados interativos dos formulários. Consulte [limitações](../LIMITACOES.md).
 5. **Marca e localização.** Homologue o uso da marca quando houver o manual de 2019 e a variante oficial para tema escuro. Planeje seleção de idioma, RTL e densidade.
 6. **Performance.** Meça o build publicado com Lighthouse em rotas representativas. Compare com a meta de 90 nas categorias aplicáveis e documente medidas antes e depois.
 

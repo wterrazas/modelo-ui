@@ -63,6 +63,14 @@ body .badge.gray{color:#4d5a6c}
 .lab-columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
 .lab-field{gap:.35rem;margin:.5rem 0}
 .lab-field > span:first-child{font-weight:600}
+.lab-validation-summary{padding:.75rem 1rem;background:var(--soft);border:1px solid var(--line);border-inline-start:3px solid var(--danger,#EA1C24);border-radius:6px}
+.lab-validation-summary h3{margin:0;font-size:.95rem}
+.lab-validation-summary ul{margin:.4rem 0 0;padding-inline-start:1.25rem}
+.lab-validation-summary button{border:0;padding:.25rem 0;background:none;color:var(--primary);font:inherit;text-align:start;text-decoration:underline;cursor:pointer}
+.lab-validation-summary :is(h3,button):focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#library-view .lab-validation-field .lab-field{margin:0}
+#library-view .lab-validation-field input[aria-invalid=true]:not(:focus){border-color:var(--danger,#EA1C24)}
+#library-view .lab-validation-field p{margin:.35rem 0 0;color:var(--text);font-size:.85rem}
 .lab :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
   width:100%;min-width:0;padding:.65rem;border:1px solid var(--line);border-radius:5px;
   background:var(--card);color:var(--text);font:inherit;
@@ -325,6 +333,17 @@ body.dark .external-feather{filter:invert(1)}
 #calendar button{min-width:0;overflow-wrap:anywhere}
 #event-list li{margin:.45rem 0;overflow-wrap:anywhere}
 #event-list li>*{margin-inline-end:.35rem}
+#event-list .agenda-duration{display:grid;gap:.2rem;width:min(100%,28rem);margin:.4rem 0 .65rem}
+.agenda-duration label{font-weight:600}
+.agenda-duration strong{font-variant-numeric:tabular-nums}
+.agenda-duration input{width:100%;min-height:2.75rem;margin:0;accent-color:var(--primary);cursor:pointer}
+.agenda-duration input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#event-list[data-agenda-view=week]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;padding:0;list-style:none}
+#event-list .agenda-week-day{min-width:0;margin:0;padding:.65rem .75rem;border:1px solid var(--line);border-radius:6px}
+#event-list .agenda-week-day h4{margin:0;font-size:.9rem}
+#event-list .agenda-week-events{margin:0;padding:0;list-style:none}
+#event-list .agenda-week-events li+li{padding-top:.45rem;border-top:1px solid var(--line)}
+#event-list .agenda-week-move{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-inline-end:0;cursor:grab}
 #agenda-dialog{width:min(42rem,92vw);max-height:88vh;overflow:auto}
 #agenda-status:empty,#agenda-edit-status:empty,#chat-status:empty{margin:0}
 .chat-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:1rem;align-items:start}
@@ -344,6 +363,8 @@ body.dark .external-feather{filter:invert(1)}
 .agenda-day-item{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.73rem;line-height:1.25;padding:.15rem .2rem;background:var(--card);color:var(--text);border-radius:3px}
 @media(max-width:650px){
   #calendar[data-agenda-view=month] .agenda-day{min-height:2.9rem}
+  #calendar[data-agenda-view=week] .agenda-day{padding-inline:2px}
+  #calendar[data-agenda-view=week] .agenda-day-label{flex-direction:column;align-items:center;gap:.1rem;font-size:.75rem;line-height:1.15}
   .agenda-day-items{display:none}
 }
 #calendar .agenda-day{background:var(--card);color:var(--text);border:1px solid var(--line)}
@@ -486,6 +507,9 @@ body.dark #library-view {
 #library-view .chart-options[open] {
   flex:1 1 25rem;
 }
+#chart-editor{width:min(30rem,92vw);max-height:88vh;overflow:auto}
+#chart-editor .lab-field,#chart-edit-hint{margin:0}
+#chart-edit-status:empty{margin:0}
 #library-view .chart-options[open] > summary {
   margin-bottom:10px;
 }

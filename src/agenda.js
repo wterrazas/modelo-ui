@@ -6,13 +6,23 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
   const monthFormat=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'});
   const dayFormat=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'});
   const short=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'short'});
+  const numericDate=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit'});
   const dateKey=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()].join('-');
   const iso=date=>date.split('-').map((part,index)=>part.padStart(index===0?4:2,'0')).join('-');
   const asDate=value=>{const [y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d);};
   const addDays=(date,count)=>new Date(date.getFullYear(),date.getMonth(),date.getDate()+count);
   const startMonth=date=>new Date(date.getFullYear(),date.getMonth(),1);
   const asEntry=row=>typeof row==='string'?{title:row}:row;
+  const lastMinute=23*60+59;
+  const toMinutes=value=>{
+    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return NaN;
+    const [hours,minutes]=value.split(':').map(Number);
+    return hours*60+minutes;
+  };
+  const toTime=value=>String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+  const timeRange=item=>item.time?item.time+(item.end?'–'+item.end:''):'';
   let focused=new Date(), mode='month', events=read(key,{}), drag=null, returnFocus=null;
+  let durationUpdates=Promise.resolve();
   const focus=page.id==='eventos'?read('event-focus',{}):{};
   const initialDate=focus.id?Object.keys(events).find(day=>events[day].some(event=>event?.id===focus.id)):focus.date;
   if(initialDate&&events[initialDate]?.length)focused=asDate(initialDate);
@@ -55,6 +65,29 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
     const days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
     return Array.from({length:days},(_,i)=>addDays(first,i));
   }
+  function durationControl(item,reference){
+    const start=toMinutes(item.time), end=toMinutes(item.end);
+    if(!(start<end && start+1<lastMinute))return '';
+    return `<div class="agenda-duration">
+      <div><label for="agenda-end-${reference}">Ajustar término</label> <strong data-agenda-end-time>${toTime(end)}</strong></div>
+      <input id="agenda-end-${reference}" type="range" min="${start+1}" max="${lastMinute}" value="${end}"
+        data-agenda-end="${reference}" aria-label="Ajustar término de ${escape(item.title)}" aria-valuetext="${toTime(end)}">
+    </div>`;
+  }
+  function eventRows(date,showDate=false){
+    const id=dateKey(date);
+    return entries(id).map(({item,index})=>{
+      const reference=id+':'+index;
+      const metadata=[showDate?short.format(date):'',timeRange(item),item.category].filter(Boolean).join(' · ');
+      const details=`${button(item.title,`data-event-open="${reference}"`)}
+        <span data-event-meta>${escape(metadata)}</span>`;
+      const weekly=mode==='week', adjustable=weekly||mode==='day';
+      return `<li${adjustable?'':' draggable="true"'} data-event-row="${reference}">
+        ${weekly?`<div class="agenda-week-move" draggable="true">${details}</div>`:details}
+        ${page.id==='eventos'?`<a href="#/evento" data-event-link="${reference}">Inscrição e resumo</a>`:''}
+        ${adjustable?durationControl(item,reference):''}</li>`;
+    }).join('');
+  }
   function draw(){
     const days=periodDays(), selected=dateKey(focused);
     $('#month-label').textContent=mode==='week'?short.format(days[0])+' a '+short.format(days.at(-1)):
@@ -66,28 +99,27 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
     const headers=mode==='month'?['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(day=>`<span>${day}</span>`).join(''):'';
     grid.innerHTML=headers+(mode==='month'?'<span></span>'.repeat(days[0].getDay()):'')+days.map(date=>{
       const id=dateKey(date), scheduled=entries(id), count=scheduled.length;
-      const dayText=mode==='week'?short.format(date):date.getDate();
+      const dayText=mode==='week'?numericDate.format(date):date.getDate();
       const titles=scheduled.slice(0,2).map(({item})=>(item.time?item.time+' · ':'')+item.title);
       const more=count>2?'+'+(count-2):'';
       const visibleName=[dayText,count || '',...titles,more].filter(Boolean).join(' ');
       const label=visibleName+' — '+dayFormat.format(date);
       return `<button class="btn agenda-day" type="button" data-day="${id}" tabindex="${id===selected?0:-1}" aria-pressed="${id===selected}" aria-label="${escape(label)}">
-        <span class="agenda-day-label">${mode==='week'?short.format(date):date.getDate()}
+        <span class="agenda-day-label">${dayText}
         ${count?`<small class="agenda-day-count" aria-hidden="true">${count}</small>`:''}</span>
         <span class="agenda-day-items" aria-hidden="true">${scheduled.slice(0,2).map(({item})=>
-          `<span class="agenda-day-item" title="${escape(item.title)}">${item.time?escape(item.time)+' · ':''}${escape(item.title)}</span>`).join('')}
+          `<span class="agenda-day-item" title="${escape(item.title)}">${item.time?escape(item.time)+' · ':''}${escape(item.title)}</span>`).join(' ')}
           ${count>2?`<small>+${count-2}</small>`:''}</span></button>`;
     }).join('');
     const listDays=mode==='list'||mode==='week'?days:[focused];
     $('#date-label').textContent=mode==='list'||mode==='week'?'Compromissos do período':dayFormat.format(focused);
-    list.innerHTML=listDays.flatMap(date=>entries(dateKey(date)).map(({item,index})=>{
-      const id=dateKey(date);
-      const range=item.time?item.time+(item.end?'–'+item.end:''):'';
-      return `<li draggable="true" data-event-row="${id}:${index}">
-        ${button(item.title,`data-event-open="${id}:${index}"`)}
-        <span>${listDays.length>1?short.format(date)+' · ':''}${escape([range,item.category].filter(Boolean).join(' · '))}</span>
-        ${page.id==='eventos'?`<a href="#/evento" data-event-link="${id}:${index}">Inscrição e resumo</a>`:''}</li>`;
-    })).join('') || '<li>Sem compromissos.</li>';
+    list.dataset.agendaView=mode;
+    list.innerHTML=listDays.map(date=>{
+      const rows=eventRows(date,mode==='list');
+      if(mode!=='week'||!rows)return rows;
+      return `<li class="agenda-week-day"><h4>${dayFormat.format(date)}</h4>
+        <ul class="agenda-week-events">${rows}</ul></li>`;
+    }).join('') || '<li>Sem compromissos.</li>';
   }
   async function modify(transform){
     const commit=()=>{
@@ -145,10 +177,6 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
     };
     $('#agenda-delete').onclick=()=>{if(window.confirm('Excluir este compromisso local?'))apply(null,date);};
   }
-  const toMinutes=value=>{
-    const [hours,minutes]=value.split(':').map(Number);
-    return hours*60+minutes;
-  };
   form.querySelectorAll('[data-duration]').forEach(control=>{
     control.onclick=()=>{
       const start=form.elements.time, end=form.elements.end;
@@ -161,13 +189,11 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
       const first=toMinutes(start.value);
       const last=end.value?toMinutes(end.value):first;
       const adjusted=last+Number(control.dataset.duration);
-      if(adjusted<=first || adjusted>=24*60){
+      if(adjusted<=first || adjusted>lastMinute){
         status.textContent='O término deve ficar após o início e dentro do mesmo dia.';
         return;
       }
-      const hours=String(Math.floor(adjusted/60)).padStart(2,'0');
-      const minutes=String(adjusted%60).padStart(2,'0');
-      end.value=hours+':'+minutes;
+      end.value=toTime(adjusted);
       status.textContent='Término ajustado para '+end.value+'.';
     };
   });
@@ -181,6 +207,37 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
       const item=events[date]?.[Number(index)];
       if(!save('event-focus',{date,index:Number(index),id:item?.id}))event.preventDefault();
     }else edit(date,Number(index),control);
+  };
+  function showEnd(control){
+    const end=toTime(Number(control.value));
+    control.setAttribute('aria-valuetext',end);
+    control.closest('.agenda-duration').querySelector('[data-agenda-end-time]').textContent=end;
+  }
+  list.oninput=event=>{
+    if(event.target.matches('[data-agenda-end]'))showEnd(event.target);
+  };
+  list.onchange=event=>{
+    const control=event.target;
+    if(!control.matches('[data-agenda-end]'))return;
+    const [date,position]=control.dataset.agendaEnd.split(':');
+    const index=Number(position), end=Number(control.value);
+    durationUpdates=durationUpdates.then(async ()=>{
+      if(!control.isConnected)return;
+      const row=events[date]?.[index];
+      const item=asEntry(row);
+      if(!item || !(end>toMinutes(item.time) && end<=lastMinute) || toTime(end)===item.end)return;
+      const next={...item,end:toTime(end)};
+      if(await modify(latest=>replace(latest,date,index,JSON.stringify(row),next,date))){
+        if(control.isConnected){
+          control.closest('[data-event-row]').querySelector('[data-event-meta]').textContent=
+            [timeRange(next),next.category].filter(Boolean).join(' · ');
+        }
+        announce('Término ajustado para '+next.end+'.');
+      }else if(control.isConnected && Number(control.value)===end){
+        control.value=toMinutes(item.end);
+        showEnd(control);
+      }
+    });
   };
   grid.onclick=event=>{
     const control=event.target.closest('[data-day]');
@@ -199,7 +256,7 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
     grid.querySelector('[aria-pressed=true]')?.focus();
   };
   list.ondragstart=event=>{
-    const row=event.target.closest('[data-event-row]');
+    const row=event.target.closest('[draggable=true]')?.closest('[data-event-row]');
     if(!row)return;
     drag=row.dataset.eventRow;
     event.dataTransfer.setData('text/plain',drag);

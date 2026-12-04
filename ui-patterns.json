@@ -28,6 +28,26 @@
     "example": "#/feedback"
   },
   {
+    "name": "Validação de formulário",
+    "structure": [
+      "Rótulos e instruções",
+      "Resumo de erros com foco",
+      "Mensagem junto ao campo",
+      "Confirmação"
+    ],
+    "example": "#/validacao"
+  },
+  {
+    "name": "Período de datas",
+    "structure": [
+      "Data inicial",
+      "Data final",
+      "Validação de ordem",
+      "Confirmação"
+    ],
+    "example": "#/data"
+  },
+  {
     "name": "Alteração em lote",
     "structure": [
       "Filtros",
@@ -43,6 +63,7 @@
       "Filtro de período",
       "Visualização",
       "Tabela de dados",
+      "Edição de valores em barras e linhas",
       "Exportação"
     ],
     "example": "#/grafico-linhas"
@@ -128,7 +149,8 @@
       "Filtro",
       "Período",
       "Detalhes",
-      "Edição"
+      "Edição",
+      "Ajuste de término nas vistas diária e semanal"
     ],
     "example": "#/calendario"
   },

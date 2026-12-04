@@ -96,6 +96,24 @@
     "related": []
   },
   {
+    "name": "FormValidation",
+    "purpose": "Resumo de erros, mensagens junto aos campos e foco para correção",
+    "category": "Biblioteca",
+    "implementation": "src/form-lab.js",
+    "dependencies": [],
+    "properties": [
+      "aria-invalid",
+      "aria-describedby"
+    ],
+    "events": [
+      "submit",
+      "input"
+    ],
+    "example": "<label>Código de exemplo <input aria-invalid=\"true\" aria-describedby=\"code-error\"></label><p id=\"code-error\">Use quatro dígitos.</p>",
+    "demoRoute": "#/validacao",
+    "related": []
+  },
+  {
     "name": "FormWizard",
     "purpose": "Etapas sequenciais com validação e revisão",
     "category": "Biblioteca",
@@ -114,7 +132,7 @@
   },
   {
     "name": "InputMask",
-    "purpose": "Máscaras para CEP e telefone de exemplo",
+    "purpose": "Máscaras e correção assistida de CEP e telefone fictícios",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],
@@ -123,7 +141,8 @@
       "pattern"
     ],
     "events": [
-      "input"
+      "input",
+      "submit"
     ],
     "example": "<label>CEP <input inputmode=\"numeric\" pattern=\"[0-9]{5}-[0-9]{3}\"></label>",
     "demoRoute": "#/mascara",
@@ -201,7 +220,7 @@
   },
   {
     "name": "ChartLab",
-    "purpose": "Visualizações Canvas com dados tabulares e exportação",
+    "purpose": "Visualizações Canvas com tabela, CSV e edição de séries em barras e linhas",
     "category": "Biblioteca",
     "implementation": "src/chart-lab.js",
     "dependencies": [],
@@ -211,7 +230,8 @@
     ],
     "events": [
       "change",
-      "pointermove"
+      "pointermove",
+      "submit"
     ],
     "example": "<figure><canvas aria-hidden=\"true\"></canvas><figcaption>Volume mensal</figcaption></figure>",
     "demoRoute": "#/grafico-linhas",

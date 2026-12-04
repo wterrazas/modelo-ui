@@ -2,12 +2,14 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+from browser import launch_chromium
+
 base = os.environ.get('BANPARA_CAPTURE_URL','http://127.0.0.1:3000/')
 target = Path('captures/implementation/states')
 target.mkdir(parents=True,exist_ok=True)
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
+    browser = launch_chromium(p)
     page = browser.new_page(viewport={'width':1440,'height':900})
     def visit(route):
         page.goto(base+route)

@@ -1,6 +1,6 @@
 # Estado atual
 
-**Versão de desenvolvimento transferida: v0.22.0.** A entrega preserva o código, o protótipo aprovado, os registros de componentes e as evidências revisadas.
+A branch `main` de `wterrazas/modelo-ui` reúne a base v0.22.0 e os avanços feitos no Business. Use o [guia de retomada](HANDOFF.md) para preparar a próxima sessão no Codex Cloud.
 
 | Área | Situação |
 | --- | --- |
@@ -9,11 +9,15 @@
 | Revisão estrutural | 208 páginas revisadas no estado inicial em desktop e celular. Há 2.080 capturas do Falcon em cinco resoluções e dois temas. Pares e observações em `reports/`. |
 | Identidade visual | O protótipo aprovado rege a biblioteca. A conferência visual detalhada de cada componente em todos os estados continua em andamento. |
 | Wizard | Progresso acessível, revisão por seção, edição com retorno à revisão, confirmação fictícia e reinício. |
-| Entrega anterior | v0.22.0 publicada em Site privado no workspace pessoal. A transferência prepara o desenvolvimento no Business. |
+| Agenda | As vistas diária e semanal ajustam o término por arraste ou teclado. A vista semanal agrupa compromissos por dia e permite arrastar um compromisso para outra data. Os dois ajustes foram exercitados em Chromium, incluindo teclado e toque em emulação de celular. |
+| Séries dos gráficos | Barras e linhas permitem editar valores fictícios da janela atual. O Canvas, o seletor de ponto, a tabela e o CSV refletem a edição. A suíte verifica limites, atualização e restauração. |
+| Validação de formulário | As demonstrações de validação, datas e máscaras usam resumo navegável, foco e mensagens associadas aos campos. A suíte cobre campos vazios, formatos inválidos, correção, datas no mesmo dia e revalidação do fim ao alterar o início. |
+| Login simulado | A reabertura imediata do diálogo conserva o formulário e os dados preenchidos. A regressão é exercitada nas três variantes móveis. |
+| Publicação anterior | A v0.22.0 de origem está no Site privado do workspace pessoal. A branch de desenvolvimento é a fonte da retomada. |
 
 ## Evidências de referência
 
-- [Relatório de validação e métricas](../reports/RESUMO.md)
+- [Resultados da retomada no Business](../reports/continuity-validation.json) e [métricas da transferência inicial](../reports/RESUMO.md)
 - [Revisão desktop](../reports/structural-review.md) e [revisão em celular](../reports/mobile-review.md)
 - [Auditoria de estados do wizard](../reports/wizard-v022.json)
 - [Status de cobertura](../coverage.json) e [matriz CSV](../validation-matrix.csv)
@@ -21,13 +25,15 @@
 
 A comparação de pixels mede a primeira dobra da página inicial. O axe-core verifica regras automatizáveis, e a validação com leitores de tela segue pendente.
 
-## Verificação executada para a transferência
+## Última verificação em 04/12/2026
+
+Os comandos de verificação foram executados no Windows com Node.js 22, Python 3.10 e o Chromium instalado pelo Playwright.
 
 | Verificação | Resultado |
 | --- | --- |
-| Build, rotas e fluxos em Chromium | 289/289 passaram. Sem erros de JavaScript ou respostas HTTP com erro na suíte. |
-| Comparação visual da primeira dobra | 10 cenários, similaridade de 97.68% a 99.96% com o protótipo. |
-| Axe amostral | 104 combinações, sem violações detectadas. |
-| Axe de todas as rotas | 470 combinações, sem violações detectadas. |
-| Playground | 24 combinações, sem violações detectadas. |
-| Diálogos móveis | 12 combinações, sem violações detectadas. |
+| Build, rotas e fluxos em Chromium | 291 verificações aprovadas. Zero exceções JavaScript ou respostas HTTP com erro. |
+| Comparação visual da primeira dobra | 10 cenários, similaridade de 97,92% a 99,96% com o protótipo. |
+| Axe amostral | 104 combinações de rota e tema, sem violações detectadas. |
+| Axe de todas as rotas | 470 combinações de rota e tema, sem violações detectadas. |
+| Playground | 24 combinações de componente e tema, sem violações detectadas. |
+| Diálogos móveis | 12 combinações de rota e tema, com teclado e sem violações detectadas. |

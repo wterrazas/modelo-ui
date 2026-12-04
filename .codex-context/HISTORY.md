@@ -13,5 +13,11 @@
 | v0.21.0 | Os painéis reutilizaram o gráfico de linhas aprovado, com período, tabela e CSV. Analytics e SaaS ganharam roscas com valores em texto. |
 | v0.22.0 | O formulário em etapas ganhou progresso, revisão editável por seção, confirmação e reinício, com foco e validação testados. |
 | Transferência | O usuário pediu a continuidade no workspace Business **Time de Desenvolvimento**, preservando código, contexto e evidências. A aplicação permanece na v0.22.0. |
+| Continuidade no Business | A vista diária da agenda passou a oferecer ajuste direto de término por arraste, toque e teclado para compromissos com horário definido. O ajuste reutiliza a gravação local protegida por Web Locks e a verificação de conflitos entre abas. |
+| Agenda semanal | Os compromissos ficaram agrupados por dia, com ajuste direto de término e movimentação entre datas testados no mesmo fluxo. Os botões de dia usam datas compactas, com a data completa no nome acessível. |
+| Edição de séries | Barras e linhas ganharam edição de valores fictícios em diálogo, com validação de inteiros de 0 a 100, recuperação do valor original e atualização do Canvas, da consulta em tabela e do CSV. A edição fica limitada à visita à demonstração. |
+| Validação de formulário | A página de validação ganhou resumo de erros com foco, atalhos para os campos e mensagens associadas que desaparecem após a correção. A reabertura imediata do diálogo de acesso passou a conservar o formulário e os dados preenchidos. |
+| Validação de datas e máscaras | Seleção de datas e máscaras de CEP e telefone passaram a reutilizar o resumo de erros. A data final é revalidada quando a inicial muda. A suíte cobre períodos de um dia e telefones com oito ou nove dígitos após o DDD. |
+| Retomada no Codex Cloud | A base de desenvolvimento passou a reunir os avanços do Business na branch `main`. O guia documenta a instalação e a primeira tarefa. Os testes e capturas compartilham a seleção de Chromium e a validação de retomada fica registrada em `reports/`. |
 
-Os marcos acima representam a sequência desta conversa. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.
+Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

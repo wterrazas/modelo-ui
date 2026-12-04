@@ -16,7 +16,7 @@
 
 ## Qualidade e publicação
 
-- `scripts/verify.py` executa Chromium com Playwright, comparação de capturas com Pillow e axe-core. `verify-playground.py` e `verify-mobile-dialogs.py` verificam estados abertos.
+- `scripts/verify.py` executa Chromium com Playwright, comparação de capturas com Pillow e axe-core. `verify-playground.py` e `verify-mobile-dialogs.py` verificam estados abertos. `scripts/browser.py` centraliza a seleção do Chromium para testes e capturas.
 - `scripts/coverage.mjs` combina o inventário, a suíte e as capturas presentes. Preserve a evidência e somente aumente o status de equivalência quando os fluxos correspondentes forem exercitados.
 - A publicação pessoal anterior usa uma cópia de distribuição em um repositório separado do Sites. O histórico desse repositório representa publicações estáticas. Este repositório Git contém a base de desenvolvimento da transferência.
 - O servidor de prévia, o Site privado, as conexões de conta e a configuração do Codex Cloud são recursos do workspace de origem. Configure separadamente o que for necessário no destino.

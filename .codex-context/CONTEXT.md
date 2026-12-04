@@ -20,4 +20,4 @@ O arquivo com o pedido original preserva o histórico dos requisitos. As decisõ
 - Use dados fictícios. Sessão, pagamento, mensagens, anexos, pedidos e eventos são simulações. Mantenha as alternativas por teclado e proteja os campos e dados renderizados.
 - Registre separadamente rota existente, interação testada, revisão visual e equivalência funcional.
 
-A transferência é para o workspace Business **Time de Desenvolvimento**. O escopo desta mudança é documentação, validação e preparação de um snapshot Git.
+O snapshot inicial transferiu o desenvolvimento do workspace pessoal para o Business **Time de Desenvolvimento**. A continuidade no Codex Cloud parte de `main` em `wterrazas/modelo-ui`. Veja o [guia de retomada](HANDOFF.md) para o estado mais recente.

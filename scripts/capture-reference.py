@@ -1,8 +1,9 @@
 import argparse
 import json
-import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+
+from browser import launch_chromium
 
 defaults = ['index','dashboard/analytics','app/calendar','app/kanban','modules/components/buttons',
     'modules/forms/wizard','modules/forms/advance/input-mask','modules/forms/advance/advance-select',
@@ -29,7 +30,7 @@ if args.missing:
     urls = [slug for slug in urls if sum(Path(file).is_file() for file in results.get(slug,{}).get('captures',[])) < len(sizes)*2]
 urls = urls[:args.limit]
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'), args=['--no-sandbox'])
+    browser = launch_chromium(playwright)
     page = browser.new_page(ignore_https_errors=True)
     for slug in urls:
         url = inventory[slug]

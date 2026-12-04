@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-04",
+  "environment": {
+    "platform": "Windows",
+    "node": "22.17.0",
+    "npm": "10.9.2",
+    "python": "3.10.16",
+    "playwright": "1.65.3",
+    "chromium": "159.0.8154.6",
+    "chromiumSource": "Playwright"
+  },
+  "e2e": {
+    "command": "npm test",
+    "localRoutes": 235,
+    "checks": 291,
+    "passed": 291,
+    "javascriptErrors": 0,
+    "httpErrors": 0,
+    "internalLinks": 795,
+    "unknownLinks": 0,
+    "updatedFlows": [
+      {
+        "id": "CEP, telefone e datas: máscaras, validação e correção",
+        "passed": true
+      },
+      {
+        "id": "Validação de formulário: resumo, foco e correção",
+        "passed": true
+      },
+      {
+        "id": "Autenticação em celular: sete fluxos nas três variantes e acesso em diálogo",
+        "passed": true
+      },
+      {
+        "id": "Gráficos de barras e linhas: edição, validação, CSV e restauração",
+        "passed": true
+      },
+      {
+        "id": "Agenda: visualizações, filtros, edição, duração, arraste e exclusão",
+        "passed": true
+      }
+    ]
+  },
+  "initialViewport": {
+    "comparisons": 10,
+    "minimumSimilarity": 97.9214,
+    "maximumSimilarity": 99.9649
+  },
+  "axe": {
+    "accessibility": {
+      "command": "npm test",
+      "combinations": 104,
+      "violations": 0
+    },
+    "accessibility-full": {
+      "command": "npm run test:accessibility:full",
+      "combinations": 470,
+      "violations": 0
+    },
+    "playground-accessibility": {
+      "command": "python scripts/verify-playground.py",
+      "combinations": 24,
+      "violations": 0
+    },
+    "mobile-dialog-accessibility": {
+      "command": "python scripts/verify-mobile-dialogs.py",
+      "combinations": 12,
+      "violations": 0
+    }
+  },
+  "stateAuditsDuringDevelopment": [
+    {
+      "demo": "agenda-diaria",
+      "viewportThemeCombinations": 4,
+      "states": 4,
+      "violations": 0
+    },
+    {
+      "demo": "agenda-semanal",
+      "viewportThemeCombinations": 4,
+      "states": 4,
+      "violations": 0
+    },
+    {
+      "demo": "edicao-de-linhas",
+      "viewportThemeCombinations": 4,
+      "states": 8,
+      "violations": 0
+    },
+    {
+      "demo": "edicao-de-barras",
+      "viewportThemeCombinations": 4,
+      "states": 8,
+      "violations": 0
+    },
+    {
+      "demo": "validacao-de-formulario",
+      "viewportThemeCombinations": 4,
+      "states": 8,
+      "violations": 0
+    },
+    {
+      "demo": "datas-e-mascaras",
+      "viewportThemeCombinations": 8,
+      "states": 16,
+      "violations": 0
+    }
+  ]
+}

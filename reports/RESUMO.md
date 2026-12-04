@@ -1,4 +1,6 @@
-# Relatório de validação · v0.22.0
+# Relatório de validação · transferência inicial da v0.22.0
+
+Para a verificação do estado atual no Business, consulte [Estado atual](../.codex-context/STATUS.md) e o [relatório da retomada](continuity-validation.json).
 
 | Verificação | Resultado |
 | --- | --- |

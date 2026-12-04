@@ -1,19 +1,24 @@
-# Transferência para o próximo agente
+# Retomada no Codex Cloud
 
-**Destino:** workspace Business **Time de Desenvolvimento**. **Base:** Modelo Banpará UI v0.22.0.
+**Repositório:** [wterrazas/modelo-ui](https://github.com/wterrazas/modelo-ui) · **Branch:** `main` · **Base:** Modelo Banpará UI v0.22.0, com os avanços do workspace Business.
 
-1. Abra este checkout como raiz do projeto. Leia [AGENTS.md](../AGENTS.md), [CONTEXT.md](CONTEXT.md), [STATUS.md](STATUS.md) e [ROADMAP.md). Use [HISTORY.md](HISTORY.md) para decisões anteriores, [ARCHITECTURE.md](ARCHITECTURE.md) para pontos de entrada e [ENVIRONMENT.md](ENVIRONMENT.md) para criar o ambiente.
-2. No workspace Business, aponte uma nova sessão ao repositório de destino aprovado pelo responsável. Confirme acesso no GitHub do destino e verifique a branch antes do primeiro envio. Para repositório vazio, use a branch `main` do snapshot. Se houver histórico, escolha com o responsável uma branch de importação e integre por revisão, preservando o histórico existente.
-3. Se a transferência for por arquivo Git bundle, verifique o arquivo e clone o snapshot em uma pasta nova. Configure a origem do checkout com o repositório Business autorizado. A sessão de origem ficou sem um remoto de desenvolvimento configurado.
+1. Use o checkout do repositório na branch `main`. Leia [AGENTS.md](../AGENTS.md), [STATUS.md](STATUS.md) e [ROADMAP.md](ROADMAP.md). Consulte [CONTEXT.md](CONTEXT.md), [HISTORY.md](HISTORY.md) e [ARCHITECTURE.md](ARCHITECTURE.md) para requisitos, decisões e pontos de entrada.
+2. Prepare o ambiente conforme [ENVIRONMENT.md](ENVIRONMENT.md) e rode `npm test`. O [relatório da retomada](../reports/continuity-validation.json) registra a última execução, feita em Windows com Chromium do Playwright. O [relatório original](../reports/RESUMO.md) conserva as métricas da transferência inicial.
+3. Na prévia local, abra `#/calendario`, `#/grafico-barras`, `#/grafico-linhas`, `#/validacao`, `#/data`, `#/mascara` e `#/login`. Os fluxos abaixo indicam os estados relevantes para conferir.
 
-   ```sh
-   git bundle list-heads modelo-banpara-ui-migracao.bundle
-   git clone --branch main modelo-banpara-ui-migracao.bundle modelo-banpara-ui
-   ```
+## Avanços desde a transferência
 
-4. Instale as dependências conforme [ENVIRONMENT.md](ENVIRONMENT.md) e execute `npm test`. Abra a página inicial e confira `#/analytics`, `#/grafico-linhas`, `#/tabela-avancada`, `#/wizard` e `#/cobertura`. Use o [protótipo original](../reference/modelo-banpara-hero-original.html) para conferir o padrão visual.
-5. Ao continuar, utilize os critérios da prioridade escolhida. Atualize a demonstração e seus registros juntos. Verifique dados legados, interação por teclado, mobile e temas. Revise estados adicionais à abertura e vincule a evidência antes de aumentar a cobertura registrada.
-6. Se for publicar no Business, gere `dist/` e selecione o Site e público autorizados no destino. O checkout de publicação pessoal é separado. Use somente a distribuição estática na hospedagem. O repositório de desenvolvimento contém também a documentação e o material de validação.
-7. Atualize [STATUS.md](STATUS.md), [HISTORY.md](HISTORY.md) e [ROADMAP.md](ROADMAP.md) quando houver uma mudança relevante. Preserve os comandos reproduzíveis e registre resultados medidos.
+| Área | Como conferir |
+| --- | --- |
+| Agenda diária e semanal | Cadastre um compromisso com início e fim. Ajuste o término com mouse, toque ou teclado. Na semana, mova o compromisso para outra data e confira que o horário foi preservado. |
+| Edição de séries | Em barras ou linhas, abra **Editar valores**. Confira a janela de meses, os limites de 0 a 100, a atualização do gráfico, da tabela e do CSV e a recuperação do valor original. A edição vale até sair da demonstração ou recarregar. |
+| Validação de formulários | Envie os campos vazios ou inválidos nas três demonstrações. Confira o foco no resumo, a navegação até o campo e a remoção das mensagens após a correção. Nas datas, altere o início para conferir a revalidação do fim. |
+| Login simulado | Abra e reabra rapidamente o diálogo. O formulário, o valor preenchido e o foco devem permanecer disponíveis. A suíte reproduz essa sequência nas três variantes de login. |
 
-As capturas e relatórios acompanham o snapshot para conservar os pares, a revisão e os testes visuais. Trate as capturas de terceiros como evidência interna. Consulte [licenças](../THIRD-PARTY-LICENSES.md) antes de distribuir material de referência. A base inclui fontes, ativos, inventários e evidências. As dependências e o build são gerados no novo ambiente.
+## Próximo recorte do roteiro
+
+Comece pelos estados de formulário. Use o inventário para comparar os fluxos de `#/validacao`, `#/data` e `#/mascara` com suas referências. Registre, por página, quais estados foram observados, quais critérios foram verificados e quais lacunas ainda exigem implementação. Exercite cada fluxo por teclado e revise desktop e celular nos dois temas. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
+
+Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
+
+O repositório Git contém o código de desenvolvimento. A distribuição sai de `npm run build` em `dist/`. O Site privado usado no workspace pessoal é um destino de publicação separado.

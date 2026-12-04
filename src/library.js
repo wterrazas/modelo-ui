@@ -642,7 +642,8 @@
       };
       one('#auth-close-dialog').onclick=()=>dialog.close();
       dialog.onclose=()=>{
-        if(!anchor.isConnected)return;
+        // Um fechamento anterior pode ser entregue depois de reabrir o diálogo.
+        if(dialog.open || !anchor.isConnected)return;
         anchor.before(form);
         opener.focus();
       };

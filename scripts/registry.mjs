@@ -47,13 +47,14 @@ const examples = [
   demoRoute:'#/'+id,related:[]
 }));
 const laboratoryExamples = [
+  ['FormValidation','Resumo de erros, mensagens junto aos campos e foco para correção','validacao','<label>Código de exemplo <input aria-invalid="true" aria-describedby="code-error"></label><p id="code-error">Use quatro dígitos.</p>','form-lab',['aria-invalid','aria-describedby'],['submit','input']],
   ['FormWizard','Etapas sequenciais com validação e revisão','wizard','<form><fieldset><legend>Dados de contato</legend></fieldset></form>','form-lab',['disabled','hidden'],['submit']],
-  ['InputMask','Máscaras para CEP e telefone de exemplo','mascara','<label>CEP <input inputmode="numeric" pattern="[0-9]{5}-[0-9]{3}"></label>','form-lab',['inputmode','pattern'],['input']],
+  ['InputMask','Máscaras e correção assistida de CEP e telefone fictícios','mascara','<label>CEP <input inputmode="numeric" pattern="[0-9]{5}-[0-9]{3}"></label>','form-lab',['inputmode','pattern'],['input','submit']],
   ['FileSelection','Seleção, validação e remoção de arquivos locais','arquivos','<label>Selecionar PDF <input type="file" accept="application/pdf" multiple></label>','form-lab',['accept','multiple'],['change']],
   ['Tabs','Alternância de painéis por clique e teclado','abas','<div role="tablist" aria-label="Solicitação"><button role="tab" aria-selected="true">Resumo</button></div>','component-lab',['aria-selected','aria-controls','tabindex'],['click','keydown']],
   ['Offcanvas','Painel lateral modal com retorno de foco','gaveta','<dialog aria-label="Detalhes"><form method="dialog"><button>Fechar</button></form></dialog>','component-lab',['open'],['close','cancel']],
   ['Progress','Andamento atualizado por checklist','progresso','<label>Andamento <progress max="4" value="2">50%</progress></label>','component-lab',['max','value'],['change']],
-  ['ChartLab','Visualizações Canvas com dados tabulares e exportação','grafico-linhas','<figure><canvas aria-hidden="true"></canvas><figcaption>Volume mensal</figcaption></figure>','chart-lab',['width','height'],['change','pointermove']],
+  ['ChartLab','Visualizações Canvas com tabela, CSV e edição de séries em barras e linhas','grafico-linhas','<figure><canvas aria-hidden="true"></canvas><figcaption>Volume mensal</figcaption></figure>','chart-lab',['width','height'],['change','pointermove','submit']],
   ['UtilityLab','Demonstração ao vivo de propriedades CSS','grade','<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">Conteúdo</div>','utility-lab',['style'],['change']]
 ];
 examples.push(...laboratoryExamples.map(([name,purpose,id,example,file,properties,events])=>({
@@ -63,8 +64,10 @@ for (const [file,data] of Object.entries({'page-registry':pages,'design-tokens':
   {name:'Página interna',structure:['Breadcrumb','Título','Conteúdo em cards'],example:'#/catalogo'},
   {name:'Consulta',structure:['Filtro','Tabela','Paginação','Exportação'],example:'#/consulta'},
   {name:'Confirmação',structure:['Ação','Diálogo','Resultado'],example:'#/feedback'},
+  {name:'Validação de formulário',structure:['Rótulos e instruções','Resumo de erros com foco','Mensagem junto ao campo','Confirmação'],example:'#/validacao'},
+  {name:'Período de datas',structure:['Data inicial','Data final','Validação de ordem','Confirmação'],example:'#/data'},
   {name:'Alteração em lote',structure:['Filtros','Seleção','Revisão','Confirmação'],example:'#/selecao-em-lote'},
-  {name:'Gráfico acessível',structure:['Filtro de período','Visualização','Tabela de dados','Exportação'],example:'#/grafico-linhas'},
+  {name:'Gráfico acessível',structure:['Filtro de período','Visualização','Tabela de dados','Edição de valores em barras e linhas','Exportação'],example:'#/grafico-linhas'},
   {name:'Pedido simulado',structure:['Catálogo','Carrinho','Revisão','Confirmação','Fatura'],example:'#/loja'},
   {name:'Aprendizagem',structure:['Catálogo','Inscrição','Aulas','Painel do aluno'],example:'#/cursos'},
   {name:'Fila de suporte',structure:['Busca','Prévia','Atualização de situação','Relatório'],example:'#/chamados-cards'},
@@ -72,6 +75,6 @@ for (const [file,data] of Object.entries({'page-registry':pages,'design-tokens':
   {name:'Mural de equipe',structure:['Publicação','Filtro','Comentários','Reações','Atividade'],example:'#/social'},
   {name:'Composição de página',structure:['Modelo ou bloco','Propriedades','Prévia responsiva','Histórico','Exportação'],example:'#/builder'},
   {name:'Experimentação de componente',structure:['Componente','Propriedades','Prévia responsiva','HTML, CSS e JavaScript'],example:'#/playground'},
-  {name:'Agenda de compromissos',structure:['Visualização','Filtro','Período','Detalhes','Edição'],example:'#/calendario'},
+  {name:'Agenda de compromissos',structure:['Visualização','Filtro','Período','Detalhes','Edição','Ajuste de término nas vistas diária e semanal'],example:'#/calendario'},
   {name:'Conversa de equipe',structure:['Contatos','Histórico','Composição','Anexos simulados'],example:'#/chat'}
 ]})) await writeFile(file + '.json', JSON.stringify(data, null, 2) + '\n');

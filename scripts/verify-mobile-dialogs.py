@@ -3,10 +3,12 @@ from pathlib import Path
 import json
 import os
 
+from browser import launch_chromium
+
 url=os.environ.get("BANPARA_CAPTURE_URL","http://127.0.0.1:3000/dist/")
 results=[]
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
+    browser=launch_chromium(p)
     for theme in ('light','dark'):
         context=browser.new_context(viewport={'width':390,'height':844},color_scheme=theme)
         page=context.new_page()

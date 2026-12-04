@@ -2,12 +2,16 @@
 
 Biblioteca frontend demonstrativa, construída a partir do HTML aprovado. Abra o **Catálogo de demonstrações** pelo menu **Explorar biblioteca** ou pela pesquisa da barra superior. Use Ctrl + K ou Cmd + K para focar o campo. As rotas internas usam fragmentos para funcionar em hospedagem estática.
 
+## Retomar no Codex Cloud
+
+Abra o repositório **wterrazas/modelo-ui** na branch `main` e comece pelo [guia de retomada](.codex-context/HANDOFF.md). O [estado atual](.codex-context/STATUS.md) registra as entregas, os testes e as pendências.
+
 ## Executar e publicar
 
 Com Node.js 20+ e Python 3.10+ instalados:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -30,7 +34,7 @@ Abra http://127.0.0.1:3000. Para produção, execute `npm run build` e publique 
 
 ## Testar e atualizar o levantamento
 
-Instale as dependências Python com `python -m pip install -r requirements.txt`. A suíte usa Chromium, por padrão em `/usr/bin/chromium`. Use `CHROMIUM_PATH` para informar outro executável.
+Instale as dependências Python com `python -m pip install -r requirements.txt`. A suíte aceita `CHROMIUM_PATH`, procura `chromium` no PATH e usa o navegador do Playwright quando necessário. Consulte a [preparação do ambiente](.codex-context/ENVIRONMENT.md).
 
 | Comando | Resultado |
 | --- | --- |
@@ -50,6 +54,8 @@ Veja [Limitações](LIMITACOES.md) para a situação dos critérios de aceite. D
 ## Gráficos e consulta de dados
 
 Os 18 gráficos usam Canvas e dados fictícios. O seletor de período atualiza a visualização, a tabela acessível e o CSV. Barras, linhas e radar também permitem escolher a série exibida. Nos gráficos mensais com eixo categórico, use o seletor de ponto ou passe o ponteiro sobre o gráfico para consultar valores. As legendas dos gráficos de barras, linhas e radar também controlam as séries. Nos gráficos com zoom, reduza a janela para dois ou mais meses e navegue entre os intervalos. A tabela e o CSV acompanham a janela e conservam as séries tabulares quando uma delas está oculta no gráfico.
+
+Em **Gráfico de barras** e **Gráfico de linhas**, abra **Editar valores** para alterar um ponto de uma série fictícia. O editor oferece os meses da janela atual e aceita inteiros de 0 a 100. Ao aplicar, o gráfico, o seletor de ponto, a tabela e o CSV usam o novo valor. **Usar valor original** preenche o valor de exemplo do ponto selecionado para reaplicar. A edição vale até sair da demonstração ou recarregar a página.
 
 As tabelas avançadas combinam os filtros de área, situação e pesquisa. A seleção é mantida ao paginar ou filtrar e é limpa ao aplicar uma alteração em lote. O comando de selecionar todos acrescenta os resultados do filtro à seleção atual. O CSV e o JSON da consulta incluem os registros do filtro, inclusive os que estão fora da página visível. As preferências de visibilidade, ordem, largura, agrupamento e quantidade por página ficam no navegador. Cada linha tem um menu de ações com edição local. A impressão usa todos os resultados do filtro nas colunas visíveis.
 
@@ -92,7 +98,7 @@ Use a busca, os filtros e as três colunas para localizar cartões. Abra **Edita
 
 ### Calendário e chat
 
-O calendário mostra mês, semana, dia ou lista. Busque por título e descrição, filtre por categoria e abra o compromisso para editar a data, o horário e a duração. Arraste um item para outro dia nas vistas mensal e semanal. A edição por formulário oferece a mesma movimentação por teclado. A agenda de eventos conserva os vínculos para inscrição fictícia e resumo.
+O calendário mostra mês, semana, dia ou lista. Busque por título e descrição, filtre por categoria e abra o compromisso para editar a data, o horário e a duração. Arraste um item para outro dia nas vistas mensal e semanal. Na semana, os compromissos ficam agrupados por dia. Para mudar a data, arraste o cabeçalho do compromisso até um dos dias acima. A edição por formulário oferece a mesma movimentação por teclado. Nas vistas **Diária** e **Semanal**, arraste o controle **Ajustar término** ou use as setas do teclado em compromissos com início e término definidos. As setas ajustam um minuto por vez. O novo horário aparece durante o ajuste e é salvo no navegador ao concluir a operação. A agenda de eventos conserva os vínculos para inscrição fictícia e resumo.
 
 No chat, escolha uma equipe, consulte presença e histórico, procure mensagens e insira emojis. A leitura é simulada. O controle de anexo registra o nome e o tamanho do arquivo local sem ler seu conteúdo ou fazer upload.
 
@@ -108,6 +114,12 @@ Com a prévia do build em execução, rode `BANPARA_CAPTURE_URL=http://127.0.0.1
 
 As três variantes de acesso oferecem formulário em diálogo. A suíte testa login, cadastro, logout, recuperação, redefinição, confirmação e bloqueio nas três variantes em 390 × 844. O calendário permite aumentar ou reduzir o horário de término em passos de 15 minutos no diálogo.
 
+
+### Validação de formulário
+
+Em **Validação de formulário**, **Seleção de datas** e **Máscaras de entrada**, envie os campos vazios ou com valores inválidos para ver o resumo de erros. O foco vai para o resumo. Use Tab para percorrer os itens e Enter para ir ao campo correspondente. As mensagens aparecem junto aos campos e desaparecem à medida que os valores são corrigidos. O envio usa dados fictícios.
+
+Em **Seleção de datas**, o fim deve ser igual ou posterior ao início. Alterar a data inicial atualiza a validação do fim. Em **Máscaras de entrada**, o CEP exige oito dígitos e o telefone exige DDD seguido de oito ou nove dígitos. Os formatos são aplicados durante a digitação.
 
 ### Critério visual da biblioteca
 

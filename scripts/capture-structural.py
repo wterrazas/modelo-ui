@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
+from browser import launch_chromium
+
 url = os.environ.get('BANPARA_CAPTURE_URL','http://127.0.0.1:3000/')
 inventory = json.loads(Path('reference-inventory.json').read_text())
 registry = {entry['route']:entry for entry in json.loads(Path('page-registry.json').read_text())}
@@ -11,7 +13,7 @@ sizes = [(1440,900),(390,844)]
 rows = []
 local = {}
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
+    browser = launch_chromium(playwright)
     page = browser.new_page()
     for reference in inventory:
         key = reference.get('route')

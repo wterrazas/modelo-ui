@@ -1,25 +1,22 @@
 # Ambiente de desenvolvimento
 
-## Dependências
+## Preparação no Linux e no Codex Cloud
 
-- Node.js 20+ e npm. A preparação foi verificada com Node 24.22.3 e npm 11.19.1. Use o lockfile via `npm ci`.
-- Python 3.10+ com Playwright e Pillow de [requirements.txt](../requirements.txt). A origem usava Python 3.12.14.
-- Chromium instalado. A suíte procura `/usr/bin/chromium`. Use `CHROMIUM_PATH` para outro executável. A origem usava Chromium 156 em Linux.
-- Git para o repositório de desenvolvimento. O projeto estático usa arquivos locais e dados fictícios.
-
-## Instalação e prévia
-
-A partir da raiz do checkout:
+A partir da raiz do checkout, prepare as dependências no setup do ambiente. O projeto usa Node.js 20+, Python 3.10+, npm e Git.
 
 ```sh
 npm ci
-python -m venv .venv
+python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-npm run dev
+if ! command -v chromium >/dev/null 2>&1; then
+  python -m playwright install chromium --only-shell
+fi
 ```
 
-O endereço local é `http://127.0.0.1:3000/`. Em Codex Cloud, para acesso por link autenticado, ative uma porta HTTP na configuração do ambiente de destino e sirva `dist/` em `0.0.0.0` nessa porta. O endereço local serve ao ambiente de execução.
+Se o Chromium do Playwright apontar bibliotecas de sistema ausentes no Linux, use `python -m playwright install --with-deps chromium --only-shell` no ambiente de setup. Os scripts usam, em ordem, o executável explícito em `CHROMIUM_PATH`, o `chromium` disponível no PATH ou o navegador instalado pelo Playwright. Mantenha o cache de navegadores disponível para a sessão de testes. Em um terminal novo, ative a mesma `.venv` antes de executar os comandos.
+
+No Windows, a ativação no PowerShell é `.\.venv\Scripts\Activate.ps1`. Use `$env:PYTHONUTF8 = '1'` para ler e gravar relatórios com acentos. `npm.cmd` funciona no PowerShell quando a política de execução restringe o atalho `npm.ps1`.
 
 ## Verificação
 
@@ -28,17 +25,26 @@ npm test
 npm run test:accessibility:full
 ```
 
-Com a prévia acima rodando em outro terminal:
+`npm test` executa build, navegação, testes visuais, auditoria axe amostral e medições locais. O modo completo percorre todas as rotas nos dois temas. Os relatórios ficam em `reports/`, e as capturas novas em `captures/`. Para uma conferência isolada, execute a suíte em uma cópia do checkout para preservar os relatórios e as capturas versionadas. Confira [STATUS.md](STATUS.md) para as métricas da última execução.
+
+## Prévia
 
 ```sh
-BANPARA_PLAYGROUND_URL=http://127.0.0.1:3000/#/playground python scripts/verify-playground.py
+npm run dev
+```
+
+A prévia usa `http://127.0.0.1:3000/`. Se o ambiente remoto oferecer encaminhamento da porta, gere o build e sirva a distribuição na interface esperada por esse encaminhamento:
+
+```sh
+npm run build
+python -m http.server 3000 --bind 0.0.0.0 --directory dist
+```
+
+Com uma prévia em execução, use os testes complementares:
+
+```sh
+BANPARA_PLAYGROUND_URL='http://127.0.0.1:3000/#/playground' python scripts/verify-playground.py
 BANPARA_CAPTURE_URL=http://127.0.0.1:3000/ python scripts/verify-mobile-dialogs.py
 ```
 
-`npm test` executa build, navegação, testes visuais, auditoria axe amostral e medições locais. Os comandos `test:e2e`, `test:visual` e `test:accessibility` executam recortes da mesma suíte. Os resultados são gravados em `reports/`.
-
-Para atualizar cobertura, rode `npm run report:coverage` após os testes e confira os arquivos de `captures/`. O crawling e a recaptura da referência são opcionais. Usam rede e podem atualizar evidências. Veja o [README](../README.md) para os comandos.
-
-## Hospedagem e acesso
-
-O build pronto para hospedar é o conteúdo de `dist/`. Permissões do GitHub, identidade do Sites, portas HTTP, configurações de ambiente e permissões de acesso devem ser definidas no workspace Business **Time de Desenvolvimento**. Use a integração autorizada no destino. Este documento e o snapshot contêm apenas configuração de desenvolvimento, sem credenciais.
+Para atualizar o inventário e a matriz, rode `npm run report:coverage` após os testes e confira os arquivos de `captures/`. O crawling e a recaptura da referência usam rede e são trabalhos separados. O [README](../README.md) lista os comandos. Para hospedagem, publique o conteúdo de `dist/` no destino autorizado.
