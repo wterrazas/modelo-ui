@@ -1061,6 +1061,14 @@
       "passed": true
     },
     {
+      "id": "Seletores: abertura e edição imediata sem perder o valor",
+      "passed": true
+    },
+    {
+      "id": "Controles nativos: limpeza independente e correção pelo resumo",
+      "passed": true
+    },
+    {
       "id": "Datas: criação, reaplicação, atualização e remoção de atalhos personalizados",
       "passed": true
     },

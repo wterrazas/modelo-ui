@@ -188,3 +188,5 @@ Em **Hora e data com hora**, abra **Escolher data e hora no calendário**, escol
 Abra **Ajustar hora de exemplo** para editar a hora separadamente. Os controles **−5 min** e **+5 min** preservam os segundos. **Limpar hora** limpa a edição pendente. Use **Aplicar hora** para confirmar ou Escape para sair sem alterar o valor.
 
 O idioma escolhido em cada seletor de hora determina a apresentação da prévia em edição e do valor preenchido. Os campos nativos conservam a data e hora locais ao trocar o idioma.
+
+Em **Hora e data com hora**, **Limpar hora de exemplo** e **Limpar data e hora** atuam apenas no campo correspondente. O foco volta ao campo limpo para permitir a correção pelo teclado.

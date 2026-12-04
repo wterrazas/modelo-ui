@@ -188,3 +188,9 @@ A revisão visual e o axe-core cobriram o seletor independente vazio, o horário
 A referência Falcon demonstra **Localization** e seletores de hora. No Banpará, o horário independente ganha idioma próprio, e o combinado usa o idioma do seu calendário. As prévias pendentes e aplicadas informam o idioma assistivo e preservam a data e hora locais ao trocar a apresentação, inclusive perto da meia-noite. Os campos nativos continuam sujeitos à apresentação do navegador. A equivalência permanece parcial. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
 
 A revisão visual e o axe-core cobriram prévias dos dois seletores nos três idiomas, nos dois temas e em desktop e celular emulado. O axe-core não apontou violações nos 24 cenários. [Auditoria](temporal-localization.json)
+
+### Abertura e correção dos seletores de horário
+
+A abertura agora carrega o valor do formulário antes da primeira interação. Os testes reproduzem, no mesmo ciclo, abertura e ajuste de cinco minutos, além de abertura e seleção no agendamento. A limpeza dos campos nativos de hora e data com hora mantém o outro valor, remove a prévia correspondente e devolve o foco ao campo limpo. Após validação, o resumo leva ao controle para corrigir e confirmar. A equivalência segue parcial e os controles nativos ainda precisam ser verificados em aparelhos físicos.
+
+O teste de abertura imediata falhou na base ao perder o primeiro ajuste e passou com a inicialização síncrona. A revisão visual e o axe-core cobriram preenchimento, limpeza e correção em desktop e celular emulado, nos dois temas, sem violações detectadas. [Auditoria](native-time-correction.json)

@@ -2023,6 +2023,76 @@ def e2e(browser):
                 expect(tab.locator('#lab-date-time-calendar-locale')).to_have_value('pt-BR')
             finally:
                 tab.close()
+    def date_picker_rapid_open():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
+                try:
+                    tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    details=tab.locator('[data-time-picker]')
+                    hour=tab.get_by_label('Hora de exemplo',exact=True)
+                    hour.fill('08:30:15')
+                    details.evaluate("""async picker => {
+                        picker.querySelector('summary').click();
+                        picker.querySelector('[data-step-time="5"]').click();
+                        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                    }""")
+                    expect(details.get_by_label('Hora a aplicar')).to_have_value('08:35:15')
+                    expect(hour).to_have_value('08:30:15')
+                    booking=tab.locator('#lab-booking-calendar')
+                    assert booking.evaluate("""picker => {
+                        picker.querySelector('summary').click();
+                        const day=picker.querySelector('[data-date="2028-02-29"]');
+                        if(!day)return false;
+                        day.click();
+                        return true;
+                    }""")
+                    expect(tab.get_by_label('Data fictícia do agendamento')).to_have_value('2028-02-29')
+                    expect(booking.locator('summary')).to_be_focused()
+                finally:
+                    tab.close()
+    def native_time_clear_and_correct():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height})
+                try:
+                    tab.goto(base+'/dist/#/data')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    submit=tab.get_by_role('button',name='Validar horários')
+                    form=tab.locator('form').filter(has=submit)
+                    hour=form.get_by_label('Hora de exemplo',exact=True)
+                    combined=form.get_by_label('Data e hora de exemplo',exact=True)
+                    clear_hour=form.get_by_role('button',name='Limpar hora de exemplo',exact=True)
+                    clear_combined=form.get_by_role('button',name='Limpar data e hora',exact=True)
+                    errors=form.locator('.lab-validation-summary')
+                    expect(clear_hour).to_be_disabled()
+                    expect(clear_combined).to_be_disabled()
+                    hour.fill('08:30:15')
+                    combined.fill('2028-02-29T14:20:10')
+                    submit.press('Enter')
+                    clear_hour.press('Enter')
+                    expect(hour).to_be_focused()
+                    expect(combined).to_have_value('2028-02-29T14:20:10')
+                    expect(form.locator('[data-temporal-preview="horario"]')).to_be_hidden()
+                    submit.press('Enter')
+                    errors.get_by_role('button',name=re.compile('^Hora de exemplo')).press('Enter')
+                    expect(hour).to_be_focused()
+                    hour.fill('09:30:15')
+                    expect(errors).to_be_hidden()
+                    clear_combined.press('Enter')
+                    expect(combined).to_be_focused()
+                    expect(hour).to_have_value('09:30:15')
+                    expect(form.locator('[data-temporal-preview="dataHora"]')).to_be_hidden()
+                    errors.get_by_role('button',name=re.compile('^Data e hora de exemplo')).press('Enter')
+                    expect(combined).to_be_focused()
+                    combined.fill('2028-03-01T14:20:10')
+                    submit.press('Enter')
+                    expect(form.locator('[data-lab-status]')).to_have_text('Dados de exemplo validados.')
+                    expect(errors).to_be_hidden()
+                finally:
+                    tab.close()
     for name, exercise in [('Wizard de formulário',wizard),('CEP, telefone e datas: máscaras, validação e correção',masks_dates),
         ('Datas: períodos predefinidos, virada de ano e edição manual',date_presets),
         ('Datas: intervalo por teclado em um único calendário',date_range_calendar),
@@ -2038,6 +2108,8 @@ def e2e(browser):
         ('Data e hora: ajuste de minutos e limpeza do rascunho',combined_time_adjustments),
         ('Data e hora: apresentação por idioma e preservação da edição',localized_datetime_feedback),
         ('Hora: apresentação por idioma e valor independente',localized_time_feedback),
+        ('Seletores: abertura e edição imediata sem perder o valor',date_picker_rapid_open),
+        ('Controles nativos: limpeza independente e correção pelo resumo',native_time_clear_and_correct),
         ('Datas: criação, reaplicação, atualização e remoção de atalhos personalizados',custom_date_presets),
         ('Máscara de data: calendário, ano bissexto e edição junto às barras',masked_calendar_date),
         ('Máscara de hora: limites e edição junto aos dois-pontos',masked_clock_time),

@@ -74,4 +74,6 @@
 
 | Apresentação de data e hora | As prévias em edição e preenchidas seguem a localidade do seletor mantendo os valores ISO locais. |
 
+| Abertura e correção dos seletores | A abertura passou a preparar o estado antes da primeira interação. Os campos de hora e data com hora ganharam limpeza independente com retorno de foco. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.

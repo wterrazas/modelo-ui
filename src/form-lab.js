@@ -433,7 +433,9 @@ function banparaFormLab(view, page, {copy,card}) {
           ${control}
           <p id="${idPrefix}-feedback-${name}"${tooltips?' class="lab-validation-tooltip"':''} hidden></p>
           ${hint?`<p id="${id}-hint">${hint}</p>`:''}
-          ${dateTime?`<p data-temporal-preview="${name}" hidden></p>`:''}</div>`;
+          ${dateTime?`<p data-temporal-preview="${name}" hidden></p>
+          <button type="button" class="btn secondary" data-clear-native-temporal="${name}" disabled>
+            ${name==='horario'?'Limpar hora de exemplo':'Limpar data e hora'}</button>`:''}</div>`;
       }).join('')}
       ${dateTime?`<div class="library-row"><button type="button" class="btn secondary" data-use-local-time>Usar hora local</button></div>
       <details class="lab-period-calendar" data-time-picker>
@@ -554,6 +556,18 @@ function banparaFormLab(view, page, {copy,card}) {
       if(revalidate)showFeedback();
     };
     if(validation.dateTime){
+      for(const {name,field} of fields){
+        const clear=$(`[data-clear-native-temporal="${name}"]`);
+        const updateClear=()=>{clear.disabled=!field.value;};
+        field.addEventListener('input',updateClear);
+        clear.onclick=()=>{
+          field.value='';
+          field.dispatchEvent(new Event('input',{bubbles:true}));
+          field.focus();
+          announce(name==='horario'?'Hora de exemplo removida.':'Data e hora removidas.');
+        };
+        updateClear();
+      }
       const localTime=localForm.elements.namedItem('horario');
       $('[data-use-local-time]').onclick=()=>{
         const now=new Date();
@@ -582,7 +596,9 @@ function banparaFormLab(view, page, {copy,card}) {
         draft.value=localTime.value;
         preview();
       }
-      picker.addEventListener('toggle',resetTimePicker);
+      toggle.onclick=()=>{
+        if(!picker.open)resetTimePicker();
+      };
       localTime.addEventListener('input',()=>{
         resetTimePicker();
         showApplied();
@@ -706,10 +722,10 @@ function banparaFormLab(view, page, {copy,card}) {
           }).join('');
         if(moveFocus)days.querySelector('[tabindex="0"]').focus();
       }
-      function resetCalendar(){
+      function resetCalendar(open=calendar.open){
         pending=null;
         selection.textContent='';
-        if(!calendar.open)return;
+        if(!open)return;
         const [date,hour]=currentDate.value.split('T');
         if(time){
           draftDate=date;
@@ -765,11 +781,13 @@ function banparaFormLab(view, page, {copy,card}) {
       calendar.onkeydown=event=>{
         if(event.key!=='Escape' || !calendar.open)return;
         event.preventDefault();
-        resetCalendar();
         calendar.open=false;
         summary.focus();
       };
-      calendar.addEventListener('toggle',resetCalendar);
+      // Initialize before the summary opens; a queued toggle could erase a fresh selection.
+      summary.onclick=()=>{
+        if(!calendar.open)resetCalendar(true);
+      };
       localeControl.onchange=()=>{
         updateLocale();
         drawDays();
@@ -780,7 +798,7 @@ function banparaFormLab(view, page, {copy,card}) {
         }
       };
       if(dateTime)dateTime.addEventListener('input',showApplied);
-      for(const field of booking || dateTime?[currentDate]:[start,end])field.addEventListener('input',resetCalendar);
+      for(const field of booking || dateTime?[currentDate]:[start,end])field.addEventListener('input',()=>resetCalendar());
       if(validation.presets){
         localForm.querySelectorAll('[data-period-preset]').forEach((button,index)=>{
           button.onclick=()=>{

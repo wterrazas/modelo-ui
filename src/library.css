@@ -801,3 +801,5 @@ body.dark #library-view {
 }
 
 #lab-booking-calendar [aria-disabled=true]{color:var(--muted);cursor:not-allowed}
+
+[data-clear-native-temporal]{margin-top:.5rem}
