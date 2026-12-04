@@ -58,3 +58,5 @@ A seleção única em `#/arquivos` mantém uma lista independente da seleção m
 O envio simulado da seleção única em `#/arquivos` cobre andamento, falha reproduzível, nova tentativa e conclusão. A revisão visual e o axe-core cobriram 12 estados em desktop e celular emulado, nos temas claro e escuro, sem violações detectadas. [Auditoria](../reports/file-upload-simulation.json).
 
 A suíte em Chromium registrou 309 verificações aprovadas, incluindo progresso, falha, nova tentativa e reinício ao substituir ou remover o arquivo. [Resultado](../reports/e2e.json).
+
+A seleção múltipla em `#/arquivos` tem progresso, falha e nova tentativa por arquivo. A revisão visual e o axe-core cobriram 12 estados nos dois temas em desktop e celular emulado. [Auditoria](../reports/multiple-upload-simulation.json).

@@ -1089,6 +1089,10 @@
       "passed": true
     },
     {
+      "id": "Envio múltiplo simulado: estados por arquivo e remoção",
+      "passed": true
+    },
+    {
       "id": "Abas, menu, painel lateral e hierarquia",
       "passed": true
     },

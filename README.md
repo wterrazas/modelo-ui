@@ -160,3 +160,5 @@ Em **Seleção de arquivos**, escolha ou arraste até cinco PDFs, PNGs ou JPEGs 
 Em **Seleção única**, escolha ou arraste um arquivo para substituir o atual. Se o arquivo for recusado ou o arraste trouxer vários arquivos, a seleção anterior continua disponível. A remoção devolve o foco ao seletor.
 
 Ainda em **Seleção única**, marque **Simular falha nesta tentativa** e acione **Simular envio**. A barra para em 60% e **Tentar novamente** permite concluir a simulação usando o mesmo arquivo local.
+
+Em **Seleção múltipla**, cada arquivo tem controles próprios de envio simulado. É possível provocar falha em um arquivo, concluir outro e refazer apenas a tentativa que falhou.

@@ -242,25 +242,30 @@ function banparaFormLab(view, page, {copy,card}) {
         <h4 id="${prefix}-rejections-title">Arquivos recusados</h4>
         <ul id="${prefix}-rejections"></ul>
       </section>
-      ${single?`<fieldset class="lab-file-simulation">
+      ${single?fileSimulation(true):''}
+    </section>`;
+  }
+
+  function fileSimulation(single){
+    return `<fieldset class="lab-file-simulation">
         <legend>Envio simulado</legend>
         <label><input type="checkbox" data-file-fail> Simular falha nesta tentativa</label>
-        <button class="btn secondary" type="button" disabled data-file-send>Simular envio</button>
+        <button class="btn secondary" type="button" ${single?'disabled':''} data-file-send>Simular envio</button>
         <div class="lab-file-progress" hidden>
           <progress aria-label="Progresso do envio simulado" max="100" value="0"></progress>
           <span aria-hidden="true">0%</span>
         </div>
         <p data-file-send-status role="status"></p>
-      </fieldset>`:''}
-    </section>`;
+      </fieldset>`;
   }
 
-  function bindFileSimulation(picker){
+  function bindFileSimulation(picker,filename){
     const button=picker.querySelector('[data-file-send]');
     const fail=picker.querySelector('[data-file-fail]');
     const status=picker.querySelector('[data-file-send-status]');
     const progress=picker.querySelector('progress');
     const percentage=progress.nextElementSibling;
+    if(filename)progress.setAttribute('aria-label','Progresso do envio simulado de '+filename);
     let timer;
 
     function reset(available){
@@ -285,7 +290,7 @@ function banparaFormLab(view, page, {copy,card}) {
       button.textContent='Simulando envio';
       progress.parentElement.hidden=false;
       showProgress(0);
-      status.textContent='Envio simulado em andamento.';
+      status.textContent=(filename?filename+': ':'')+'Envio simulado em andamento.';
       timer=setInterval(()=>{
         const value=progress.value+20;
         showProgress(value);
@@ -294,8 +299,8 @@ function banparaFormLab(view, page, {copy,card}) {
         clearInterval(timer);
         button.removeAttribute('aria-disabled');
         button.textContent=failed?'Tentar novamente':'Simular envio';
-        status.textContent=failed?'Falha no envio simulado. O arquivo continua selecionado.':
-          'Envio simulado concluído.';
+        status.textContent=(filename?filename+': ':'')+(failed?'Falha no envio simulado. O arquivo continua selecionado.':
+          'Envio simulado concluído.');
       },320);
     };
     return reset;
@@ -843,7 +848,9 @@ function banparaFormLab(view, page, {copy,card}) {
     const images=new Set(['image/png','image/jpeg']);
     const accepted=new Set(['application/pdf',...images]);
     function draw() {
-      list.replaceChildren(...files.map(({file,preview},index)=>{
+      for(const entry of files){
+        if(entry.item)continue;
+        const {file,preview}=entry;
         const item=document.createElement('li');
         if(preview){
           const image=document.createElement('img');
@@ -858,19 +865,29 @@ function banparaFormLab(view, page, {copy,card}) {
         remove.type='button';
         remove.className='btn secondary';
         remove.textContent='Remover';
+        remove.dataset.fileRemove='';
         remove.setAttribute('aria-label','Remover '+file.name);
         remove.onclick=()=>{
+          const index=files.indexOf(entry);
           files.splice(index,1);
+          entry.reset?.(false);
+          item.remove();
           resetSimulation?.(false);
           if(preview)URL.revokeObjectURL(preview);
-          draw();
           announce(file.name+' removido. '+files.length+' arquivo(s) selecionado(s).');
-          const buttons=list.querySelectorAll('button');
+          const buttons=list.querySelectorAll('[data-file-remove]');
           (buttons[Math.min(index,buttons.length-1)] || input).focus();
         };
         item.append(name,remove);
-        return item;
-      }));
+        if(!single){
+          item.insertAdjacentHTML('beforeend',fileSimulation(false));
+          const simulation=item.querySelector('fieldset');
+          simulation.querySelector('legend').textContent='Envio simulado de '+file.name;
+          entry.reset=bindFileSimulation(simulation,file.name);
+        }
+        entry.item=item;
+        list.append(item);
+      }
     }
     function add(selected) {
       const rejected=[];
@@ -890,6 +907,7 @@ function banparaFormLab(view, page, {copy,card}) {
         } else {
           if(single){
             const previous=files.pop();
+            previous?.item?.remove();
             if(previous?.preview)URL.revokeObjectURL(previous.preview);
           }
           files.push({file,preview:images.has(file.type)?URL.createObjectURL(file):null});
@@ -923,7 +941,10 @@ function banparaFormLab(view, page, {copy,card}) {
     };
     window.addEventListener('hashchange',()=>{
       resetSimulation?.(false);
-      for(const {preview} of files)if(preview)URL.revokeObjectURL(preview);
+      for(const {preview,reset} of files){
+        reset?.(false);
+        if(preview)URL.revokeObjectURL(preview);
+      }
     },{once:true});
   });
 }

@@ -757,7 +757,7 @@ body.dark #library-view {
   padding:10px 0;
   border-bottom:1px solid var(--line);
 }
-#library-view .lab-file-list li span {
+#library-view .lab-file-list li > span {
   flex:1 1 9rem;
   min-width:0;
 }
@@ -791,4 +791,9 @@ body.dark #library-view {
 }
 #library-view [data-file-send-status]:empty {
   margin:0;
+}
+#library-view .lab-file-list .lab-file-simulation {
+  flex:1 0 100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
 }
