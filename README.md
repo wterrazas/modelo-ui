@@ -129,6 +129,8 @@ O valor em reais também é opcional e aceita de **R$ 0,00** a **R$ 999,99**. Ao
 
 A URL fictícia é opcional e aceita endereços completos com `http://` ou `https://`. O formulário valida o formato localmente e preserva maiúsculas e minúsculas do endereço.
 
+Os exemplos opcionais também incluem IPv4 com quatro octetos de 0 a 255, cartão fictício com 16 dígitos em quatro grupos e telefone fictício dos EUA com ou sem `+1`.
+
 Nas máscaras de CEP, telefone, data e hora, use **Backspace** logo após um separador ou **Delete** logo antes dele para apagar o dígito na direção da tecla. O campo reaplica a máscara e mantém o cursor no ponto da edição.
 
 A [revisão dos formulários](reports/formularios-estados.md) registra os estados exercitados e as lacunas das três rotas.

@@ -91,7 +91,20 @@ function banparaFormLab(view, page, {copy,card}) {
           hint:'Use um endereço completo com http:// ou https://.',
           invalid:'Informe uma URL HTTP ou HTTPS válida.',
           validate:value=>/^https?:\/\/[^/?#\\\s]+/i.test(value) && !/[\\\s]/.test(value) ?
-            '' : 'Informe uma URL HTTP ou HTTPS válida.'}
+            '' : 'Informe uma URL HTTP ou HTTPS válida.'},
+        {name:'ipv4',id:'lab-mask-ipv4',title:'Endereço IPv4 de exemplo (opcional)',
+          attributes:'inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.0.2.1" pattern="(?:0|[1-9][0-9]{0,2})(?:\\.(?:0|[1-9][0-9]{0,2})){3}"',
+          hint:'Separe os quatro números com pontos, como em 192.0.2.1.',
+          invalid:'Informe quatro números separados por pontos, sem zeros à esquerda.',
+          validate:value=>value.split('.').some(part=>Number(part)>255) ? 'Use valores de 0 a 255 em cada parte.' : ''},
+        {name:'cartao',id:'lab-mask-card',title:'Número de cartão fictício (opcional)',
+          attributes:'inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" pattern="[0-9]{4}( [0-9]{4}){3}"',
+          hint:'Use 16 dígitos fictícios para experimentar a formatação.',
+          invalid:'Informe 16 dígitos fictícios.'},
+        {name:'telefoneEua',id:'lab-mask-us-phone',title:'Telefone fictício dos EUA (opcional)',
+          attributes:'type="tel" autocomplete="off" placeholder="(202) 555-0100" pattern="(?:\\([0-9]{3}\\) [0-9]{3}-[0-9]{4}|\\+1 [0-9]{3}-[0-9]{3}-[0-9]{4})"',
+          hint:'Use 10 dígitos, com ou sem o código de país +1.',
+          invalid:'Informe 10 dígitos e, se usar um código de país, use +1.'}
       ]
     }
   };
@@ -341,6 +354,24 @@ function banparaFormLab(view, page, {copy,card}) {
       const period=value.slice(digits.length).toUpperCase();
       return [clockTime(digits),period].filter(Boolean).join(' ');
     }, /[a-z0-9]/i);
+    const ipv4=$('#lab-mask-ipv4');
+    ipv4.oninput=()=>{
+      const {value,selectionStart,selectionEnd}=ipv4;
+      if(!value.includes(','))return;
+      ipv4.value=value.replace(/,/g,'.');
+      ipv4.setSelectionRange(selectionStart,selectionEnd);
+    };
+    formatInput($('#lab-mask-card'),digits=>digits.match(/\d{1,4}/g)?.join(' ') || '');
+    formatInput($('#lab-mask-us-phone'),value=>{
+      if(value.startsWith('+1') && !value.slice(1).includes('+')){
+        const [,area,exchange,number]=value.match(/^\+1(\d{0,3})(\d{0,3})(\d*)$/);
+        const local=[area,exchange,number].filter(Boolean).join('-');
+        return local?'+1 '+local:'+1';
+      }
+      if(value.includes('+'))return value;
+      const [area,exchange,number]=[value.slice(0,3),value.slice(3,6),value.slice(6)];
+      return exchange?'('+area+') '+exchange+(number?'-'+number:''):area;
+    }, /[\d+]/);
     const currency=$('#lab-mask-currency');
     currency.oninput=()=>{
       const {value,selectionStart}=currency;

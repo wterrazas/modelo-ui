@@ -708,6 +708,54 @@ def e2e(browser):
             assert not requests, requests
         finally:
             page.remove_listener('request',record_request)
+    def masked_ipv4_card_and_us_phone():
+        visit('mascara')
+        page.get_by_label('CEP fictício',exact=True).fill('66000123')
+        page.get_by_label('Telefone fictício com DDD',exact=True).fill('91900001234')
+        ip=page.get_by_label('Endereço IPv4 de exemplo (opcional)',exact=True)
+        card=page.get_by_label('Número de cartão fictício (opcional)',exact=True)
+        phone=page.get_by_label('Telefone fictício dos EUA (opcional)',exact=True)
+        summary=page.locator('.lab-validation-summary')
+        heading=summary.get_by_role('heading')
+        status=page.locator('[data-lab-status]')
+        confirm=page.get_by_role('button',name='Validar formato')
+
+        ip.press_sequentially('192,0,2,256')
+        expect(ip).to_have_value('192.0.2.256')
+        card.press_sequentially('0'*15)
+        expect(card).to_have_value('0000 0000 0000 000')
+        phone.fill('+44 20 7946 0000')
+        confirm.press('Enter')
+        expect(heading).to_be_focused()
+        expect(heading).to_have_text('Corrija 3 campos')
+        expect(ip).to_have_accessible_description(
+            'Use valores de 0 a 255 em cada parte. Separe os quatro números com pontos, como em 192.0.2.1.')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        expect(ip).to_be_focused()
+        for key in ('End','Backspace','1'):
+            page.keyboard.press(key)
+        expect(ip).to_have_value('192.0.2.251')
+        expect(heading).to_have_text('Corrija 2 campos')
+        ip.fill('192.0.02.1')
+        expect(ip).to_have_attribute('aria-invalid','true')
+        ip.fill('192.0.2.255')
+        expect(ip).not_to_have_attribute('aria-invalid','true')
+
+        card.press('End')
+        page.keyboard.press('0')
+        expect(card).to_have_value('0000 0000 0000 0000')
+        expect(heading).to_have_text('Corrija 1 campo')
+        phone.fill('')
+        phone.press_sequentially('+12025550100')
+        expect(phone).to_have_value('+1 202-555-0100')
+        expect(summary).to_be_hidden()
+        phone.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
+        phone.fill('2025550100')
+        expect(phone).to_have_value('(202) 555-0100')
+        phone.press('Enter')
+        expect(status).to_have_text('Dados de exemplo validados.')
     def mask_keyboard_correction():
         visit('mascara')
         cep=page.get_by_label('CEP fictício',exact=True)
@@ -865,6 +913,7 @@ def e2e(browser):
         ('Máscara de hora em 12 horas: AM, PM, limites e edição',masked_clock_time_12),
         ('Máscara monetária: edição de centavos e limite em reais',masked_currency),
         ('Campo de URL: protocolos, correção e validação local',masked_url),
+        ('Máscaras: IPv4, cartão fictício e telefone dos EUA',masked_ipv4_card_and_us_phone),
         ('Máscaras: exclusão junto aos separadores e correção por teclado',mask_keyboard_correction),
         ('Validação de formulário: resumo, foco e correção',validation_feedback),
         ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor, emoji e arquivos',editor_files)]:

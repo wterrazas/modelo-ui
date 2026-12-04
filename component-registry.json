@@ -132,7 +132,7 @@
   },
   {
     "name": "InputMask",
-    "purpose": "Máscaras de CEP, telefone, data, hora e valor em reais, além de validação de URL",
+    "purpose": "Máscaras de dados fictícios e validação local de URL e IPv4",
     "category": "Biblioteca",
     "implementation": "src/form-lab.js",
     "dependencies": [],

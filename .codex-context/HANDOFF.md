@@ -20,6 +20,7 @@
 | Máscara de hora | Em `#/mascara`, com CEP e telefone fictícios preenchidos, digite `235960` e valide. Abra o campo pelo resumo e corrija para `23:59:59`. A hora é opcional. |
 | Máscara de hora em 12 horas | Em `#/mascara`, digite `120000am` no campo opcional para obter `12:00:00 AM`. Com CEP e telefone preenchidos, valide, retire a letra A com Delete junto ao espaço e corrija o período para PM. |
 | Campo de URL | Em `#/mascara`, com CEP e telefone fictícios, valide `exemplo.test/Produto`. Volte ao campo pelo resumo, acrescente `https://` no início e valide novamente. |
+| Máscaras adicionais | Valide `192.0.2.256`, corrija para `192.0.2.1` e experimente `0000 0000 0000 0000` e `+1 202-555-0100`. São exemplos opcionais e a validação ocorre no formulário. |
 | Máscara monetária | Em `#/mascara`, digite `12.5` no valor fictício opcional e pressione Tab para conferir `12,50`. Com CEP e telefone preenchidos, cole `R$ 1.000,00` e valide para conferir o limite de `R$ 999,99`. |
 | Períodos predefinidos | Em `#/data`, use **Hoje**, **Últimos 7 dias** ou **Mês anterior**. Confira os valores em **Início** e **Fim**, ajuste as datas por teclado e use **Validar período**. |
 | Login simulado | Abra e reabra rapidamente o diálogo. O formulário, o valor preenchido e o foco devem permanecer disponíveis. A suíte reproduz essa sequência nas três variantes de login. |
@@ -28,7 +29,7 @@
 
 A primeira revisão dos estados de `#/validacao`, `#/data` e `#/mascara` foi concluída no Cloud. O `npm test` passou com 292 verificações, e os fluxos locais foram exercitados por teclado em desktop e celular emulado, nos temas claro e escuro. Consulte a [revisão dos formulários](../reports/formularios-estados.md) para ver os critérios cobertos e abertos.
 
-Para continuar nos formulários, avalie o campo IPv4 em `#/mascara` a partir do exemplo **IP Address** de **Input Mask** no inventário. Use endereços reservados para documentação e exercite a digitação, os limites dos octetos, a correção por teclado e a validação local. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
+Para continuar nos formulários, avalie a seleção e o aceite obrigatório em `#/validacao` a partir de **Custom Styles** no inventário. Verifique o resumo, a correção e a confirmação por teclado. Os exemplos principais de **Input Mask** já têm demonstrações locais, e as diferenças estão no relatório. A biblioteca tem 235 rotas locais e 208 correspondências parciais com o Falcon. O status de equivalência integral só avança após a verificação dos critérios completos da página.
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 
