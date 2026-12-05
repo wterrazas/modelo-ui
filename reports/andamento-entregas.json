@@ -1,5 +1,14 @@
 [
   {
+    "commit": "71a575134ac6a408a813d4e531811f095dc022ba",
+    "label": "Oitava rodada de equivalência integral",
+    "summary": "Foram confirmadas mais 10 páginas de componentes, totalizando 108.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 108,
+    "partial": 100
+  },
+  {
     "commit": "17957b45a7ef1588475a0ab9b50fa4773b1c35b3",
     "label": "Sétima rodada de equivalência integral",
     "summary": "Foram confirmadas mais 20 páginas de autenticação, utilitários CSS e FAQ, totalizando 98.",
