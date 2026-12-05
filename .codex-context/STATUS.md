@@ -92,3 +92,7 @@ Na execução da base em paralelo, dois testes de abertura dos seletores apresen
 O teste de abertura imediata reproduziu a perda do primeiro ajuste na base e passou após a inicialização síncrona. A limpeza e a correção dos campos nativos também passaram. O axe-core não detectou violações nos 12 estados auditados nos dois temas, em desktop e celular emulado. [Auditoria](../reports/native-time-correction.json).
 
 Os controles de período foram exercitados com inversão, redução a um dia, limpeza, duração inclusiva e retorno de foco. O agendamento ganhou salto ao último dia sem alterar o campo até a escolha. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/period-actions.json).
+
+Em `#/validacao`, os três exemplos podem ser reiniciados separadamente. A limpeza por teclado foi exercitada em 390 × 844 e 1440 × 900, nos temas claro e escuro, com retorno de foco e sem rolagem horizontal. [Revisão dos formulários](../reports/formularios-estados.md#limpeza-dos-exemplos-de-validação).
+
+O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações de acessibilidade amostrais, sem violações detectadas pelo axe-core.

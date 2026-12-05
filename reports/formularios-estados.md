@@ -200,3 +200,7 @@ O teste de abertura imediata falhou na base ao perder o primeiro ajuste e passou
 O Banpará oferece inversão para datas fora de ordem, preenchimento de um único dia, limpeza e duração inclusiva. O cálculo usa dias de calendário e a suíte inclui um intervalo que cruza a mudança de horário de verão em Nova York. No agendamento, ir ao último dia disponível preserva a seleção até a confirmação por teclado. Esses controles foram acrescentados à demonstração local. A comparação com **Range** e **Date Picker** do Falcon segue parcial. [Date Picker](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/date-picker.html)
 
 A revisão visual e o axe-core cobriram ordem incorreta, período corrigido e foco no último dia disponível em desktop e celular emulado, nos dois temas. O axe-core não apontou violações nos 12 cenários. [Auditoria](period-actions.json)
+
+### Limpeza dos exemplos de validação
+
+A ação **Limpar formulário** reinicia somente o exemplo em uso. Remove erros, confirmações e associações a mensagens transitórias. O foco volta para o primeiro campo, as instruções permanentes são preservadas e o próximo envio volta a iniciar a validação.

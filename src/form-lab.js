@@ -5,7 +5,7 @@ function banparaFormLab(view, page, {copy,card}) {
     `<option>${option}</option>`).join('')}</select>`);
   const submit = title => `<button class="btn">${title}</button>`;
   const status = '<p data-lab-status role="status"></p>';
-  const form = (body, action = 'Simular envio') => `<form class="lab-form">${body}<div>${submit(action)}</div>${status}</form>`;
+  const form = (body, action = 'Simular envio', extraAction = '') => `<form class="lab-form">${body}<div${extraAction?' class="library-row"':''}>${submit(action)}${extraAction}</div>${status}</form>`;
   const contact = () => text('Nome', 'name="nome" required maxlength="80"') +
     text('E-mail fictício','name="email" type="email" required placeholder="pessoa@example.test"');
   const currencyValue = value => Number(value.replace(',','.'));
@@ -466,7 +466,8 @@ function banparaFormLab(view, page, {copy,card}) {
         <div class="library-row"><button type="button" class="btn secondary" id="lab-period-save">Salvar período como atalho</button></div>
         <div class="library-row" role="group" aria-label="Atalhos personalizados" id="lab-period-shortcuts" hidden></div>
       </details>`:''}
-      ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action);
+      ${hint?`<small id="lab-hint">${hint}</small>`:''}`,action,page.id==='validacao'?
+        '<button type="button" class="btn secondary" data-validation-reset>Limpar formulário</button>':'');
   }
   const content=`<div class="lab">${validation?validationForm(validation):sections[page.id]()}</div>`;
   const cardTitle=validation?.title || (page.id==='wizard'?'Registro demonstrativo':'');
@@ -547,6 +548,25 @@ function banparaFormLab(view, page, {copy,card}) {
       if(count && heading.textContent!==title)heading.textContent=title;
       return count;
     }
+    const reset=$('[data-validation-reset]');
+    if(reset)reset.onclick=()=>{
+      localForm.reset();
+      revalidate=false;
+      for(const {field,feedback,jump,hint} of fields){
+        feedback.textContent='';
+        feedback.hidden=true;
+        feedback.parentElement.removeAttribute('data-valid');
+        jump.textContent='';
+        jump.parentElement.hidden=true;
+        field.removeAttribute('aria-invalid');
+        if(hint)field.setAttribute('aria-describedby',hint);
+        else field.removeAttribute('aria-describedby');
+      }
+      summary.hidden=true;
+      heading.textContent='';
+      fields[0].field.focus();
+      announce('Formulário limpo.');
+    };
     localForm.noValidate=true;
     localForm.onsubmit=event=>{
       event.preventDefault();
