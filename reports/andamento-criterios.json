@@ -1132,13 +1132,14 @@
     "evidence": "reports/formularios-selecoes.md"
   },
   "modules/forms/basic/form-control": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizing» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Readonly plain text» com a rota local e verificar seus estados.",
       "Comparar o exemplo «File Input» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «File Input Sizing» com a rota local e verificar seus estados.",
+      "Comparar o exemplo «File Input Sizing» com a rota local e verificar seus estados."
+    ],
+    "pending": [
       "Comparar o exemplo «Datalist» com a rota local e verificar seus estados."
     ],
     "examples": [
@@ -1148,7 +1149,8 @@
       "File Input",
       "File Input Sizing",
       "Datalist"
-    ]
+    ],
+    "evidence": "reports/formularios-controles.md"
   },
   "modules/forms/basic/input-group": {
     "verified": [],

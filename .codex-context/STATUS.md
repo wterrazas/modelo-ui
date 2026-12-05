@@ -152,3 +152,5 @@ Componentes está em 88/208 após a verificação de 39 critérios nas dez pági
 Componentes está em 120/208 após a verificação de 32 critérios em botões, cartões, modais e gaveta. A frente 1 está em 322/467, com 145 pendências. [Evidências](../reports/componentes-acoes-dialogos.md).
 
 Formulários está em 49/89 após a verificação de 15 critérios de marcação, seletores e rótulos flutuantes. A frente 1 está em 337/467, com 130 pendências. [Evidências](../reports/formularios-selecoes.md).
+
+Controles de formulário está em 5/6. Formulários chegou a 54/89 e a frente 1 a 342/467, com 125 pendências. [Evidências](../reports/formularios-controles.md)

@@ -125,3 +125,5 @@ As prévias de navegação ganharam controles de aparência, recolhimento, filtr
 As coleções de botões e cartões ganharam as variantes mapeadas. Foram acrescentados exemplos de modal com fundo estático, dica, popover e conteúdo longo, além das quatro posições e do fundo estático da gaveta. A revisão verificou 32 critérios.
 
 Foram acrescentados estado parcial em caixas de seleção, interruptor, opções de tamanho dos seletores, rótulos flutuantes em texto longo e seleção e validação acessível da unidade principal. A revisão verificou 15 critérios.
+
+A rota `#/campos` recebeu exemplos de tamanhos, leitura, arquivo e sugestões. Cinco critérios passaram em Chromium nos dois tamanhos e temas. [Evidências](../reports/formularios-controles.md)

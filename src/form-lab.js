@@ -185,7 +185,30 @@ function banparaFormLab(view, page, {copy,card}) {
 
   const sections = {
     campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
-      label('Observações','<textarea name="observacoes" maxlength="250"></textarea>')),
+      label('Observações','<textarea name="observacoes" rows="3" maxlength="250"></textarea>'))+
+      `<div class="lab-form lab-field-examples">
+        <fieldset><legend>Tamanhos de campo</legend>
+          ${text('Compacto','data-field-size="compact"')}${text('Padrão')}${text('Amplo','data-field-size="large"')}
+        </fieldset>
+        <fieldset><legend>Texto somente para leitura</legend>
+          ${text('Conta fictícia','type="text" readonly value="contato@example.test" data-field-plain')}
+          ${text('Senha de exemplo','type="password" autocomplete="off"')}
+        </fieldset>
+        <fieldset><legend>Seleção nativa de arquivos</legend>
+          ${text('Arquivo único','type="file"')}
+          ${text('Campo indisponível','type="file" disabled')}
+          ${text('Vários arquivos','type="file" multiple')}
+          ${text('Arquivo em campo compacto','type="file" data-field-size="compact"')}
+          ${text('Arquivo em campo amplo','type="file" data-field-size="large"')}
+        </fieldset>
+        <fieldset><legend>Sugestões de preenchimento</legend>
+          ${text('Unidade fictícia','list="lab-field-options" data-field-size="compact" aria-describedby="lab-field-options-hint"')}
+          <datalist id="lab-field-options">
+            <option value="Agência Norte"></option><option value="Agência Sul"></option><option value="Portal"></option>
+          </datalist>
+          <small id="lab-field-options-hint">Escolha uma sugestão ou digite outra unidade.</small>
+        </fieldset>
+      </div>`,
     marcacao: () => form(`<fieldset><legend>Canais de aviso</legend>
       <label class="lab-master-check"><input id="lab-all-channels" type="checkbox"> Selecionar todos os canais</label>
       <div class="lab-inline-options"><label><input type="checkbox" name="canal" value="E-mail"> E-mail</label>

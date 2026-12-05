@@ -1092,3 +1092,27 @@ button.action-block{width:100%;justify-content:center}
 #library-view .lab-floating label{color:var(--text)}
 #library-view #lab-float-error,#library-view #lab-unit-error{color:#9b1935}
 body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error{color:#ffb8c9}
+
+.lab-field-examples {
+  margin-top: 1rem;
+}
+
+#library-view .lab-field-examples .lab-field input[data-field-size="compact"] {
+  padding: .3rem .55rem;
+  font-size: .875rem;
+}
+
+#library-view .lab-field-examples .lab-field input[data-field-size="large"] {
+  padding: .75rem .85rem;
+  font-size: 1.125rem;
+}
+
+#library-view .lab-field-examples input {
+  min-width: 0;
+  width: 100%;
+}
+
+#library-view .lab-field-examples .lab-field input[data-field-plain]:not(:focus) {
+  border-color: transparent;
+  background: transparent;
+}
