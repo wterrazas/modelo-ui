@@ -55,3 +55,5 @@ O item 2 está em 156/208 referências auditadas. Restam 46 sem dependência do 
 O item 2 está em 202/208 referências auditadas. As seis restantes dependem do item 1 adiado. As variantes ainda em aberto devem ser verificadas por página antes de confirmar equivalência integral.
 
 A equivalência integral está em 8/208 páginas. A meta de 60% corresponde a 125 páginas. Os próximos grupos de utilitários ainda exigem as variantes responsivas e de impressão e as combinações de dimensionamento e posicionamento documentadas.
+
+A segunda rodada levou a equivalência integral a 13/208 páginas. Ainda faltam 195 para fechar o item. Entre os utilitários, Dimensionamento, Cores de links e Barra de rolagem têm variantes ou integrações em aberto.

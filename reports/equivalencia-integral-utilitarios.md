@@ -15,4 +15,14 @@ A auditoria comparou o HTML da documentação do Falcon 3.26.0 e seus exemplos c
 
 Para reproduzir, rode `npm run build`, `python scripts/verify-integral-utilities.py`, `npm run report:coverage` e `npm run build:andamento`.
 
-Exibição, dimensionamento, posicionamento, cores de links, anéis de foco e barra de rolagem permanecem parciais. A revisão encontrou combinações responsivas e de impressão, classes de largura e altura, posições, variantes de cor e integração da barra de rolagem ainda fora dos exemplos exercitados.
+## Segunda rodada
+
+| Página | Cobertura verificada | Referência |
+| --- | --- | --- |
+| Exibição | Nove valores de `display`, visibilidade em cada um dos cinco intervalos e em dois intervalos consecutivos, e nove regras de impressão em mídia emulada. | [Display](https://prium.github.io/falcon/v3.26.0/modules/utilities/display.html) |
+| Anel de foco | Dois tamanhos e nove variantes de cor, com o indicador acionado por Tab nos dois temas. | [Focus Ring](https://prium.github.io/falcon/v3.26.0/modules/utilities/focus-ring.html) |
+| Link estendido | Área clicável do cartão, delimitação pela região interna ou pelo próprio link e delimitação por transformação CSS. Ativação por teclado. | [Stretched Link](https://prium.github.io/falcon/v3.26.0/modules/utilities/stretched-link.html) |
+| Alinhamento vertical | Os seis valores são aplicados tanto ao conteúdo em linha quanto às células, incluindo linha de base e as duas bordas do texto. | [Vertical Align](https://prium.github.io/falcon/v3.26.0/modules/utilities/vertical-align.html) |
+| Posicionamento | Posições estática, relativa, absoluta e aderente; topo e base fixos na prévia; preenchimento, cantos e centralização nos eixos. A posição aderente foi exercitada com rolagem por teclado e a variante responsiva, na transição de 767 para 768 px. | [Position](https://prium.github.io/falcon/v3.26.0/modules/utilities/position.html) |
+
+Os 13 utilitários passaram nas 52 combinações de página, tamanho e tema. Dimensionamento, cores de links e barra de rolagem seguem parciais. O fechamento das 208 páginas também depende de verificações em aparelhos físicos, de leitor de tela e do Street View.

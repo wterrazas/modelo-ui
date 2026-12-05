@@ -99,6 +99,131 @@
       }
     ]
   },
+  "modules/utilities/display": {
+    "route": "#/exibicao",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/utilities/focus-ring": {
+    "route": "#/foco",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/utilities/stretched-link": {
+    "route": "#/link-estendido",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/utilities/vertical-align": {
+    "route": "#/alinhamento-vertical",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/utilities/position": {
+    "route": "#/posicionamento",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
   "modules/utilities/text-truncation": {
     "route": "#/truncamento",
     "scenarios": [

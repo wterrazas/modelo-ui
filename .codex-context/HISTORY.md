@@ -171,3 +171,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A auditoria do item 2 passou a 202/208 com o terceiro lote. A verificação incluiu a consulta da fila por teclado no Índice e a ordenação das versões no Histórico.
 
 - A primeira rodada de equivalência integral confirmou oito utilitários CSS e passou a gerar a classificação do inventário a partir da matriz de verificação.
+
+- A segunda rodada de utilitários ampliou a equivalência integral para 13 páginas com variantes responsivas e de impressão, foco e posicionamento.

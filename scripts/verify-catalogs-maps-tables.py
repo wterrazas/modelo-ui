@@ -123,6 +123,7 @@ def utilities(page, base):
         page.goto(base + '#/' + slug)
         choice = page.locator('#utility-choice')
         choice.focus()
+        choice.press('Home')
         for _ in range(index):
             choice.press('ArrowDown')
         expect(choice).to_have_value(str(index))
@@ -138,7 +139,7 @@ def utilities(page, base):
     finally:
         page.set_viewport_size(viewport)
 
-    for option, inline, cell in [(4, 'text-top', 'top'), (5, 'text-bottom', 'bottom')]:
+    for option, inline, cell in [(4, 'text-top', 'text-top'), (5, 'text-bottom', 'text-bottom')]:
         sample = visit('alinhamento-vertical', option)
         expect(sample.locator('.util-inline-block')).to_have_css('vertical-align', inline)
         expect(sample.locator('td')).to_have_css('vertical-align', cell)
@@ -160,8 +161,11 @@ def utilities(page, base):
     sample = visit('espacamento', 3)
     expect(sample.locator('span').first).to_have_css('margin-inline-end', '12px')
     sample = visit('truncamento', 1)
-    expect(sample.locator('.util-long')).to_have_css('text-overflow', 'ellipsis')
-    expect(sample.locator('.util-long')).to_contain_text('atendimento regional')
+    truncated = sample.locator('.util-long')
+    expect(truncated).to_have_count(2)
+    for example in truncated.all():
+        expect(example).to_have_css('text-overflow', 'ellipsis')
+        expect(example).to_contain_text('atendimento regional')
     sample = visit('visibilidade', 1)
     expect(sample.locator('span').first).to_have_css('visibility', 'hidden')
     expect(sample.locator('span').last).to_be_visible()

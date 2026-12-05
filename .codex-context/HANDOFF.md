@@ -167,3 +167,5 @@ Os projetos originais do Sites retornaram `Sites project not found` nesta sessã
 ### Equivalência integral
 
 Oito utilitários CSS tiveram a equivalência integral verificada e registrada. Reproduza com `python scripts/verify-integral-utilities.py` após o build. O indicador agora é gerado pelo relatório de testes e distingue as oito confirmações das 202 referências já auditadas nos três lotes. Para retomar a meta de 125 páginas, comece pelas variantes faltantes de Exibição, Dimensionamento e Posicionamento. [Evidências](../reports/equivalencia-integral-utilitarios.md)
+
+A segunda rodada acrescentou Exibição, Anel de foco, Link estendido, Alinhamento vertical e Posicionamento. O inventário está em 13/208 páginas integrais. Próximos utilitários com lacunas registradas incluem Dimensionamento, Cores de links e Barra de rolagem. [Relatório](../reports/equivalencia-integral-utilitarios.md#segunda-rodada)

@@ -206,3 +206,5 @@ O terceiro lote do item 2 levou o painel a 202/208 referências auditadas. As 46
 A suíte geral passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade.
 
 A equivalência integral começou pelos utilitários CSS. Oito das 208 páginas foram confirmadas nas quatro combinações de tamanho e tema. [Evidências](../reports/equivalencia-integral-utilitarios.md)
+
+Cinco utilitários adicionais passaram na segunda rodada de equivalência integral. São 13/208 confirmados, com 52 combinações de página, tamanho e tema verificadas. [Relatório](../reports/equivalencia-integral-utilitarios.md#segunda-rodada)
