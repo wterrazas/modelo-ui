@@ -254,7 +254,8 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
       ${entry.checkout?`<p>${escape(entry.checkout.delivery)} · ${escape(entry.checkout.destination)} · ${escape(entry.checkout.estimate)}</p>
       <p>Pagamento: ${escape(entry.checkout.payment)}</p>${summary(entry.checkout.amounts)}`:`<p class="library-stat">Total ${money(orderTotal(entry))}</p>`}
       ${invoice?button('Baixar demonstrativo','id="commerce-invoice-download"'):`${choose('Ver fatura','order',entry.id,'fatura-loja')}`}
-      ${routeLink('Ver pedidos','pedidos')}`):card('Sem pedidos','<p>Finalize um pedido fictício para consultar os detalhes.</p>'+routeLink('Ver produtos','loja'));
+      ${routeLink('Ver pedidos','pedidos')} · ${routeLink('Voltar ao painel de comércio','comercio')}`):
+      card('Sem pedidos','<p>Finalize um pedido fictício para consultar os detalhes.</p>'+routeLink('Ver produtos','loja')+' · '+routeLink('Voltar ao painel de comércio','comercio'));
     const control=$('#commerce-invoice-download');
     if (control) control.onclick=()=>{
       const content=['Fatura demonstrativa '+orderCode(entry),'Cliente: '+customer(entry.customer).name,
@@ -273,7 +274,7 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
     produto() {
       const item=product();
       body.innerHTML=card(item.name,`<p>${item.category} · Estoque: ${item.stock}</p>
-        <p class="library-stat">${money(item.price)}</p>${addButton(item)} ${routeLink('Ver carrinho','carrinho')}`);
+        <p class="library-stat">${money(item.price)}</p>${addButton(item)} ${routeLink('Ver carrinho','carrinho')} · ${routeLink('Voltar ao painel de comércio','comercio')}`);
     },
     pedidos() {body.innerHTML=card('Pedidos simulados',orderList([...data.orders].reverse()));},
     'clientes-loja'() {

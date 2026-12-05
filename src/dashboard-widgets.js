@@ -45,6 +45,13 @@ function banparaDashboardWidgets(id, {path, select, period, table, metrics, meas
         ['crm-funnel','Funil de negociação',select('Janela',[['actual','Atual'],['prior','Anterior']], 'data-dashboard-filter')+
           '<div data-widget-render></div>', value => table('Volumes e conversão',['Etapa','Volume','Conversão'],stages(
             ['Captação','Qualificação','Proposta','Fechamento'],value==='actual'?[100,72,36,18]:[80,56,28,14]))],
+        panel('crm-forecast','Previsão de oportunidades',
+          (window, owner) => {
+            const base = owner==='north' ? [8200,5200,7500] : [6300,4100,6800];
+            const [forecast,closed,goal] = base.map(amount=>amount*scale[window]);
+            return metrics([['Previsão',forecast,'BRL'],['Oportunidades fechadas',closed,'BRL'],['Meta do responsável',goal,'BRL']])+
+              measure([['Avanço da meta',closed,goal,'reais']]);
+          }, select('Responsável',[['north','Equipe Norte'],['south','Equipe Sul']], 'data-dashboard-owner')),
         ['crm-regions','Regiões e chamadas', select('Região',[['belem','Belém'],['maraba','Marabá']], 'data-dashboard-filter')+
           '<div data-widget-render></div>', value => metrics([
             ['Chamadas',value==='belem'?72:48],['Duração média',value==='belem'?8:6,' min'],['Conversão de leads',value==='belem'?17:12,'%']
@@ -63,7 +70,7 @@ function banparaDashboardWidgets(id, {path, select, period, table, metrics, meas
             [['Papelaria',52],['Organização',30],['Material de escritório',18]] :
             [['Portal',54],['Balcão',31],['Parceiros',15]],100,'%')],
         ['shop-products','Produtos em destaque',metrics([['Pastas de organização',24],['Cadernos de atendimento',18]])+
-          path('Consultar produtos','produtos')],
+          path('Consultar produtos','produtos')+' · '+path('Abrir produto em foco','produto')+' · '+path('Abrir pedido recente','pedido')],
         panel('shop-return','Vendas por ponto e retorno', value => metrics([
           ['Venda total',3520*scale[value],'BRL'],['Vendas no portal',2300*scale[value],'BRL'],
           ['Vendas no balcão',1220*scale[value],'BRL'],['Taxa de retorno de clientes',value==='week'?24:27,'%']
@@ -91,9 +98,9 @@ function banparaDashboardWidgets(id, {path, select, period, table, metrics, meas
     },
     gestao: {
       title:'Projetos e equipes',
-      reuse:['projetos','atividade'],
+      reuse:['projetos','atividade','tarefas'],
       examples:[
-        ['project-links','Atalhos de gestão',path('Criar reunião','evento-novo')+' · '+path('Ver equipe','perfil')+' · '+path('Abrir processos','processos')],
+        ['project-links','Atalhos de gestão',path('Criar reunião','evento-novo')+' · '+path('Ver equipe','perfil')+' · '+path('Abrir processos','processos')+' · '+path('Abrir agenda do projeto','calendario')],
         panel('project-progress','Progresso da equipe e dos projetos', value => measure([
           ['Equipe',value==='week'?56:72,100,'%'],['Portal',value==='week'?65:70,100,'%'], ['Catálogo',value==='week'?48:55,100,'%']
         ])),

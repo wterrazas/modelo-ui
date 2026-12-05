@@ -33,3 +33,11 @@ A rodada acrescentou blocos específicos aos sete Dashboards. Os exemplos usam d
 Os três critérios pendentes cobrem previsão de oportunidades por responsável no CRM, ida aos detalhes de produto ou pedido e retorno no dashboard de Comércio eletrônico, e navegação na agenda com tarefas em Gestão de projetos. As classificações de equivalência integral continuam parciais por página.
 
 Para repetir a revisão do lote, execute `npm run build` e `python scripts/verify-dashboards.py` na raiz do projeto.
+
+## Fechamento dos três critérios
+
+- **CRM.** Alterar período e responsável atualiza previsão, oportunidades fechadas, meta e progresso. A revisão conferiu totais de duas equipes e o valor do progresso.
+- **Comércio eletrônico.** Os atalhos abrem produto em foco e pedido recente. A página de detalhe traz retorno explícito ao painel. Foram conferidos preço, retorno e estado sem pedidos.
+- **Gestão de projetos.** A lista permite concluir e reabrir uma tarefa. A partir do atalho, foram exercitadas navegação da agenda, troca para modo semanal, criação de compromisso e retorno ao painel.
+
+Os três fluxos passaram por teclado em desktop e celular, nos temas claro e escuro. A frente chegou a 43 de 43 critérios mapeados verificados. A classificação de equivalência integral segue conforme a auditoria por página.

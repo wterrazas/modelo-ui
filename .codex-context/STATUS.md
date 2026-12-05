@@ -168,3 +168,5 @@ Widgets chegou a 30/34 critérios verificados (88,2%). A página permanece parci
 Widgets chegou a 34/34 critérios verificados. Dashboards tem 7/7 páginas mapeadas, com 43 critérios e uma verificação concluída em Analytics. A classificação de equivalência integral permanece parcial. [Widgets](../reports/frente2-widgets.md) · [Dashboards](../reports/frente3-dashboards.md)
 
 A frente 3 alcançou 40/43 critérios verificados (93,0%). Restam previsão e metas por responsável em CRM, detalhes de produto ou pedido e retorno ao painel em Comércio eletrônico, e agenda e tarefas em Gestão de projetos. [Evidências](../reports/frente3-dashboards.md)
+
+Dashboards chegou a 43/43 critérios mapeados verificados. Aplicações começou com 38/38 páginas mapeadas e 1/114 critérios verificados. A equivalência integral segue conforme a auditoria por página. [Aplicações](../reports/frente4-aplicacoes.md)
