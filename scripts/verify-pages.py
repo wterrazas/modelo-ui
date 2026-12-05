@@ -304,7 +304,7 @@ def supporting_flows(page, base):
     questions=view.locator('#supporting-faq')
     visit('faq-acordeao')
     summaries=questions.locator('summary')
-    expect(summaries).to_have_count(6)
+    expect(summaries).to_have_count(8)
     expect(summaries.first).to_have_text('Como encontro uma demonstração?')
     expect(questions.locator('details[open]')).to_have_count(0)
     summaries.first.press('Enter')
@@ -320,7 +320,7 @@ def supporting_flows(page, base):
 
     visit('faq-categorias')
     category=view.locator('#supporting-faq-category')
-    expect(questions.locator('section')).to_have_count(6)
+    expect(questions.locator('section')).to_have_count(8)
     bounds=[entry.bounding_box() for entry in questions.locator('section').all()[:2]]
     if page.viewport_size['width']<500:
         assert bounds[1]['y']>bounds[0]['y']
@@ -333,12 +333,12 @@ def supporting_flows(page, base):
     back('faq-categorias')
     category.select_option('Dados')
     category.select_option('Todas')
-    expect(questions.locator('section')).to_have_count(6)
+    expect(questions.locator('section')).to_have_count(8)
 
     visit('faq-simples')
-    expect(questions.get_by_role('heading',level=3)).to_have_count(6)
+    expect(questions.get_by_role('heading',level=3)).to_have_count(8)
     expect(questions.get_by_role('heading',level=3).first).to_have_text('Como encontro uma demonstração?')
-    expect(questions.get_by_role('heading',level=3).last).to_have_text('Onde encontro os tokens?')
+    expect(questions.get_by_role('heading',level=3).last).to_have_text('Como gero a biblioteca e o painel?')
     questions.get_by_role('link',name='o catálogo').focus()
     page.keyboard.press('Tab')
     expect(questions.get_by_role('link',name='o painel geral')).to_be_focused()

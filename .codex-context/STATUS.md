@@ -200,3 +200,7 @@ O comando `npm test` passou com 333 verificações de ponta a ponta, 10 compara�
 O item 2 avançou a 156/208 referências auditadas. O segundo lote inclui 7 Dashboards, 38 Aplicações e 7 Demonstrações, com 208 combinações de tamanho e tema e 199 critérios mapeados vinculados às evidências. O painel agrega os dois lotes e conserva a contagem separada de equivalência integral. [Relatório do lote 2](../reports/equivalencia-lote-2.md)
 
 O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações detectadas. As três suítes focadas passaram nos dois temas e tamanhos, e o painel foi conferido nas duas larguras.
+
+O terceiro lote do item 2 levou o painel a 202/208 referências auditadas. As 46 referências renderizaram nas 184 combinações verificadas sem rolagem horizontal da página. O Índice e o Histórico também tiveram verificações próprias. A suíte de Páginas passou nos quatro cenários depois de atualizar as expectativas para as oito perguntas atuais do FAQ. [Evidências](../reports/equivalencia-lote-3.md)
+
+A suíte geral passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade.

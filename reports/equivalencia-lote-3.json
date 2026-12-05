@@ -1,0 +1,1845 @@
+{
+  "totalReferences": 208,
+  "pages": [
+    {
+      "reference": "changelog",
+      "route": "#/historico-versoes",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/equivalencia-lote-3.md",
+      "referenceCaptures": [
+        "captures/falcon/changelog/390x844-light.png",
+        "captures/falcon/changelog/390x844-dark.png",
+        "captures/falcon/changelog/1440x900-light.png",
+        "captures/falcon/changelog/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/customization/configuration",
+      "route": "#/guia-configuracao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/customization/configuration/390x844-light.png",
+        "captures/falcon/documentation/customization/configuration/390x844-dark.png",
+        "captures/falcon/documentation/customization/configuration/1440x900-light.png",
+        "captures/falcon/documentation/customization/configuration/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/customization/dark-mode",
+      "route": "#/guia-tema-escuro",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/customization/dark-mode/390x844-light.png",
+        "captures/falcon/documentation/customization/dark-mode/390x844-dark.png",
+        "captures/falcon/documentation/customization/dark-mode/1440x900-light.png",
+        "captures/falcon/documentation/customization/dark-mode/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/customization/plugin",
+      "route": "#/guia-plugins",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/customization/plugin/390x844-light.png",
+        "captures/falcon/documentation/customization/plugin/390x844-dark.png",
+        "captures/falcon/documentation/customization/plugin/1440x900-light.png",
+        "captures/falcon/documentation/customization/plugin/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/customization/styling",
+      "route": "#/guia-estilos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/customization/styling/390x844-light.png",
+        "captures/falcon/documentation/customization/styling/390x844-dark.png",
+        "captures/falcon/documentation/customization/styling/1440x900-light.png",
+        "captures/falcon/documentation/customization/styling/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/design-file",
+      "route": "#/guia-design",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/design-file/390x844-light.png",
+        "captures/falcon/documentation/design-file/390x844-dark.png",
+        "captures/falcon/documentation/design-file/1440x900-light.png",
+        "captures/falcon/documentation/design-file/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/faq",
+      "route": "#/faq",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/faq/390x844-light.png",
+        "captures/falcon/documentation/faq/390x844-dark.png",
+        "captures/falcon/documentation/faq/1440x900-light.png",
+        "captures/falcon/documentation/faq/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/getting-started",
+      "route": "#/documentacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/getting-started/390x844-light.png",
+        "captures/falcon/documentation/getting-started/390x844-dark.png",
+        "captures/falcon/documentation/getting-started/1440x900-light.png",
+        "captures/falcon/documentation/getting-started/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "documentation/gulp",
+      "route": "#/guia-build",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente7-documentacao.md",
+      "referenceCaptures": [
+        "captures/falcon/documentation/gulp/390x844-light.png",
+        "captures/falcon/documentation/gulp/390x844-dark.png",
+        "captures/falcon/documentation/gulp/1440x900-light.png",
+        "captures/falcon/documentation/gulp/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "index",
+      "route": "#/operacoes",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/equivalencia-lote-3.md",
+      "referenceCaptures": [
+        "captures/falcon/index/390x844-light.png",
+        "captures/falcon/index/390x844-dark.png",
+        "captures/falcon/index/1440x900-light.png",
+        "captures/falcon/index/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/card/confirm-mail",
+      "route": "#/confirmacao-email-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/card/confirm-mail/390x844-light.png",
+        "captures/falcon/pages/authentication/card/confirm-mail/390x844-dark.png",
+        "captures/falcon/pages/authentication/card/confirm-mail/1440x900-light.png",
+        "captures/falcon/pages/authentication/card/confirm-mail/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/card/forgot-password",
+      "route": "#/recuperacao-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/card/forgot-password/390x844-light.png",
+        "captures/falcon/pages/authentication/card/forgot-password/390x844-dark.png",
+        "captures/falcon/pages/authentication/card/forgot-password/1440x900-light.png",
+        "captures/falcon/pages/authentication/card/forgot-password/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/card/lock-screen",
+      "route": "#/bloqueio-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/card/lock-screen/390x844-light.png",
+        "captures/falcon/pages/authentication/card/lock-screen/390x844-dark.png",
+        "captures/falcon/pages/authentication/card/lock-screen/1440x900-light.png",
+        "captures/falcon/pages/authentication/card/lock-screen/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/card/login",
+      "route": "#/login-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/card/login/390x844-light.png",
+        "captures/falcon/pages/authentication/card/login/390x844-dark.png",
+        "captures/falcon/pages/authentication/card/login/1440x900-light.png",
+        "captures/falcon/pages/authentication/card/login/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/card/logout",
+      "route": "#/sessao-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/card/logout/390x844-light.png",
+        "captures/falcon/pages/authentication/card/logout/390x844-dark.png",
+        "captures/falcon/pages/authentication/card/logout/1440x900-light.png",
+        "captures/falcon/pages/authentication/card/logout/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/card/register",
+      "route": "#/registro-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/card/register/390x844-light.png",
+        "captures/falcon/pages/authentication/card/register/390x844-dark.png",
+        "captures/falcon/pages/authentication/card/register/1440x900-light.png",
+        "captures/falcon/pages/authentication/card/register/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/card/reset-password",
+      "route": "#/redefinicao-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/card/reset-password/390x844-light.png",
+        "captures/falcon/pages/authentication/card/reset-password/390x844-dark.png",
+        "captures/falcon/pages/authentication/card/reset-password/1440x900-light.png",
+        "captures/falcon/pages/authentication/card/reset-password/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/simple/confirm-mail",
+      "route": "#/confirmacao-email",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/simple/confirm-mail/390x844-light.png",
+        "captures/falcon/pages/authentication/simple/confirm-mail/390x844-dark.png",
+        "captures/falcon/pages/authentication/simple/confirm-mail/1440x900-light.png",
+        "captures/falcon/pages/authentication/simple/confirm-mail/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/simple/forgot-password",
+      "route": "#/recuperacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/simple/forgot-password/390x844-light.png",
+        "captures/falcon/pages/authentication/simple/forgot-password/390x844-dark.png",
+        "captures/falcon/pages/authentication/simple/forgot-password/1440x900-light.png",
+        "captures/falcon/pages/authentication/simple/forgot-password/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/simple/lock-screen",
+      "route": "#/bloqueio",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/simple/lock-screen/390x844-light.png",
+        "captures/falcon/pages/authentication/simple/lock-screen/390x844-dark.png",
+        "captures/falcon/pages/authentication/simple/lock-screen/1440x900-light.png",
+        "captures/falcon/pages/authentication/simple/lock-screen/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/simple/login",
+      "route": "#/login",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/simple/login/390x844-light.png",
+        "captures/falcon/pages/authentication/simple/login/390x844-dark.png",
+        "captures/falcon/pages/authentication/simple/login/1440x900-light.png",
+        "captures/falcon/pages/authentication/simple/login/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/simple/logout",
+      "route": "#/sessao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/simple/logout/390x844-light.png",
+        "captures/falcon/pages/authentication/simple/logout/390x844-dark.png",
+        "captures/falcon/pages/authentication/simple/logout/1440x900-light.png",
+        "captures/falcon/pages/authentication/simple/logout/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/simple/register",
+      "route": "#/registro",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/simple/register/390x844-light.png",
+        "captures/falcon/pages/authentication/simple/register/390x844-dark.png",
+        "captures/falcon/pages/authentication/simple/register/1440x900-light.png",
+        "captures/falcon/pages/authentication/simple/register/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/simple/reset-password",
+      "route": "#/redefinicao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/simple/reset-password/390x844-light.png",
+        "captures/falcon/pages/authentication/simple/reset-password/390x844-dark.png",
+        "captures/falcon/pages/authentication/simple/reset-password/1440x900-light.png",
+        "captures/falcon/pages/authentication/simple/reset-password/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/split/confirm-mail",
+      "route": "#/confirmacao-email-split",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/split/confirm-mail/390x844-light.png",
+        "captures/falcon/pages/authentication/split/confirm-mail/390x844-dark.png",
+        "captures/falcon/pages/authentication/split/confirm-mail/1440x900-light.png",
+        "captures/falcon/pages/authentication/split/confirm-mail/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/split/forgot-password",
+      "route": "#/recuperacao-split",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/split/forgot-password/390x844-light.png",
+        "captures/falcon/pages/authentication/split/forgot-password/390x844-dark.png",
+        "captures/falcon/pages/authentication/split/forgot-password/1440x900-light.png",
+        "captures/falcon/pages/authentication/split/forgot-password/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/split/lock-screen",
+      "route": "#/bloqueio-split",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/split/lock-screen/390x844-light.png",
+        "captures/falcon/pages/authentication/split/lock-screen/390x844-dark.png",
+        "captures/falcon/pages/authentication/split/lock-screen/1440x900-light.png",
+        "captures/falcon/pages/authentication/split/lock-screen/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/split/login",
+      "route": "#/login-split",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/split/login/390x844-light.png",
+        "captures/falcon/pages/authentication/split/login/390x844-dark.png",
+        "captures/falcon/pages/authentication/split/login/1440x900-light.png",
+        "captures/falcon/pages/authentication/split/login/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/split/logout",
+      "route": "#/sessao-split",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/split/logout/390x844-light.png",
+        "captures/falcon/pages/authentication/split/logout/390x844-dark.png",
+        "captures/falcon/pages/authentication/split/logout/1440x900-light.png",
+        "captures/falcon/pages/authentication/split/logout/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/split/register",
+      "route": "#/registro-split",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/split/register/390x844-light.png",
+        "captures/falcon/pages/authentication/split/register/390x844-dark.png",
+        "captures/falcon/pages/authentication/split/register/1440x900-light.png",
+        "captures/falcon/pages/authentication/split/register/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/split/reset-password",
+      "route": "#/redefinicao-split",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/split/reset-password/390x844-light.png",
+        "captures/falcon/pages/authentication/split/reset-password/390x844-dark.png",
+        "captures/falcon/pages/authentication/split/reset-password/1440x900-light.png",
+        "captures/falcon/pages/authentication/split/reset-password/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/authentication/wizard",
+      "route": "#/wizard",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/authentication/wizard/390x844-light.png",
+        "captures/falcon/pages/authentication/wizard/390x844-dark.png",
+        "captures/falcon/pages/authentication/wizard/1440x900-light.png",
+        "captures/falcon/pages/authentication/wizard/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/errors/404",
+      "route": "#/erro-404",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/errors/404/390x844-light.png",
+        "captures/falcon/pages/errors/404/390x844-dark.png",
+        "captures/falcon/pages/errors/404/1440x900-light.png",
+        "captures/falcon/pages/errors/404/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/errors/500",
+      "route": "#/erro-500",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/errors/500/390x844-light.png",
+        "captures/falcon/pages/errors/500/390x844-dark.png",
+        "captures/falcon/pages/errors/500/1440x900-light.png",
+        "captures/falcon/pages/errors/500/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/faq/faq-accordion",
+      "route": "#/faq-acordeao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/faq/faq-accordion/390x844-light.png",
+        "captures/falcon/pages/faq/faq-accordion/390x844-dark.png",
+        "captures/falcon/pages/faq/faq-accordion/1440x900-light.png",
+        "captures/falcon/pages/faq/faq-accordion/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/faq/faq-alt",
+      "route": "#/faq-categorias",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/faq/faq-alt/390x844-light.png",
+        "captures/falcon/pages/faq/faq-alt/390x844-dark.png",
+        "captures/falcon/pages/faq/faq-alt/1440x900-light.png",
+        "captures/falcon/pages/faq/faq-alt/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/faq/faq-basic",
+      "route": "#/faq-simples",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/faq/faq-basic/390x844-light.png",
+        "captures/falcon/pages/faq/faq-basic/390x844-dark.png",
+        "captures/falcon/pages/faq/faq-basic/1440x900-light.png",
+        "captures/falcon/pages/faq/faq-basic/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/landing",
+      "route": "#/apresentacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/landing/390x844-light.png",
+        "captures/falcon/pages/landing/390x844-dark.png",
+        "captures/falcon/pages/landing/1440x900-light.png",
+        "captures/falcon/pages/landing/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/miscellaneous/associations",
+      "route": "#/associacoes",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/miscellaneous/associations/390x844-light.png",
+        "captures/falcon/pages/miscellaneous/associations/390x844-dark.png",
+        "captures/falcon/pages/miscellaneous/associations/1440x900-light.png",
+        "captures/falcon/pages/miscellaneous/associations/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/miscellaneous/invite-people",
+      "route": "#/convites",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/miscellaneous/invite-people/390x844-light.png",
+        "captures/falcon/pages/miscellaneous/invite-people/390x844-dark.png",
+        "captures/falcon/pages/miscellaneous/invite-people/1440x900-light.png",
+        "captures/falcon/pages/miscellaneous/invite-people/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/miscellaneous/privacy-policy",
+      "route": "#/privacidade",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/miscellaneous/privacy-policy/390x844-light.png",
+        "captures/falcon/pages/miscellaneous/privacy-policy/390x844-dark.png",
+        "captures/falcon/pages/miscellaneous/privacy-policy/1440x900-light.png",
+        "captures/falcon/pages/miscellaneous/privacy-policy/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/pricing/pricing-alt",
+      "route": "#/planos-comparacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/pricing/pricing-alt/390x844-light.png",
+        "captures/falcon/pages/pricing/pricing-alt/390x844-dark.png",
+        "captures/falcon/pages/pricing/pricing-alt/1440x900-light.png",
+        "captures/falcon/pages/pricing/pricing-alt/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/pricing/pricing-default",
+      "route": "#/precos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/pricing/pricing-default/390x844-light.png",
+        "captures/falcon/pages/pricing/pricing-default/390x844-dark.png",
+        "captures/falcon/pages/pricing/pricing-default/1440x900-light.png",
+        "captures/falcon/pages/pricing/pricing-default/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/starter",
+      "route": "#/pagina-inicial-modelo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/starter/390x844-light.png",
+        "captures/falcon/pages/starter/390x844-dark.png",
+        "captures/falcon/pages/starter/1440x900-light.png",
+        "captures/falcon/pages/starter/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/user/profile",
+      "route": "#/perfil",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/user/profile/390x844-light.png",
+        "captures/falcon/pages/user/profile/390x844-dark.png",
+        "captures/falcon/pages/user/profile/1440x900-light.png",
+        "captures/falcon/pages/user/profile/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "pages/user/settings",
+      "route": "#/preferencias",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente5-paginas.md",
+      "referenceCaptures": [
+        "captures/falcon/pages/user/settings/390x844-light.png",
+        "captures/falcon/pages/user/settings/390x844-dark.png",
+        "captures/falcon/pages/user/settings/1440x900-light.png",
+        "captures/falcon/pages/user/settings/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    }
+  ]
+}

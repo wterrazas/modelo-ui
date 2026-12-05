@@ -157,3 +157,9 @@ O lote de 104/208 páginas reúne 103 módulos e Widgets. Use a [matriz](../repo
 ### Segundo lote do item 2
 
 O painel agora agrega 156/208 referências auditadas. O lote 2 cobre 7 Dashboards, 38 Aplicações e 7 Demonstrações. A barra superior dupla restaura a seção, a busca e o destino ativo ao voltar pelo histórico. Repita `python scripts/verify-equivalence.py --batch 2` e as suítes focadas após `npm run build`. Os próximos grupos independentes somam 46 referências, nas famílias Páginas, Documentação, Índice e Histórico. As seis páginas vinculadas às pendências do item 1 seguem adiadas. Os dois projetos Sites Business seguem sem credencial de escrita nesta sessão. [Relatório do lote 2](../reports/equivalencia-lote-2.md)
+
+### Terceiro lote do item 2
+
+O painel agrega 202/208 referências auditadas. O lote 3 verificou 46 referências de Páginas, Documentação, Índice e Histórico em desktop e celular emulado nos temas claro e escuro. Repita `python scripts/verify-equivalence.py --batch 3` e `python scripts/verify-pages.py` após `npm run build`. Restam as seis referências ligadas ao item 1 adiado e a auditoria de variantes para confirmar equivalência integral. [Relatório do lote 3](../reports/equivalencia-lote-3.md)
+
+Os projetos originais do Sites retornaram `Sites project not found` nesta sessão. Foram criados dois destinos privados para esta entrega, [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) e [Painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site).

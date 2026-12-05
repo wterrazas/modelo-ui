@@ -90,7 +90,7 @@ const fronts = [...roadmap, ...additional].flatMap(({ category, label, focus }) 
 });
 const deliveries = JSON.parse(await readFile('reports/andamento-entregas.json', 'utf8'));
 const auditedIds = new Set();
-for (const batch of [1, 2]) {
+for (const batch of [1, 2, 3]) {
   const audit = JSON.parse(await readFile(`reports/equivalencia-lote-${batch}.json`, 'utf8'));
   if (audit.totalReferences !== referencePages.length || !Array.isArray(audit.pages)) {
     throw new Error('Lote de equivalência incompatível com o inventário');

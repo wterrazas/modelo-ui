@@ -2768,5 +2768,20 @@
     ],
     "pending": [],
     "evidence": "reports/frente7-documentacao.md"
+  },
+  "index": {
+    "verified": [
+      "Fila de operações com três categorias",
+      "Acesso à consulta por teclado e retorno ao painel"
+    ],
+    "pending": [],
+    "evidence": "reports/equivalencia-lote-3.md"
+  },
+  "changelog": {
+    "verified": [
+      "Versão atual e versões anteriores em ordem decrescente com resumo"
+    ],
+    "pending": [],
+    "evidence": "reports/equivalencia-lote-3.md"
   }
 }

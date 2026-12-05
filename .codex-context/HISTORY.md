@@ -167,3 +167,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - Com o item 1 adiado, a auditoria do item 2 registrou 104 páginas, passou a aparecer separadamente no painel e acrescentou dois comportamentos de exibição em telas médias e dois modos de alinhamento de texto.
 
 - A auditoria do item 2 incorporou 52 referências e chegou a 156/208. Na barra superior dupla, a navegação de volta passou a restaurar o filtro, a seção e o destino ativo.
+
+- A auditoria do item 2 passou a 202/208 com o terceiro lote. A verificação incluiu a consulta da fila por teclado no Índice e a ordenação das versões no Histórico.
