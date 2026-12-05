@@ -171,3 +171,5 @@ Oito utilitários CSS tiveram a equivalência integral verificada e registrada. 
 A segunda rodada acrescentou Exibição, Anel de foco, Link estendido, Alinhamento vertical e Posicionamento. O inventário está em 13/208 páginas integrais. Próximos utilitários com lacunas registradas incluem Dimensionamento, Cores de links e Barra de rolagem. [Relatório](../reports/equivalencia-integral-utilitarios.md#segunda-rodada)
 
 A terceira rodada confirmou 20 páginas adicionais, divididas entre dez componentes e formulários e dez páginas de gráficos. O inventário está em 33/208. Para reproduzir, use os dois roteiros do relatório. Mapa geográfico e guia ECharts continuam parciais. [Relatório](../reports/equivalencia-integral-rodada-3.md)
+
+A quarta rodada confirmou mais 15 páginas de componentes, formulários e coleções de ícones. O inventário está em 48/208. As variantes verificadas e o roteiro de testes estão no [relatório da rodada](../reports/equivalencia-integral-rodada-4.md).

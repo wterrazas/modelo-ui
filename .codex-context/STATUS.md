@@ -210,3 +210,5 @@ A equivalência integral começou pelos utilitários CSS. Oito das 208 páginas 
 Cinco utilitários adicionais passaram na segunda rodada de equivalência integral. São 13/208 confirmados, com 52 combinações de página, tamanho e tema verificadas. [Relatório](../reports/equivalencia-integral-utilitarios.md#segunda-rodada)
 
 A equivalência integral chegou a 33/208 (15,87%) na terceira rodada. Foram confirmadas mais 20 páginas nas quatro combinações de tamanho e tema. [Relatório](../reports/equivalencia-integral-rodada-3.md)
+
+A quarta rodada elevou a equivalência integral a 48/208 (23,08%). As 15 páginas da rodada foram verificadas em 60 combinações de tela e tema. [Relatório](../reports/equivalencia-integral-rodada-4.md)

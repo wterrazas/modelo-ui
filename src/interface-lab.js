@@ -25,9 +25,13 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     ['content','Foto',''], ['name','Iniciais do nome','MG'], ['emoji','Emoji','🙂'],
     ['status','Status online','OP']
   ];
-  const outlineContent=()=>sections.map(([title,desc,route],i)=>`<section id="ui-section-${i}" tabindex="-1">
+  const outlineSections=page.id==='indice-rolagem' ? [
+    ...sections,['Preferências','Personalize as opções da demonstração.','preferencias']
+  ] : sections;
+  const placements=[['top','Acima'],['right','À direita'],['bottom','Abaixo'],['left','À esquerda']];
+  const outlineContent=()=>outlineSections.map(([title,desc,route],i)=>`<section id="ui-section-${i}" tabindex="-1">
     <h3>${title}</h3>${page.id==='ancoras'? `<a href="#/ancoras#ui-section-${i}">Link para ${title}</a>`:''}<p>${desc}</p>${link('Abrir '+title.toLowerCase(),route)}</section>`).join('');
-  const outlineLinks=()=>sections.map(([title],i)=>button(title,`data-ui-scroll="${i}"`)).join('');
+  const outlineLinks=()=>outlineSections.map(([title],i)=>button(title,`data-ui-scroll="${i}"`)).join('');
   const video=`<video class="ui-video" controls playsinline preload="metadata" poster="media/graficos.png">
     <source src="media/catalogo.webm" type="video/webm"><track src="media/catalogo.vtt" kind="captions" srclang="pt-BR" label="Português" default>`
     +'<a href="media/catalogo.webm">Baixar vídeo de demonstração</a></video>';
@@ -102,12 +106,14 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         `<li><span class="ui-avatar" data-avatar="${variant}" aria-hidden="true">${variant==='content'?image(media[0]):mark}</span><span>${title}</span></li>`).join('')}</ul>`,
     figuras:()=>`${variants('Alinhamento da legenda',[['start','Início'],['center','Centro'],['end','Fim']])}
       <div class="ui-caption-variant" data-ui-variant-target="start">${figure(media[0])}</div>`,
-    'imagem-revelacao':()=>`${variants('Imagem da prévia',[['0',media[0].name],['1',media[1].name]])}<div class="ui-reveal">${image(media[0])}
-      ${button('Mostrar informações','id="ui-reveal-toggle" aria-expanded="false" aria-controls="ui-reveal-panel"')}
-      <div class="ui-reveal-panel" id="ui-reveal-panel" hidden><strong>${media[0].name}</strong><p>${media[0].alt}</p>${link('Abrir gráfico',media[0].route)}</div></div>`,
+    'imagem-revelacao':()=>`${variants('Imagem da prévia',[['0',media[0].name],['1',media[1].name]])}
+      ${field('Conteúdo revelado','<select id="ui-reveal-mode"><option value="details">Informações</option><option value="image">Imagem alternativa</option></select>')}
+      <div class="ui-reveal"><div id="ui-reveal-image">${image(media[0])}
+      <div class="ui-reveal-panel" id="ui-reveal-panel" hidden></div></div>
+      ${button('Mostrar informações','id="ui-reveal-toggle" aria-expanded="false" aria-controls="ui-reveal-panel"')}</div>`,
     imagens:()=>`${field('Encaixe','<select id="ui-image-fit"><option value="contain">Imagem inteira</option><option value="cover">Preencher área</option></select>')}
       ${variants('Apresentação da imagem',[['responsive','Responsiva'],['thumbnail','Miniatura'],['start','À esquerda'],['center','Centralizada'],['end','À direita']])}
-      <div class="ui-responsive-photo" id="ui-image-preview" data-ui-variant-target="responsive">${image(media[2])}</div>`,
+      <div class="ui-responsive-photo" id="ui-image-preview" data-ui-variant-target="responsive">${image(media[2])}<p>Acompanhe as etapas de revisão do pedido e consulte os valores antes de confirmar. A imagem permanece no espaço disponível e acompanha o alinhamento escolhido.</p></div>`,
     'galeria-modal':()=>`<div class="library-row">${media.map((item,i)=>button('Ampliar '+item.name,`data-ui-gallery="${i}"`)).join('')}</div>
       ${button(image(media[0]), 'data-ui-gallery="0" aria-label="Ampliar imagem individual" data-ui-gallery-single')}
       <dialog id="ui-gallery" aria-labelledby="ui-gallery-title"><h3 id="ui-gallery-title">Imagem ampliada</h3>
@@ -119,20 +125,29 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       <label><input id="ui-skeleton-motion" type="checkbox"> Animar durante a consulta</label>${button('Simular carregamento','id="ui-skeleton-start"')}<div class="ui-surface" id="ui-skeleton-area" data-ui-variant-target="100">Nenhuma consulta iniciada.</div>${status}`,
     popover:()=>`${button('Ver contexto do registro','popovertarget="ui-popover"')}<div popover id="ui-popover" class="ui-popover">
       <h3>Registro demonstrativo</h3><p>Este registro pertence à fila de atendimento.</p>
-      ${button('Fechar contexto','popovertarget="ui-popover" popovertargetaction="hide"')}</div>`,
+      ${button('Fechar contexto','popovertarget="ui-popover" popovertargetaction="hide"')}</div>
+      <div class="library-row ui-placement-controls">${placements.map(([side,label])=>
+        `${button(label,`popovertarget="ui-popover-${side}" data-ui-placement="${side}" style="anchor-name:--ui-pop-${side}"`)}
+          <div popover id="ui-popover-${side}" class="ui-popover ui-positioned-popover" data-ui-placement="${side}" style="position-anchor:--ui-pop-${side}"><p>Detalhes do registro ${label.toLocaleLowerCase('pt-BR')}.</p>
+          ${button('Fechar detalhes',`popovertarget="ui-popover-${side}" popovertargetaction="hide"`)}</div>`).join('')}</div>`,
     'busca-componente':()=>`<form role="search" aria-label="Busca de demonstrações">
-      ${field('Buscar no catálogo','<input type="search" id="ui-search" placeholder="Ex.: gráfico" aria-controls="ui-results">')}
-      ${button('Limpar busca','id="ui-search-clear" disabled')}</form>
-      ${status}<ul id="ui-results" aria-label="Resultados da busca"></ul>`,
+      ${field('Buscar no catálogo','<input type="search" id="ui-search" placeholder="Ex.: gráfico" aria-controls="ui-search-panel">')}
+      ${button('Limpar busca','id="ui-search-clear" disabled')}${button('Fechar resultados','id="ui-search-dismiss" hidden')}</form>
+      ${status}<div id="ui-search-panel" hidden><div id="ui-results" aria-label="Resultados da busca"></div></div>`,
     'lista-ordenavel':()=>`<div class="library-grid" id="ui-sort-groups">
       <section><h3 id="ui-sort-pending">Pendentes</h3><ol id="ui-sort-list" class="ui-sort-list" data-sort-group="0" aria-labelledby="ui-sort-pending"></ol></section>
       <section><h3 id="ui-sort-ready">Em revisão</h3><ol class="ui-sort-list" data-sort-group="1" aria-labelledby="ui-sort-ready"></ol></section>
     </div>${status}`,
-    dicas:()=>`<div class="library-row ui-tooltip-area"><div class="ui-tooltip-host">
-      ${button('Indicador A','aria-describedby="ui-tip-a"')}<span class="ui-tooltip" id="ui-tip-a" role="tooltip">Chamados abertos no período.</span></div>
-      <div class="ui-tooltip-host">${button('Indicador B','aria-describedby="ui-tip-b"')}<span class="ui-tooltip" id="ui-tip-b" role="tooltip">Chamados resolvidos no período.</span></div></div>`,
+    dicas:()=>`<div class="library-row ui-tooltip-area">${[
+      ['a','Indicador A','top','Chamados abertos no período.'],
+      ['b','Indicador B','right','Chamados resolvidos no período.'],
+      ['c','Indicador C','bottom','Demandas recebidas no mês.'],
+      ['d','Indicador D','left','Demandas em revisão.'],
+      ['html','Dica formatada','bottom','<em>Prazo</em> em <strong>dias úteis</strong>.']
+    ].map(([id,label,placement,tip])=>`<div class="ui-tooltip-host" data-ui-placement="${placement}">
+      ${button(label,`aria-describedby="ui-tip-${id}" style="anchor-name:--ui-tip-${id}"`)}<span style="position-anchor:--ui-tip-${id}" class="ui-tooltip" id="ui-tip-${id}" role="tooltip">${tip}</span></div>`).join('')}</div>`,
     'texto-animado':()=>`<div class="ui-surface"><p id="ui-typed"></p></div>
-      <div class="library-row">${button('Mostrar próxima frase','id="ui-typed-next"')}${button('Parar animação','id="ui-typed-stop" disabled')}</div>${status}`,
+      <div class="library-row">${button('Mostrar próxima frase','id="ui-typed-next"')}${button('Parar animação','id="ui-typed-stop"')}${button('Iniciar rotação','id="ui-typed-play" hidden')}</div>${status}`,
     'video-incorporado':()=>`<div class="ui-video-frame">${video}</div><details><summary>Descrição das cenas</summary><ol>${media.map(item=>`<li>${item.alt}</li>`).join('')}</ol></details>`,
     'video-controles':()=>`${video}<div class="library-row">${button('Reproduzir','id="ui-video-play"')}${button('Voltar ao início','id="ui-video-restart"')}
       ${field('Velocidade','<select id="ui-video-speed"><option value="1">Normal</option><option value="0.75">0,75×</option><option value="1.5">1,5×</option></select>')}</div>
@@ -398,17 +413,27 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     },
     avatar() {$('#ui-avatar-size').onchange=event=>{$('#ui-avatar-group').dataset.size=event.target.value;};},
     'imagem-revelacao'() {
-      const toggle=$('#ui-reveal-toggle'), panel=$('#ui-reveal-panel');
-      variant.onchange = () => {
-        const item = media[Number(variant.value)];
-        $('.ui-reveal img').outerHTML = image(item);
-        panel.innerHTML = `<strong>${item.name}</strong><p>${item.alt}</p>${link('Abrir demonstração',item.route)}`;
-      };
-      toggle.onclick=()=>{
-        panel.hidden=!panel.hidden;
-        toggle.setAttribute('aria-expanded',String(!panel.hidden));
-        toggle.textContent=panel.hidden?'Mostrar informações':'Ocultar informações';
-      };
+      const toggle=$('#ui-reveal-toggle'), panel=$('#ui-reveal-panel'), mode=$('#ui-reveal-mode');
+      const stage=$('#ui-reveal-image');
+      let pinned=false;
+      function show(open){
+        panel.hidden=!open;
+        toggle.setAttribute('aria-expanded',String(open));
+        toggle.textContent=open?'Ocultar informações':'Mostrar informações';
+      }
+      function update(){
+        const index=Number(variant.value), item=media[index];
+        stage.firstElementChild.outerHTML=image(item);
+        panel.dataset.mode=mode.value;
+        panel.innerHTML=mode.value==='image' ? image(media[1-index]) :
+          `<strong>${item.name}</strong><p>${item.alt}</p>${link('Abrir demonstração',item.route)}`;
+      }
+      variant.onchange=mode.onchange=update;
+      stage.onpointerenter=event=>{if(event.pointerType==='mouse') show(true);};
+      stage.onpointerleave=()=>{if(!pinned && !panel.contains(document.activeElement)) show(false);};
+      toggle.onclick=()=>{pinned=panel.hidden;show(pinned);};
+      stage.onkeydown=event=>{if(event.key==='Escape'){pinned=false;show(false);toggle.focus();}};
+      update();
     },
     imagens() {$('#ui-image-fit').onchange=event=>{$('#ui-image-preview img').style.objectFit=event.target.value;};},
     'galeria-modal'() {
@@ -467,27 +492,52 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       };
     },
     'busca-componente'() {
-      const control=$('#ui-search');
-      const clear = $('#ui-search-clear');
-      control.form.onsubmit = event => {
-        event.preventDefault();
-        $('#ui-results a')?.focus();
-      };
-      clear.onclick = () => {
-        control.value = '';
-        control.oninput();
-        control.focus();
-      };
-      control.oninput=()=>{
-        clear.disabled = !control.value;
+      const control=$('#ui-search'), clear=$('#ui-search-clear'), dismiss=$('#ui-search-dismiss');
+      const panel=$('#ui-search-panel'), results=$('#ui-results');
+      const groupNames=['Visitados recentemente','Filtros sugeridos','Arquivos','Pessoas'];
+      const shortcuts=[
+        ['trilha','indice-rolagem'],['catalogo','chamados-cards'],['arquivos','documentacao'],['perfil','seguidores']
+      ];
+      const prior=read('ui-search-recent',[]);
+      const recent=Array.isArray(prior) ? prior.filter(id=>typeof id==='string') : [];
+      function show(open){
+        panel.hidden=dismiss.hidden=!open;
+      }
+      function fuzzy(word,label){
+        if(label.includes(word)) return true;
+        if(word.length<3) return false;
+        let index=0;
+        for(const char of label) if(char===word[index]) index++;
+        return index===word.length;
+      }
+      function render(){
         const term=normalize(control.value);
-        const terms = term.split(/\s+/);
-        const results = term ? pages.filter(item=>terms.every(word=>normalize(item.title+' '+item.group).includes(word))) : pages.slice(0,6);
-        $('#ui-results').innerHTML=results.slice(0,12).map(item=>`<li><a href="${item.route}">${escape(item.title)}</a></li>`).join('') ||
-          '<li>Nenhuma demonstração encontrada.</li>';
-        announce(term?results.length+' demonstrações encontradas.':'Demonstrações selecionadas.');
+        clear.disabled=!control.value;
+        const matches=term ? pages.filter(item=>term.split(/\s+/).every(word=>
+          fuzzy(word,normalize(item.title+' '+item.group)))) : [];
+        const list=items=>`<ul>${items.map(item=>`<li><a href="${item.route}" data-search-id="${item.id}">${escape(item.title)}</a></li>`).join('')}</ul>`;
+        if(term) results.innerHTML=matches.length?list(matches.slice(0,12)):'<p>Nenhuma demonstração encontrada.</p>';
+        else results.innerHTML=shortcuts.map((ids,i)=>{
+          const entries=(i===0 && recent.length?recent:ids).map(id=>pages.find(item=>item.id===id)).filter(Boolean);
+          return `<section><h3>${groupNames[i]}</h3>${list(entries)}</section>`;
+        }).join('');
+        announce(term?matches.length+' demonstrações encontradas.':'Demonstrações selecionadas.');
+      }
+      control.onfocus=control.onclick=()=>{render();show(true);};
+      control.oninput=()=>{render();show(true);};
+      control.form.onsubmit=event=>{event.preventDefault();results.querySelector('a')?.focus();};
+      clear.onclick=()=>{control.value='';render();show(true);control.focus();};
+      dismiss.onclick=()=>{control.focus();show(false);};
+      root.onkeydown=event=>{
+        if(event.key==='Escape' && !panel.hidden){event.preventDefault();control.focus();show(false);}
+        if(event.key==='ArrowDown' && event.target===control){event.preventDefault();show(true);results.querySelector('a')?.focus();}
       };
-      control.oninput();
+      root.onfocusout=event=>{if(!root.contains(event.relatedTarget)) show(false);};
+      results.onclick=event=>{
+        const item=event.target.closest('[data-search-id]');
+        if(item) save('ui-search-recent',[item.dataset.searchId,...recent.filter(id=>id!==item.dataset.searchId)].slice(0,4));
+      };
+      render();
     },
     'lista-ordenavel'() {
       const groups=[['Conferir dados','Analisar solicitação','Comunicar resultado','Arquivar registro'],
@@ -575,35 +625,57 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       for(const host of all('.ui-tooltip-host')) {
         host.onkeydown=event=>{if(event.key==='Escape')host.classList.add('ui-tip-dismissed');};
         host.onfocusout=()=>host.classList.remove('ui-tip-dismissed');
-        host.onpointerleave=()=>host.classList.remove('ui-tip-dismissed');
+        host.onpointerenter=event=>{
+          if(event.pointerType==='mouse'){
+            host.classList.remove('ui-tip-dismissed');
+            host.classList.add('ui-tip-hover');
+          }
+        };
+        host.onpointerleave=()=>host.classList.remove('ui-tip-hover');
       }
     },
     'texto-animado'() {
-      const texts=['Consulte os componentes.','Acompanhe os indicadores.','Revise os formulários.'];
-      let index=0, animation;
-      const output=$('#ui-typed'), stop=$('#ui-typed-stop');
-      output.textContent=texts[0];
-      function finish() {
-        clearInterval(animation);
+      const texts=['Consulte os componentes.','Acompanhe os indicadores.','Revise os formulários.','Confira as novidades.'];
+      const output=$('#ui-typed'), stop=$('#ui-typed-stop'), play=$('#ui-typed-play');
+      let index=0, timer, automatic=!reduced();
+      function finish(){
         output.textContent=texts[index];
-        if(document.activeElement===stop)$('#ui-typed-next').focus();
-        stop.disabled=true;
         announce(texts[index]);
+        if(automatic) timer=setTimeout(advance,1400);
       }
-      $('#ui-typed-next').onclick=()=>{
-        clearInterval(animation);
+      function advance(){
+        if(!root.isConnected) return;
+        clearTimeout(timer);
         index=(index+1)%texts.length;
         if(reduced()){finish();return;}
         let length=0;
-        stop.disabled=false;
         output.textContent='';
-        animation=setInterval(()=>{
-          if(!root.isConnected){clearInterval(animation);return;}
+        function type(){
+          if(!root.isConnected) return;
           output.textContent=texts[index].slice(0,++length);
-          if(length===texts[index].length)finish();
-        },25);
+          if(length===texts[index].length) finish();
+          else timer=setTimeout(type,25);
+        }
+        type();
+      }
+      $('#ui-typed-next').onclick=advance;
+      stop.onclick=()=>{
+        automatic=false;
+        clearTimeout(timer);
+        finish();
+        stop.disabled=true;
+        play.hidden=false;
+        play.focus();
       };
-      stop.onclick=finish;
+      play.onclick=()=>{
+        automatic=!reduced();
+        stop.disabled=!automatic;
+        if(automatic){play.hidden=true;stop.focus();}
+        advance();
+      };
+      stop.disabled=!automatic;
+      play.hidden=!reduced();
+      finish();
     },
     'video-controles'() {
       const video=$('video'), control=$('#ui-video-play');

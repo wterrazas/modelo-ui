@@ -246,6 +246,265 @@ def select(page, _):
     assert heights[0] < heights[1] < heights[2], heights
 
 
+def accordion(page, _):
+    entries = page.locator('.lab-accordion details')
+    expect(entries).to_have_count(4)
+    expect(entries.first).to_have_attribute('open', '')
+    for index in [1, 2, 3, 0]:
+        entry = entries.nth(index)
+        entry.locator('summary').press('Enter')
+        expect(entry).to_have_attribute('open', '')
+        expect(page.locator('.lab-accordion details[open]')).to_have_count(1)
+    entries.first.locator('summary').press('Space')
+    expect(page.locator('.lab-accordion details[open]')).to_have_count(0)
+
+
+def breadcrumbs(page, base):
+    crumbs = page.locator('#ui-crumbs')
+    level = page.locator('#ui-crumb-level')
+    for label, count in [('Visão geral', 1), ('Relatórios', 2), ('Exportação', 3)]:
+        level.select_option(label)
+        expect(crumbs.locator('li')).to_have_count(count)
+        expect(crumbs.locator('[aria-current=page]')).to_have_text(label)
+    dividers = crumbs.locator('.ui-crumb-separator')
+    for value, symbol in [('slash', '/'), ('chevron', '›')]:
+        page.locator('#ui-crumb-divider').select_option(value)
+        expect(dividers).to_have_text([symbol, symbol])
+    page.locator('#ui-crumb-divider').select_option('svg')
+    expect(dividers.locator('svg')).to_have_count(2)
+    crumbs.get_by_role('link', name='Relatórios').press('Enter')
+    expect(page).to_have_url(base + '#/relatorios-suporte')
+
+
+def hoverbox(page, _):
+    stage = page.locator('#ui-reveal-image')
+    panel = page.locator('#ui-reveal-panel')
+    expect(panel).to_be_hidden()
+    stage.hover()
+    expect(panel).to_be_visible()
+    expect(panel).to_contain_text('Série mensal')
+    page.mouse.move(0, 0)
+    expect(panel).to_be_hidden()
+    page.locator('#ui-reveal-mode').select_option('image')
+    show = page.locator('#ui-reveal-toggle')
+    show.press('Enter')
+    expect(panel).to_be_visible()
+    expect(panel.locator('img')).to_have_attribute('src', 'media/formularios.png')
+    page.locator('[data-ui-variant]').select_option('1')
+    expect(stage.locator('img').first).to_have_attribute('src', 'media/formularios.png')
+    expect(panel.locator('img')).to_have_attribute('src', 'media/graficos.png')
+    show.press('Enter')
+    expect(panel).to_be_hidden()
+
+
+def images(page, _):
+    preview = page.locator('#ui-image-preview')
+    image = preview.locator('img')
+    variant = page.locator('[data-ui-variant]')
+    expect(image).to_be_visible()
+    assert image.evaluate('el => el.complete && el.naturalWidth > 0')
+    for value in ['responsive', 'thumbnail', 'start', 'end', 'center']:
+        variant.select_option(value)
+        expect(preview).to_have_attribute('data-ui-variant-target', value)
+        assert image.bounding_box()['width'] <= preview.bounding_box()['width']
+        if value == 'thumbnail':
+            expect(image).to_have_css('border-top-width', '1px')
+        if value in ['start', 'end']:
+            assert image.evaluate('el => getComputedStyle(el).float') in {
+                'start': ['inline-start', 'left'], 'end': ['inline-end', 'right']
+            }[value]
+    page.locator('#ui-image-fit').select_option('cover')
+    expect(image).to_have_css('object-fit', 'cover')
+
+
+def popovers(page, _):
+    default = page.get_by_role('button', name='Ver contexto do registro')
+    default.press('Enter')
+    expect(page.locator('#ui-popover')).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(page.locator('#ui-popover')).to_be_hidden()
+    for side in ['top', 'right', 'bottom', 'left']:
+        trigger = page.locator(f'button[data-ui-placement={side}]')
+        panel = page.locator(f'#ui-popover-{side}')
+        trigger.press('Enter')
+        expect(panel).to_be_visible()
+        opposite = {'top': 'bottom', 'bottom': 'top', 'left': 'right', 'right': 'left'}[side]
+        expect(panel).to_have_css('position-area', re.compile(f'^(?:{side}|{opposite})$'))
+        assert panel.evaluate('el => { const r=el.getBoundingClientRect(); return r.width>0 && r.height>0 && r.left>=0 && r.right<=innerWidth+1; }')
+        panel.get_by_role('button', name='Fechar detalhes').press('Enter')
+        expect(panel).to_be_hidden()
+    default.click()
+    page.locator('#library-view h1').click()
+    expect(page.locator('#ui-popover')).to_be_hidden()
+
+
+def scrollspy(page, _):
+    panel = page.get_by_role('region', name='Conteúdo com rolagem')
+    choices = page.locator('[data-ui-scroll]')
+    expect(choices).to_have_count(4)
+    expect(choices.first).to_have_attribute('aria-current', 'location')
+    for index in [1, 2, 3, 0]:
+        chosen = panel.locator(f'#ui-section-{index}')
+        choices.nth(index).press('Enter')
+        expect(chosen).to_be_focused()
+        expect(choices.nth(index)).to_have_attribute('aria-current', 'location')
+    panel.press('End')
+    expect(choices.last).to_have_attribute('aria-current', 'location')
+    panel.press('Home')
+    expect(choices.first).to_have_attribute('aria-current', 'location')
+
+
+def search(page, base):
+    field = page.locator('#ui-search')
+    panel = page.locator('#ui-search-panel')
+    expect(panel).to_be_hidden()
+    field.focus()
+    expect(panel.get_by_role('heading')).to_have_text([
+        'Visitados recentemente', 'Filtros sugeridos', 'Arquivos', 'Pessoas'])
+    field.fill('grfco')
+    expect(panel.get_by_role('link', name=re.compile('Gráfico')).first).to_be_visible()
+    field.fill('semresultado19823')
+    expect(panel).to_contain_text('Nenhuma demonstração encontrada')
+    page.get_by_role('button', name='Fechar resultados').click()
+    expect(panel).to_be_hidden()
+    field.click()
+    expect(panel).to_be_visible()
+    field.press('Escape')
+    expect(panel).to_be_hidden()
+    field.fill('perfil')
+    field.press('ArrowDown')
+    result = panel.get_by_role('link').first
+    expect(result).to_be_focused()
+    route = result.get_attribute('href')
+    result.press('Enter')
+    expect(page).to_have_url(base + route)
+    page.goto(base + '#/busca-componente')
+    field.focus()
+    expect(panel.locator('section').first.locator('a').first).to_have_attribute('href', route)
+
+
+def tooltips(page, _):
+    for key, side in [('a', 'top'), ('b', 'right'), ('c', 'bottom'), ('d', 'left'), ('html', 'bottom')]:
+        tip = page.locator(f'#ui-tip-{key}')
+        trigger = page.locator(f'button[aria-describedby=ui-tip-{key}]')
+        trigger.focus()
+        expect(tip).to_be_visible()
+        opposite = {'top': 'bottom', 'bottom': 'top', 'left': 'right', 'right': 'left'}[side]
+        expect(tip).to_have_css('position-area', re.compile(f'^(?:{side}|{opposite})$'))
+        assert tip.evaluate('el => {const r=el.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1}')
+        if key == 'html':
+            expect(tip.locator('em')).to_have_text('Prazo')
+            expect(tip.locator('strong')).to_have_text('dias úteis')
+        page.keyboard.press('Escape')
+        expect(tip).to_be_hidden()
+    first = page.locator('button[aria-describedby=ui-tip-a]')
+    first.hover()
+    expect(page.locator('#ui-tip-a')).to_be_visible()
+    page.mouse.move(0, 0)
+    expect(page.locator('#ui-tip-a')).to_be_hidden()
+
+
+def typed(page, _):
+    message = page.locator('#ui-typed')
+    stop = page.locator('#ui-typed-stop')
+    start = page.locator('#ui-typed-play')
+    expect(message).to_have_text('Consulte os componentes.')
+    page.clock.run_for(1550)
+    expect(message).not_to_have_text('Consulte os componentes.')
+    stop.press('Enter')
+    expect(message).to_have_text('Acompanhe os indicadores.')
+    expect(start).to_be_focused()
+    page.clock.fast_forward(3000)
+    expect(message).to_have_text('Acompanhe os indicadores.')
+    start.press('Enter')
+    page.clock.run_for(1000)
+    expect(message).to_have_text('Revise os formulários.')
+    page.emulate_media(reduced_motion='reduce')
+    page.reload()
+    expect(stop).to_be_disabled()
+    page.locator('#ui-typed-next').press('Enter')
+    expect(message).to_have_text('Acompanhe os indicadores.')
+
+
+def emoji(page, _):
+    field = page.locator('#lab-emoji-text')
+    show = page.get_by_text('Inserir emoji', exact=True)
+    field.fill('Antes x depois')
+    field.evaluate('el => el.setSelectionRange(6, 7)')
+    show.press('Enter')
+    filter_field = page.locator('#lab-emoji-search')
+    filter_field.fill('coracao')
+    heart = page.get_by_role('button', name='Coração')
+    expect(heart).to_be_visible()
+    expect(page.get_by_role('button', name='Concluído')).to_be_hidden()
+    filter_field.fill('naoexiste')
+    expect(page.locator('#lab-emoji-empty')).to_be_visible()
+    filter_field.fill('coracao')
+    heart.press('Enter')
+    expect(field).to_have_value('Antes ❤️ depois')
+    expect(field).to_be_focused()
+    expect(page.locator('#lab-emoji-picker')).not_to_have_attribute('open')
+
+
+def ranges(page, _):
+    examples = [('default', '100', '51'), ('limited', '5', '4'), ('half', '5', '3')]
+    for variant, maximum, following in examples:
+        slider = page.locator(f'#lab-range-{variant}')
+        slider.press('ArrowRight')
+        expect(slider).to_have_value(following)
+        slider.press('Home')
+        expect(slider).to_have_value('0')
+        slider.press('End')
+        expect(slider).to_have_value(maximum)
+    half = page.locator('#lab-range-half')
+    half.press('ArrowLeft')
+    expect(half).to_have_value('4.5')
+    expect(page.locator('output[for=lab-range-half]')).to_have_text('4,5')
+    page.get_by_role('button', name='Restaurar prioridades').press('Enter')
+    expect(half).to_have_value('2.5')
+    expect(page.locator('output[for=lab-range-half]')).to_have_text('2,5')
+
+
+def icons(page, _):
+    route = page.url.rsplit('/', 1)[-1]
+    icon, font, indicator = {
+        'bootstrap-icons': ('bell-fill', 'bootstrap', True),
+        'font-awesome': ('bell', 'awesome', True),
+        'feather': ('bell', None, False),
+        'material-icons': ('notifications', 'material', False),
+    }[route]
+    collection = page.get_by_role('region', name='Catálogo da coleção')
+    count = page.locator('#full-icon-count')
+    expect(count).to_contain_text('página 1')
+    collection.get_by_role('button', name='Próxima página').press('Enter')
+    expect(count).to_contain_text('página 2')
+    collection.get_by_role('button', name='Página anterior').press('Enter')
+    expect(count).to_contain_text('página 1')
+    field = page.locator('#full-icon-search')
+    field.fill('semiconeconhecido')
+    expect(count).to_have_text('Nenhum ícone encontrado.')
+    field.fill(icon)
+    example = collection.locator(f'button[data-icon-name={icon}]')
+    expect(example).to_be_visible()
+    glyph = example.locator('.full-icon-example [aria-hidden=true]')
+    if font:
+        expect(glyph).to_have_class('external-icon external-icon-' + font)
+        assert glyph.evaluate('''el => {
+          const {fontSize, fontFamily} = getComputedStyle(el);
+          return document.fonts.load(fontSize + ' ' + fontFamily, el.textContent).then(fonts => fonts.length > 0);
+        }''')
+    else:
+        expect(glyph).to_have_attribute('src', 'vendor/feather/bell.svg')
+        assert glyph.evaluate('el => el.decode().then(() => el.naturalWidth > 0)')
+    example.press('Enter')
+    expect(page.locator('#full-icon-selection')).to_contain_text(icon + '.')
+    if indicator:
+        page.locator('#full-icon-badge').check()
+        expect(example.locator('.full-icon-indicator')).to_be_visible()
+        page.locator('#full-icon-badge').uncheck()
+        expect(collection.locator('.full-icon-indicator').first).to_be_hidden()
+
+
 CASES = {
     'modules/components/anchor': ('#/ancoras', anchor),
     'modules/components/background': ('#/fundos-componentes', background),
@@ -257,6 +516,21 @@ CASES = {
     'modules/components/sortable': ('#/lista-ordenavel', sortable),
     'modules/forms/advance/rating': ('#/avaliacao', rating),
     'modules/forms/basic/select': ('#/selecao', select),
+    'modules/components/accordion': ('#/navegacao', accordion),
+    'modules/components/breadcrumbs': ('#/trilha', breadcrumbs),
+    'modules/components/pictures/hoverbox': ('#/imagem-revelacao', hoverbox),
+    'modules/components/pictures/images': ('#/imagens', images),
+    'modules/components/popovers': ('#/popover', popovers),
+    'modules/components/scrollspy': ('#/indice-rolagem', scrollspy),
+    'modules/components/search': ('#/busca-componente', search),
+    'modules/components/tooltips': ('#/dicas', tooltips),
+    'modules/components/typed-text': ('#/texto-animado', typed),
+    'modules/forms/advance/emoji-button': ('#/emoji', emoji),
+    'modules/forms/basic/range': ('#/faixa', ranges),
+    'modules/icons/bootstrap-icons': ('#/bootstrap-icons', icons),
+    'modules/icons/feather': ('#/feather', icons),
+    'modules/icons/font-awesome': ('#/font-awesome', icons),
+    'modules/icons/material-icons': ('#/material-icons', icons),
 }
 
 def main():
@@ -273,6 +547,8 @@ def main():
                     page.on('pageerror', lambda error: errors.append(str(error)))
                     page.add_init_script(f"localStorage.setItem('library-theme-mode', JSON.stringify('{theme}'))")
                     try:
+                        if audit is typed:
+                            page.clock.install()
                         page.goto(base + route)
                         expect(page.locator('#library-view h1')).to_be_visible()
                         assert page.locator('body').evaluate("body => body.classList.contains('dark')") == (theme == 'dark')

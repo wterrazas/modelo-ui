@@ -290,6 +290,11 @@ function banparaFormLab(view, page, {copy,card}) {
       ${text('Assunto','name="assunto" required maxlength="80"')}</div></fieldset>`)+layoutExamples(),
     faixa: () => `<div class="lab-form">
       ${priorityRange('lab-range','Nível de prioridade','primary',3)}
+      <fieldset><legend>Intervalos e passos</legend>${[
+        ['lab-range-default','Faixa padrão','',50],['lab-range-limited','Faixa de zero a cinco','min="0" max="5"',3],
+        ['lab-range-half','Faixa com passo de meio ponto','min="0" max="5" step="0.5"',2.5]
+      ].map(([id,title,attributes,value])=>`<div>${label(title,`<input type="range" id="${id}" ${attributes} value="${value}" data-range-example>`)}
+        <output for="${id}">${value.toLocaleString('pt-BR')}</output></div>`).join('')}</fieldset>
       <fieldset><legend>Variantes de cor</legend>
         ${priorityRange('lab-range-green','Nível de prioridade em verde','green',2)}
         ${priorityRange('lab-range-amber','Nível de prioridade em âmbar','amber',4)}
@@ -355,10 +360,14 @@ function banparaFormLab(view, page, {copy,card}) {
       </form>
       <h2>Prévia</h2><div id="lab-preview" class="lab-preview"></div><button type="button" class="btn" id="lab-copy">Copiar Markdown</button>${status}`,
     emoji: () => `${label('Mensagem','<textarea id="lab-emoji-text" maxlength="180"></textarea>')}
-      <details><summary>Inserir emoji</summary><div class="library-row">
-        ${[['✅','Concluído'],['📌','Marcado'],['💬','Comentário'],['🎉','Celebração']].map(([emoji,title])=>
-          `<button type="button" class="btn secondary" data-emoji="${emoji}" aria-label="${title}">${emoji}</button>`).join('')}
-      </div></details>`,
+      <details id="lab-emoji-picker"><summary>Inserir emoji</summary>
+      ${label('Filtrar emojis','<input type="search" id="lab-emoji-search">')}
+      ${[
+        ['Reações',[['😀','Sorriso'],['😊','Alegria'],['👍','Aprovação'],['👋','Saudação'],['🎉','Celebração']]],
+        ['Símbolos',[['✅','Concluído'],['📌','Marcado'],['💬','Comentário'],['⭐','Estrela'],['❤️','Coração']]]
+      ].map(([group,items])=>`<fieldset><legend>${group}</legend><div class="library-row">${items.map(([emoji,title])=>
+        `<button type="button" class="btn secondary" data-emoji="${emoji}" aria-label="${title}">${emoji}</button>`).join('')}</div></fieldset>`).join('')}
+      <p id="lab-emoji-empty" role="status" hidden>Nenhum emoji encontrado.</p></details>`,
     arquivos: () => filePicker('lab-file',false)+filePicker('lab-file-single',true),
     'faixa-dupla': () => `<fieldset class="lab-dual-range"><legend>Intervalo de 0 a 100</legend>
       <label class="lab-field">Variante da faixa <select id="lab-dual-style">
@@ -1165,6 +1174,12 @@ function banparaFormLab(view, page, {copy,card}) {
       update();
       return {input,update};
     });
+    for(const input of all('[data-range-example]')){
+      const output=$(`output[for="${input.id}"]`);
+      const update=()=>{output.value=Number(input.value).toLocaleString('pt-BR');};
+      input.addEventListener('input',update);
+      controls.push({input,update});
+    }
     $('[data-priority-reset]').onclick = () => {
       const status = $('[data-lab-status]');
       status.textContent = '';
@@ -1637,10 +1652,20 @@ function banparaFormLab(view, page, {copy,card}) {
   }
   if (page.id === 'emoji') {
     const input=$('#lab-emoji-text');
-    for (const button of all('[data-emoji]')) button.onclick=()=>{
+    const picker=$('#lab-emoji-picker'), filter=$('#lab-emoji-search');
+    const choices=all('[data-emoji]');
+    if(filter) filter.oninput=()=>{
+      const term=filter.value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu,'');
+      for(const choice of choices) choice.hidden=!choice.getAttribute('aria-label').toLocaleLowerCase('pt-BR')
+        .normalize('NFD').replace(/\p{M}/gu,'').includes(term);
+      for(const group of picker.querySelectorAll('fieldset')) group.hidden=!group.querySelector('[data-emoji]:not([hidden])');
+      $('#lab-emoji-empty').hidden=choices.some(choice=>!choice.hidden);
+    };
+    for (const button of choices) button.onclick=()=>{
       const start=input.selectionStart, end=input.selectionEnd, emoji=button.dataset.emoji;
       if (input.value.length-(end-start)+emoji.length > input.maxLength) return;
       input.setRangeText(emoji,start,end,'end');
+      if(picker) picker.open=false;
       input.focus();
     };
   }

@@ -1050,9 +1050,10 @@
       if(page.id==='navegacao'){
         view.insertAdjacentHTML('beforeend',card('Perguntas em acordeão',`
           <div class="lab-accordion">
-            <details name="perguntas-atendimento"><summary>Onde encontro os formulários?</summary><p>No grupo Formulários da biblioteca.</p></details>
+            <details name="perguntas-atendimento" open><summary>Onde encontro os formulários?</summary><p>No grupo Formulários da biblioteca.</p></details>
             <details name="perguntas-atendimento"><summary>Como volto ao início?</summary><p>Use o link Início no menu lateral.</p></details>
             <details name="perguntas-atendimento"><summary>Os dados são reais?</summary><p>Os exemplos usam dados fictícios.</p></details>
+            <details name="perguntas-atendimento"><summary>Como encontro ajuda?</summary><p>Consulte a <a href="#/suporte">central de suporte</a>.</p></details>
           </div>`));
       }
     }

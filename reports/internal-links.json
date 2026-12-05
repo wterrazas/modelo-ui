@@ -434,7 +434,8 @@
   {
     "route": "navegacao",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/suporte"
     ],
     "unknown": []
   },
@@ -1933,18 +1934,22 @@
     "links": [
       "#/catalogo",
       "#/chamados-cards",
-      "#/grafico-linhas"
+      "#/grafico-linhas",
+      "#/preferencias"
     ],
     "unknown": []
   },
   {
     "route": "busca-componente",
     "links": [
-      "#/analytics",
+      "#/arquivos",
       "#/catalogo",
-      "#/cobertura",
-      "#/crm",
-      "#/operacoes"
+      "#/chamados-cards",
+      "#/documentacao",
+      "#/indice-rolagem",
+      "#/perfil",
+      "#/seguidores",
+      "#/trilha"
     ],
     "unknown": []
   },

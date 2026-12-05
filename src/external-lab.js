@@ -252,6 +252,7 @@ async function banparaFullIconCatalog(view,page,{card,copy,normalize}) {
         const button=document.createElement('button');
         button.type='button';
         button.className='btn secondary external-icon-card';
+        button.dataset.iconName=name;
         const example=document.createElement('span');
         example.className='full-icon-example';
         const glyph=document.createElement(font?'span':'img');
@@ -268,7 +269,9 @@ async function banparaFullIconCatalog(view,page,{card,copy,normalize}) {
         const notice=document.createElement('span');
         notice.className='full-icon-indicator';
         notice.textContent='1';
+        notice.setAttribute('role','img');
         notice.setAttribute('aria-label','1 aviso');
+        if(page.id==='font-awesome') notice.dataset.tone='warning';
         notice.hidden=!badge?.checked;
         example.append(notice);
         const label=document.createElement('span');
