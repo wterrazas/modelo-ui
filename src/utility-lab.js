@@ -43,7 +43,9 @@ function banparaUtilityLab(view, page, {card, copy}) {
     colors: ['Tom e opacidade','<p>Mensagem sobre o protocolo de exemplo.</p>',[
       ['Padrão','color:var(--text)'],['Secundário','color:var(--muted)'],['Primário','color:var(--primary)'],['Texto a 85%','color:color-mix(in srgb,var(--text) 85%,transparent)']]],
     display: ['Exibição','<span class="util-reveal">Conteúdo complementar</span><span>Próximo conteúdo</span><p class="util-print-only">Visível apenas na impressão</p>',[
-      ['Em bloco','--sample-display:block'],['Em linha','--sample-display:inline'],['Oculto','--sample-display:none'],['Oculto em telas estreitas','--sample-display:block;--sample-narrow-display:none']]],
+      ['Em bloco','--sample-display:block'],['Em linha','--sample-display:inline'],['Oculto','--sample-display:none'],['Oculto em telas estreitas','--sample-display:block;--sample-narrow-display:none'],
+      ['Oculto apenas em telas médias','--sample-display:block;--sample-medium-display:none'],
+      ['Visível apenas em telas médias','--sample-display:none;--sample-medium-display:block']]],
     flex: ['Propriedade de Flexbox', boxes, [
       ['Em bloco','display:flex;flex-wrap:wrap'],
       ['Em linha','display:inline-flex;max-width:100%;flex-wrap:wrap'],
@@ -116,7 +118,9 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Linha de base','--sample-align:baseline;--sample-cell-align:top'],
       ['Centro','--sample-align:middle;--sample-cell-align:middle'],
       ['Topo','--sample-align:top;--sample-cell-align:top'],
-      ['Base da célula','--sample-align:bottom;--sample-cell-align:bottom']]],
+      ['Base da célula','--sample-align:bottom;--sample-cell-align:bottom'],
+      ['Topo do texto','--sample-align:text-top;--sample-cell-align:top'],
+      ['Base do texto','--sample-align:text-bottom;--sample-cell-align:bottom']]],
     'vertical-rule': ['Divisor','<span>Em fila</span><span aria-hidden="true" class="util-rule"></span><span>Concluídas</span>',[
       ['Sem divisor','display:flex;align-items:center;--sample-rule:transparent'],['Com divisor','display:flex;align-items:center;--sample-rule:var(--primary)']]],
     visibility: ['Visibilidade','<span class="util-visibility">Espaço reservado</span><span>Próximo conteúdo</span>',[
@@ -138,8 +142,14 @@ function banparaUtilityLab(view, page, {card, copy}) {
     const [,style]=options[Number(choice.value)];
     sample.style.cssText=style;
     const lines=style.split(';').map(declaration=>declaration.replace(':',': ')+';');
-    const printExample=page.type==='display' ? '\n@media print { .util-print-only { display: block; } }' : '';
-    code.textContent='.util-'+page.type+' {\n  '+lines.join('\n  ')+'\n}'+printExample;
+    const displayExample=page.type==='display' ? [
+      '.util-reveal { display: var(--sample-display); }',
+      '@media (max-width: 600px) { .util-reveal { display: var(--sample-narrow-display, var(--sample-display)); } }',
+      '@media (768px <= width < 992px) { .util-reveal { display: var(--sample-medium-display, var(--sample-display)); } }',
+      '.util-print-only { display: none; }',
+      '@media print { .util-print-only { display: block; } }'
+    ].join('\n') : '';
+    code.textContent='.util-'+page.type+' {\n  '+lines.join('\n  ')+'\n}'+(displayExample ? '\n'+displayExample : '');
     if (page.type==='visually-hidden') sample.querySelector('.util-accessible-label').classList.toggle('util-sr-only',choice.value==='1');
   }
   choice.onchange=draw;

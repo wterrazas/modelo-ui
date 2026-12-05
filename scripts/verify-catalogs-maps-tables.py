@@ -128,6 +128,21 @@ def utilities(page, base):
         expect(choice).to_have_value(str(index))
         return page.locator('#utility-sample')
 
+    viewport = page.viewport_size
+    try:
+        for option, outside, inside in [(4, 'block', 'none'), (5, 'none', 'block')]:
+            content = visit('exibicao', option).locator('.util-reveal')
+            for width, display in [(767, outside), (768, inside), (991, inside), (992, outside)]:
+                page.set_viewport_size({'width': width, 'height': viewport['height']})
+                expect(content).to_have_css('display', display)
+    finally:
+        page.set_viewport_size(viewport)
+
+    for option, inline, cell in [(4, 'text-top', 'top'), (5, 'text-bottom', 'bottom')]:
+        sample = visit('alinhamento-vertical', option)
+        expect(sample.locator('.util-inline-block')).to_have_css('vertical-align', inline)
+        expect(sample.locator('td')).to_have_css('vertical-align', cell)
+
     sample = visit('clearfix', 1)
     expect(sample).to_have_css('display', 'flow-root')
     assert sample.evaluate("box => box.getBoundingClientRect().bottom >= box.firstElementChild.getBoundingClientRect().bottom")

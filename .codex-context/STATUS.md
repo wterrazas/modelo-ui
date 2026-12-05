@@ -192,3 +192,7 @@ O comando `npm test` passou com 333 verificações de ponta a ponta, 10 compara�
 A frente 7 está em 40/40 critérios. Os seis guias restantes foram exercitados em desktop e celular emulado, nos dois temas. Sete critérios permanecem abertos em Módulos da biblioteca. O inventário conserva 208 páginas com equivalência parcial. [Evidências](../reports/frente7-documentacao.md#fechamento-dos-30-critérios-restantes)
 
 O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. O build do painel confirmou 908 de 915 critérios verificados nas sete frentes.
+
+O item 2 tem 104 de 208 páginas na matriz de auditoria, com 416 combinações de navegador e 471 critérios mapeados vinculados a sua evidência funcional. O inventário manteve as classificações parciais. A rota de Exibição ganhou controle de visibilidade exclusivo para telas médias. A rota de Alinhamento vertical ganhou exemplos de topo e base do texto. O item 1 permanece adiado. [Relatório do lote](../reports/equivalencia-lote-1.md)
+
+O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. As suítes focadas de catálogos, mapas, tabelas, gráficos e widgets também passaram.

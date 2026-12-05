@@ -108,9 +108,11 @@
   async function render() {
     const response = await fetch('andamento.json');
     if (!response.ok) throw new Error('Inventário indisponível');
-    const { coverage, fronts, deliveries, criteria } = await response.json();
+    const { coverage, fronts, deliveries, criteria, equivalenceAudit } = await response.json();
     metric('Referências analisadas', percent(coverage.analyzed, coverage.reference), `${coverage.analyzed} de ${coverage.reference} páginas`);
     metric('Correspondência parcial', percent(coverage.partial, coverage.reference), `${coverage.partial} de ${coverage.reference} páginas`);
+    metric('Páginas auditadas no item 2', percent(equivalenceAudit.reviewed, equivalenceAudit.total),
+      `${equivalenceAudit.reviewed} de ${equivalenceAudit.total} páginas com evidência no lote funcional`);
     metric('Equivalência integral', percent(coverage.complete, coverage.reference), `${coverage.complete} de ${coverage.reference} páginas`);
     find('status').textContent = `${coverage.localRoutes} rotas no catálogo · ${coverage.mobileReviewed} páginas com revisão estrutural em celular · ${coverage.accessibilityAudited} referências com auditoria automatizada registrada.`;
 

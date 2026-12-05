@@ -992,6 +992,7 @@ body.dark
 .utility-sample.util-sizing{height:var(--sample-parent-height,auto)}
 .util-print-only{display:none}
 @media (max-width:600px){.util-reveal{display:var(--sample-narrow-display,var(--sample-display))}}
+@media (768px <= width < 992px){.util-reveal{display:var(--sample-medium-display,var(--sample-display))}}
 @media print{.utility-sample .util-print-only{display:block}}
 .utility-sample.util-flex{gap:.4rem}
 .utility-sample.util-flex>span{flex:var(--demo-item-flex,0 1 auto);min-width:0}

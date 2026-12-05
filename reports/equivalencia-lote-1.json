@@ -1,0 +1,4165 @@
+{
+  "totalReferences": 208,
+  "pages": [
+    {
+      "reference": "modules/charts/chartjs",
+      "route": "#/chartjs",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 10,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/chartjs/390x844-light.png",
+        "captures/falcon/modules/charts/chartjs/390x844-dark.png",
+        "captures/falcon/modules/charts/chartjs/1440x900-light.png",
+        "captures/falcon/modules/charts/chartjs/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/d3js",
+      "route": "#/d3",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/d3js/390x844-light.png",
+        "captures/falcon/modules/charts/d3js/390x844-dark.png",
+        "captures/falcon/modules/charts/d3js/1440x900-light.png",
+        "captures/falcon/modules/charts/d3js/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/bar-charts",
+      "route": "#/grafico-barras",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 12,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/bar-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/bar-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/bar-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/bar-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/candlestick-charts",
+      "route": "#/grafico-velas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/candlestick-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/candlestick-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/candlestick-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/candlestick-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/gauge-charts",
+      "route": "#/grafico-medidor",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/gauge-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/gauge-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/gauge-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/gauge-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/geo-map",
+      "route": "#/mapa-coropletico",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/geo-map/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/geo-map/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/geo-map/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/geo-map/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/heatmap-charts",
+      "route": "#/grafico-calor",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/heatmap-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/heatmap-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/heatmap-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/heatmap-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/how-to-use",
+      "route": "#/echarts-guia",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/how-to-use/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/how-to-use/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/how-to-use/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/how-to-use/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/line-charts",
+      "route": "#/grafico-linhas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 11,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/line-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/line-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/line-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/line-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/pie-charts",
+      "route": "#/grafico-rosca",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/pie-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/pie-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/pie-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/pie-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/radar-charts",
+      "route": "#/grafico-radar",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/radar-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/radar-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/radar-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/radar-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/charts/echarts/scatter-charts",
+      "route": "#/grafico-dispersao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/graficos-exemplos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/charts/echarts/scatter-charts/390x844-light.png",
+        "captures/falcon/modules/charts/echarts/scatter-charts/390x844-dark.png",
+        "captures/falcon/modules/charts/echarts/scatter-charts/1440x900-light.png",
+        "captures/falcon/modules/charts/echarts/scatter-charts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/accordion",
+      "route": "#/navegacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/componentes-feedback.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/accordion/390x844-light.png",
+        "captures/falcon/modules/components/accordion/390x844-dark.png",
+        "captures/falcon/modules/components/accordion/1440x900-light.png",
+        "captures/falcon/modules/components/accordion/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/alerts",
+      "route": "#/alertas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/componentes-feedback.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/alerts/390x844-light.png",
+        "captures/falcon/modules/components/alerts/390x844-dark.png",
+        "captures/falcon/modules/components/alerts/1440x900-light.png",
+        "captures/falcon/modules/components/alerts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/anchor",
+      "route": "#/ancoras",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/anchor/390x844-light.png",
+        "captures/falcon/modules/components/anchor/390x844-dark.png",
+        "captures/falcon/modules/components/anchor/1440x900-light.png",
+        "captures/falcon/modules/components/anchor/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/animated-icons",
+      "route": "#/icones-animados",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/animated-icons/390x844-light.png",
+        "captures/falcon/modules/components/animated-icons/390x844-dark.png",
+        "captures/falcon/modules/components/animated-icons/1440x900-light.png",
+        "captures/falcon/modules/components/animated-icons/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/background",
+      "route": "#/fundos-componentes",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/background/390x844-light.png",
+        "captures/falcon/modules/components/background/390x844-dark.png",
+        "captures/falcon/modules/components/background/1440x900-light.png",
+        "captures/falcon/modules/components/background/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/badges",
+      "route": "#/badges",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/componentes-feedback.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/badges/390x844-light.png",
+        "captures/falcon/modules/components/badges/390x844-dark.png",
+        "captures/falcon/modules/components/badges/1440x900-light.png",
+        "captures/falcon/modules/components/badges/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/bottom-bar",
+      "route": "#/barra-inferior",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/bottom-bar/390x844-light.png",
+        "captures/falcon/modules/components/bottom-bar/390x844-dark.png",
+        "captures/falcon/modules/components/bottom-bar/1440x900-light.png",
+        "captures/falcon/modules/components/bottom-bar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/breadcrumbs",
+      "route": "#/trilha",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/breadcrumbs/390x844-light.png",
+        "captures/falcon/modules/components/breadcrumbs/390x844-dark.png",
+        "captures/falcon/modules/components/breadcrumbs/1440x900-light.png",
+        "captures/falcon/modules/components/breadcrumbs/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/buttons",
+      "route": "#/botoes",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 17,
+      "functionalEvidence": "reports/componentes-acoes-dialogos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/buttons/390x844-light.png",
+        "captures/falcon/modules/components/buttons/390x844-dark.png",
+        "captures/falcon/modules/components/buttons/1440x900-light.png",
+        "captures/falcon/modules/components/buttons/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/calendar",
+      "route": "#/calendario-componente",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/calendar/390x844-light.png",
+        "captures/falcon/modules/components/calendar/390x844-dark.png",
+        "captures/falcon/modules/components/calendar/1440x900-light.png",
+        "captures/falcon/modules/components/calendar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/cards",
+      "route": "#/cards",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 8,
+      "functionalEvidence": "reports/componentes-acoes-dialogos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/cards/390x844-light.png",
+        "captures/falcon/modules/components/cards/390x844-dark.png",
+        "captures/falcon/modules/components/cards/1440x900-light.png",
+        "captures/falcon/modules/components/cards/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/carousel/bootstrap",
+      "route": "#/carrossel",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/carousel/bootstrap/390x844-light.png",
+        "captures/falcon/modules/components/carousel/bootstrap/390x844-dark.png",
+        "captures/falcon/modules/components/carousel/bootstrap/1440x900-light.png",
+        "captures/falcon/modules/components/carousel/bootstrap/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/carousel/swiper",
+      "route": "#/carrossel-toque",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/carousel/swiper/390x844-light.png",
+        "captures/falcon/modules/components/carousel/swiper/390x844-dark.png",
+        "captures/falcon/modules/components/carousel/swiper/1440x900-light.png",
+        "captures/falcon/modules/components/carousel/swiper/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/collapse",
+      "route": "#/recolhimento",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/componentes-feedback.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/collapse/390x844-light.png",
+        "captures/falcon/modules/components/collapse/390x844-dark.png",
+        "captures/falcon/modules/components/collapse/1440x900-light.png",
+        "captures/falcon/modules/components/collapse/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/cookie-notice",
+      "route": "#/aviso-cookies",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/cookie-notice/390x844-light.png",
+        "captures/falcon/modules/components/cookie-notice/390x844-dark.png",
+        "captures/falcon/modules/components/cookie-notice/1440x900-light.png",
+        "captures/falcon/modules/components/cookie-notice/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/countup",
+      "route": "#/contador-animado",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/movimento-reduzido.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/countup/390x844-light.png",
+        "captures/falcon/modules/components/countup/390x844-dark.png",
+        "captures/falcon/modules/components/countup/1440x900-light.png",
+        "captures/falcon/modules/components/countup/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/dropdowns",
+      "route": "#/menus",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 13,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/dropdowns/390x844-light.png",
+        "captures/falcon/modules/components/dropdowns/390x844-dark.png",
+        "captures/falcon/modules/components/dropdowns/1440x900-light.png",
+        "captures/falcon/modules/components/dropdowns/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/jquery-components",
+      "route": "#/plugins-legados",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/jquery-components/390x844-light.png",
+        "captures/falcon/modules/components/jquery-components/390x844-dark.png",
+        "captures/falcon/modules/components/jquery-components/1440x900-light.png",
+        "captures/falcon/modules/components/jquery-components/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/list-group",
+      "route": "#/lista-grupo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/list-group/390x844-light.png",
+        "captures/falcon/modules/components/list-group/390x844-dark.png",
+        "captures/falcon/modules/components/list-group/1440x900-light.png",
+        "captures/falcon/modules/components/list-group/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/modals",
+      "route": "#/feedback",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/componentes-acoes-dialogos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/modals/390x844-light.png",
+        "captures/falcon/modules/components/modals/390x844-dark.png",
+        "captures/falcon/modules/components/modals/1440x900-light.png",
+        "captures/falcon/modules/components/modals/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/navs-and-tabs/combo-navbar",
+      "route": "#/nav-combinada",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/navs-and-tabs/combo-navbar/390x844-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/combo-navbar/390x844-dark.png",
+        "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1440x900-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/combo-navbar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/navs-and-tabs/double-top-navbar",
+      "route": "#/nav-dupla",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/390x844-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/390x844-dark.png",
+        "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1440x900-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/double-top-navbar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/navs-and-tabs/navbar",
+      "route": "#/nav-horizontal",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/navs-and-tabs/navbar/390x844-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/navbar/390x844-dark.png",
+        "captures/falcon/modules/components/navs-and-tabs/navbar/1440x900-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/navbar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/navs-and-tabs/navs",
+      "route": "#/nav-pilhas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/navs-and-tabs/navs/390x844-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/navs/390x844-dark.png",
+        "captures/falcon/modules/components/navs-and-tabs/navs/1440x900-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/navs/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/navs-and-tabs/tabs",
+      "route": "#/abas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/navs-and-tabs/tabs/390x844-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/tabs/390x844-dark.png",
+        "captures/falcon/modules/components/navs-and-tabs/tabs/1440x900-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/tabs/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/navs-and-tabs/top-navbar",
+      "route": "#/nav-superior",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/navs-and-tabs/top-navbar/390x844-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/top-navbar/390x844-dark.png",
+        "captures/falcon/modules/components/navs-and-tabs/top-navbar/1440x900-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/top-navbar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/navs-and-tabs/vertical-navbar",
+      "route": "#/nav-vertical",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 11,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/390x844-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/390x844-dark.png",
+        "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1440x900-light.png",
+        "captures/falcon/modules/components/navs-and-tabs/vertical-navbar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/offcanvas",
+      "route": "#/gaveta",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/componentes-acoes-dialogos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/offcanvas/390x844-light.png",
+        "captures/falcon/modules/components/offcanvas/390x844-dark.png",
+        "captures/falcon/modules/components/offcanvas/1440x900-light.png",
+        "captures/falcon/modules/components/offcanvas/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/pagination",
+      "route": "#/paginacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/pagination/390x844-light.png",
+        "captures/falcon/modules/components/pagination/390x844-dark.png",
+        "captures/falcon/modules/components/pagination/1440x900-light.png",
+        "captures/falcon/modules/components/pagination/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/pictures/avatar",
+      "route": "#/avatar",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 10,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/pictures/avatar/390x844-light.png",
+        "captures/falcon/modules/components/pictures/avatar/390x844-dark.png",
+        "captures/falcon/modules/components/pictures/avatar/1440x900-light.png",
+        "captures/falcon/modules/components/pictures/avatar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/pictures/figures",
+      "route": "#/figuras",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/pictures/figures/390x844-light.png",
+        "captures/falcon/modules/components/pictures/figures/390x844-dark.png",
+        "captures/falcon/modules/components/pictures/figures/1440x900-light.png",
+        "captures/falcon/modules/components/pictures/figures/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/pictures/hoverbox",
+      "route": "#/imagem-revelacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/pictures/hoverbox/390x844-light.png",
+        "captures/falcon/modules/components/pictures/hoverbox/390x844-dark.png",
+        "captures/falcon/modules/components/pictures/hoverbox/1440x900-light.png",
+        "captures/falcon/modules/components/pictures/hoverbox/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/pictures/images",
+      "route": "#/imagens",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/pictures/images/390x844-light.png",
+        "captures/falcon/modules/components/pictures/images/390x844-dark.png",
+        "captures/falcon/modules/components/pictures/images/1440x900-light.png",
+        "captures/falcon/modules/components/pictures/images/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/pictures/lightbox",
+      "route": "#/galeria-modal",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/pictures/lightbox/390x844-light.png",
+        "captures/falcon/modules/components/pictures/lightbox/390x844-dark.png",
+        "captures/falcon/modules/components/pictures/lightbox/1440x900-light.png",
+        "captures/falcon/modules/components/pictures/lightbox/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/placeholder",
+      "route": "#/esqueleto",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/placeholder/390x844-light.png",
+        "captures/falcon/modules/components/placeholder/390x844-dark.png",
+        "captures/falcon/modules/components/placeholder/1440x900-light.png",
+        "captures/falcon/modules/components/placeholder/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/popovers",
+      "route": "#/popover",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/popovers/390x844-light.png",
+        "captures/falcon/modules/components/popovers/390x844-dark.png",
+        "captures/falcon/modules/components/popovers/1440x900-light.png",
+        "captures/falcon/modules/components/popovers/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/progress-bar",
+      "route": "#/progresso",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/componentes-feedback.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/progress-bar/390x844-light.png",
+        "captures/falcon/modules/components/progress-bar/390x844-dark.png",
+        "captures/falcon/modules/components/progress-bar/1440x900-light.png",
+        "captures/falcon/modules/components/progress-bar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/scrollspy",
+      "route": "#/indice-rolagem",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/componentes-navegacao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/scrollspy/390x844-light.png",
+        "captures/falcon/modules/components/scrollspy/390x844-dark.png",
+        "captures/falcon/modules/components/scrollspy/1440x900-light.png",
+        "captures/falcon/modules/components/scrollspy/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/search",
+      "route": "#/busca-componente",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/search/390x844-light.png",
+        "captures/falcon/modules/components/search/390x844-dark.png",
+        "captures/falcon/modules/components/search/1440x900-light.png",
+        "captures/falcon/modules/components/search/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/sortable",
+      "route": "#/lista-ordenavel",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/sortable/390x844-light.png",
+        "captures/falcon/modules/components/sortable/390x844-dark.png",
+        "captures/falcon/modules/components/sortable/1440x900-light.png",
+        "captures/falcon/modules/components/sortable/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/spinners",
+      "route": "#/carregamento",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/componentes-feedback.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/spinners/390x844-light.png",
+        "captures/falcon/modules/components/spinners/390x844-dark.png",
+        "captures/falcon/modules/components/spinners/1440x900-light.png",
+        "captures/falcon/modules/components/spinners/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/timeline",
+      "route": "#/linha-tempo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/timeline/390x844-light.png",
+        "captures/falcon/modules/components/timeline/390x844-dark.png",
+        "captures/falcon/modules/components/timeline/1440x900-light.png",
+        "captures/falcon/modules/components/timeline/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/toasts",
+      "route": "#/feedback",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/toasts/390x844-light.png",
+        "captures/falcon/modules/components/toasts/390x844-dark.png",
+        "captures/falcon/modules/components/toasts/1440x900-light.png",
+        "captures/falcon/modules/components/toasts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/tooltips",
+      "route": "#/dicas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/tooltips/390x844-light.png",
+        "captures/falcon/modules/components/tooltips/390x844-dark.png",
+        "captures/falcon/modules/components/tooltips/1440x900-light.png",
+        "captures/falcon/modules/components/tooltips/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/treeview",
+      "route": "#/arvore",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/treeview/390x844-light.png",
+        "captures/falcon/modules/components/treeview/390x844-dark.png",
+        "captures/falcon/modules/components/treeview/1440x900-light.png",
+        "captures/falcon/modules/components/treeview/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/typed-text",
+      "route": "#/texto-animado",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/movimento-reduzido.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/typed-text/390x844-light.png",
+        "captures/falcon/modules/components/typed-text/390x844-dark.png",
+        "captures/falcon/modules/components/typed-text/1440x900-light.png",
+        "captures/falcon/modules/components/typed-text/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/components/videos/embed",
+      "route": "#/video-incorporado",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/components/videos/embed/390x844-light.png",
+        "captures/falcon/modules/components/videos/embed/390x844-dark.png",
+        "captures/falcon/modules/components/videos/embed/1440x900-light.png",
+        "captures/falcon/modules/components/videos/embed/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/advance/advance-select",
+      "route": "#/selecao-avancada",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/formularios-selecoes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/advance/advance-select/390x844-light.png",
+        "captures/falcon/modules/forms/advance/advance-select/390x844-dark.png",
+        "captures/falcon/modules/forms/advance/advance-select/1440x900-light.png",
+        "captures/falcon/modules/forms/advance/advance-select/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/advance/emoji-button",
+      "route": "#/emoji",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/advance/emoji-button/390x844-light.png",
+        "captures/falcon/modules/forms/advance/emoji-button/390x844-dark.png",
+        "captures/falcon/modules/forms/advance/emoji-button/1440x900-light.png",
+        "captures/falcon/modules/forms/advance/emoji-button/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/advance/file-uploader",
+      "route": "#/arquivos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/advance/file-uploader/390x844-light.png",
+        "captures/falcon/modules/forms/advance/file-uploader/390x844-dark.png",
+        "captures/falcon/modules/forms/advance/file-uploader/1440x900-light.png",
+        "captures/falcon/modules/forms/advance/file-uploader/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/advance/range-slider",
+      "route": "#/faixa-dupla",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/advance/range-slider/390x844-light.png",
+        "captures/falcon/modules/forms/advance/range-slider/390x844-dark.png",
+        "captures/falcon/modules/forms/advance/range-slider/1440x900-light.png",
+        "captures/falcon/modules/forms/advance/range-slider/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/advance/rating",
+      "route": "#/avaliacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/advance/rating/390x844-light.png",
+        "captures/falcon/modules/forms/advance/rating/390x844-dark.png",
+        "captures/falcon/modules/forms/advance/rating/1440x900-light.png",
+        "captures/falcon/modules/forms/advance/rating/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/basic/checks",
+      "route": "#/marcacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/formularios-selecoes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/basic/checks/390x844-light.png",
+        "captures/falcon/modules/forms/basic/checks/390x844-dark.png",
+        "captures/falcon/modules/forms/basic/checks/1440x900-light.png",
+        "captures/falcon/modules/forms/basic/checks/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/basic/form-control",
+      "route": "#/campos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/basic/form-control/390x844-light.png",
+        "captures/falcon/modules/forms/basic/form-control/390x844-dark.png",
+        "captures/falcon/modules/forms/basic/form-control/1440x900-light.png",
+        "captures/falcon/modules/forms/basic/form-control/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/basic/input-group",
+      "route": "#/grupo-input",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/basic/input-group/390x844-light.png",
+        "captures/falcon/modules/forms/basic/input-group/390x844-dark.png",
+        "captures/falcon/modules/forms/basic/input-group/1440x900-light.png",
+        "captures/falcon/modules/forms/basic/input-group/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/basic/layout",
+      "route": "#/layout-formulario",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 10,
+      "functionalEvidence": "reports/frente1-fechamento.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/basic/layout/390x844-light.png",
+        "captures/falcon/modules/forms/basic/layout/390x844-dark.png",
+        "captures/falcon/modules/forms/basic/layout/1440x900-light.png",
+        "captures/falcon/modules/forms/basic/layout/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/basic/range",
+      "route": "#/faixa",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/basic/range/390x844-light.png",
+        "captures/falcon/modules/forms/basic/range/390x844-dark.png",
+        "captures/falcon/modules/forms/basic/range/1440x900-light.png",
+        "captures/falcon/modules/forms/basic/range/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/basic/select",
+      "route": "#/selecao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/formularios-selecoes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/basic/select/390x844-light.png",
+        "captures/falcon/modules/forms/basic/select/390x844-dark.png",
+        "captures/falcon/modules/forms/basic/select/1440x900-light.png",
+        "captures/falcon/modules/forms/basic/select/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/floating-labels",
+      "route": "#/rotulo-flutuante",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/formularios-selecoes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/floating-labels/390x844-light.png",
+        "captures/falcon/modules/forms/floating-labels/390x844-dark.png",
+        "captures/falcon/modules/forms/floating-labels/1440x900-light.png",
+        "captures/falcon/modules/forms/floating-labels/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/forms/wizard",
+      "route": "#/wizard",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/frente1-variantes.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/forms/wizard/390x844-light.png",
+        "captures/falcon/modules/forms/wizard/390x844-dark.png",
+        "captures/falcon/modules/forms/wizard/1440x900-light.png",
+        "captures/falcon/modules/forms/wizard/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/icons/bootstrap-icons",
+      "route": "#/bootstrap-icons",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/icons/bootstrap-icons/390x844-light.png",
+        "captures/falcon/modules/icons/bootstrap-icons/390x844-dark.png",
+        "captures/falcon/modules/icons/bootstrap-icons/1440x900-light.png",
+        "captures/falcon/modules/icons/bootstrap-icons/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/icons/feather",
+      "route": "#/feather",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/icons/feather/390x844-light.png",
+        "captures/falcon/modules/icons/feather/390x844-dark.png",
+        "captures/falcon/modules/icons/feather/1440x900-light.png",
+        "captures/falcon/modules/icons/feather/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/icons/font-awesome",
+      "route": "#/font-awesome",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/icons/font-awesome/390x844-light.png",
+        "captures/falcon/modules/icons/font-awesome/390x844-dark.png",
+        "captures/falcon/modules/icons/font-awesome/1440x900-light.png",
+        "captures/falcon/modules/icons/font-awesome/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/icons/material-icons",
+      "route": "#/material-icons",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/icons/material-icons/390x844-light.png",
+        "captures/falcon/modules/icons/material-icons/390x844-dark.png",
+        "captures/falcon/modules/icons/material-icons/1440x900-light.png",
+        "captures/falcon/modules/icons/material-icons/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/maps/leaflet-map",
+      "route": "#/mapas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/maps/leaflet-map/390x844-light.png",
+        "captures/falcon/modules/maps/leaflet-map/390x844-dark.png",
+        "captures/falcon/modules/maps/leaflet-map/1440x900-light.png",
+        "captures/falcon/modules/maps/leaflet-map/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/tables/advance-tables",
+      "route": "#/tabela-avancada",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/tables/advance-tables/390x844-light.png",
+        "captures/falcon/modules/tables/advance-tables/390x844-dark.png",
+        "captures/falcon/modules/tables/advance-tables/1440x900-light.png",
+        "captures/falcon/modules/tables/advance-tables/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/tables/basic-tables",
+      "route": "#/tabelas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 11,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/tables/basic-tables/390x844-light.png",
+        "captures/falcon/modules/tables/basic-tables/390x844-dark.png",
+        "captures/falcon/modules/tables/basic-tables/1440x900-light.png",
+        "captures/falcon/modules/tables/basic-tables/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/tables/bulk-select",
+      "route": "#/selecao-em-lote",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/tables/bulk-select/390x844-light.png",
+        "captures/falcon/modules/tables/bulk-select/390x844-dark.png",
+        "captures/falcon/modules/tables/bulk-select/1440x900-light.png",
+        "captures/falcon/modules/tables/bulk-select/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/background",
+      "route": "#/fundo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 5,
+      "functionalEvidence": "reports/utilitarios-bordas-fundos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/background/390x844-light.png",
+        "captures/falcon/modules/utilities/background/390x844-dark.png",
+        "captures/falcon/modules/utilities/background/1440x900-light.png",
+        "captures/falcon/modules/utilities/background/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/borders",
+      "route": "#/bordas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 8,
+      "functionalEvidence": "reports/utilitarios-bordas-fundos.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/borders/390x844-light.png",
+        "captures/falcon/modules/utilities/borders/390x844-dark.png",
+        "captures/falcon/modules/utilities/borders/1440x900-light.png",
+        "captures/falcon/modules/utilities/borders/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/clearfix",
+      "route": "#/clearfix",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/clearfix/390x844-light.png",
+        "captures/falcon/modules/utilities/clearfix/390x844-dark.png",
+        "captures/falcon/modules/utilities/clearfix/1440x900-light.png",
+        "captures/falcon/modules/utilities/clearfix/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/colored-links",
+      "route": "#/links-coloridos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/utilitarios-revisao-final.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/colored-links/390x844-light.png",
+        "captures/falcon/modules/utilities/colored-links/390x844-dark.png",
+        "captures/falcon/modules/utilities/colored-links/1440x900-light.png",
+        "captures/falcon/modules/utilities/colored-links/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/colors",
+      "route": "#/cores-utilitarias",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/utilitarios-exibicao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/colors/390x844-light.png",
+        "captures/falcon/modules/utilities/colors/390x844-dark.png",
+        "captures/falcon/modules/utilities/colors/1440x900-light.png",
+        "captures/falcon/modules/utilities/colors/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/display",
+      "route": "#/exibicao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 4,
+      "functionalEvidence": "reports/utilitarios-exibicao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/display/390x844-light.png",
+        "captures/falcon/modules/utilities/display/390x844-dark.png",
+        "captures/falcon/modules/utilities/display/1440x900-light.png",
+        "captures/falcon/modules/utilities/display/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/flex",
+      "route": "#/flex",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 13,
+      "functionalEvidence": "reports/utilitarios-flex.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/flex/390x844-light.png",
+        "captures/falcon/modules/utilities/flex/390x844-dark.png",
+        "captures/falcon/modules/utilities/flex/1440x900-light.png",
+        "captures/falcon/modules/utilities/flex/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/float",
+      "route": "#/flutuacao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/float/390x844-light.png",
+        "captures/falcon/modules/utilities/float/390x844-dark.png",
+        "captures/falcon/modules/utilities/float/1440x900-light.png",
+        "captures/falcon/modules/utilities/float/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/focus-ring",
+      "route": "#/foco",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/focus-ring/390x844-light.png",
+        "captures/falcon/modules/utilities/focus-ring/390x844-dark.png",
+        "captures/falcon/modules/utilities/focus-ring/1440x900-light.png",
+        "captures/falcon/modules/utilities/focus-ring/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/grid",
+      "route": "#/grade",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/grid/390x844-light.png",
+        "captures/falcon/modules/utilities/grid/390x844-dark.png",
+        "captures/falcon/modules/utilities/grid/1440x900-light.png",
+        "captures/falcon/modules/utilities/grid/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/icon-link",
+      "route": "#/link-icone",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/icon-link/390x844-light.png",
+        "captures/falcon/modules/utilities/icon-link/390x844-dark.png",
+        "captures/falcon/modules/utilities/icon-link/1440x900-light.png",
+        "captures/falcon/modules/utilities/icon-link/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/overlayscrollbar",
+      "route": "#/rolagem",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/overlayscrollbar/390x844-light.png",
+        "captures/falcon/modules/utilities/overlayscrollbar/390x844-dark.png",
+        "captures/falcon/modules/utilities/overlayscrollbar/1440x900-light.png",
+        "captures/falcon/modules/utilities/overlayscrollbar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/position",
+      "route": "#/posicionamento",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/utilitarios-revisao-final.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/position/390x844-light.png",
+        "captures/falcon/modules/utilities/position/390x844-dark.png",
+        "captures/falcon/modules/utilities/position/1440x900-light.png",
+        "captures/falcon/modules/utilities/position/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/ratio",
+      "route": "#/proporcao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/ratio/390x844-light.png",
+        "captures/falcon/modules/utilities/ratio/390x844-dark.png",
+        "captures/falcon/modules/utilities/ratio/1440x900-light.png",
+        "captures/falcon/modules/utilities/ratio/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/sizing",
+      "route": "#/dimensoes",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/utilitarios-exibicao.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/sizing/390x844-light.png",
+        "captures/falcon/modules/utilities/sizing/390x844-dark.png",
+        "captures/falcon/modules/utilities/sizing/1440x900-light.png",
+        "captures/falcon/modules/utilities/sizing/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/spacing",
+      "route": "#/espacamento",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/spacing/390x844-light.png",
+        "captures/falcon/modules/utilities/spacing/390x844-dark.png",
+        "captures/falcon/modules/utilities/spacing/1440x900-light.png",
+        "captures/falcon/modules/utilities/spacing/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/stretched-link",
+      "route": "#/link-estendido",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/utilitarios-revisao-final.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/stretched-link/390x844-light.png",
+        "captures/falcon/modules/utilities/stretched-link/390x844-dark.png",
+        "captures/falcon/modules/utilities/stretched-link/1440x900-light.png",
+        "captures/falcon/modules/utilities/stretched-link/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/text-truncation",
+      "route": "#/truncamento",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/text-truncation/390x844-light.png",
+        "captures/falcon/modules/utilities/text-truncation/390x844-dark.png",
+        "captures/falcon/modules/utilities/text-truncation/1440x900-light.png",
+        "captures/falcon/modules/utilities/text-truncation/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/typography",
+      "route": "#/tipografia",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 11,
+      "functionalEvidence": "reports/utilitarios-revisao-final.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/typography/390x844-light.png",
+        "captures/falcon/modules/utilities/typography/390x844-dark.png",
+        "captures/falcon/modules/utilities/typography/1440x900-light.png",
+        "captures/falcon/modules/utilities/typography/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/vertical-align",
+      "route": "#/alinhamento-vertical",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/utilitarios-revisao-final.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/vertical-align/390x844-light.png",
+        "captures/falcon/modules/utilities/vertical-align/390x844-dark.png",
+        "captures/falcon/modules/utilities/vertical-align/1440x900-light.png",
+        "captures/falcon/modules/utilities/vertical-align/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/vertical-rule",
+      "route": "#/divisor-vertical",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/vertical-rule/390x844-light.png",
+        "captures/falcon/modules/utilities/vertical-rule/390x844-dark.png",
+        "captures/falcon/modules/utilities/vertical-rule/1440x900-light.png",
+        "captures/falcon/modules/utilities/vertical-rule/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/visibility",
+      "route": "#/visibilidade",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 1,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/visibility/390x844-light.png",
+        "captures/falcon/modules/utilities/visibility/390x844-dark.png",
+        "captures/falcon/modules/utilities/visibility/1440x900-light.png",
+        "captures/falcon/modules/utilities/visibility/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "modules/utilities/visually-hidden",
+      "route": "#/oculto-visual",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 2,
+      "functionalEvidence": "reports/catalogos-mapas-tabelas.md",
+      "referenceCaptures": [
+        "captures/falcon/modules/utilities/visually-hidden/390x844-light.png",
+        "captures/falcon/modules/utilities/visually-hidden/390x844-dark.png",
+        "captures/falcon/modules/utilities/visually-hidden/1440x900-light.png",
+        "captures/falcon/modules/utilities/visually-hidden/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "widgets",
+      "route": "#/painel-widgets",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 34,
+      "functionalEvidence": "reports/frente2-widgets.md",
+      "referenceCaptures": [
+        "captures/falcon/widgets/390x844-light.png",
+        "captures/falcon/widgets/390x844-dark.png",
+        "captures/falcon/widgets/1440x900-light.png",
+        "captures/falcon/widgets/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    }
+  ]
+}

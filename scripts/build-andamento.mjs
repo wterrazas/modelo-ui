@@ -89,7 +89,14 @@ const fronts = [...roadmap, ...additional].flatMap(({ category, label, focus }) 
   }];
 });
 const deliveries = JSON.parse(await readFile('reports/andamento-entregas.json', 'utf8'));
-await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria }));
+const audit = JSON.parse(await readFile('reports/equivalencia-lote-1.json', 'utf8'));
+const auditedIds = new Set(audit.pages.map(page => page.reference));
+if (audit.totalReferences !== referencePages.length || auditedIds.size !== audit.pages.length
+    || audit.pages.some(page => !referenceIds.has(page.reference) || page.scenarios.length !== 4)) {
+  throw new Error('Lote de equivalência incompatível com o inventário');
+}
+const equivalenceAudit = { reviewed: auditedIds.size, total: audit.totalReferences };
+await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit }));
 await cp('src/andamento.html', output + '/index.html');
 for (const filename of ['andamento.css', 'andamento.js']) {
   await cp('src/' + filename, output + '/' + filename);

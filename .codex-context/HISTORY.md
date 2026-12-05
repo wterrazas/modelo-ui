@@ -163,3 +163,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A verificação da documentação em clone limpo levou à atualização do início rápido, dos atalhos técnicos e dos comandos separados de build e prévia da biblioteca e do painel.
 
 - A frente 7 foi concluída com 40/40 critérios após a revisão de Configuração, Tema escuro, Plugins, Estilos, Arquivo de design e FAQ. A verificação prática usou um clone descartável para adicionar rota e ajustar o CSS.
+
+- Com o item 1 adiado, a auditoria do item 2 registrou 104 páginas, passou a aparecer separadamente no painel e acrescentou dois comportamentos de exibição em telas médias e dois modos de alinhamento de texto.
