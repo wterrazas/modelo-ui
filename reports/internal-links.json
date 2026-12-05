@@ -540,14 +540,16 @@
   {
     "route": "erro-404",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/suporte"
     ],
     "unknown": []
   },
   {
     "route": "erro-500",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/suporte"
     ],
     "unknown": []
   },
@@ -571,9 +573,13 @@
     "route": "faq",
     "links": [
       "#/catalogo",
+      "#/documentacao",
       "#/guia-build",
       "#/guia-configuracao",
+      "#/guia-design",
+      "#/guia-plugins",
       "#/operacoes",
+      "#/playground",
       "#/preferencias",
       "#/privacidade",
       "#/tabela-avancada",
@@ -2209,14 +2215,17 @@
   {
     "route": "historico-versoes",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/guia-build",
+      "#/suporte"
     ],
     "unknown": []
   },
   {
     "route": "guia-configuracao",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/preferencias"
     ],
     "unknown": []
   },
@@ -2231,8 +2240,16 @@
   {
     "route": "guia-plugins",
     "links": [
+      "#/bootstrap-icons",
       "#/campos",
-      "#/catalogo"
+      "#/catalogo",
+      "#/chartjs",
+      "#/d3",
+      "#/echarts-guia",
+      "#/feather",
+      "#/font-awesome",
+      "#/mapas",
+      "#/material-icons"
     ],
     "unknown": []
   },

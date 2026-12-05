@@ -3344,7 +3344,7 @@
       "captures/falcon/changelog/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -4709,7 +4709,7 @@
       "captures/falcon/documentation/customization/configuration/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -4795,7 +4795,7 @@
       "captures/falcon/documentation/customization/dark-mode/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -4881,7 +4881,7 @@
       "captures/falcon/documentation/customization/plugin/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -4967,7 +4967,7 @@
       "captures/falcon/documentation/customization/styling/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -5053,7 +5053,7 @@
       "captures/falcon/documentation/design-file/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -5139,7 +5139,7 @@
       "captures/falcon/documentation/faq/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -5225,7 +5225,7 @@
       "captures/falcon/documentation/getting-started/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -5312,7 +5312,7 @@
       "captures/falcon/documentation/gulp/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -7601,7 +7601,7 @@
       "captures/falcon/modules/components/carousel/swiper/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -8129,7 +8129,7 @@
       "captures/falcon/modules/components/list-group/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -8989,7 +8989,7 @@
       "captures/falcon/modules/components/pagination/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -9075,7 +9075,7 @@
       "captures/falcon/modules/components/pictures/avatar/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -9507,7 +9507,7 @@
       "captures/falcon/modules/components/placeholder/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -10368,7 +10368,7 @@
       "captures/falcon/modules/components/treeview/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -16845,7 +16845,7 @@
       "captures/falcon/pages/errors/404/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -16928,7 +16928,7 @@
       "captures/falcon/pages/errors/500/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",

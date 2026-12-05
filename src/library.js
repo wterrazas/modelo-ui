@@ -47,7 +47,9 @@
   const themeMode = () => read('theme-mode', load('mb-theme') === 'dark' ? 'dark' : 'light');
   function applyTheme(mode) {
     theme(mode === 'dark' || (mode === 'automatic' && systemDark.matches));
-    themeControl.setAttribute('aria-pressed', String(document.body.classList.contains('dark')));
+    const dark = document.body.classList.contains('dark');
+    themeControl.setAttribute('aria-pressed', String(dark));
+    document.dispatchEvent(new CustomEvent('banpara:themechange',{detail:{mode,dark}}));
   }
   function setTheme(mode) {
     save('theme-mode', mode);
@@ -759,8 +761,12 @@
       'erro-500':['500','O serviço simulado retornou uma falha.']
     }[page.id];
     view.insertAdjacentHTML('beforeend',card('Estado '+code,`<p>${detail}</p>
-      ${code==='500'?'<p>Abra o catálogo para continuar a navegar enquanto a falha é simulada.</p>':''}
-      <a class="btn" href="#/catalogo">Voltar ao catálogo</a>`));
+      ${code==='404'?'<p>Confira o endereço ou abra o catálogo para localizar a página.</p>':''}
+      ${code==='500'?'<p>Abra o catálogo para continuar a navegar enquanto a falha é simulada. Você também pode recarregar e tentar novamente.</p>':''}
+      <div class="library-row"><a class="btn" href="#/catalogo">Voltar ao catálogo</a>
+      ${code==='500'?button('Tentar novamente','id="error-retry"'):''}
+      ${code!=='403'?'<a href="#/suporte">Abrir suporte</a>':''}</div>`));
+    if(code==='500') one('#error-retry').onclick=()=>location.reload();
   }
 
   function pricing() {
@@ -803,7 +809,7 @@
 
   function simple(page) {
     if (page.id==='faq') {
-      banparaSupportingPages(view,page,{card,escape,read,save,copy});
+      banparaSupportingPages(view,page,{card,escape,read,save,copy,themeMode,setTheme});
       return;
     }
     const structure = {
@@ -870,7 +876,11 @@
     }
     if (page.kind==='docs' && page.id==='documentacao') {
       view.insertAdjacentHTML('beforeend',card('Referência técnica',`<div class="library-prose">
-        <details open><summary>Arquitetura</summary><p>A página inicial é gerada a partir do protótipo aprovado. O catálogo e as rotas internas usam HTML, CSS e JavaScript, com exemplos sem backend.</p></details>
+        <details open><summary>Início rápido</summary>
+          <p>Em um checkout do projeto, instale as dependências e abra a prévia local.</p>
+          <pre>npm ci
+npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pronta, sirva a pasta <code>dist/</code> por HTTP. Consulte o <a href="#/guia-build">Guia de build</a> para gerar a distribuição ou abrir o painel.</p></details>
+        <details><summary>Arquitetura</summary><p>A página inicial é gerada a partir do protótipo aprovado. O catálogo e as rotas internas usam HTML, CSS e JavaScript, com exemplos sem backend.</p></details>
         <details><summary>Como criar uma página</summary><p>Adicione a rota no registro, implemente a demonstração e teste o acesso direto. O fragmento indica a página sem precisar de reescrita de URL no servidor.</p></details>
         <details><summary>Temas e tokens</summary><p>Use as propriedades CSS do protótipo para cor, superfícies e bordas. As preferências estão disponíveis em <a href="#/preferencias">Aparência</a>.</p><p><a href="#/tokens">Consultar valores dos tokens</a></p></details>
         <details><summary>Integração</summary><p>O bundle estático pode servir como referência visual em outros frameworks. Use o <a href="#/playground">Playground</a> para copiar exemplos de HTML.</p></details>
@@ -967,7 +977,7 @@
       }
     },
     'external-icons':page=>banparaExternalIcons(view,page,{card,copy,escape,normalize}),
-    supporting:page=>banparaSupportingPages(view,page,{card,escape,read,save,copy}),
+    supporting:page=>banparaSupportingPages(view,page,{card,escape,read,save,copy,themeMode,setTheme}),
     'interface-lab':page=>banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}),
     'layout-lab':page=>banparaNavigationLab(view,page,{card}),
     collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:page=>{serviceMap();if(page.id==='mapas')banparaLeafletExample(view,{card});}, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),

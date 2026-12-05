@@ -1,4 +1,4 @@
-function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
+function banparaSupportingPages(view,page,{card,escape,read,save,copy,themeMode,setTheme}) {
   const link=(label,route)=>`<a href="#/${route}">${label}</a>`;
   const show=(name,body)=>view.insertAdjacentHTML('beforeend',card(name,body));
   const button=(text,attrs='')=>`<button type="button" class="btn" ${attrs}>${text}</button>`;
@@ -23,12 +23,67 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
     'guia-design':['Use a página inicial aprovada como fonte visual. Os registros JSON documentam componentes e tokens. As capturas locais mostram estados responsivos. Consulte os caminhos abaixo em um checkout do repositório. Use o HTML e os registros versionados para conferir cada alteração visual.', 'reference/modelo-banpara-hero-original.html\ncomponent-registry.json\ndesign-tokens.json\ncaptures/implementation/', 'Design Tokens','tokens'],
     'guia-build':['O build da biblioteca gera dist/. O build do painel é executado separadamente e gera dist-andamento/. Use a prévia da biblioteca na porta 3000 ou sirva o painel em uma segunda porta. Publique os dois diretórios separadamente.', 'npm ci\nnpm run build\nnpm run preview\n\n# Em outro terminal, para abrir o painel na porta 3001\nnpm run build:andamento\npython -m http.server 3001 --bind 127.0.0.1 --directory dist-andamento', 'Documentação','documentacao']
   };
+  const projectFiles='https://github.com/wterrazas/modelo-ui/blob/main/';
+  const extras={
+    'guia-configuracao': ['Opções e fluxo de configuração',`<dl>
+      <dt>id e título</dt><dd>Identificador único da rota e rótulo visível.</dd>
+      <dt>grupo e tipo</dt><dd>Seção do catálogo e renderizador correspondente.</dd>
+      <dt>Ícone</dt><dd>Associe o id em <code>src/sidebar-icons.json</code>.</dd>
+      <dt>Preferências de aparência</dt><dd>Escolha o tema em ${link('Preferências','preferencias')}; a escolha é local ao navegador.</dd>
+      </dl><p>Em uma distribuição pronta, use as opções de aparência na interface. Para alterar os registros, edite o código-fonte e gere a distribuição novamente.</p>`],
+    'guia-plugins': ['Integração e coleções',`<p>Para usar os arquivos já compilados em outro projeto, sirva os recursos de <code>dist/vendor/</code> junto das folhas e scripts que o exemplo usa. Para adicionar ou atualizar dependências neste repositório, use npm e ajuste o build.</p>
+      <ul><li>${link('Chart.js','chartjs')}</li><li>${link('D3','d3')}</li><li>${link('ECharts','echarts-guia')}</li>
+      <li>${link('Leaflet','mapas')}</li><li>${link('Font Awesome','font-awesome')}</li><li>${link('Bootstrap Icons','bootstrap-icons')}</li>
+      <li>${link('Feather','feather')}</li><li>${link('Material Icons','material-icons')}</li></ul>`],
+    'guia-estilos': ['Personalizar as cores',`<p>Edite <code>src/library.css</code> no código-fonte e gere novamente o build. Em uma distribuição já pronta, carregue a folha de personalização depois de <code>library.css</code>. Use variáveis CSS específicas do seu componente para evitar alterar todas as páginas.</p>
+      <pre>.minha-previa { background: var(--card); color: var(--text); }
+body.dark .minha-previa { border-color: var(--line); }</pre>`],
+    'guia-design': ['Arquivos para consulta',`<ul><li><a href="${projectFiles}reference/modelo-banpara-hero-original.html">Abrir o protótipo aprovado no repositório</a></li>
+      <li><a href="${projectFiles}design-tokens.json">Abrir o registro de tokens</a></li>
+      <li><a href="${projectFiles}component-registry.json">Abrir o registro de componentes</a></li></ul>`],
+    'guia-build': ['Tarefas de compilação',`<dl><dt><code>npm run dev</code></dt><dd>Compila a biblioteca e serve a saída local.</dd>
+      <dt><code>npm run build</code></dt><dd>Gera os arquivos estáticos da biblioteca em <code>dist/</code>.</dd>
+      <dt><code>npm run preview</code></dt><dd>Serve uma saída já compilada.</dd>
+      <dt><code>npm run build:andamento</code></dt><dd>Gera o painel em <code>dist-andamento/</code>.</dd></dl>`]
+  };
   if (chapters[page.id]) {
     const [body,code,label,target]=chapters[page.id];
     show('Como usar',`<div class="library-prose"><p>${body}</p><pre>${escape(code)}</pre>
     ${button('Copiar exemplo','id="supporting-copy"')}<p>${link(label,target)}</p></div>`);
     $('#supporting-copy').onclick=()=>copy(code);
     if (page.id==='guia-estilos') show('Resultado do exemplo',code);
+    if (extras[page.id]) {
+      const [heading,body]=extras[page.id];
+      show(heading,`<div class="library-prose">${body}</div>`);
+    }
+    if (page.id==='guia-tema-escuro') {
+      show('Controles de tema',`<div class="library-row" id="guide-theme-controls">
+        <label><input type="checkbox" id="guide-theme-check"> Tema escuro na caixa de seleção</label>
+        <label><input type="checkbox" role="switch" id="guide-theme-switch"> Tema escuro no interruptor</label>
+        ${button('Alternar tema','id="guide-theme-button" aria-pressed="false"')}
+        <label>Modo no menu <select id="guide-theme-select"><option value="light">Claro</option><option value="dark">Escuro</option><option value="automatic">Automático</option></select></label>
+      </div><fieldset id="guide-theme-radios"><legend>Modo nos botões de opção</legend>
+        ${[['light','Claro'],['dark','Escuro'],['automatic','Automático']].map(([value,caption])=>
+          `<label><input type="radio" name="guide-theme" value="${value}"> ${caption}</label>`).join('')}
+      </fieldset><p id="guide-theme-status" role="status"></p>`);
+      const checkbox=$('#guide-theme-check'), toggle=$('#guide-theme-switch'), selector=$('#guide-theme-select');
+      const icon=$('#guide-theme-button'), radios=[...view.querySelectorAll('#guide-theme-radios input')];
+      function sync({mode,dark}){
+        checkbox.checked=toggle.checked=dark;
+        icon.setAttribute('aria-pressed',String(dark));
+        selector.value=mode;
+        for(const radio of radios) radio.checked=radio.value===mode;
+        $('#guide-theme-status').textContent='Tema ativo: '+(dark?'escuro':'claro')+'.';
+      }
+      checkbox.onchange=toggle.onchange=event=>setTheme(event.target.checked?'dark':'light');
+      selector.onchange=()=>setTheme(selector.value);
+      icon.onclick=()=>setTheme(document.body.classList.contains('dark')?'light':'dark');
+      for(const radio of radios) radio.onchange=()=>setTheme(radio.value);
+      const subscriptions=new AbortController();
+      document.addEventListener('banpara:themechange',event=>sync(event.detail),{signal:subscriptions.signal});
+      window.addEventListener('hashchange',()=>subscriptions.abort(),{once:true});
+      sync({mode:themeMode(),dark:document.body.classList.contains('dark')});
+    }
     return;
   }
   if (page.id==='faq' || page.id.startsWith('faq-')) {
@@ -43,6 +98,12 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
     }
     if (byCategory) $('#supporting-faq-category').onchange=event=>draw(event.target.value);
     draw();
+    if(page.id==='faq') show('Publicação e integração',`<div class="library-prose">
+      <details><summary>Posso hospedar uma distribuição já compilada?</summary><p>Sim. Sirva <code>dist/</code> por HTTP mantendo HTML, CSS, scripts, mídias e registros no mesmo caminho relativo.</p><p>${link('Consultar o guia de build','guia-build')}</p></details>
+      <details><summary>Como integro os exemplos em outro projeto?</summary><p>Use as exportações do Playground ou sirva a biblioteca estática. Em um projeto com templates do servidor, preserve os vínculos de CSS, JavaScript e recursos. Consulte as licenças das dependências.</p><p>${link('Abrir o Playground','playground')} · ${link('Consultar plugins','guia-plugins')}</p></details>
+      <details><summary>Como recupero uma instalação interrompida?</summary><p>Confira as versões de Node.js e Python descritas no README e execute <code>npm ci</code> a partir de um checkout com o arquivo de lock versionado.</p><p>${link('Consultar os primeiros passos','documentacao')}</p></details>
+      <details><summary>Onde estão as referências visuais?</summary><p>${link('Abra o guia de design','guia-design')} para consultar o protótipo aprovado e os arquivos de tokens.</p></details>
+      </div>`);
     return;
   }
   const initialTeams=['Atendimento','Operações','Tecnologia'];
@@ -131,6 +192,7 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
       draw();
     },
     'historico-versoes'() {
+      show('Antes de atualizar',`<div class="library-prose"><p>Guarde uma cópia dos arquivos da versão atual, confira as alterações e gere a nova distribuição antes de substituir o build em uso.</p><p>${link('Consultar o guia de build','guia-build')} · ${link('Abrir suporte','suporte')}</p></div>`);
       show('Versões da biblioteca',`<ol>
         <li><strong>0.22.0</strong> · Progresso, revisão por seção e confirmação no formulário em etapas.</li>
         <li><strong>0.21.0</strong> · Séries temporais, distribuição e exportação nos painéis demonstrativos.</li>

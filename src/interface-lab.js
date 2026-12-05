@@ -96,10 +96,10 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       ${field('Área principal',`<select id="ui-legacy-single">${teams.map(([,name])=>`<option>${name}</option>`).join('')}</select>`)}
       ${field('Áreas participantes',`<select id="ui-legacy-multiple" multiple size="3">${teams.map(([,name])=>`<option>${name}</option>`).join('')}</select>`)}
       <p id="ui-legacy-selection" role="status"></p>`,
-    'lista-grupo':()=>`${variants('Variante da lista', [['basic','Básica'],['flush','Sem bordas externas'],['badge','Com contadores'],['background','Com fundo'],['links','Com links']])}
+    'lista-grupo':()=>`${variants('Variante da lista', [['basic','Básica'],['active','Item ativo'],['flush','Sem bordas externas'],['badge','Com contadores'],['background','Com fundo'],['links','Com links']])}
       <ul class="ui-list-variants" data-ui-variant-target="basic"></ul><div class="ui-group-list">${sections.map(([title],i)=>button(title,`data-ui-item="${i}" aria-pressed="${i===0}"`)).join('')}</div>
       <div class="ui-surface" id="ui-group-content"></div>`,
-    avatar:()=>`${field('Tamanho','<select id="ui-avatar-size"><option value="small">Pequeno</option><option value="medium" selected>Médio</option><option value="large">Grande</option></select>')}
+    avatar:()=>`${field('Tamanho','<select id="ui-avatar-size"><option value="small">Pequeno</option><option value="medium" selected>Médio</option><option value="large">Grande</option><option value="xl">Extra grande</option><option value="2xl">2XL</option><option value="3xl">3XL</option><option value="4xl">4XL</option><option value="5xl">5XL</option></select>')}
       ${variants('Espaçamento dos avatares', [['regular','Regular'],['dense','Compacto']])}
       <ul class="ui-avatar-group" id="ui-avatar-group" data-ui-variant-target="regular" data-size="medium">${badges.map((badge,index)=>`<li title="${teams[index][1]}">${badge}</li>`).join('')}</ul>
       <ul class="ui-avatar-group" aria-label="Formatos de avatar">${avatarSamples.map(([variant,title,mark])=>
@@ -120,9 +120,10 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       <div id="ui-gallery-pane"></div><form method="dialog"><button class="btn secondary">Fechar galeria</button></form></dialog>`,
     esqueleto:()=>`${variants('Largura',[['100','Larga'],['75','Média'],['50','Estreita']])}
       ${field('Conteúdo da consulta','<select id="ui-skeleton-content"><option value="lines">Linhas</option><option value="card">Cartão com imagem</option></select>')}
-      ${field('Cor','<select id="ui-skeleton-color"><option value="neutral">Neutra</option><option value="accent">Destaque</option></select>')}
-      ${field('Tamanho','<select id="ui-skeleton-size"><option value="regular">Padrão</option><option value="small">Pequeno</option><option value="large">Grande</option></select>')}
-      <label><input id="ui-skeleton-motion" type="checkbox"> Animar durante a consulta</label>${button('Simular carregamento','id="ui-skeleton-start"')}<div class="ui-surface" id="ui-skeleton-area" data-ui-variant-target="100">Nenhuma consulta iniciada.</div>${status}`,
+      ${field('Cor','<select id="ui-skeleton-color"><option value="neutral">Neutra</option><option value="accent">Destaque</option><option value="secondary">Secundária</option><option value="success">Sucesso</option><option value="danger">Perigo</option><option value="warning">Atenção</option><option value="info">Informação</option><option value="light">Clara</option><option value="dark">Escura</option></select>')}
+      ${field('Tamanho','<select id="ui-skeleton-size"><option value="regular">Padrão</option><option value="small">Pequeno</option><option value="large">Grande</option><option value="extra-small">Extra pequeno</option></select>')}
+      <label><input id="ui-skeleton-motion" type="checkbox"> Animar durante a consulta</label>
+      ${field('Efeito da animação','<select id="ui-skeleton-effect"><option value="glow">Brilho</option><option value="wave">Onda</option></select>')}${button('Simular carregamento','id="ui-skeleton-start"')}<div class="ui-surface" id="ui-skeleton-area" data-ui-variant-target="100">Nenhuma consulta iniciada.</div>${status}`,
     popover:()=>`${button('Ver contexto do registro','popovertarget="ui-popover"')}<div popover id="ui-popover" class="ui-popover">
       <h3>Registro demonstrativo</h3><p>Este registro pertence à fila de atendimento.</p>
       ${button('Fechar contexto','popovertarget="ui-popover" popovertargetaction="hide"')}</div>
@@ -395,20 +396,22 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       render();
     },
     'lista-grupo'() {
+      let active=0;
       function draw(index) {
+        active=index;
         const [title,desc,route]=sections[index];
         $('#ui-group-content').innerHTML=`<h3>${title}</h3><p>${desc}</p>${link('Abrir seção',route)}`;
         for(const item of all('[data-ui-item]')) item.setAttribute('aria-pressed',String(Number(item.dataset.uiItem)===index));
       }
-      for(const item of all('[data-ui-item]')) item.onclick=()=>draw(Number(item.dataset.uiItem));
-      draw(0);
       const list = $('.ui-list-variants');
       const update = () => {
         list.dataset.uiVariantTarget = variant.value;
         list.innerHTML = sections.map(([title,,route], index) =>
-          `<li>${variant.value==='links'?link(title,route):title}${variant.value==='badge'? ` <span class="badge">${index+1}</span>` : ''}</li>`).join('');
+          `<li${index===active?' aria-current="true"':''}>${variant.value==='links'?link(title,route):title}${variant.value==='badge'? ` <span class="badge">${index+1}</span>` : ''}</li>`).join('');
       };
+      for(const item of all('[data-ui-item]')) item.onclick=()=>{draw(Number(item.dataset.uiItem));update();};
       variant.onchange = update;
+      draw(0);
       update();
     },
     avatar() {$('#ui-avatar-size').onchange=event=>{$('#ui-avatar-group').dataset.size=event.target.value;};},
@@ -471,8 +474,9 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         preview.dataset.color = $('#ui-skeleton-color').value;
         preview.dataset.size = $('#ui-skeleton-size').value;
         preview.dataset.motion = String($('#ui-skeleton-motion').checked);
+        preview.dataset.effect = $('#ui-skeleton-effect').value;
       };
-      for (const control of all('#ui-skeleton-color, #ui-skeleton-size, #ui-skeleton-motion')) control.onchange = update;
+      for (const control of all('#ui-skeleton-color, #ui-skeleton-size, #ui-skeleton-motion, #ui-skeleton-effect')) control.onchange = update;
       update();
       $('#ui-skeleton-start').onclick=event=>{
         const control=event.currentTarget, area=$('#ui-skeleton-area');
@@ -751,7 +755,11 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       if (previousFocus!==undefined) $(`[data-slide-index="${previousFocus}"]`)?.focus();
       announce('Slide '+(index+1)+' de '+media.length+' · '+media[index].name);
     }
-    variant.onchange = () => { stopRotation(); draw(); };
+    variant.onchange = () => {
+      stopRotation();
+      draw();
+      if (rotate && variant.value==='continuous' && !reduced()) rotate.click();
+    };
     function move(step){index=(index+step+media.length)%media.length;draw();}
     $('#ui-carousel-prev').onclick=()=>move(-1);
     $('#ui-carousel-next').onclick=()=>move(1);

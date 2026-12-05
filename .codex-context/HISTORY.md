@@ -177,3 +177,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A terceira rodada confirmou mais 20 páginas. Foram acrescentados links de seção persistentes, contagem com formatos e duração, transferência entre listas, avaliação fracionária e controles de interação em gráficos.
 
 - A quarta rodada confirmou mais 15 páginas. Foram completados estados de navegação, revelação de imagens, sobreposições, busca aproximada, animação de texto, seleção de emojis, faixas fracionárias e coleções de ícones.
+
+- A quinta rodada confirmou mais 17 páginas. Foram revistos guias de configuração e build, controles de tema, recuperação de erros, histórico, paginação, grupos, avatares, carregamento, carrossel e hierarquia.

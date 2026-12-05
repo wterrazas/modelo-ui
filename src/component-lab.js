@@ -66,7 +66,9 @@ function banparaComponentLab(view, page, {card, copy}) {
       <label>Tamanho <select id="demo-page-size"><option value="normal">Normal</option><option value="small">Compacto</option><option value="large">Grande</option></select></label>
       <label>Alinhamento <select id="demo-page-align"><option value="start">Início</option><option value="center">Centro</option><option value="end">Fim</option></select></label></div>
       <ol id="demo-items" aria-label="Solicitações"></ol><div class="library-row lab-pagination" role="navigation" aria-label="Paginação de solicitações">
-      ${button('Anterior','id="demo-prev"')}<span id="demo-page" role="status"></span>${button('Próxima','id="demo-next"')}</div>`,
+      ${button('Anterior','id="demo-prev"')}${[1,2,3,4].map(number=>
+      button(String(number), `data-page-number="${number}" aria-label="Página ${number}"`)).join('')}
+      ${button('Próxima','id="demo-next"')}</div><p id="demo-page" role="status"></p>`,
     progresso: () => `<label for="demo-progress">Andamento do checklist</label>
       <progress id="demo-progress" max="4" value="0"></progress>
       <label class="lab-field">Variação da barra <select id="demo-progress-variant">
@@ -248,7 +250,7 @@ function banparaComponentLab(view, page, {card, copy}) {
       const pageCount=4, pageSize=3;
       const previous=$('#demo-prev'), next=$('#demo-next'), items=$('#demo-items');
       const style=$('#demo-page-style'), size=$('#demo-page-size'), align=$('#demo-page-align');
-      const controls=$('.lab-pagination');
+      const controls=$('.lab-pagination'), numbers=all('[data-page-number]');
       function configure(){
         previous.textContent=style.value==='icon'?'‹':'Anterior';
         next.textContent=style.value==='icon'?'›':'Próxima';
@@ -269,9 +271,14 @@ function banparaComponentLab(view, page, {card, copy}) {
         $('#demo-page').textContent=`Página ${page+1} de ${pageCount}`;
         previous.disabled=page===0;
         next.disabled=page+1===pageCount;
+        for (const [index,control] of numbers.entries()) {
+          if(index===page) control.setAttribute('aria-current','page');
+          else control.removeAttribute('aria-current');
+        }
       }
       previous.onclick=()=>{page--;draw();if(previous.disabled)next.focus();};
       next.onclick=()=>{page++;draw();if(next.disabled)previous.focus();};
+      for (const [index,control] of numbers.entries()) control.onclick=()=>{page=index;draw();};
       draw();
     },
     progresso() {
@@ -340,14 +347,30 @@ function banparaComponentLab(view, page, {card, copy}) {
     arvore() {
       const tree = $('.lab-tree');
       const mode = $('#demo-tree-mode');
-      for (const link of all('.lab-tree a')) {
+      const nodes=all('.lab-tree li');
+      for (const node of nodes) {
+        const heading = node.querySelector(':scope > a,:scope > details > summary');
         const choice = document.createElement('label');
         choice.className = 'lab-tree-choice';
         const check = document.createElement('input');
         check.type = 'checkbox';
-        choice.append(check, ' Selecionar ' + link.textContent);
-        link.after(choice);
+        choice.append(check, ' Selecionar ' + heading.textContent);
+        node.prepend(choice);
       }
+      const checkbox = node => node.querySelector(':scope > .lab-tree-choice input');
+      const descendants = node => [...node.querySelectorAll('li > .lab-tree-choice input')].filter(input=>input!==checkbox(node));
+      tree.onchange=event=>{
+        const input=event.target;
+        const node=input.closest('li');
+        if(!node || input.type!=='checkbox') return;
+        for(const child of descendants(node)){child.checked=input.checked;child.indeterminate=false;}
+        for(let parent=node.parentElement.closest('li');parent;parent=parent.parentElement.closest('li')){
+          const check=checkbox(parent);
+          const children=descendants(parent);
+          check.checked=children.every(child=>child.checked);
+          check.indeterminate=!check.checked && children.some(child=>child.checked || child.indeterminate);
+        }
+      };
       mode.onchange = () => { tree.dataset.mode = mode.value; };
 
       for (const [selector,open] of [['#demo-expand',true],['#demo-contract',false]]) $(selector).onclick=()=>{

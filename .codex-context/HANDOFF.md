@@ -173,3 +173,5 @@ A segunda rodada acrescentou Exibição, Anel de foco, Link estendido, Alinhamen
 A terceira rodada confirmou 20 páginas adicionais, divididas entre dez componentes e formulários e dez páginas de gráficos. O inventário está em 33/208. Para reproduzir, use os dois roteiros do relatório. Mapa geográfico e guia ECharts continuam parciais. [Relatório](../reports/equivalencia-integral-rodada-3.md)
 
 A quarta rodada confirmou mais 15 páginas de componentes, formulários e coleções de ícones. O inventário está em 48/208. As variantes verificadas e o roteiro de testes estão no [relatório da rodada](../reports/equivalencia-integral-rodada-4.md).
+
+A quinta rodada confirmou mais 17 páginas, entre guias, páginas de erro, histórico e seis componentes. O inventário está em 65/208. Os procedimentos e casos exercitados estão no [relatório da rodada](../reports/equivalencia-integral-rodada-5.md).

@@ -1432,3 +1432,24 @@ body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error
 
 .lab-rating{display:block;width:max-content;font-size:2rem;line-height:1.2;color:var(--muted);cursor:pointer}
 .lab-rating::before{content:"★★★★★";background:linear-gradient(to right,var(--primary) var(--rating-fill,0%),var(--muted) 0);background-clip:text;color:transparent}
+
+.lab-pagination [aria-current="page"]{background:var(--soft);color:var(--primary);border-color:var(--primary)}
+.ui-list-variants[data-ui-variant-target="active"] li[aria-current="true"]{background:var(--soft);color:var(--primary);font-weight:700}
+.ui-avatar-group[data-size="xl"] .ui-avatar{width:3.75rem;height:3.75rem}
+.ui-avatar-group[data-size="2xl"] .ui-avatar{width:4.25rem;height:4.25rem}
+.ui-avatar-group[data-size="3xl"] .ui-avatar{width:4.75rem;height:4.75rem}
+.ui-avatar-group[data-size="4xl"] .ui-avatar{width:5.25rem;height:5.25rem}
+.ui-avatar-group[data-size="5xl"] .ui-avatar{width:5.75rem;height:5.75rem}
+#ui-skeleton-area[data-color="secondary"] .ui-skeleton span{background:var(--muted)}
+#ui-skeleton-area[data-color="success"] .ui-skeleton span{background:#198754}
+#ui-skeleton-area[data-color="danger"] .ui-skeleton span{background:#b3263b}
+#ui-skeleton-area[data-color="warning"] .ui-skeleton span{background:#b36a00}
+#ui-skeleton-area[data-color="info"] .ui-skeleton span{background:#027a91}
+#ui-skeleton-area[data-color="light"] .ui-skeleton span{background:#d7e0ed}
+#ui-skeleton-area[data-color="dark"] .ui-skeleton span{background:#293b55}
+#ui-skeleton-area[data-size="extra-small"] .ui-skeleton span:not(.ui-skeleton-photo){height:.35rem}
+#ui-skeleton-area[data-size] .ui-skeleton .ui-skeleton-photo{height:7rem}
+@media(prefers-reduced-motion:no-preference){
+  #ui-skeleton-area[data-motion="true"][data-effect="wave"] .ui-skeleton{animation:ui-placeholder-wave 1.4s linear infinite}
+}
+@keyframes ui-placeholder-wave{from{mask-image:linear-gradient(to right,#000 35%,#0005 50%,#000 65%);mask-size:300% 100%;mask-position:right}to{mask-image:linear-gradient(to right,#000 35%,#0005 50%,#000 65%);mask-size:300% 100%;mask-position:left}}
