@@ -143,3 +143,5 @@ Os quatro critérios finais de Widgets passaram. Foram mapeadas as sete páginas
 Foram montados blocos específicos para os sete Dashboards, com reutilização dos widgets de receita, séries, tabelas e atribuição de chamados. A rodada acrescentou 39 verificações e levou a frente 3 a 40/43.
 
 O fechamento de Dashboards cobriu previsão por responsável no CRM, detalhes com retorno no Comércio eletrônico e agenda e tarefas em Gestão de projetos. O fluxo da agenda abriu as verificações de Aplicações.
+
+Foram verificadas a agenda, chat, rotas de comércio e aprendizagem, caixa postal, eventos, Kanban e mural. A frente Aplicações chegou a 80 de 114 critérios verificados.

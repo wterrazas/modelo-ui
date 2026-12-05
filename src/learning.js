@@ -61,7 +61,7 @@ function banparaLearning(view, page, {card, escape, read, save, normalize}) {
   function details() {
     const course=item();
     const completed=data.enrollments[course.id];
-    body.innerHTML=card(course.title,`<p>${escape(course.summary)}</p><p>Instrutor: ${teacherLink(course)}</p>
+    body.innerHTML=card(course.title,`<p>${escape(course.summary)}</p><p>Categoria: ${escape(course.category)} · Instrutor: ${teacherLink(course)}</p>
       ${completed?'<p>Inscrição confirmada nesta demonstração.</p>':'<button type="button" class="btn" id="learning-enroll">Inscrever-me</button>'}
       <fieldset class="learning-lessons"><legend>Aulas</legend>${course.lessons.map((lesson,index)=>`<label>
       <input type="checkbox" data-lesson="${index}" ${completed?.includes(index)?'checked':''} ${completed?'':'disabled'}>

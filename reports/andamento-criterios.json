@@ -1866,246 +1866,247 @@
   },
   "app/calendar": {
     "verified": [
-      "Trocar de período e de modo de visualização por teclado e criar um compromisso na agenda."
-    ],
-    "pending": [
+      "Trocar de período e de modo de visualização por teclado e criar um compromisso na agenda.",
       "Abrir compromisso, editar data, categoria e horário, e conferir a persistência.",
       "Filtrar a agenda, buscar compromisso e conferir estado vazio e foco."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/chat": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Selecionar uma conversa e conferir mensagens e participantes.",
       "Enviar mensagem simulada e conferir o histórico local.",
       "Buscar conversas e conferir a lista quando não houver resultado."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/billing": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Selecionar perfil de faturamento e guardar o padrão.",
       "Conferir os dados do perfil no fechamento do pedido.",
       "Trocar de perfil e conferir persistência ao recarregar."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/checkout": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Revisar itens, perfil, entrega, pagamento e desconto.",
       "Corrigir entradas inválidas e conferir o total.",
       "Confirmar pedido fictício e conferir o esvaziamento do carrinho."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/customer-details": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir cliente e conferir identificação e localização.",
       "Conferir lista e detalhe dos pedidos associados.",
       "Voltar à lista com o contexto de navegação."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/customers": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Consultar clientes e respectivos pedidos.",
       "Abrir perfil selecionado e conferir seus dados.",
       "Verificar disposição da tabela e navegação por teclado."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/invoice": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir identificação, itens, pagamento e total do pedido.",
       "Baixar demonstrativo fictício com valores consistentes.",
       "Conferir retorno e estado sem pedido."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/orders/order-details": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir pedido e conferir itens, situação e valores.",
       "Conferir dados de entrega, pagamento e acesso à fatura.",
       "Voltar à lista e exercitar o estado sem pedido."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/orders/order-list": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Criar um pedido e conferir sua inclusão na lista.",
       "Abrir o pedido correto pela identificação.",
       "Conferir tabela em tela estreita e estado vazio."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/product/add-product": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Cadastrar produto com nome, categoria, preço e estoque.",
       "Corrigir duplicidade e campos inválidos.",
       "Encontrar o item cadastrado na listagem."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/product/product-details": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir produto selecionado e conferir preço, categoria e estoque.",
       "Adicionar ao carrinho respeitando o estoque.",
       "Navegar para o carrinho e conferir o item."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/product/product-grid": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Buscar e filtrar produtos exibidos em cartões.",
       "Abrir detalhes ou incluir produto no carrinho.",
       "Conferir sem resultados e indisponibilidade por estoque."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/product/product-list": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Buscar e filtrar produtos na tabela.",
       "Abrir item e conferir os valores informados.",
       "Adicionar ao carrinho e conferir o retorno da ação."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-commerce/shopping-cart": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Ajustar quantidade e recalcular subtotal e total.",
       "Tratar quantidade inválida ou acima do estoque.",
       "Remover item e conferir o estado vazio ou avançar para o pedido."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-learning/course/course-details": {
-    "verified": [],
-    "pending": [
-      "Abrir curso e conferir resumo, nível e aulas.",
+    "verified": [
       "Inscrever-se e conferir o estado atualizado.",
       "Navegar para área de aluno e conferir progresso."
+    ],
+    "pending": [
+      "Abrir curso e conferir resumo, nível e aulas."
     ],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-learning/course/course-grid": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Filtrar e buscar cursos nos cartões.",
       "Abrir o curso correto e voltar ao catálogo.",
       "Conferir o estado sem resultados e a adaptação móvel."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-learning/course/course-list": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Buscar e filtrar cursos na tabela.",
       "Abrir detalhes e conferir valores e situação.",
       "Revisar navegação por teclado na lista."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-learning/course/create-a-course": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Preencher dados e aulas do curso fictício.",
       "Corrigir dados obrigatórios e validar criação.",
       "Localizar o curso no catálogo após confirmar."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-learning/student-overview": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Acompanhar cursos inscritos e progresso.",
       "Marcar aula concluída e conferir o total atualizado.",
       "Recarregar e verificar persistência e estado sem inscrições."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-learning/trainer-profile": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir perfil, experiência e cursos vinculados.",
       "Abrir um curso relacionado e retornar ao perfil.",
       "Conferir navegação e legibilidade em tela estreita."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/email/compose": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Preencher destinatário, assunto e corpo e validar campos.",
       "Salvar e reabrir rascunho preservando o conteúdo.",
       "Enviar simulação e conferir pasta e mensagem de confirmação."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/email/email-detail": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir mensagem e conferir cabeçalho e conteúdo.",
       "Responder ou alterar estado local da mensagem.",
       "Voltar à caixa e conferir alterações."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/email/inbox": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Buscar e trocar entre pastas da caixa postal.",
       "Selecionar mensagens individualmente e em lote.",
       "Arquivar, excluir e restaurar mensagens fictícias."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/events/create-an-event": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Preencher nome, data, horário, categoria e descrição.",
       "Corrigir duração ou dados inválidos.",
       "Salvar e abrir detalhes do evento correto."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/events/event-detail": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir data, intervalo, categoria e descrição.",
       "Alternar inscrição fictícia e conferir persistência.",
       "Voltar à agenda com o evento em contexto."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/events/event-list": {
-    "verified": [],
+    "verified": [
+      "Trocar visões, navegar por datas e usar busca e categoria."
+    ],
     "pending": [
-      "Trocar visões, navegar por datas e usar busca e categoria.",
       "Abrir evento e conferir suas ações.",
       "Conferir criação e estado de lista vazia."
     ],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/kanban": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Criar cartão com dados fictícios e conferir a coluna.",
       "Mover entre colunas por teclado e conferir posição.",
       "Editar detalhes, checklist e comentários e conferir persistência."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/social/activity-log": {
@@ -2118,10 +2119,11 @@
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/social/feed": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Publicar conteúdo fictício com validação.",
-      "Comentar e alternar reação com feedback.",
+      "Comentar e alternar reação com feedback."
+    ],
+    "pending": [
       "Conferir atualização da atividade e persistência."
     ],
     "evidence": "reports/frente4-aplicacoes.md"

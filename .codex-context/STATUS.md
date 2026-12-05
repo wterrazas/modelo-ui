@@ -170,3 +170,5 @@ Widgets chegou a 34/34 critérios verificados. Dashboards tem 7/7 páginas mapea
 A frente 3 alcançou 40/43 critérios verificados (93,0%). Restam previsão e metas por responsável em CRM, detalhes de produto ou pedido e retorno ao painel em Comércio eletrônico, e agenda e tarefas em Gestão de projetos. [Evidências](../reports/frente3-dashboards.md)
 
 Dashboards chegou a 43/43 critérios mapeados verificados. Aplicações começou com 38/38 páginas mapeadas e 1/114 critérios verificados. A equivalência integral segue conforme a auditoria por página. [Aplicações](../reports/frente4-aplicacoes.md)
+
+Aplicações chegou a 80/114 critérios verificados (70,2%). Restam 34 critérios, discriminados por página no painel. [Evidências](../reports/frente4-aplicacoes.md)

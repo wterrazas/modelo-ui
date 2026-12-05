@@ -283,7 +283,7 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
     },
     'cliente-loja'() {
       const item=customer(current.customer);
-      body.innerHTML=card(item.name,`<p>Unidade fictícia: ${item.city}</p>`+orderList(data.orders.filter(entry=>entry.customer===item.id)));
+      body.innerHTML=card(item.name,`<p>Unidade fictícia: ${item.city}</p>`+orderList(data.orders.filter(entry=>entry.customer===item.id))+`<p>${routeLink('Voltar aos clientes','clientes-loja')}</p>`);
     },
     'faturamento-loja'() {
       body.innerHTML=card('Perfil padrão de faturamento',`<p>O perfil será preenchido no próximo pedido fictício.</p>
