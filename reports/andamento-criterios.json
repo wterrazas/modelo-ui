@@ -2748,25 +2748,25 @@
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/getting-started": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Localizar requisitos, instalação, inicialização e arquitetura, com instruções em ordem de execução.",
       "Executar o início rápido em uma cópia limpa e conferir a abertura da página inicial e de uma rota interna.",
       "Conferir a distinção entre prévia, build, testes e publicação, e os comandos da versão atual.",
       "Navegar pelas seções de instalação e referência técnica com teclado, em desktop e celular.",
       "Seguir os vínculos para Aparência, Design Tokens e Playground e voltar à documentação."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/gulp": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir como as tarefas de build e desenvolvimento da referência são atendidas pelos scripts npm locais.",
       "Copiar e validar os comandos de instalação, build e prévia apresentados no guia.",
       "Reproduzir os builds da biblioteca e do painel, conferir os diretórios de saída e servir os arquivos por HTTP.",
       "Conferir rotas e recursos estáticos na saída e distinguir a publicação da biblioteca da publicação do painel.",
       "Abrir a Documentação pelo link do guia e testar o retorno à seção de build."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   }
 }

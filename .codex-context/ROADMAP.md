@@ -38,3 +38,5 @@ Páginas concluiu a verificação dos critérios mapeados. A próxima frente em 
 Em Demonstrações, faltam 21 critérios. Priorize subgrupos, navegação recolhida e integração das variantes com os controles do painel de referência. [Frente 6](../reports/frente6-demonstracoes.md)
 
 Demonstrações concluiu os critérios mapeados. Documentação está mapeada e pronta para a rodada de verificação. [Documentação](../reports/frente7-documentacao.md)
+
+Na frente 7, Primeiros passos e Build somam 10 critérios verificados de 40. Os próximos guias são Configuração e Tema escuro. Consulte [as evidências](../reports/frente7-documentacao.md#verificação-de-primeiros-passos-e-build).

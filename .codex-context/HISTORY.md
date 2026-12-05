@@ -159,3 +159,5 @@ A suíte de autenticação em celular passou a localizar o campo de e-mail pelo 
 Demonstrações foi mapeada em 42 critérios para sete páginas. Foram verificados 21 critérios, e as variantes em card, invertida e em destaque voltaram a aplicar seus estilos de menu. [Frente 6](../reports/frente6-demonstracoes.md)
 
 Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documentação foi mapeada em 40 critérios para oito páginas. [Documentação](../reports/frente7-documentacao.md)
+
+- A verificação da documentação em clone limpo levou à atualização do início rápido, dos atalhos técnicos e dos comandos separados de build e prévia da biblioteca e do painel.

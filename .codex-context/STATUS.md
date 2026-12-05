@@ -184,3 +184,7 @@ Aplicações permanece em 114/114 e Páginas concluiu 175/175 critérios nas 36 
 Demonstrações está mapeada em 7/7 páginas e chegou a 21/42 critérios verificados (50%). As sete variantes de navegação mantêm equivalência parcial. [Frente 6](../reports/frente6-demonstracoes.md)
 
 Demonstrações concluiu 42/42 nas sete páginas mapeadas. Documentação tem 8/8 páginas mapeadas com 40 critérios pendentes. [Documentação](../reports/frente7-documentacao.md)
+
+A frente 7 está em 10/40 critérios após os testes de Primeiros passos e Build em clone limpo. As duas saídas foram servidas por HTTP, e os vínculos e a cópia foram conferidos nos dois temas em desktop e celular emulado.
+
+O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade. O build do painel conferiu 10 critérios verificados e 30 pendentes na frente 7.

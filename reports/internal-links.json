@@ -274,8 +274,13 @@
   {
     "route": "analytics",
     "links": [
+      "#/analytics",
       "#/catalogo",
-      "#/graficos"
+      "#/formularios",
+      "#/grafico-barras",
+      "#/grafico-serie-temporal",
+      "#/graficos",
+      "#/mapa-regional"
     ],
     "unknown": []
   },
@@ -290,8 +295,15 @@
   {
     "route": "comercio",
     "links": [
+      "#/carrinho",
       "#/catalogo",
-      "#/loja"
+      "#/clientes-loja",
+      "#/loja",
+      "#/operacoes",
+      "#/pedido",
+      "#/pedidos",
+      "#/produto",
+      "#/produtos"
     ],
     "unknown": []
   },
@@ -306,7 +318,15 @@
   {
     "route": "gestao",
     "links": [
+      "#/atividade-social",
+      "#/calendario",
       "#/catalogo",
+      "#/evento-novo",
+      "#/eventos",
+      "#/kanban",
+      "#/mapa-regional",
+      "#/pedidos",
+      "#/perfil",
       "#/processos"
     ],
     "unknown": []
@@ -315,6 +335,8 @@
     "route": "saas",
     "links": [
       "#/catalogo",
+      "#/grafico-velas",
+      "#/planos-comparacao",
       "#/precos"
     ],
     "unknown": []
@@ -323,7 +345,8 @@
     "route": "suporte",
     "links": [
       "#/catalogo",
-      "#/chamados"
+      "#/chamados",
+      "#/chamados-cards"
     ],
     "unknown": []
   },
@@ -378,7 +401,9 @@
   {
     "route": "chamados",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/chamado",
+      "#/chamados-cards"
     ],
     "unknown": []
   },
@@ -465,10 +490,17 @@
   {
     "route": "layout-topo",
     "links": [
+      "#/cadastro",
       "#/calendario",
+      "#/campos",
       "#/catalogo",
+      "#/chamados-cards",
+      "#/consulta",
+      "#/documentacao",
+      "#/grafico-linhas",
       "#/kanban",
-      "#/operacoes"
+      "#/operacoes",
+      "#/preferencias"
     ],
     "unknown": []
   },
@@ -521,21 +553,27 @@
   {
     "route": "perfil",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/preferencias"
     ],
     "unknown": []
   },
   {
     "route": "preferencias",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/perfil"
     ],
     "unknown": []
   },
   {
     "route": "faq",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/guia-build",
+      "#/playground",
+      "#/preferencias",
+      "#/tokens"
     ],
     "unknown": []
   },
@@ -661,7 +699,8 @@
   {
     "route": "alertas",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/validacao"
     ],
     "unknown": []
   },
@@ -811,6 +850,7 @@
     "route": "documentacao",
     "links": [
       "#/catalogo",
+      "#/guia-build",
       "#/playground",
       "#/preferencias",
       "#/tokens"
@@ -833,6 +873,7 @@
       "#/catalogo",
       "#/confirmacao-email",
       "#/login",
+      "#/privacidade",
       "#/recuperacao",
       "#/registro"
     ],
@@ -901,6 +942,7 @@
       "#/catalogo",
       "#/confirmacao-email-card",
       "#/login-card",
+      "#/privacidade",
       "#/recuperacao-card",
       "#/registro-card"
     ],
@@ -969,6 +1011,7 @@
       "#/catalogo",
       "#/confirmacao-email-split",
       "#/login-split",
+      "#/privacidade",
       "#/recuperacao-split",
       "#/registro-split"
     ],
@@ -1307,7 +1350,8 @@
   {
     "route": "oculto-visual",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/consulta"
     ],
     "unknown": []
   },
@@ -1360,6 +1404,7 @@
       "#/carrinho",
       "#/catalogo",
       "#/clientes-loja",
+      "#/comercio",
       "#/faturamento-loja",
       "#/loja",
       "#/pedidos"
@@ -1420,6 +1465,7 @@
       "#/carrinho",
       "#/catalogo",
       "#/clientes-loja",
+      "#/comercio",
       "#/faturamento-loja",
       "#/loja",
       "#/pedidos"
@@ -1444,6 +1490,7 @@
       "#/carrinho",
       "#/catalogo",
       "#/clientes-loja",
+      "#/comercio",
       "#/faturamento-loja",
       "#/loja",
       "#/pedidos"
@@ -1715,6 +1762,7 @@
   {
     "route": "calendario-componente",
     "links": [
+      "#/calendario",
       "#/catalogo"
     ],
     "unknown": []
@@ -1932,10 +1980,15 @@
   {
     "route": "layout-combinado",
     "links": [
+      "#/cadastro",
+      "#/campos",
       "#/catalogo",
       "#/chamados-cards",
       "#/consulta",
-      "#/operacoes"
+      "#/documentacao",
+      "#/grafico-linhas",
+      "#/operacoes",
+      "#/preferencias"
     ],
     "unknown": []
   },
@@ -1952,40 +2005,60 @@
   {
     "route": "layout-vertical",
     "links": [
+      "#/cadastro",
+      "#/campos",
       "#/catalogo",
       "#/chamados-cards",
       "#/consulta",
-      "#/operacoes"
+      "#/documentacao",
+      "#/grafico-linhas",
+      "#/operacoes",
+      "#/preferencias"
     ],
     "unknown": []
   },
   {
     "route": "layout-vertical-card",
     "links": [
+      "#/cadastro",
+      "#/campos",
       "#/catalogo",
       "#/chamados-cards",
       "#/consulta",
-      "#/operacoes"
+      "#/documentacao",
+      "#/grafico-linhas",
+      "#/operacoes",
+      "#/preferencias"
     ],
     "unknown": []
   },
   {
     "route": "layout-vertical-invertido",
     "links": [
+      "#/cadastro",
+      "#/campos",
       "#/catalogo",
       "#/chamados-cards",
       "#/consulta",
-      "#/operacoes"
+      "#/documentacao",
+      "#/grafico-linhas",
+      "#/operacoes",
+      "#/preferencias"
     ],
     "unknown": []
   },
   {
     "route": "layout-vertical-destaque",
     "links": [
+      "#/cadastro",
+      "#/campos",
       "#/catalogo",
       "#/chamados-cards",
       "#/consulta",
-      "#/operacoes"
+      "#/documentacao",
+      "#/grafico-linhas",
+      "#/operacoes",
+      "#/preferencias"
     ],
     "unknown": []
   },
@@ -2079,9 +2152,39 @@
   {
     "route": "painel-widgets",
     "links": [
+      "#/analytics",
+      "#/associacoes",
+      "#/atividade-social",
+      "#/calendario",
+      "#/carrinho",
       "#/catalogo",
       "#/chamados-cards",
+      "#/chat",
+      "#/clientes-loja",
+      "#/confirmacao-email",
+      "#/convites",
+      "#/cursos",
+      "#/erro-403",
+      "#/erro-404",
+      "#/erro-500",
+      "#/evento-novo",
+      "#/eventos",
+      "#/faturamento-loja",
+      "#/finalizar-pedido",
+      "#/formularios",
+      "#/grafico-serie-temporal",
+      "#/grafico-velas",
+      "#/kanban",
+      "#/mapa-regional",
+      "#/notificacoes-sociais",
+      "#/operacoes",
+      "#/pedido",
+      "#/pedidos",
+      "#/perfil",
+      "#/planos-comparacao",
+      "#/preferencias",
       "#/relatorios-suporte",
+      "#/seguidores",
       "#/tabela-avancada"
     ],
     "unknown": []
