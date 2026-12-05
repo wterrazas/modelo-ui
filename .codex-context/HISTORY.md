@@ -119,3 +119,5 @@ A demonstração de Flexbox ganhou 20 variantes, cobrindo os 13 critérios mapea
 A revisão de links, posicionamento, tipografia e alinhamento vertical concluiu os 21 critérios restantes de Utilitários CSS.
 
 Foram ampliadas e verificadas as demonstrações de acordeão, alertas, badges, recolhimento, progresso e carregamento. As seis páginas fecharam 24 critérios do painel.
+
+As prévias de navegação ganharam controles de aparência, recolhimento, filtro e HTML. A trilha recebeu três separadores, as abas receberam cápsulas e a paginação recebeu opções de ícone, tamanho e alinhamento. A revisão corrigiu a seleção de seção ao voltar ao topo do índice de rolagem e verificou 39 critérios.

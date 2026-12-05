@@ -39,6 +39,7 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     'barra-inferior':()=>`<div class="ui-preview-shell"><section><h3>Atalhos no rodapé</h3><p>Use a barra para navegar entre as áreas da demonstração.</p></section>
       <nav class="library-row ui-bottom" aria-label="Atalhos inferiores">${link('Início','catalogo')}${link('Atividade','atividade-social')}${link('Conta','perfil')}</nav></div>`,
     trilha:()=>`${field('Nível da navegação','<select id="ui-crumb-level"><option>Visão geral</option><option>Relatórios</option><option>Exportação</option></select>')}
+      ${field('Separador da trilha','<select id="ui-crumb-divider"><option value="slash">Barra</option><option value="chevron">Divisor textual</option><option value="svg">Divisor SVG</option></select>')}
       <nav aria-label="Trilha demonstrativa" id="ui-crumbs"></nav>`,
     'calendario-componente':()=>`<div class="library-row">${button('Mês anterior','id="ui-month-prev"')}<strong id="ui-month" role="status"></strong>
       ${button('Próximo mês','id="ui-month-next"')}</div><div class="library-calendar ui-calendar" id="ui-days"></div>${status}`,
@@ -106,15 +107,16 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       $('#ui-surface').onchange=event=>{$('#ui-surface-preview').dataset.surface=event.target.value;};
     },
     trilha() {
-      const select=$('#ui-crumb-level');
+      const select=$('#ui-crumb-level'), divider=$('#ui-crumb-divider');
       const draw=()=>{
         const current=select.selectedIndex;
         const labels=['Visão geral','Relatórios','Exportação'];
         const routes=['catalogo','relatorios-suporte'];
+        const separators={slash:'/',chevron:'›',svg:'<svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'};
         $('#ui-crumbs').innerHTML=`<ol class="ui-crumbs">${labels.slice(0,current+1).map((label,index)=>
-          `<li>${index===current?`<span aria-current="page">${label}</span>`:link(label,routes[index])}</li>`).join('')}</ol>`;
+          `<li>${index>0?`<span class="ui-crumb-separator" aria-hidden="true">${separators[divider.value]}</span>`:''}${index===current?`<span aria-current="page">${label}</span>`:link(label,routes[index])}</li>`).join('')}</ol>`;
       };
-      select.onchange=draw;
+      select.onchange=divider.onchange=draw;
       draw();
     },
     'calendario-componente'() {
@@ -383,16 +385,17 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     const blocks=all('.ui-outline section');
     const visited=index=>indexButtons.forEach((button,i)=>button.setAttribute('aria-current',i===index?'location':'false'));
     const confined=panel.classList.contains('ui-scrollspy');
+    const startOf=block=>block.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-panel.clientTop;
     for(const [index,control] of indexButtons.entries())control.onclick=()=>{
       visited(index);
       blocks[index].focus({preventScroll:true});
-      if(confined)panel.scrollTop=blocks[index].offsetTop-panel.offsetTop;
+      if(confined)panel.scrollTop=startOf(blocks[index]);
       else blocks[index].scrollIntoView({block:'start',behavior:'instant'});
     };
     if(confined)panel.onscroll=()=>{
       let index=0;
-      blocks.forEach((section,i)=>{if(section.offsetTop-panel.offsetTop<=panel.scrollTop+8)index=i;});
-      if(panel.scrollTop+panel.clientHeight>=panel.scrollHeight-4)index=blocks.length-1;
+      blocks.forEach((section,i)=>{if(startOf(section)<=panel.scrollTop+8)index=i;});
+      if(panel.scrollHeight>panel.clientHeight+4 && panel.scrollTop+panel.clientHeight>=panel.scrollHeight-4)index=blocks.length-1;
       visited(index);
     };
     visited(0);

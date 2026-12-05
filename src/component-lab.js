@@ -35,7 +35,8 @@ function banparaComponentLab(view, page, {card, copy}) {
     menus: () => `<details id="demo-dropdown"><summary>Ações da solicitação</summary><div class="lab-menu">
       ${button('Copiar protocolo','data-action="copy"')}${button('Marcar para revisão','data-action="review"')}
       <a href="#/consulta">Abrir consulta</a></div></details>${status}`,
-    abas: () => `<div class="library-row lab-tabs" role="tablist" aria-label="Dados da solicitação">
+    abas: () => `<label class="lab-field">Estilo das abas <select id="demo-tab-style"><option value="basic">Básicas</option><option value="pills">Cápsulas</option></select></label>
+      <div class="library-row lab-tabs" role="tablist" aria-label="Dados da solicitação">
       ${['Resumo','Histórico','Orientações'].map((item,index)=>`<button type="button" class="btn secondary" role="tab" id="demo-tab-${index}"
       aria-selected="${index===0}" aria-controls="demo-tabpanel-${index}" tabindex="${index===0?0:-1}">${item}</button>`).join('')}</div>
       ${['Solicitação de demonstração em análise.','Dados recebidos e conferidos.','Use o formulário em etapas para criar uma solicitação fictícia.'].map((body,index)=>
@@ -44,7 +45,11 @@ function banparaComponentLab(view, page, {card, copy}) {
       <dialog class="lab-drawer" id="demo-drawer" aria-labelledby="demo-drawer-title"><h2 id="demo-drawer-title">Solicitação fictícia</h2>
       <p>Protocolo DEMO-0042. Fila de atendimento.</p><a href="#/consulta" id="demo-drawer-link">Abrir consulta</a>
       <form method="dialog"><button class="btn secondary" autofocus>Fechar painel</button></form></dialog>`,
-    paginacao: () => `<ol id="demo-items" aria-label="Solicitações"></ol><div class="library-row" role="navigation" aria-label="Paginação de solicitações">
+    paginacao: () => `<div class="library-row">
+      <label>Aparência <select id="demo-page-style"><option value="text">Texto</option><option value="icon">Ícones</option></select></label>
+      <label>Tamanho <select id="demo-page-size"><option value="normal">Normal</option><option value="small">Compacto</option><option value="large">Grande</option></select></label>
+      <label>Alinhamento <select id="demo-page-align"><option value="start">Início</option><option value="center">Centro</option><option value="end">Fim</option></select></label></div>
+      <ol id="demo-items" aria-label="Solicitações"></ol><div class="library-row lab-pagination" role="navigation" aria-label="Paginação de solicitações">
       ${button('Anterior','id="demo-prev"')}<span id="demo-page" role="status"></span>${button('Próxima','id="demo-next"')}</div>`,
     progresso: () => `<label for="demo-progress">Andamento do checklist</label>
       <progress id="demo-progress" max="4" value="0"></progress>
@@ -135,6 +140,8 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     abas() {
       const tabs=all('[role=tab]');
+      const style=$('#demo-tab-style');
+      style.onchange=()=>{$('.lab-tabs').dataset.style=style.value;};
       function select(index, focus) {
         for (const [position,tab] of tabs.entries()) {
           const active=position===index;
@@ -164,6 +171,18 @@ function banparaComponentLab(view, page, {card, copy}) {
       let page=0;
       const pageCount=4, pageSize=3;
       const previous=$('#demo-prev'), next=$('#demo-next'), items=$('#demo-items');
+      const style=$('#demo-page-style'), size=$('#demo-page-size'), align=$('#demo-page-align');
+      const controls=$('.lab-pagination');
+      function configure(){
+        previous.textContent=style.value==='icon'?'‹':'Anterior';
+        next.textContent=style.value==='icon'?'›':'Próxima';
+        previous.setAttribute('aria-label','Anterior');
+        next.setAttribute('aria-label','Próxima');
+        controls.dataset.size=size.value;
+        controls.dataset.align=align.value;
+      }
+      style.onchange=size.onchange=align.onchange=configure;
+      configure();
       function draw() {
         items.start=page*pageSize+1;
         items.replaceChildren(...Array.from({length:pageSize},(_,offset)=>{

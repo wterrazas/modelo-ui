@@ -146,3 +146,5 @@ Utilitários CSS fechou 72/72 após a revisão das cinco páginas restantes. A f
 Componentes avançou para 49/208. Foram verificados 24 critérios em acordeão, alertas, badges, recolhimento, progresso e carregamento. A frente 1 soma 251/467 critérios, com 216 pendentes. [Evidências](../reports/componentes-feedback.md).
 
 O teste de regressão do checklist identifica a barra pelo nome acessível, pois a página passou a exibir também uma barra de demonstração. A primeira execução encontrou a ambiguidade no seletor da suíte.
+
+Componentes está em 88/208 após a verificação de 39 critérios nas dez páginas de navegação. A frente 1 soma 290/467 critérios, com 177 pendentes. [Relatório](../reports/componentes-navegacao.md).

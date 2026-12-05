@@ -304,19 +304,18 @@
   },
   "modules/components/breadcrumbs": {
     "verified": [
-      "Selecionar o nível de navegação e conferir o item atual anunciado."
-    ],
-    "pending": [
+      "Selecionar o nível de navegação e conferir o item atual anunciado.",
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Divider» com a rota local e verificar seus estados.",
       "Comparar o exemplo «SVG Divider» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Divider",
       "SVG Divider"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/buttons": {
     "verified": [],
@@ -551,88 +550,93 @@
     ]
   },
   "modules/components/navs-and-tabs/combo-navbar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Html» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Responsive behaviors» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Html",
       "Responsive behaviors"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/navs-and-tabs/double-top-navbar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Supported Content» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Html» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Responsive Behaviors» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Color Schemes» com a rota local e verificar seus estados.",
       "Comparar o exemplo «HTML» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Supported Content",
       "Html",
       "Responsive Behaviors",
       "Color Schemes",
       "HTML"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/navs-and-tabs/navbar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Color schemes» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Color schemes"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/navs-and-tabs/navs": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Horizontal» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Vertical» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Pills» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Fill and Justify» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Horizontal",
       "Vertical",
       "Pills",
       "Fill and Justify"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/navs-and-tabs/tabs": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Pills» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Pills"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/navs-and-tabs/top-navbar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Supported Content» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Html» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Responsive Behaviors» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Color Schemes» com a rota local e verificar seus estados.",
       "Comparar o exemplo «HTML» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Supported Content",
       "Html",
       "Responsive Behaviors",
       "Color Schemes",
       "HTML"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/navs-and-tabs/vertical-navbar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Responsive behavior» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Collapsing behavior» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Link» com a rota local e verificar seus estados.",
@@ -645,6 +649,7 @@
       "Comparar o exemplo «Navbar Vertical Vibrant» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Navbar Vertical Card» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Responsive behavior",
       "Collapsing behavior",
@@ -657,7 +662,8 @@
       "Navbar Vertical Inverted",
       "Navbar Vertical Vibrant",
       "Navbar Vertical Card"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/offcanvas": {
     "verified": [],
@@ -673,19 +679,20 @@
     ]
   },
   "modules/components/pagination": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example with text» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Example with icon» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizing» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Alignment» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example with text",
       "Example with icon",
       "Sizing",
       "Alignment"
-    ]
+    ],
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/pictures/avatar": {
     "verified": [],
@@ -821,14 +828,13 @@
   },
   "modules/components/scrollspy": {
     "verified": [
-      "Ir à seção pelo índice, mover o foco e indicar qual seção está ativa."
-    ],
-    "pending": [
+      "Ir à seção pelo índice, mover o foco e indicar qual seção está ativa.",
       "Atualizar a seção ativa ao rolar",
       "Navegar pelos links de seção a partir do teclado"
     ],
+    "pending": [],
     "examples": [],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/search": {
     "verified": [
