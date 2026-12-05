@@ -1,5 +1,14 @@
 [
   {
+    "commit": "c9562eb006a5af6ff5463849a1c86c80c67482c7",
+    "label": "Sexta rodada de equivalência integral",
+    "summary": "Foram confirmadas mais 13 páginas de autenticação, totalizando 78.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 78,
+    "partial": 130
+  },
+  {
     "commit": "0c9aa7b89a44621b99dd2e17279ef04a3922c0bb",
     "label": "Quinta rodada de equivalência integral",
     "summary": "Foram confirmadas mais 17 páginas de documentação, recuperação e componentes, totalizando 65.",
