@@ -77,3 +77,7 @@ Os Sites editáveis nesta sessão foram a [biblioteca](https://modelo-banpara-ui
 ### Critérios verificados por página
 
 O painel calcula a verificação parcial a partir de `reports/andamento-criterios.json`, com registros indexados pelos IDs de `coverage-pages.json`. Em cada página mapeada, liste os comportamentos conhecidos em `verified` ou `pending` e aponte `evidence` para o relatório que comprova os testes. Mova um critério para `verified` só com evidência. O percentual usa o total conhecido e muda quando o escopo mapeado cresce. As páginas sem lista ficam como **Sem base de critérios**. A equivalência integral continua vindo do inventário.
+
+### Mapa completo da frente 1
+
+As 109 páginas de `modules` têm registro em `reports/andamento-criterios.json`. O mapa foi montado do inventário e dos títulos de exemplos do HTML do Falcon 3.26.0 consultado para as 109 referências. Para páginas com títulos genéricos ou sem marcação de âncora, os critérios descrevem o comportamento do exemplo. `examples` guarda os títulos observados. `evidence` é obrigatória ao registrar um critério verificado. Preserve a classificação parcial e complete os critérios em aberto conforme revisar a referência. O build do painel acusa páginas da frente sem registro.

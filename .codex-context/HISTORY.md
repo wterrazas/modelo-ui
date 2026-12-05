@@ -101,3 +101,5 @@ O painel ganhou um Site independente, publicado na raiz do próprio domínio. O 
 O editor ganhou comandos de lista numerada e citação, com prévia semântica e preservação da seleção. A regra de publicação passou a exigir a atualização do painel e a publicação dos dois builds a cada commit no Sites da sessão logada no momento.
 
 O painel passou a detalhar critérios verificados e pendentes por página, com links para as evidências. A visão de cada frente mostra o total de critérios conhecidos e quantas páginas entraram no cálculo.
+
+O painel recebeu o mapa das 109 referências da frente 1, organizado por família. Cada página tem critérios, acesso à referência e à rota local, além de evidência quando há verificações registradas. A visão geral usa o novo escopo de 467 critérios.

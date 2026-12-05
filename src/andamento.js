@@ -56,14 +56,35 @@
     group.open = index === 0;
     append(group, 'summary', `${index + 1}. ${front.label} · ${front.mapped}/${front.total} páginas mapeadas`);
     if (!front.mapped) append(group, 'p', 'Sem base de critérios nesta frente.');
+    const families = new Map();
     for (const page of front.pages.filter(page => criteria[page.id])) {
+      let parent = group;
+      if (page.family) {
+        if (!families.has(page.family)) {
+          const family = append(group, 'details', '');
+          families.set(page.family, { element: family, summary: append(family, 'summary', ''), count: 0 });
+        }
+        const family = families.get(page.family);
+        family.count += 1;
+        family.summary.textContent = `${page.family} · ${family.count} páginas`;
+        parent = family.element;
+      }
       const record = criteria[page.id];
       const count = record.verified.length;
       const total = count + record.pending.length;
-      const detail = append(group, 'details', '');
-      append(detail, 'summary', `${page.title} · ${count}/${total} verificados · ${percent(count, total)}`);
-      const evidence = append(detail, 'a', 'Ver evidências no GitHub');
-      evidence.href = 'https://github.com/wterrazas/modelo-ui/blob/main/' + record.evidence;
+      const detail = append(parent, 'details', '');
+      append(detail, 'summary', `${page.localTitle ?? page.title} · ${count}/${total} verificados · ${percent(count, total)}`);
+      const links = append(detail, 'ul', '');
+      append(append(links, 'li', ''), 'a', 'Falcon: ' + page.title).href = page.url;
+      if (page.route) {
+        append(append(links, 'li', ''), 'a', 'Abrir página na biblioteca').href =
+          'https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/' + page.route;
+      }
+      if (record.evidence) {
+        append(append(links, 'li', ''), 'a', 'Ver evidências no GitHub').href =
+          'https://github.com/wterrazas/modelo-ui/blob/main/' + record.evidence;
+      }
+      if (record.examples?.length) append(detail, 'p', 'Exemplos na referência: ' + record.examples.join(' · '));
       for (const [label, items] of [['Verificado', record.verified], ['Pendente', record.pending]]) {
         const list = append(detail, 'ul', '');
         for (const item of items) append(list, 'li', label + ' · ' + item);

@@ -8,6 +8,12 @@ await writeFile(output + '/prototype.css', css);
 
 const coverage = JSON.parse(await readFile('coverage.json', 'utf8'));
 const referencePages = JSON.parse(await readFile('coverage-pages.json', 'utf8'));
+const routes = JSON.parse(await readFile('page-registry.json', 'utf8'));
+const localTitles = new Map(routes.map(page => [page.route, page.title]));
+const families = {
+  charts: 'Gráficos', components: 'Componentes', forms: 'Formulários',
+  icons: 'Ícones', maps: 'Mapas', tables: 'Tabelas', utilities: 'Utilitários CSS'
+};
 const roadmap = [
   { category: 'modules', label: 'Módulos da biblioteca', focus: 'Formulários, controles, componentes reutilizáveis e acessibilidade.' },
   { category: 'widgets', label: 'Widgets', focus: 'Indicadores e blocos reutilizados nos painéis.' },
@@ -28,10 +34,14 @@ const criteria = JSON.parse(await readFile('reports/andamento-criterios.json', '
 const referenceIds = new Set(referencePages.map(page => page.id));
 for (const [id, record] of Object.entries(criteria)) {
   if (!referenceIds.has(id)) throw new Error('Referência de critérios desconhecida: ' + id);
-  if (!record.evidence || !Array.isArray(record.verified) || !Array.isArray(record.pending)
-      || !record.verified.length && !record.pending.length) {
+  if (!Array.isArray(record.verified) || !Array.isArray(record.pending)
+      || (!record.verified.length && !record.pending.length)
+      || (record.verified.length && !record.evidence)) {
     throw new Error('Base de critérios inválida: ' + id);
   }
+}
+for (const page of perCategory.get('modules') ?? []) {
+  if (!Object.hasOwn(criteria, page.id)) throw new Error('Módulo sem critérios: ' + page.id);
 }
 const planned = new Set(roadmap.map(front => front.category));
 const additional = Array.from(perCategory.keys())
@@ -44,7 +54,11 @@ const fronts = [...roadmap, ...additional].flatMap(({ category, label, focus }) 
   const verified = mapped.reduce((count, page) => count + criteria[page.id].verified.length, 0);
   const pending = mapped.reduce((count, page) => count + criteria[page.id].pending.length, 0);
   return [{
-    pages: entries.map(({ id, title, url }) => ({ id, title, url })),
+    pages: entries.map(({ id, title, url, route }) => ({
+      id, title, url, route,
+      localTitle: localTitles.get(route),
+      family: category === 'modules' ? families[id.split('/')[1]] : undefined
+    })),
     mapped: mapped.length,
     verified,
     pending,
