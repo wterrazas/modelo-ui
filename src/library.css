@@ -1314,3 +1314,13 @@ body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error
   border-radius: 6px;
 }
 .street-view-demo button[hidden] { display: none; }
+
+.widget-revenue-bar {
+  display: block;
+  width: var(--revenue-share);
+  max-width: 14rem;
+  height: .45rem;
+  margin-bottom: .3rem;
+  background: var(--primary);
+  border-radius: 4px;
+}

@@ -121,3 +121,5 @@ A frente 1 está em 460/467 e a próxima revisão deve concentrar-se nos sete cr
 Destinos no Sites da sessão ativa. [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [Painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/#criterios-frente-1).
 
 A integração opcional de Street View em `#/mapa-regional` está preparada. Use a chave de navegador com restrições descrita em [Ambiente](ENVIRONMENT.md#street-view-no-mapa-regional) para verificar o panorama real. O reteste dos players externos e o inventário de comandos do editor estão no [relatório de critérios finais](../reports/frente1-fechamento.md#integração-e-reteste-dos-critérios-finais). Permanecem sete critérios em aberto, e a próxima frente aguarda o fechamento.
+
+A frente 2 está em execução por decisão do usuário, com os sete critérios da frente 1 preservados como pendentes. Em Widgets, abra `#/painel-widgets` e compare os valores semanais ao mudar o mês da receita. A página está mapeada, com 1/34 critérios verificados. Retome a comparação das séries e os outros grupos de widgets pelo painel. [Evidências](../reports/frente2-widgets.md)

@@ -133,3 +133,5 @@ Uma revisão de 23 páginas ampliou as variantes de Componentes e Formulários e
 A revisão final acrescentou variantes de interação, submeteu os formulários e verificou mais 16 critérios. [Evidências e sete critérios pendentes](../reports/frente1-fechamento.md).
 
 O mapa regional recebeu integração opcional com a Maps Embed API e link para o panorama público. Foram registrados os retestes de vídeo e os comandos do editor Falcon.
+
+O usuário adiou sete pendências da frente 1 e iniciou a frente 2. A página Widgets recebeu critérios por conjunto funcional e um cartão de receita com comparação por mês.

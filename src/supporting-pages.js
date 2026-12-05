@@ -156,6 +156,33 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
         }catch {announce('Não foi possível levar o widget ao Page Builder.');}
       };
       draw();
+      const revenueSeries = [
+        ['Janeiro', [920,1180,1060,1320]], ['Fevereiro', [1020,980,1310,1240]],
+        ['Março', [1290,1150,1450,1340]], ['Abril', [1210,1330,1480,1430]],
+        ['Maio', [1350,1490,1420,1550]], ['Junho', [1460,1510,1590,1630]]
+      ];
+      const currency = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+      show('Receita bruta fictícia', `<div class="lab widget-revenue">
+        <label class="lab-field"><span>Mês da receita</span><select id="widget-revenue-month">
+          ${revenueSeries.map(([month],index)=>`<option value="${index}">${month}</option>`).join('')}
+        </select></label>
+        <p class="library-stat" id="widget-revenue-total" role="status"></p>
+        <div class="library-table" role="region" aria-label="Comparação semanal da receita" tabindex="0"><table><caption>Receita por semana</caption><thead>
+          <tr><th scope="col">Semana</th><th scope="col">Mês selecionado</th><th scope="col">Mês anterior</th></tr></thead>
+          <tbody id="widget-revenue-rows"></tbody></table></div>
+      </div>`);
+      const revenueMonth = $('#widget-revenue-month');
+      function drawRevenue() {
+        const index = revenueMonth.selectedIndex;
+        const [month, weeks] = revenueSeries[index];
+        const previousWeeks = revenueSeries[index-1]?.[1] ?? [850,990,1080,1140];
+        $('#widget-revenue-total').textContent = month + ' · ' + currency.format(weeks.reduce((sum,value)=>sum+value,0));
+        $('#widget-revenue-rows').innerHTML = weeks.map((value,index)=>`<tr><th scope="row">Semana ${index+1}</th>
+          <td><span class="widget-revenue-bar" aria-hidden="true" style="--revenue-share:${value/1630*100}%"></span>
+          <span>${currency.format(value)}</span></td><td>${currency.format(previousWeeks[index])}</td></tr>`).join('');
+      }
+      revenueMonth.onchange = drawRevenue;
+      drawRevenue();
     }
   };
   render[page.id]();

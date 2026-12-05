@@ -25,6 +25,6 @@ O intervalo em `#/faixa-dupla` tem faixa visual sincronizada e restauração dos
 
 ## Ordem de mapeamento e verificação
 
-Conclua 100% da verificação dos critérios mapeados da frente 1 antes de mapear as frentes 2 a 9. Registre os testes por página e mantenha o indicador de equivalência integral conforme a auditoria de cada página. Quando a frente 1 alcançar 100%, mapeie todas as 99 páginas restantes na ordem do painel: Widgets, Dashboards, Aplicações, Páginas, Demonstrações, Documentação, Índice e Histórico.
+Por decisão do usuário, a frente 2 pode avançar com sete critérios em aberto na frente 1. Registre os testes por página e mantenha o indicador de equivalência integral conforme a auditoria de cada página. A sequência do painel é Widgets, Dashboards, Aplicações, Páginas, Demonstrações, Documentação, Índice e Histórico.
 
 Use o inventário e os exemplos da referência Falcon 3.26.0 para cadastrar critérios verificáveis por página e publique a base no painel. Nessa etapa, registre pendências de verificação. Execute as verificações das frentes 2 a 9 conforme o usuário solicitar.
