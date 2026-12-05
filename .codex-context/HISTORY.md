@@ -105,3 +105,5 @@ O painel passou a detalhar critérios verificados e pendentes por página, com l
 O painel recebeu o mapa das 109 referências da frente 1, organizado por família. Cada página tem critérios, acesso à referência e à rota local, além de evidência quando há verificações registradas. A visão geral usa o novo escopo de 467 critérios.
 
 As 12 páginas de gráficos receberam coleções de exemplos com Chart.js, D3 e ECharts. Os 60 exemplos novos e os quatro critérios anteriores fecharam o mapa da família em 64 de 64. O painel mostra o total verificado junto ao nome de cada família.
+
+A frente 1 ampliou os catálogos de ícones e acrescentou exemplos de indicadores, um mapa Leaflet local, as onze variações de tabelas básicas, paginação numerada e carregamento JSON. A rodada também registrou testes de formulários, componentes e utilitários CSS.

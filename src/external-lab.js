@@ -214,4 +214,144 @@ function banparaExternalIcons(view,page,{card,copy,escape,normalize}) {
     status.textContent='Identificador selecionado: '+control.dataset.iconCode+'.';
   };
   draw();
+  banparaFullIconCatalog(view,page,{card,copy,normalize});
+}
+
+async function banparaFullIconCatalog(view,page,{card,copy,normalize}) {
+  const indicator=['bootstrap-icons','font-awesome'].includes(page.id);
+  view.insertAdjacentHTML('beforeend',card('Catálogo da coleção',`
+    <section class="external-icons" aria-label="Catálogo da coleção">
+      <label for="full-icon-search">Filtrar coleção por identificador</label>
+      <input type="search" id="full-icon-search" autocomplete="off">
+      ${indicator?`<label><input type="checkbox" id="full-icon-badge"> Exibir indicador de aviso</label>`:''}
+      <p id="full-icon-count" role="status">Carregando ícones…</p>
+      <div class="full-icon-grid"></div>
+      <div class="library-row" aria-label="Paginação da coleção">
+        <button type="button" class="btn secondary" id="full-icon-back">Página anterior</button>
+        <button type="button" class="btn secondary" id="full-icon-next">Próxima página</button>
+      </div>
+      <p id="full-icon-selection" role="status"></p>
+    </section>`));
+  const root=view.querySelector('section[aria-label="Catálogo da coleção"]');
+  const find=selector=>root.querySelector(selector);
+  const input=find('input[type="search"]'), badge=find('#full-icon-badge'), grid=find('.full-icon-grid');
+  const count=find('#full-icon-count'), next=find('#full-icon-next'), back=find('#full-icon-back');
+  const size=24;
+  let offset=0;
+  try{
+    const response=await fetch('vendor/icon-catalog.json');
+    if(!response.ok) throw Error('Coleção indisponível');
+    const catalogs=await response.json();
+    if(!root.isConnected)return;
+    const collection=catalogs[page.id];
+    const font={'bootstrap-icons':'bootstrap','font-awesome':'awesome','material-icons':'material'}[page.id];
+    function draw(){
+      const query=normalize(input.value);
+      const matches=collection.filter(([name])=>normalize(name).includes(query));
+      grid.replaceChildren(...matches.slice(offset,offset+size).map(([name,value])=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='btn secondary external-icon-card';
+        const example=document.createElement('span');
+        example.className='full-icon-example';
+        const glyph=document.createElement(font?'span':'img');
+        glyph.setAttribute('aria-hidden','true');
+        if(font){
+          glyph.className='external-icon external-icon-'+font;
+          glyph.textContent=typeof value==='number'?String.fromCodePoint(value):value;
+        }else{
+          glyph.className='external-feather';
+          glyph.alt='';
+          glyph.src='vendor/feather/'+name+'.svg';
+        }
+        example.append(glyph);
+        const notice=document.createElement('span');
+        notice.className='full-icon-indicator';
+        notice.textContent='1';
+        notice.setAttribute('aria-label','1 aviso');
+        notice.hidden=!badge?.checked;
+        example.append(notice);
+        const label=document.createElement('span');
+        label.textContent=name;
+        button.append(example,label);
+        button.onclick=()=>{
+          copy(name);
+          find('#full-icon-selection').textContent='Identificador selecionado: '+name+'.';
+        };
+        return button;
+      }));
+      const pages=Math.ceil(matches.length/size);
+      count.textContent=matches.length?`${matches.length} ícones · página ${offset/size+1} de ${pages}.`:'Nenhum ícone encontrado.';
+      next.disabled=offset+size>=matches.length;
+      back.disabled=offset===0;
+    }
+    input.oninput=()=>{offset=0;draw();};
+    if(badge) badge.onchange=draw;
+    next.onclick=()=>{offset+=size;draw();if(next.disabled)back.focus();};
+    back.onclick=()=>{offset-=size;draw();if(back.disabled)next.focus();};
+    draw();
+  }catch{
+    count.textContent='Não foi possível carregar a coleção.';
+    next.disabled=back.disabled=true;
+  }
+}
+
+async function banparaLeafletExample(view,{card}) {
+  view.insertAdjacentHTML('beforeend',card('Mapa interativo com Leaflet',`
+    <p id="local-map-instructions">Use as setas dentro do mapa para deslocar a vista, ou use os botões de navegação. Os pontos são ilustrativos.</p>
+    <div class="local-leaflet-map" role="region" aria-label="Mapa interativo do Pará" aria-describedby="local-map-instructions"></div>
+    <div class="library-row" role="group" aria-label="Navegar pelo mapa">
+      <button type="button" class="btn secondary" data-map-pan="0,-70">Norte</button>
+      <button type="button" class="btn secondary" data-map-pan="-70,0">Oeste</button>
+      <button type="button" class="btn secondary" data-map-pan="70,0">Leste</button>
+      <button type="button" class="btn secondary" data-map-pan="0,70">Sul</button>
+      <button type="button" class="btn secondary" data-map-reset>Restaurar vista</button>
+    </div>
+    <p id="local-map-status" role="status">Carregando mapa…</p>`));
+  const stage=view.querySelector('.local-leaflet-map');
+  const status=view.querySelector('#local-map-status');
+  let map, observer;
+  try{
+    await Promise.all([banparaLoadVendor('leaflet.js'),banparaLoadVendor('topojson.min.js')]);
+    const response=await fetch('vendor/countries.json');
+    if(!response.ok)throw Error('Geometria indisponível');
+    const world=await response.json();
+    if(!stage.isConnected)return;
+    const center=[-3.1,-51.15], initialZoom=5;
+    map=L.map(stage,{minZoom:3,maxZoom:10,scrollWheelZoom:false,zoomAnimation:false,markerZoomAnimation:false,
+      attributionControl:true,zoomControl:false}).setView(center,initialZoom);
+    map.attributionControl.setPrefix('<a href="vendor/licenses/leaflet.txt">Leaflet</a>');
+    map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+    L.control.zoom({zoomInTitle:'Aumentar zoom',zoomOutTitle:'Diminuir zoom'}).addTo(map);
+    const geography=L.geoJSON(topojson.feature(world,world.objects.countries),{interactive:false}).addTo(map);
+    function style() {
+      const tokens=getComputedStyle(stage);
+      geography.setStyle({color:tokens.getPropertyValue('--muted').trim(),weight:1,
+        fillColor:tokens.getPropertyValue('--primary').trim(),fillOpacity:.15});
+    }
+    for(const [name,lat,lng] of [['Belém',-1.45,-48.49],['Marabá',-5.38,-49.13],['Santarém',-2.44,-54.71]]){
+      const icon=L.divIcon({className:'local-map-pin',html:'<span></span>',iconSize:[22,22],iconAnchor:[11,11]});
+      const marker=L.marker([lat,lng],{title:name,alt:name,icon}).addTo(map);
+      marker.getElement().setAttribute('aria-label',name);
+      marker.bindPopup(name+' · Unidade fictícia');
+    }
+    function update(){
+      const position=map.getCenter();
+      status.textContent=`Zoom ${map.getZoom()} · centro ${position.lat.toFixed(2)}, ${position.lng.toFixed(2)}`;
+    }
+    for(const button of view.querySelectorAll('[data-map-pan]'))button.onclick=()=>{
+      map.panBy(button.dataset.mapPan.split(',').map(Number),{animate:false});
+    };
+    view.querySelector('[data-map-reset]').onclick=()=>map.setView(center,initialZoom,{animate:false});
+    map.on('moveend',update);
+    observer=new MutationObserver(style);
+    observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+    window.addEventListener('hashchange',()=>{observer.disconnect();map.remove();},{once:true});
+    style();
+    update();
+  }catch{
+    observer?.disconnect();
+    map?.remove();
+    status.textContent='Não foi possível carregar o mapa.';
+  }
 }

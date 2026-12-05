@@ -438,15 +438,14 @@
   },
   "modules/components/cookie-notice": {
     "verified": [
-      "Salvar a preferência essencial, manter a escolha após recarregar e permitir a alteração."
-    ],
-    "pending": [
+      "Salvar a preferência essencial, manter a escolha após recarregar e permitir a alteração.",
       "Exibir o aviso na primeira visita",
       "Aceitar e verificar se a escolha permanece após recarregar",
       "Conferir opções e comportamento responsivo"
     ],
+    "pending": [],
     "examples": [],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/countup": {
     "verified": [],
@@ -784,15 +783,14 @@
   },
   "modules/components/popovers": {
     "verified": [
-      "Abrir o contexto e fechar com Escape."
-    ],
-    "pending": [
+      "Abrir o contexto e fechar com Escape.",
       "Comparar o exemplo «Examples» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Examples"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/progress-bar": {
     "verified": [],
@@ -842,16 +840,15 @@
   },
   "modules/components/sortable": {
     "verified": [
-      "Mover um item por teclado, conferir a nova ordem e preservar o foco."
-    ],
-    "pending": [
+      "Mover um item por teclado, conferir a nova ordem e preservar o foco.",
       "Reordenar a lista com o ponteiro",
       "Reordenar com uma alternativa de teclado e conferir a nova ordem"
     ],
+    "pending": [],
     "examples": [
       "Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/spinners": {
     "verified": [],
@@ -904,16 +901,15 @@
   },
   "modules/components/tooltips": {
     "verified": [
-      "Abrir a dica ao receber foco e fechar com Escape."
-    ],
-    "pending": [
+      "Abrir a dica ao receber foco e fechar com Escape.",
       "Abrir e fechar dicas com ponteiro e foco",
       "Conferir posições e relação entre a dica e seu controle"
     ],
+    "pending": [],
     "examples": [
       "Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/treeview": {
     "verified": [],
@@ -1022,13 +1018,12 @@
   },
   "modules/forms/advance/emoji-button": {
     "verified": [
-      "Abrir a lista e inserir um emoji no campo de mensagem."
-    ],
-    "pending": [
+      "Abrir a lista e inserir um emoji no campo de mensagem.",
       "Abrir e navegar pela coleção de emojis",
       "Inserir emoji na posição do cursor e devolver o foco"
     ],
-    "evidence": "reports/e2e.json",
+    "pending": [],
+    "evidence": "reports/catalogos-mapas-tabelas.md",
     "examples": [
       "Example"
     ]
@@ -1088,16 +1083,15 @@
   },
   "modules/forms/advance/rating": {
     "verified": [
-      "Registrar uma avaliação por estrelas e apresentar a confirmação."
-    ],
-    "pending": [
+      "Registrar uma avaliação por estrelas e apresentar a confirmação.",
       "Selecionar e alterar a avaliação",
       "Conferir navegação por teclado e anúncio do valor selecionado"
     ],
+    "pending": [],
     "examples": [
       "Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/forms/basic/checks": {
     "verified": [
@@ -1188,19 +1182,18 @@
   },
   "modules/forms/basic/range": {
     "verified": [
-      "Ajustar os extremos da faixa por teclado e restaurar os valores."
-    ],
-    "pending": [
+      "Ajustar os extremos da faixa por teclado e restaurar os valores.",
       "Comparar o exemplo «Overview» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Min and max» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Steps» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Overview",
       "Min and max",
       "Steps"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/forms/basic/select": {
     "verified": [],
@@ -1260,55 +1253,51 @@
   },
   "modules/icons/bootstrap-icons": {
     "verified": [
-      "Buscar pelo nome de um ícone e selecionar o identificador exibido."
-    ],
-    "pending": [
+      "Buscar pelo nome de um ícone e selecionar o identificador exibido.",
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Example with indicator» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Example with indicator"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/icons/feather": {
     "verified": [
-      "Buscar pelo nome de um ícone e selecionar o identificador exibido."
-    ],
-    "pending": [
+      "Buscar pelo nome de um ícone e selecionar o identificador exibido.",
       "Conferir a coleção Feather, os nomes e o uso dos ícones"
     ],
+    "pending": [],
     "examples": [
       "Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/icons/font-awesome": {
     "verified": [
-      "Buscar pelo nome de um ícone e selecionar o identificador exibido."
-    ],
-    "pending": [
+      "Buscar pelo nome de um ícone e selecionar o identificador exibido.",
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Example with indicator» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Example with indicator"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/icons/material-icons": {
     "verified": [
-      "Buscar pelo nome de um ícone e selecionar o identificador exibido."
-    ],
-    "pending": [
+      "Buscar pelo nome de um ícone e selecionar o identificador exibido.",
       "Conferir a coleção Material Icons, as ligaduras e os nomes"
     ],
+    "pending": [],
     "examples": [
       "Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/maps/google-map": {
     "verified": [
@@ -1325,18 +1314,18 @@
     "evidence": "reports/e2e.json"
   },
   "modules/maps/leaflet-map": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir o mapa de exemplo, os marcadores e a atribuição",
       "Mudar o zoom e navegar pelo mapa com teclado e ponteiro"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/tables/advance-tables": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Table Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Pagination with numbering» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Search Example» com a rota local e verificar seus estados.",
@@ -1344,6 +1333,7 @@
       "Comparar o exemplo «Docs» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Ajax Table» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Table Example",
       "Pagination with numbering",
@@ -1351,11 +1341,11 @@
       "Filter Example",
       "Docs",
       "Ajax Table"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/tables/basic-tables": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Table» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Striped» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Dark» com a rota local e verificar seus estados.",
@@ -1368,6 +1358,7 @@
       "Comparar o exemplo «Variants» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Responsive Table» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Table",
       "Striped",
@@ -1380,19 +1371,19 @@
       "Active Table",
       "Variants",
       "Responsive Table"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/tables/bulk-select": {
     "verified": [
-      "Selecionar registros em várias páginas, conferir estado parcial, exportar e confirmar alteração em lote."
-    ],
-    "pending": [
+      "Selecionar registros em várias páginas, conferir estado parcial, exportar e confirmar alteração em lote.",
       "Comparar o exemplo «Bulk select consist of this following parts» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Bulk select consist of this following parts"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/background": {
     "verified": [],
@@ -1435,13 +1426,14 @@
     ]
   },
   "modules/utilities/clearfix": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conter elementos flutuantes dentro do bloco pai e comparar com o exemplo sem clearfix"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/colored-links": {
     "verified": [],
@@ -1516,53 +1508,58 @@
     ]
   },
   "modules/utilities/float": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir alinhamento flutuante e variantes responsivas"
     ],
+    "pending": [],
     "examples": [
       "Overview"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/focus-ring": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Variants» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Variants"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/grid": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Grid options» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Grid options"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/icon-link": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Style on hover» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Style on hover"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/overlayscrollbar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir rolagem do conteúdo e foco por teclado no exemplo de barra sobreposta"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/position": {
     "verified": [],
@@ -1578,15 +1575,16 @@
     ]
   },
   "modules/utilities/ratio": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Aspect ratios» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Aspect ratios"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/sizing": {
     "verified": [],
@@ -1602,13 +1600,14 @@
     ]
   },
   "modules/utilities/spacing": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir classes de margem e preenchimento nos eixos e intervalos responsivos"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/stretched-link": {
     "verified": [],
@@ -1622,13 +1621,14 @@
     ]
   },
   "modules/utilities/text-truncation": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir reticências com largura restrita e disponibilidade do texto completo"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/typography": {
     "verified": [],
@@ -1671,31 +1671,34 @@
     ]
   },
   "modules/utilities/vertical-rule": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir a regra vertical dentro de um grupo e sua altura em layouts flexíveis"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/visibility": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir elemento invisível com seu espaço preservado e comportamento de foco"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/visually-hidden": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Ocultar o rótulo visualmente preservando o nome acessível",
       "Conferir a variante que se torna visível ao receber foco"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/catalogos-mapas-tabelas.md"
   }
 }

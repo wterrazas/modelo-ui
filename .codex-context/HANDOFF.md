@@ -85,3 +85,7 @@ As 109 páginas de `modules` têm registro em `reports/andamento-criterios.json`
 ### Gráficos da frente 1
 
 As 12 rotas de gráficos têm **Exemplos do gráfico**, com 60 variantes inventariadas. A configuração fica em `src/chart-examples.js`. Os 64 critérios mapeados do grupo estão verificados, quatro na suíte geral e 60 na [matriz de exemplos](../reports/chart-examples.json). Para repetir, use `npm run build` e `python scripts/verify-chart-examples.py`. A [revisão dos exemplos](../reports/graficos-exemplos.md) registra referências, resultados e o limite da verificação. A classificação integral segue sujeita à auditoria de equivalência da página.
+
+### Catálogos, mapas, tabelas e fluxos adicionais
+
+Use `npm ci`, `npm run build` e `python scripts/verify-catalogs-maps-tables.py`. O mapa Leaflet consome geometria Natural Earth já distribuída localmente. A biblioteca usa os metadados instalados para Bootstrap Icons, Feather e Font Awesome Classic Solid, e o catálogo de ligaduras correspondente à fonte Material Icons em `src/material-icon-names.json`. Se mudar a versão de Material Icons, extraia novamente as ligaduras GSUB da fonte cheia da dependência. Consulte o [relatório de verificação](../reports/catalogos-mapas-tabelas.md) e o painel para retomar os critérios abertos, incluindo o exemplo de mapa regional e a vista de rua, além dos fluxos de formulários que exigem aparelhos físicos ou leitor de tela.

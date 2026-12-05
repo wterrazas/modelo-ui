@@ -12,3 +12,5 @@ O build copia os arquivos necessários de Chart.js (MIT), D3 (ISC), Apache EChar
 As imagens usadas no carrossel e o vídeo curto são derivados de capturas do próprio Modelo Banpará UI. O vídeo é distribuído localmente em WebM com legendas WebVTT.
 
 - US Atlas 3.0.1, TopoJSON de estados usado no exemplo de mapa dos EUA. Dados do U.S. Census Bureau. [Licença ISC](media/us-atlas-LICENSE.txt) · [Projeto](https://github.com/topojson/us-atlas/tree/v3.0.1).
+
+- Leaflet 1.9.4, usado no mapa interativo com geometria Natural Earth. [Licença BSD de duas cláusulas](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE).

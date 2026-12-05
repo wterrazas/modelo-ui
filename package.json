@@ -26,6 +26,7 @@
     "d3": "7.9.0",
     "echarts": "6.0.0",
     "feather-icons": "4.29.2",
+    "leaflet": "1.9.4",
     "material-icons": "1.13.14",
     "topojson-client": "3.1.0",
     "world-atlas": "2.0.2"

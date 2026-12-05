@@ -1,0 +1,46 @@
+{
+  "catalogs": {
+    "bootstrap-icons": 2078,
+    "feather": 287,
+    "font-awesome": 1407,
+    "material-icons": 2234
+  },
+  "scenarios": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "icons": true,
+      "leaflet": true,
+      "tables": true,
+      "utilities": true,
+      "formsAndComponents": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "icons": true,
+      "leaflet": true,
+      "tables": true,
+      "utilities": true,
+      "formsAndComponents": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "icons": true,
+      "leaflet": true,
+      "tables": true,
+      "utilities": true,
+      "formsAndComponents": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "icons": true,
+      "leaflet": true,
+      "tables": true,
+      "utilities": true,
+      "formsAndComponents": true
+    }
+  ]
+}

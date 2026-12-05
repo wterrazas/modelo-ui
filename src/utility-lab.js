@@ -36,12 +36,13 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Canto superior','position:relative;--sample-top:.4rem;--sample-bottom:auto'],
       ['Canto inferior','position:relative;--sample-top:auto;--sample-bottom:.4rem']]],
     ratio: ['Proporção','<div class="util-ratio">Área de prévia</div>',[
-      ['1:1','--sample-ratio:1'],['4:3','--sample-ratio:4/3'],['16:9','--sample-ratio:16/9']]],
+      ['1:1','--sample-ratio:1'],['4:3','--sample-ratio:4/3'],['16:9','--sample-ratio:16/9'],['21:9','--sample-ratio:21/9']]],
     sizing: ['Largura','<div class="util-size">Bloco dimensionado</div>',[
       ['25%','--sample-size:25%'],['50%','--sample-size:50%'],['100%','--sample-size:100%']]],
     spacing: ['Espaçamento',boxes,[
       ['Compacto','display:flex;flex-wrap:wrap;gap:.25rem;padding:.35rem'],['Regular','display:flex;flex-wrap:wrap;gap:.65rem;padding:1rem'],
-      ['Amplo','display:flex;flex-wrap:wrap;gap:1rem;padding:1.5rem']]],
+      ['Amplo','display:flex;flex-wrap:wrap;gap:1rem;padding:1.5rem'],
+      ['Margem entre itens','display:flex;flex-wrap:wrap;--sample-item-margin:.75rem']]],
     'stretched-link': ['Área do link',`<p>Consulta de registros</p>${link}`,[
       ['Somente texto','--sample-stretch:none'],['Todo o cartão','--sample-stretch:block']]],
     'text-truncation': ['Comportamento',`<p class="util-long">${long}</p>`,[
@@ -54,7 +55,7 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Sem divisor','display:flex;align-items:center;--sample-rule:transparent'],['Com divisor','display:flex;align-items:center;--sample-rule:var(--primary)']]],
     visibility: ['Visibilidade','<span class="util-visibility">Espaço reservado</span><span>Próximo conteúdo</span>',[
       ['Visível','--sample-visible:visible'],['Invisível','--sample-visible:hidden']]],
-    'visually-hidden': ['Rótulo do botão','<button type="button" class="btn secondary util-label-test"><span aria-hidden="true">↗</span> <span class="util-accessible-label">Consultar registros</span></button><p role="status" id="util-announcement"></p>',[
+    'visually-hidden': ['Rótulo do botão','<button type="button" class="btn secondary util-label-test"><span aria-hidden="true">↗</span> <span class="util-accessible-label">Consultar registros</span></button><a class="util-focusable-example" href="#/consulta">Abrir consulta pelo teclado</a><p role="status" id="util-announcement"></p>',[
       ['Texto visível','--sample-label:static'],['Somente leitor de tela','--sample-label:absolute']]]
   };
   const [label,markup,options]=scenarios[page.type];

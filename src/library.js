@@ -135,7 +135,7 @@
       <button class="btn secondary" value="cancel" autofocus>Cancelar</button><button class="btn" value="apply">Aplicar alteração</button></form></dialog>`:''}
       <div class="library-table ${enhanced?'record-scroll':''}" ${enhanced?'tabindex="0" role="region" aria-label="Tabela de registros com rolagem"':''}><table><caption class="muted">Registros da demonstração</caption><thead><tr>
       </tr></thead><tbody id="record-rows"></tbody></table></div>
-      <div class="library-row">${button('Anterior','id="record-prev"')}<span id="record-count" role="status"></span>${button('Próxima','id="record-next"')}</div>
+      <div class="library-row">${button('Anterior','id="record-prev"')}<span id="record-count" role="status"></span>${button('Próxima','id="record-next"')}${page.id==='tabela-avancada'?'<label>Página <select id="record-page-number"></select></label>':''}</div>
       ${enhanced?`      <div class="library-row record-bulk">
         <span id="record-selected" role="status"></span>
         ${button('Selecionar todos os resultados','id="record-select-all"')}
@@ -231,6 +231,13 @@
           ${values}<td>${actions}</td></tr>`+(enhanced?detail(row,span):'');
       }).join('') || `<tr><td colspan="${span}">Nenhum registro encontrado.</td></tr>`;
       one('#record-count').textContent = rows.length ? `${offset+1}–${Math.min(offset+pageSize,rows.length)} de ${rows.length}` : '0 registros';
+      const pageNumber=one('#record-page-number');
+      if(pageNumber){
+        const count=Math.max(1,Math.ceil(rows.length/pageSize));
+        pageNumber.replaceChildren(...Array.from({length:count},(_,index)=>new Option(String(index+1),String(index))));
+        pageNumber.value=String(Math.floor(offset/pageSize));
+        pageNumber.disabled=count===1;
+      }
       one('#record-prev').disabled = offset === 0;
       one('#record-next').disabled = offset + pageSize >= rows.length;
       if(enhanced) one('#record-totals').textContent=`${rows.length} no filtro · ${rows.filter(row=>row.status==='Concluído').length} concluídos`;
@@ -310,6 +317,8 @@
     for (const control of queries('#record-query,#record-status,#record-filter-area')) control.oninput = () => { offset = 0; draw(); };
     one('#record-prev').onclick = () => { offset -= pageSize; draw(); };
     one('#record-next').onclick = () => { offset += pageSize; draw(); };
+    const pageNumber=one('#record-page-number');
+    if(pageNumber)pageNumber.onchange=()=>{offset=Number(pageNumber.value)*pageSize;draw();};
     const exportCsv = (suffix, rows) => download(page.id + suffix + '.csv', '\ufeff' +
       ['Código;Registro;Área;Situação', ...rows.map(({id,name,area,status})=>[id,name,area,status].map(csvField).join(';'))].join('\n'), 'text/csv;charset=utf-8');
     one('#record-export').onclick = () => exportCsv('',filtered());
@@ -829,7 +838,7 @@
     supporting:page=>banparaSupportingPages(view,page,{card,escape,read,save,copy}),
     'interface-lab':page=>banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}),
     'layout-lab':page=>banparaNavigationLab(view,page,{card}),
-    collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:serviceMap, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),
+    collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:page=>{serviceMap();if(page.id==='mapas')banparaLeafletExample(view,{card});}, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),
     messages:()=>banparaChat(view,{card,button,escape,read,save,normalize}), mail:page=>banparaMailbox(view,page,{card,escape,read,save,normalize}), builder:()=>banparaPageBuilder(view,{card,escape,read,save,copy,download,tokens}), playground:()=>banparaPlayground(view,{card,escape,copy,download,tokens}), tokens:tokensPage, catalog, coverage};
 
   function mountSidebar(navigation, icons) {
@@ -903,6 +912,7 @@
     if (page) {
       (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});
+      banparaTableExamples(view,page,{card});
     }
     else view.insertAdjacentHTML('beforeend','<p><a class="btn" href="#/catalogo">Voltar ao catálogo</a></p>');
     if (focusHeading) one('h1').focus({preventScroll:true});
