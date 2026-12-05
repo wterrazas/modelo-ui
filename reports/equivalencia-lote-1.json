@@ -3319,7 +3319,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/colored-links",
@@ -3519,7 +3519,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/focus-ring",
@@ -3639,7 +3639,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/overlayscrollbar",
@@ -3759,7 +3759,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/sizing",
@@ -3919,7 +3919,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/typography",
@@ -4039,7 +4039,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/visibility",
@@ -4079,7 +4079,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/visually-hidden",
@@ -4119,7 +4119,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "widgets",

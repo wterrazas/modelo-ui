@@ -39,6 +39,16 @@ const partialMatches = {
   'pages/pricing/pricing-default':'precos','pages/errors/404':'erro-404','pages/errors/500':'erro-500',
   'demo/navbar-top':'layout-topo','modules/maps/leaflet-map':'mapas'
 };
+const integralEvidence = await json('reports/equivalencia-integral-utilitarios.json', {});
+const requiredScenarios = ['1440x900-dark', '1440x900-light', '390x844-dark', '390x844-light'];
+for (const [id, entry] of Object.entries(integralEvidence)) {
+  const scenarios = entry.scenarios.map(({width, height, theme}) => `${width}x${height}-${theme}`).sort();
+  if (!inventory.some(item => item.id === id && item.analysis === 'html-analyzed') ||
+      entry.route !== '#/' + partialMatches[id] ||
+      scenarios.join() !== requiredScenarios.join()) {
+    throw new Error('Evidência de equivalência integral inválida: ' + id);
+  }
+}
 const evidence = new Map((await json('reports/structural-evidence.json', [])).map(row=>[row.id,row]));
 const audit = await json('reports/accessibility-full.json', []);
 const structuralReport = 'reports/structural-review.md';
@@ -68,7 +78,7 @@ for(const item of inventory) {
   const capture = captures.find(candidate=>candidate.id===item.id);
   item.captures = capture?.captures ?? [];
   item.route = page?.route ?? null;
-  item.implementation = page ? 'partial' : 'pending';
+  item.implementation = !page ? 'pending' : Object.hasOwn(integralEvidence, item.id) ? 'complete' : 'partial';
   item.tests = checks.results.find(test=>test.id===id && test.passed) ? 'local-route-smoke-passed' : 'pending';
   item.visual = await visualEvidence(item);
   const themes=audit.filter(row=>row.route===id);
@@ -80,7 +90,7 @@ const summary = {
   analyzed: inventory.filter(item=>item.analysis==='html-analyzed').length,
   unavailable: inventory.filter(item=>item.analysis==='unavailable').length,
   partial:inventory.filter(item=>item.implementation==='partial').length,
-  complete:0,
+  complete:inventory.filter(item=>item.implementation==='complete').length,
   structuralEvidence:inventory.filter(item=>item.visual).length,
   routesTested:inventory.filter(item=>item.tests==='local-route-smoke-passed').length,
   accessibilityAudited:inventory.filter(item=>item.accessibility!=='pending').length,

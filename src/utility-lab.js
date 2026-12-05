@@ -3,6 +3,8 @@ function banparaUtilityLab(view, page, {card, copy}) {
   const note='<p>A central de atendimento recebe solicitações de todas as unidades.</p>';
   const long='Solicitação de atualização cadastral para atendimento regional';
   const link='<a href="#/consulta">Abrir consulta</a>';
+  const floatVariants = ['Esquerda', 'Direita', 'Nenhum'].map((label, index) =>
+    [label + ' a partir de telas médias', 'display:flow-root;--sample-float:' + (index === 2 ? 'left' : 'none') + ';--sample-float-medium:' + ['left','right','none'][index]]);
   const scenarios = {
     background: ['Superfície', '<p>Conteúdo de exemplo</p>', [
       ['Padrão','background:var(--card)'],
@@ -33,7 +35,7 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Pontilhada','border:3px dotted var(--primary)'],
       ['Dupla','border:4px double var(--primary)'],
       ['Cor neutra','border:2px solid var(--text)']]],
-    clearfix: ['Contenção', '<span class="util-float-chip">Equipe</span>'+note, [
+    clearfix: ['Contenção', '<span class="util-float-chip util-float-start">Agência</span><span class="util-float-chip">Equipe</span>', [
       ['Sem contenção','display:block'],['Conter flutuação','display:flow-root']]],
     'colored-links': ['Tom',link,[
       ['Primário','--sample-link:var(--primary)'],
@@ -69,14 +71,15 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Distribuir espaço entre as linhas','display:flex;flex-wrap:wrap;width:min(100%,19rem);min-height:11rem;align-content:space-between;--demo-item-flex:0 0 48%']]],
     float: ['Lado','<span class="util-float-chip">Equipe</span>'+note,[
       ['Esquerda','display:flow-root;--sample-float:left'],['Direita','display:flow-root;--sample-float:right'],
-      ['Nenhum','display:flow-root;--sample-float:none']]],
+      ['Nenhum','display:flow-root;--sample-float:none'], ...floatVariants]],
     'focus-ring': ['Contorno','<button type="button" class="btn secondary util-focus">Testar foco</button>',[
       ['Padrão','--sample-ring:2px'],['Reforçado','--sample-ring:4px']]],
     grid: ['Colunas',boxes,[
       ['Uma','display:grid;grid-template-columns:minmax(0,1fr)'],['Duas','display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'],
       ['Adaptar à largura','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.25rem),1fr))']]],
     'icon-link': ['Posição','<a href="#/consulta" class="util-icon-link"><span aria-hidden="true">↗</span>Abrir consulta</a>',[
-      ['Antes','--sample-flow:row'],['Depois','--sample-flow:row-reverse']]],
+      ['Antes','--sample-flow:row'],['Depois','--sample-flow:row-reverse'],
+      ['Deslocar ao apontar','--sample-flow:row-reverse;--sample-icon-transform:translateX(.25rem)']]],
     overlayscrollbar: ['Altura',`<ol>${Array.from({length:12},(_,i)=>`<li>Registro demonstrativo ${i+1}</li>`).join('')}</ol>`,[
       ['Compacta','height:7rem;overflow:auto'],['Ampliada','height:13rem;overflow:auto']]],
     position: ['Posição','<span class="util-marker">Novo</span><p>Painel de atendimento</p>',[
@@ -99,7 +102,7 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Somente texto','--sample-stretch:none'],
       ['Todo o cartão','position:relative;--sample-stretch:block'],
       ['Somente a região interna','position:relative;--sample-link-position:relative;--sample-stretch:block']]],
-    'text-truncation': ['Comportamento',`<p class="util-long">${long}</p>`,[
+    'text-truncation': ['Comportamento',`<p class="util-long">${long}</p><span class="util-long util-long-inline">${long}</span>`,[
       ['Quebrar linhas','--sample-wrap:normal;--sample-overflow:visible'],['Linha única','--sample-wrap:nowrap;--sample-overflow:hidden']]],
     typography: ['Recurso tipográfico', '<h3 class="util-type-heading">Atendimento regional</h3><p class="util-type-text">Consulte os registros da sua unidade.</p>',[
       ['Família sem serifa','font-family:system-ui,sans-serif'],
@@ -122,10 +125,11 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Topo do texto','--sample-align:text-top;--sample-cell-align:top'],
       ['Base do texto','--sample-align:text-bottom;--sample-cell-align:bottom']]],
     'vertical-rule': ['Divisor','<span>Em fila</span><span aria-hidden="true" class="util-rule"></span><span>Concluídas</span>',[
-      ['Sem divisor','display:flex;align-items:center;--sample-rule:transparent'],['Com divisor','display:flex;align-items:center;--sample-rule:var(--primary)']]],
+      ['Sem divisor','display:flex;align-items:center;--sample-rule:transparent'],['Com divisor','display:flex;align-items:center;--sample-rule:var(--primary)'],
+      ['Divisor acompanha a altura','display:flex;min-height:8rem;--sample-rule:var(--primary);--sample-rule-align:stretch;--sample-rule-height:auto']]],
     visibility: ['Visibilidade','<span class="util-visibility">Espaço reservado</span><span>Próximo conteúdo</span>',[
       ['Visível','--sample-visible:visible'],['Invisível','--sample-visible:hidden']]],
-    'visually-hidden': ['Rótulo do botão','<button type="button" class="btn secondary util-label-test"><span aria-hidden="true">↗</span> <span class="util-accessible-label">Consultar registros</span></button><a class="util-focusable-example" href="#/consulta">Abrir consulta pelo teclado</a><p role="status" id="util-announcement"></p>',[
+    'visually-hidden': ['Rótulo do botão','<button type="button" class="btn secondary util-label-test"><span aria-hidden="true">↗</span> <span class="util-accessible-label">Consultar registros</span></button><a class="util-focusable-example" href="#/consulta">Abrir consulta pelo teclado</a><div class="util-focusable-group">Atalhos de atendimento <a href="#/catalogo">Abrir catálogo</a></div><p role="status" id="util-announcement"></p>',[
       ['Texto visível','--sample-label:static'],['Somente leitor de tela','--sample-label:absolute']]]
   };
   const [label,markup,options]=scenarios[page.type];
@@ -149,7 +153,11 @@ function banparaUtilityLab(view, page, {card, copy}) {
       '.util-print-only { display: none; }',
       '@media print { .util-print-only { display: block; } }'
     ].join('\n') : '';
-    code.textContent='.util-'+page.type+' {\n  '+lines.join('\n  ')+'\n}'+(displayExample ? '\n'+displayExample : '');
+    const floatExample=page.type==='float'
+      ? '.util-float-chip { float: var(--sample-float); }\n@media (min-width: 768px) { .util-float-chip { float: var(--sample-float-medium, var(--sample-float)); } }'
+      : '';
+    const extraExample = displayExample || floatExample;
+    code.textContent='.util-'+page.type+' {\n  '+lines.join('\n  ')+'\n}'+(extraExample ? '\n'+extraExample : '');
     if (page.type==='visually-hidden') sample.querySelector('.util-accessible-label').classList.toggle('util-sr-only',choice.value==='1');
   }
   choice.onchange=draw;

@@ -163,3 +163,7 @@ O painel agora agrega 156/208 referências auditadas. O lote 2 cobre 7 Dashboard
 O painel agrega 202/208 referências auditadas. O lote 3 verificou 46 referências de Páginas, Documentação, Índice e Histórico em desktop e celular emulado nos temas claro e escuro. Repita `python scripts/verify-equivalence.py --batch 3` e `python scripts/verify-pages.py` após `npm run build`. Restam as seis referências ligadas ao item 1 adiado e a auditoria de variantes para confirmar equivalência integral. [Relatório do lote 3](../reports/equivalencia-lote-3.md)
 
 Os projetos originais do Sites retornaram `Sites project not found` nesta sessão. Foram criados dois destinos privados para esta entrega, [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) e [Painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site).
+
+### Equivalência integral
+
+Oito utilitários CSS tiveram a equivalência integral verificada e registrada. Reproduza com `python scripts/verify-integral-utilities.py` após o build. O indicador agora é gerado pelo relatório de testes e distingue as oito confirmações das 202 referências já auditadas nos três lotes. Para retomar a meta de 125 páginas, comece pelas variantes faltantes de Exibição, Dimensionamento e Posicionamento. [Evidências](../reports/equivalencia-integral-utilitarios.md)

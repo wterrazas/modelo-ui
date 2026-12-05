@@ -53,3 +53,5 @@ O lote do item 2 cobre 104/208 páginas. Para continuar, use primeiro a matriz p
 O item 2 está em 156/208 referências auditadas. Restam 46 sem dependência do item 1, distribuídas entre Páginas, Documentação, Índice e Histórico, e seis vinculadas às pendências adiadas. Continue a validar as variantes que faltam nas páginas auditadas antes de confirmar equivalência integral.
 
 O item 2 está em 202/208 referências auditadas. As seis restantes dependem do item 1 adiado. As variantes ainda em aberto devem ser verificadas por página antes de confirmar equivalência integral.
+
+A equivalência integral está em 8/208 páginas. A meta de 60% corresponde a 125 páginas. Os próximos grupos de utilitários ainda exigem as variantes responsivas e de impressão e as combinações de dimensionamento e posicionamento documentadas.
