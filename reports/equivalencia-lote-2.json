@@ -1,0 +1,2085 @@
+{
+  "totalReferences": 208,
+  "pages": [
+    {
+      "reference": "app/calendar",
+      "route": "#/calendario",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/calendar/390x844-light.png",
+        "captures/falcon/app/calendar/390x844-dark.png",
+        "captures/falcon/app/calendar/1440x900-light.png",
+        "captures/falcon/app/calendar/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/chat",
+      "route": "#/chat",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/chat/390x844-light.png",
+        "captures/falcon/app/chat/390x844-dark.png",
+        "captures/falcon/app/chat/1440x900-light.png",
+        "captures/falcon/app/chat/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/billing",
+      "route": "#/faturamento-loja",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/billing/390x844-light.png",
+        "captures/falcon/app/e-commerce/billing/390x844-dark.png",
+        "captures/falcon/app/e-commerce/billing/1440x900-light.png",
+        "captures/falcon/app/e-commerce/billing/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/checkout",
+      "route": "#/finalizar-pedido",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/checkout/390x844-light.png",
+        "captures/falcon/app/e-commerce/checkout/390x844-dark.png",
+        "captures/falcon/app/e-commerce/checkout/1440x900-light.png",
+        "captures/falcon/app/e-commerce/checkout/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/customer-details",
+      "route": "#/cliente-loja",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/customer-details/390x844-light.png",
+        "captures/falcon/app/e-commerce/customer-details/390x844-dark.png",
+        "captures/falcon/app/e-commerce/customer-details/1440x900-light.png",
+        "captures/falcon/app/e-commerce/customer-details/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/customers",
+      "route": "#/clientes-loja",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/customers/390x844-light.png",
+        "captures/falcon/app/e-commerce/customers/390x844-dark.png",
+        "captures/falcon/app/e-commerce/customers/1440x900-light.png",
+        "captures/falcon/app/e-commerce/customers/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/invoice",
+      "route": "#/fatura-loja",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/invoice/390x844-light.png",
+        "captures/falcon/app/e-commerce/invoice/390x844-dark.png",
+        "captures/falcon/app/e-commerce/invoice/1440x900-light.png",
+        "captures/falcon/app/e-commerce/invoice/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/orders/order-details",
+      "route": "#/pedido",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/orders/order-details/390x844-light.png",
+        "captures/falcon/app/e-commerce/orders/order-details/390x844-dark.png",
+        "captures/falcon/app/e-commerce/orders/order-details/1440x900-light.png",
+        "captures/falcon/app/e-commerce/orders/order-details/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/orders/order-list",
+      "route": "#/pedidos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/orders/order-list/390x844-light.png",
+        "captures/falcon/app/e-commerce/orders/order-list/390x844-dark.png",
+        "captures/falcon/app/e-commerce/orders/order-list/1440x900-light.png",
+        "captures/falcon/app/e-commerce/orders/order-list/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/product/add-product",
+      "route": "#/produto-novo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/product/add-product/390x844-light.png",
+        "captures/falcon/app/e-commerce/product/add-product/390x844-dark.png",
+        "captures/falcon/app/e-commerce/product/add-product/1440x900-light.png",
+        "captures/falcon/app/e-commerce/product/add-product/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/product/product-details",
+      "route": "#/produto",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/product/product-details/390x844-light.png",
+        "captures/falcon/app/e-commerce/product/product-details/390x844-dark.png",
+        "captures/falcon/app/e-commerce/product/product-details/1440x900-light.png",
+        "captures/falcon/app/e-commerce/product/product-details/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/product/product-grid",
+      "route": "#/loja",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/product/product-grid/390x844-light.png",
+        "captures/falcon/app/e-commerce/product/product-grid/390x844-dark.png",
+        "captures/falcon/app/e-commerce/product/product-grid/1440x900-light.png",
+        "captures/falcon/app/e-commerce/product/product-grid/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/product/product-list",
+      "route": "#/produtos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/product/product-list/390x844-light.png",
+        "captures/falcon/app/e-commerce/product/product-list/390x844-dark.png",
+        "captures/falcon/app/e-commerce/product/product-list/1440x900-light.png",
+        "captures/falcon/app/e-commerce/product/product-list/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-commerce/shopping-cart",
+      "route": "#/carrinho",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-commerce/shopping-cart/390x844-light.png",
+        "captures/falcon/app/e-commerce/shopping-cart/390x844-dark.png",
+        "captures/falcon/app/e-commerce/shopping-cart/1440x900-light.png",
+        "captures/falcon/app/e-commerce/shopping-cart/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-learning/course/course-details",
+      "route": "#/curso",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-learning/course/course-details/390x844-light.png",
+        "captures/falcon/app/e-learning/course/course-details/390x844-dark.png",
+        "captures/falcon/app/e-learning/course/course-details/1440x900-light.png",
+        "captures/falcon/app/e-learning/course/course-details/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-learning/course/course-grid",
+      "route": "#/cursos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-learning/course/course-grid/390x844-light.png",
+        "captures/falcon/app/e-learning/course/course-grid/390x844-dark.png",
+        "captures/falcon/app/e-learning/course/course-grid/1440x900-light.png",
+        "captures/falcon/app/e-learning/course/course-grid/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-learning/course/course-list",
+      "route": "#/lista-cursos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-learning/course/course-list/390x844-light.png",
+        "captures/falcon/app/e-learning/course/course-list/390x844-dark.png",
+        "captures/falcon/app/e-learning/course/course-list/1440x900-light.png",
+        "captures/falcon/app/e-learning/course/course-list/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-learning/course/create-a-course",
+      "route": "#/curso-novo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-learning/course/create-a-course/390x844-light.png",
+        "captures/falcon/app/e-learning/course/create-a-course/390x844-dark.png",
+        "captures/falcon/app/e-learning/course/create-a-course/1440x900-light.png",
+        "captures/falcon/app/e-learning/course/create-a-course/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-learning/student-overview",
+      "route": "#/aluno",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-learning/student-overview/390x844-light.png",
+        "captures/falcon/app/e-learning/student-overview/390x844-dark.png",
+        "captures/falcon/app/e-learning/student-overview/1440x900-light.png",
+        "captures/falcon/app/e-learning/student-overview/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/e-learning/trainer-profile",
+      "route": "#/instrutor",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/e-learning/trainer-profile/390x844-light.png",
+        "captures/falcon/app/e-learning/trainer-profile/390x844-dark.png",
+        "captures/falcon/app/e-learning/trainer-profile/1440x900-light.png",
+        "captures/falcon/app/e-learning/trainer-profile/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/email/compose",
+      "route": "#/email-redigir",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/email/compose/390x844-light.png",
+        "captures/falcon/app/email/compose/390x844-dark.png",
+        "captures/falcon/app/email/compose/1440x900-light.png",
+        "captures/falcon/app/email/compose/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/email/email-detail",
+      "route": "#/mensagem",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/email/email-detail/390x844-light.png",
+        "captures/falcon/app/email/email-detail/390x844-dark.png",
+        "captures/falcon/app/email/email-detail/1440x900-light.png",
+        "captures/falcon/app/email/email-detail/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/email/inbox",
+      "route": "#/email",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/email/inbox/390x844-light.png",
+        "captures/falcon/app/email/inbox/390x844-dark.png",
+        "captures/falcon/app/email/inbox/1440x900-light.png",
+        "captures/falcon/app/email/inbox/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/events/create-an-event",
+      "route": "#/evento-novo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/events/create-an-event/390x844-light.png",
+        "captures/falcon/app/events/create-an-event/390x844-dark.png",
+        "captures/falcon/app/events/create-an-event/1440x900-light.png",
+        "captures/falcon/app/events/create-an-event/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/events/event-detail",
+      "route": "#/evento",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/events/event-detail/390x844-light.png",
+        "captures/falcon/app/events/event-detail/390x844-dark.png",
+        "captures/falcon/app/events/event-detail/1440x900-light.png",
+        "captures/falcon/app/events/event-detail/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/events/event-list",
+      "route": "#/eventos",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/events/event-list/390x844-light.png",
+        "captures/falcon/app/events/event-list/390x844-dark.png",
+        "captures/falcon/app/events/event-list/1440x900-light.png",
+        "captures/falcon/app/events/event-list/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/kanban",
+      "route": "#/kanban",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/kanban/390x844-light.png",
+        "captures/falcon/app/kanban/390x844-dark.png",
+        "captures/falcon/app/kanban/1440x900-light.png",
+        "captures/falcon/app/kanban/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/social/activity-log",
+      "route": "#/atividade-social",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/social/activity-log/390x844-light.png",
+        "captures/falcon/app/social/activity-log/390x844-dark.png",
+        "captures/falcon/app/social/activity-log/1440x900-light.png",
+        "captures/falcon/app/social/activity-log/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/social/feed",
+      "route": "#/social",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/social/feed/390x844-light.png",
+        "captures/falcon/app/social/feed/390x844-dark.png",
+        "captures/falcon/app/social/feed/1440x900-light.png",
+        "captures/falcon/app/social/feed/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/social/followers",
+      "route": "#/seguidores",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/social/followers/390x844-light.png",
+        "captures/falcon/app/social/followers/390x844-dark.png",
+        "captures/falcon/app/social/followers/1440x900-light.png",
+        "captures/falcon/app/social/followers/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/social/notifications",
+      "route": "#/notificacoes-sociais",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/social/notifications/390x844-light.png",
+        "captures/falcon/app/social/notifications/390x844-dark.png",
+        "captures/falcon/app/social/notifications/1440x900-light.png",
+        "captures/falcon/app/social/notifications/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/support-desk/card-view",
+      "route": "#/chamados-cards",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/support-desk/card-view/390x844-light.png",
+        "captures/falcon/app/support-desk/card-view/390x844-dark.png",
+        "captures/falcon/app/support-desk/card-view/1440x900-light.png",
+        "captures/falcon/app/support-desk/card-view/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/support-desk/contact-details",
+      "route": "#/contato-suporte",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/support-desk/contact-details/390x844-light.png",
+        "captures/falcon/app/support-desk/contact-details/390x844-dark.png",
+        "captures/falcon/app/support-desk/contact-details/1440x900-light.png",
+        "captures/falcon/app/support-desk/contact-details/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/support-desk/contacts",
+      "route": "#/contatos-suporte",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/support-desk/contacts/390x844-light.png",
+        "captures/falcon/app/support-desk/contacts/390x844-dark.png",
+        "captures/falcon/app/support-desk/contacts/1440x900-light.png",
+        "captures/falcon/app/support-desk/contacts/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/support-desk/quick-links",
+      "route": "#/atalhos-suporte",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/support-desk/quick-links/390x844-light.png",
+        "captures/falcon/app/support-desk/quick-links/390x844-dark.png",
+        "captures/falcon/app/support-desk/quick-links/1440x900-light.png",
+        "captures/falcon/app/support-desk/quick-links/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/support-desk/reports",
+      "route": "#/relatorios-suporte",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/support-desk/reports/390x844-light.png",
+        "captures/falcon/app/support-desk/reports/390x844-dark.png",
+        "captures/falcon/app/support-desk/reports/1440x900-light.png",
+        "captures/falcon/app/support-desk/reports/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/support-desk/table-view",
+      "route": "#/chamados",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/support-desk/table-view/390x844-light.png",
+        "captures/falcon/app/support-desk/table-view/390x844-dark.png",
+        "captures/falcon/app/support-desk/table-view/1440x900-light.png",
+        "captures/falcon/app/support-desk/table-view/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "app/support-desk/tickets-preview",
+      "route": "#/chamado",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 3,
+      "functionalEvidence": "reports/frente4-aplicacoes.md",
+      "referenceCaptures": [
+        "captures/falcon/app/support-desk/tickets-preview/390x844-light.png",
+        "captures/falcon/app/support-desk/tickets-preview/390x844-dark.png",
+        "captures/falcon/app/support-desk/tickets-preview/1440x900-light.png",
+        "captures/falcon/app/support-desk/tickets-preview/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "dashboard/analytics",
+      "route": "#/analytics",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 7,
+      "functionalEvidence": "reports/frente3-dashboards.md",
+      "referenceCaptures": [
+        "captures/falcon/dashboard/analytics/390x844-light.png",
+        "captures/falcon/dashboard/analytics/390x844-dark.png",
+        "captures/falcon/dashboard/analytics/1440x900-light.png",
+        "captures/falcon/dashboard/analytics/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "dashboard/crm",
+      "route": "#/crm",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente3-dashboards.md",
+      "referenceCaptures": [
+        "captures/falcon/dashboard/crm/390x844-light.png",
+        "captures/falcon/dashboard/crm/390x844-dark.png",
+        "captures/falcon/dashboard/crm/1440x900-light.png",
+        "captures/falcon/dashboard/crm/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "dashboard/e-commerce",
+      "route": "#/comercio",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente3-dashboards.md",
+      "referenceCaptures": [
+        "captures/falcon/dashboard/e-commerce/390x844-light.png",
+        "captures/falcon/dashboard/e-commerce/390x844-dark.png",
+        "captures/falcon/dashboard/e-commerce/1440x900-light.png",
+        "captures/falcon/dashboard/e-commerce/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "dashboard/lms",
+      "route": "#/lms",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente3-dashboards.md",
+      "referenceCaptures": [
+        "captures/falcon/dashboard/lms/390x844-light.png",
+        "captures/falcon/dashboard/lms/390x844-dark.png",
+        "captures/falcon/dashboard/lms/1440x900-light.png",
+        "captures/falcon/dashboard/lms/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "dashboard/project-management",
+      "route": "#/gestao",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente3-dashboards.md",
+      "referenceCaptures": [
+        "captures/falcon/dashboard/project-management/390x844-light.png",
+        "captures/falcon/dashboard/project-management/390x844-dark.png",
+        "captures/falcon/dashboard/project-management/1440x900-light.png",
+        "captures/falcon/dashboard/project-management/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "dashboard/saas",
+      "route": "#/saas",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente3-dashboards.md",
+      "referenceCaptures": [
+        "captures/falcon/dashboard/saas/390x844-light.png",
+        "captures/falcon/dashboard/saas/390x844-dark.png",
+        "captures/falcon/dashboard/saas/1440x900-light.png",
+        "captures/falcon/dashboard/saas/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "dashboard/support-desk",
+      "route": "#/suporte",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente3-dashboards.md",
+      "referenceCaptures": [
+        "captures/falcon/dashboard/support-desk/390x844-light.png",
+        "captures/falcon/dashboard/support-desk/390x844-dark.png",
+        "captures/falcon/dashboard/support-desk/1440x900-light.png",
+        "captures/falcon/dashboard/support-desk/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "demo/combo-nav",
+      "route": "#/layout-combinado",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente6-demonstracoes.md",
+      "referenceCaptures": [
+        "captures/falcon/demo/combo-nav/390x844-light.png",
+        "captures/falcon/demo/combo-nav/390x844-dark.png",
+        "captures/falcon/demo/combo-nav/1440x900-light.png",
+        "captures/falcon/demo/combo-nav/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "demo/navbar-double-top",
+      "route": "#/layout-topo-duplo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente6-demonstracoes.md",
+      "referenceCaptures": [
+        "captures/falcon/demo/navbar-double-top/390x844-light.png",
+        "captures/falcon/demo/navbar-double-top/390x844-dark.png",
+        "captures/falcon/demo/navbar-double-top/1440x900-light.png",
+        "captures/falcon/demo/navbar-double-top/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "demo/navbar-top",
+      "route": "#/layout-topo",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente6-demonstracoes.md",
+      "referenceCaptures": [
+        "captures/falcon/demo/navbar-top/390x844-light.png",
+        "captures/falcon/demo/navbar-top/390x844-dark.png",
+        "captures/falcon/demo/navbar-top/1440x900-light.png",
+        "captures/falcon/demo/navbar-top/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "demo/navbar-vertical",
+      "route": "#/layout-vertical",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente6-demonstracoes.md",
+      "referenceCaptures": [
+        "captures/falcon/demo/navbar-vertical/390x844-light.png",
+        "captures/falcon/demo/navbar-vertical/390x844-dark.png",
+        "captures/falcon/demo/navbar-vertical/1440x900-light.png",
+        "captures/falcon/demo/navbar-vertical/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "demo/navbar-vertical-card",
+      "route": "#/layout-vertical-card",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente6-demonstracoes.md",
+      "referenceCaptures": [
+        "captures/falcon/demo/navbar-vertical-card/390x844-light.png",
+        "captures/falcon/demo/navbar-vertical-card/390x844-dark.png",
+        "captures/falcon/demo/navbar-vertical-card/1440x900-light.png",
+        "captures/falcon/demo/navbar-vertical-card/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "demo/navbar-vertical-inverted",
+      "route": "#/layout-vertical-invertido",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente6-demonstracoes.md",
+      "referenceCaptures": [
+        "captures/falcon/demo/navbar-vertical-inverted/390x844-light.png",
+        "captures/falcon/demo/navbar-vertical-inverted/390x844-dark.png",
+        "captures/falcon/demo/navbar-vertical-inverted/1440x900-light.png",
+        "captures/falcon/demo/navbar-vertical-inverted/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    },
+    {
+      "reference": "demo/navbar-vertical-vibrant",
+      "route": "#/layout-vertical-destaque",
+      "scope": "mapped-criteria",
+      "criteriaVerified": 6,
+      "functionalEvidence": "reports/frente6-demonstracoes.md",
+      "referenceCaptures": [
+        "captures/falcon/demo/navbar-vertical-vibrant/390x844-light.png",
+        "captures/falcon/demo/navbar-vertical-vibrant/390x844-dark.png",
+        "captures/falcon/demo/navbar-vertical-vibrant/1440x900-light.png",
+        "captures/falcon/demo/navbar-vertical-vibrant/1440x900-dark.png"
+      ],
+      "scenarios": [
+        {
+          "width": 390,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "rendered": true,
+          "horizontalOverflow": 0
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "rendered": true,
+          "horizontalOverflow": 0
+        }
+      ],
+      "fullEquivalence": false
+    }
+  ]
+}

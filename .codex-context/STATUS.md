@@ -196,3 +196,7 @@ O comando `npm test` passou com 333 verificações de ponta a ponta, 10 compara�
 O item 2 tem 104 de 208 páginas na matriz de auditoria, com 416 combinações de navegador e 471 critérios mapeados vinculados a sua evidência funcional. O inventário manteve as classificações parciais. A rota de Exibição ganhou controle de visibilidade exclusivo para telas médias. A rota de Alinhamento vertical ganhou exemplos de topo e base do texto. O item 1 permanece adiado. [Relatório do lote](../reports/equivalencia-lote-1.md)
 
 O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. As suítes focadas de catálogos, mapas, tabelas, gráficos e widgets também passaram.
+
+O item 2 avançou a 156/208 referências auditadas. O segundo lote inclui 7 Dashboards, 38 Aplicações e 7 Demonstrações, com 208 combinações de tamanho e tema e 199 critérios mapeados vinculados às evidências. O painel agrega os dois lotes e conserva a contagem separada de equivalência integral. [Relatório do lote 2](../reports/equivalencia-lote-2.md)
+
+O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações detectadas. As três suítes focadas passaram nos dois temas e tamanhos, e o painel foi conferido nas duas larguras.

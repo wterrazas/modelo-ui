@@ -49,3 +49,5 @@ Na frente 7, Primeiros passos e Build somam 10 critérios verificados de 40. Os 
 4. Homologar a distribuição no Business com os dois projetos separados. Restaurar acesso de escrita desde o início desta sequência, publicar os dois builds e repetir a verificação por URL. Medir Lighthouse nas rotas representativas e registrar os resultados.
 
 O lote do item 2 cobre 104/208 páginas. Para continuar, use primeiro a matriz para localizar as lacunas de cada página auditada e fechar a equivalência integral por família. Depois aplique a matriz às outras 104 referências. O item 1 está adiado por solicitação do usuário.
+
+O item 2 está em 156/208 referências auditadas. Restam 46 sem dependência do item 1, distribuídas entre Páginas, Documentação, Índice e Histórico, e seis vinculadas às pendências adiadas. Continue a validar as variantes que faltam nas páginas auditadas antes de confirmar equivalência integral.

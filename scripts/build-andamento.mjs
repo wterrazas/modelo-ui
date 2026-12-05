@@ -89,13 +89,20 @@ const fronts = [...roadmap, ...additional].flatMap(({ category, label, focus }) 
   }];
 });
 const deliveries = JSON.parse(await readFile('reports/andamento-entregas.json', 'utf8'));
-const audit = JSON.parse(await readFile('reports/equivalencia-lote-1.json', 'utf8'));
-const auditedIds = new Set(audit.pages.map(page => page.reference));
-if (audit.totalReferences !== referencePages.length || auditedIds.size !== audit.pages.length
-    || audit.pages.some(page => !referenceIds.has(page.reference) || page.scenarios.length !== 4)) {
-  throw new Error('Lote de equivalência incompatível com o inventário');
+const auditedIds = new Set();
+for (const batch of [1, 2]) {
+  const audit = JSON.parse(await readFile(`reports/equivalencia-lote-${batch}.json`, 'utf8'));
+  if (audit.totalReferences !== referencePages.length || !Array.isArray(audit.pages)) {
+    throw new Error('Lote de equivalência incompatível com o inventário');
+  }
+  for (const page of audit.pages) {
+    if (auditedIds.has(page.reference) || !referenceIds.has(page.reference) || page.scenarios.length !== 4) {
+      throw new Error('Referência inválida ou repetida no lote de equivalência: ' + page.reference);
+    }
+    auditedIds.add(page.reference);
+  }
 }
-const equivalenceAudit = { reviewed: auditedIds.size, total: audit.totalReferences };
+const equivalenceAudit = { reviewed: auditedIds.size, total: referencePages.length };
 await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit }));
 await cp('src/andamento.html', output + '/index.html');
 for (const filename of ['andamento.css', 'andamento.js']) {

@@ -75,7 +75,8 @@ def navigation(page, view, base, source, variant):
         expect(second.get_by_role('link')).to_have_text(['Catálogo','Formulários','Gráficos'])
         open_and_return(page, second.get_by_role('link', name='Formulários'), source, base+'campos')
         open_for_layout(page,view)
-        expect(second.get_by_role('link', name='Painel operacional')).to_be_visible()
+        expect(second.get_by_role('link', name='Formulários')).to_have_attribute('aria-current','page')
+        expect(control).to_have_attribute('aria-pressed','true')
         return
 
     expect(sidebar).to_be_visible()
@@ -135,6 +136,7 @@ def close_demonstration(page, view, base, source, variant):
     expect(preview).to_be_visible()
 
     if variant == 'double':
+        preview.get_by_role('button',name='Operações').press('Enter')
         field = preview.get_by_role('searchbox',name='Filtrar destinos')
         links = preview.get_by_role('navigation',name='Links da seção')
         field.fill('chamados')
@@ -145,6 +147,14 @@ def close_demonstration(page, view, base, source, variant):
         expect(links.get_by_role('link')).to_have_count(3)
         preview.get_by_role('button',name='Biblioteca').press('Enter')
         expect(links.get_by_role('link')).to_have_text(['Catálogo','Formulários','Gráficos'])
+        field.fill('formul')
+        open_and_return(page, links.get_by_role('link',name='Formulários'), source, base+'campos')
+        if narrow:
+            toggle.press('Enter')
+        expect(field).to_have_value('formul')
+        expect(links.get_by_role('link')).to_have_text(['Formulários'])
+        expect(links.get_by_role('link')).to_have_attribute('aria-current','page')
+        expect(view.locator('#lab-demo-context')).to_have_text('Seção selecionada: Biblioteca.')
     else:
         menus = preview.locator('.lab-demo-groups')
         expect(menus).to_have_count(2 if variant=='combined' else 1)

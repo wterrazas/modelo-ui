@@ -100,7 +100,10 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
     if(search)search.value='';
     draw(Number(button.dataset.navSelect));
   };
-  if(search)search.oninput=()=>draw(current);
+  if(search) {
+    search.value=selected?.query ?? '';
+    search.oninput=()=>draw(current);
+  }
   if(style)style.onchange=()=>{preview.dataset.style=style.value;snapshot();};
   function showNavigation(open) {
     preview.hidden=!open;
@@ -127,9 +130,15 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
       summary.onclick=()=>{if(!summary.parentElement.open)draw(Number(summary.parentElement.dataset.demoGroup));};
     });
     root.addEventListener('click',event=>{
-      const link=event.target.closest('[data-demo-group] a');
+      const link=event.target.closest('[data-demo-group] a, #lab-nav-sub a');
       if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
-      selected={page:page.id,group:Number(link.closest('[data-demo-group]').dataset.demoGroup),destination:link.hash};
+      const subgroup=link.closest('[data-demo-group]');
+      selected={
+        page:page.id,
+        group:subgroup ? Number(subgroup.dataset.demoGroup) : current,
+        destination:link.hash,
+        query:search?.value ?? ''
+      };
       history.replaceState({...history.state,navigationDemo:selected},'');
     });
   }

@@ -1,4 +1,5 @@
 """Refresh the first functional audit batch from the mapped Falcon criteria."""
+import argparse
 import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,18 +25,22 @@ class BuildHandler(SimpleHTTPRequestHandler):
 inventory = read('coverage-pages.json')
 criteria = read('reports/andamento-criterios.json')
 routes = {page['route']: page['title'] for page in read('page-registry.json')}
-report_path = Path('reports/equivalencia-lote-1.json')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--batch', type=int, choices=(1, 2), default=1)
+number = parser.parse_args().batch
+categories, expected = {1: (('modules', 'widgets'), 104), 2: (('dashboard', 'app', 'demo'), 52)}[number]
+report_path = Path(f'reports/equivalencia-lote-{number}.json')
 if report_path.exists():
     batch_ids = {entry['reference'] for entry in read(report_path)['pages']}
 else:
     batch_ids = {
         page['id'] for page in inventory
-        if page['category'] in ('modules', 'widgets')
+        if page['category'] in categories
         and criteria[page['id']]['verified']
         and not criteria[page['id']]['pending']
     }
 batch = [page for page in inventory if page['id'] in batch_ids]
-assert len(batch) == len(batch_ids) == 104
+assert len(batch) == len(batch_ids) == expected
 entries = {}
 scenarios = [
     (width, height, theme)

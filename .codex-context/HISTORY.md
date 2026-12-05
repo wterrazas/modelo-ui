@@ -165,3 +165,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A frente 7 foi concluída com 40/40 critérios após a revisão de Configuração, Tema escuro, Plugins, Estilos, Arquivo de design e FAQ. A verificação prática usou um clone descartável para adicionar rota e ajustar o CSS.
 
 - Com o item 1 adiado, a auditoria do item 2 registrou 104 páginas, passou a aparecer separadamente no painel e acrescentou dois comportamentos de exibição em telas médias e dois modos de alinhamento de texto.
+
+- A auditoria do item 2 incorporou 52 referências e chegou a 156/208. Na barra superior dupla, a navegação de volta passou a restaurar o filtro, a seção e o destino ativo.
