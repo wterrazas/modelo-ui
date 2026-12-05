@@ -104,3 +104,7 @@ Nesta revisão, `npm test` passou com 332 verificações de ponta a ponta, 10 co
 A faixa dupla e a correção de nomes dos resumos foram verificadas em quatro combinações de tamanho e tema. As duas regiões de erro abertas simultaneamente passaram na regra `landmark-unique` do axe-core. A faixa dupla foi exercitada com limites coincidentes, separação por tecla de seta e restauração dos valores.
 
 O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações detectadas.
+
+A trilha compartilhada passou por verificação de teclado, arraste a partir de valores coincidentes nas duas direções, restauração e regra de acessibilidade em 390 × 844 e 1440 × 900 nos temas claro e escuro. O teste móvel usou toque emulado. [Revisão dos formulários](../reports/formularios-estados.md#trilha-compartilhada-e-marcações-de-escala).
+
+O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. O teste de regressão do arraste com os limites coincidentes passou também em execução direcionada.

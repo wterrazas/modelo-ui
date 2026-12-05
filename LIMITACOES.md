@@ -24,4 +24,4 @@
 
 - O calendário permite editar início e término no diálogo e arrastar compromissos entre dias. Nas vistas diária e semanal, compromissos com início e término definidos têm um controle de ajuste por arraste, toque ou teclado. O término fica no mesmo dia e depois do início. O diálogo permite definir os horários e ajustar o término em passos de 15 minutos. O chat é local, com presença e leitura simuladas. Anexos guardam metadados de exemplo e não são enviados.
 
-- A demonstração `#/faixa-dupla` usa dois controles nativos independentes com uma faixa visual compartilhada. A comparação ainda abrange parcialmente o Range Slider, que também oferece dois pontos de ajuste na mesma trilha e marcações de escala.
+- A demonstração `#/faixa-dupla` usa uma trilha com dois pontos de ajuste, marcações a cada 25 unidades e controles nativos rotulados para teclado. A cobertura do Range Slider continua parcial. As variantes de cores e o gesto em aparelhos físicos seguem pendentes.

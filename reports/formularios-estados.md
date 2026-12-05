@@ -218,3 +218,7 @@ A mesma ocorrência de `landmark-unique` foi reproduzida com o formulário do co
 O exemplo **Range Connect** da referência representa o intervalo em uma trilha compartilhada. Em `#/faixa-dupla`, dois controles nativos rotulados atualizam a faixa visual e permitem valores coincidentes. A ação **Restaurar intervalo** volta a 20–80 e mantém o foco. Os estados foram verificados em 390 × 844 e 1440 × 900, nos temas claro e escuro. [Capturas da referência](../captures/falcon/modules/forms/advance/range-slider).
 
 Em `#/validacao`, os nomes das regiões passaram a identificar cada formulário. A regra `landmark-unique` passou com dois resumos de mesma contagem abertos nas quatro combinações.
+
+### Trilha compartilhada e marcações de escala
+
+Em `#/faixa-dupla`, os pontos de ajuste ficam na mesma trilha, com marcações alinhadas em 0, 25, 50, 75 e 100. Clique ou toque na trilha para ajustar o limite mais próximo. Arrastar pontos coincidentes para a esquerda ajusta o início, e arrastar para a direita ajusta o fim. Tab percorre os dois controles nativos rotulados e indica o ponto em foco. Os gestos foram exercitados com mouse e toque emulado. A validação em aparelho físico continua pendente.

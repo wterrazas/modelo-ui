@@ -235,9 +235,15 @@ function banparaFormLab(view, page, {copy,card}) {
       </div></details>`,
     arquivos: () => filePicker('lab-file',false)+filePicker('lab-file-single',true),
     'faixa-dupla': () => `<fieldset class="lab-dual-range"><legend>Intervalo de 0 a 100</legend>
-      <div class="lab-range-track" aria-hidden="true"></div>
-      ${label('Limite inicial','<input id="lab-min" type="range" min="0" max="100" value="20">')}
-      ${label('Limite final','<input id="lab-max" type="range" min="0" max="100" value="80">')}
+      <div class="lab-range-scale">
+        <div class="lab-range-track" aria-hidden="true">
+          <span class="lab-range-thumb" data-range-thumb="min"></span>
+          <span class="lab-range-thumb" data-range-thumb="max"></span>
+        </div>
+        <input id="lab-min" type="range" min="0" max="100" value="20" aria-label="Limite inicial">
+        <input id="lab-max" type="range" min="0" max="100" value="80" aria-label="Limite final">
+      </div>
+      <div class="lab-range-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
       ${status}
       <button type="button" class="btn secondary" data-range-reset>Restaurar intervalo</button>
     </fieldset>`,
@@ -1020,6 +1026,7 @@ function banparaFormLab(view, page, {copy,card}) {
   if (page.id === 'faixa-dupla') {
     const min = $('#lab-min'), max = $('#lab-max');
     const track = $('.lab-range-track');
+    const scale = $('.lab-range-scale');
     const reset = $('[data-range-reset]');
     const updateInterval = () => {
       track.style.setProperty('--range-start', min.value+'%');
@@ -1034,6 +1041,38 @@ function banparaFormLab(view, page, {copy,card}) {
     max.oninput = () => {
       if (+max.value < +min.value) max.value = min.value;
       updateInterval();
+    };
+    let drag = null;
+    const valueAt = event => {
+      const {left,width} = track.getBoundingClientRect();
+      return Math.max(0, Math.min(100, Math.round((event.clientX-left)*100/width)));
+    };
+    function moveThumb(control, value) {
+      control.focus({preventScroll:true});
+      control.value = value;
+      control.oninput();
+    }
+    scale.onpointerdown = event => {
+      if (drag || event.button !== 0) return;
+      event.preventDefault();
+      const value = valueAt(event);
+      const start = +min.value;
+      const end = +max.value;
+      // A direção do primeiro movimento separa pontos que ocupam a mesma posição.
+      const control = value === start && start === end ? null :
+        value < (start+end)/2 ? min : max;
+      drag = {id:event.pointerId,control};
+      scale.setPointerCapture(event.pointerId);
+      if (control) moveThumb(control,value);
+    };
+    scale.onpointermove = event => {
+      if (drag?.id !== event.pointerId) return;
+      const value = valueAt(event);
+      if (!drag.control && value !== +min.value) drag.control = value < +min.value ? min : max;
+      if (drag.control) moveThumb(drag.control,value);
+    };
+    scale.onpointerup = scale.onpointercancel = scale.onlostpointercapture = event => {
+      if (drag?.id === event.pointerId) drag = null;
     };
     reset.onclick = () => {
       min.value = min.defaultValue;

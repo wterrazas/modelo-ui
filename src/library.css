@@ -116,7 +116,17 @@ body.dark #library-view .lab-validation-field:not([data-valid]) .lab-validation-
 }
 .lab input[type=range]{width:100%;accent-color:var(--primary)}
 .lab fieldset{min-width:0;border:1px solid var(--line);border-radius:6px;padding:.75rem}
-.lab-dual-range .lab-range-track {
+.lab-range-scale {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.lab-range-track {
+  position: relative;
   height: .5rem;
   border-radius: 999px;
   background: linear-gradient(to right,
@@ -124,12 +134,50 @@ body.dark #library-view .lab-validation-field:not([data-valid]) .lab-validation-
     var(--primary) var(--range-start) var(--range-end),
     var(--line) var(--range-end) 100%);
 }
-.lab-dual-range .lab-field {
-  margin-block: .75rem;
+.lab-range-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--card);
 }
-.lab-dual-range input:focus-visible {
+.lab-range-thumb[data-range-thumb="min"] {left:var(--range-start)}
+.lab-range-thumb[data-range-thumb="max"] {left:var(--range-end)}
+.lab-range-scale input[type="range"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.lab-range-scale:has(#lab-min:focus-visible) [data-range-thumb="min"],
+.lab-range-scale:has(#lab-max:focus-visible) [data-range-thumb="max"] {
+  z-index: 1;
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+.lab-range-ticks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 0;
+  margin-inline: 12px;
+  color: var(--text);
+  font-size: .8rem;
+}
+.lab-range-ticks > span {
+  width: max-content;
+  transform: translateX(-50%);
+}
+.lab-range-ticks > span::before {
+  display: block;
+  width: 1px;
+  height: 4px;
+  margin: 0 auto 2px;
+  background: var(--muted);
+  content: '';
 }
 .lab fieldset > label{display:block;margin:.4rem 0}
 .lab-input-group{display:flex;align-items:center}
