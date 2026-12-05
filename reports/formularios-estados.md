@@ -222,3 +222,7 @@ Em `#/validacao`, os nomes das regiões passaram a identificar cada formulário.
 ### Trilha compartilhada e marcações de escala
 
 Em `#/faixa-dupla`, os pontos de ajuste ficam na mesma trilha, com marcações alinhadas em 0, 25, 50, 75 e 100. Clique ou toque na trilha para ajustar o limite mais próximo. Arrastar pontos coincidentes para a esquerda ajusta o início, e arrastar para a direita ajusta o fim. Tab percorre os dois controles nativos rotulados e indica o ponto em foco. Os gestos foram exercitados com mouse e toque emulado. A validação em aparelho físico continua pendente.
+
+### Faixa simples e variantes de cor
+
+Em `#/faixa`, os exemplos padrão, verde e âmbar usam a mesma escala de 1 a 5 e o mesmo controle nativo. Cada exemplo exibe o nível atual por escrito e colore a trilha até o valor selecionado. A seção de variantes acompanha a comparação com **Colored Sliders**. [Capturas da referência](../captures/falcon/modules/forms/advance/range-slider).

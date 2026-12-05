@@ -21,4 +21,4 @@ Em `#/validacao`, a limpeza por formulário já reinicia a validação e devolve
 
 O feedback visual do identificador e do aceite em `#/validacao` foi revisado. Os resumos têm nomes distintos e passaram na regra `landmark-unique` com os dois cards inválidos abertos ao mesmo tempo.
 
-O intervalo em `#/faixa-dupla` tem faixa visual sincronizada e restauração dos valores iniciais. A trilha agora tem dois pontos de ajuste e marcações de 25 em 25. O próximo recorte aborda a faixa simples e os exemplos **Default** e **Colored Sliders**, além da conferência do toque em aparelho físico.
+O intervalo em `#/faixa-dupla` tem faixa visual sincronizada e restauração dos valores iniciais. A trilha agora tem dois pontos de ajuste e marcações de 25 em 25. A faixa simples cobre exemplos com prioridade de 1 a 5, escala numerada e três cores. Próximo recorte: verificar a edição no editor de texto e comparar seus estados e comandos com a referência. A conferência do toque em aparelho físico segue pendente.

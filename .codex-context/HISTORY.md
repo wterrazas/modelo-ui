@@ -87,3 +87,5 @@ Os marcos até a transferência registram o desenvolvimento no workspace pessoal
 - A faixa dupla ganhou uma representação visual do intervalo e restauração dos valores 20–80. Os resumos de validação receberam nomes próprios por formulário, resolvendo a ocorrência de regiões com o mesmo nome.
 
 - A faixa dupla passou a usar uma única trilha com marcações, clique no ponto mais próximo e arraste por mouse ou toque. Ao arrastar pontos coincidentes, a direção inicial determina o limite que será ajustado.
+
+- A faixa simples ganhou escala numerada, trilha preenchida até o valor atual e variantes independentes em verde e âmbar. A restauração repõe os três valores iniciais.

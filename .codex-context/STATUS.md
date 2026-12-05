@@ -108,3 +108,7 @@ O comando `npm test` passou com 332 verificações de ponta a ponta, 10 compara�
 A trilha compartilhada passou por verificação de teclado, arraste a partir de valores coincidentes nas duas direções, restauração e regra de acessibilidade em 390 × 844 e 1440 × 900 nos temas claro e escuro. O teste móvel usou toque emulado. [Revisão dos formulários](../reports/formularios-estados.md#trilha-compartilhada-e-marcações-de-escala).
 
 O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. O teste de regressão do arraste com os limites coincidentes passou também em execução direcionada.
+
+A faixa simples passou pela verificação visual e de teclado em desktop e celular emulado, nos temas claro e escuro. Clique e toque mudaram o valor de uma variante sem alterar as outras. A restauração repôs 3, 2 e 4 e manteve o foco. O axe-core não apontou violações nas quatro verificações direcionadas.
+
+O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. O teste de regressão ampliado da faixa simples passou em execução direcionada.

@@ -175,6 +175,14 @@ function banparaFormLab(view, page, {copy,card}) {
         missing:'Informe uma cidade de exemplo.',invalid:'Use até 80 caracteres.',success:'Cidade preenchida.'}
     ]
   };
+  const rangeTicks = values => `<div class="lab-range-ticks" aria-hidden="true">
+    ${values.map(value=>`<span>${value}</span>`).join('')}</div>`;
+  const priorityRange = (id, title, theme, initial) => `<div class="lab-single-range" data-range-tone="${theme}">
+    ${label(title,`<input id="${id}" type="range" min="1" max="5" value="${initial}">`)}
+    ${rangeTicks([1,2,3,4,5])}
+    <output for="${id}" aria-live="off">Prioridade ${initial} de 5.</output>
+  </div>`;
+
   const sections = {
     campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
       label('Observações','<textarea name="observacoes" maxlength="250"></textarea>')),
@@ -191,7 +199,15 @@ function banparaFormLab(view, page, {copy,card}) {
     'layout-formulario': () => form(`<fieldset><legend>Dados do contato fictício</legend><div class="lab-columns">${contact()}</div></fieldset>
       <fieldset><legend>Encaminhamento</legend><div class="lab-columns">${select('Área',['Atendimento','Operações','Tecnologia'],'name="area"')}
       ${text('Assunto','name="assunto" required maxlength="80"')}</div></fieldset>`),
-    faixa: () => label('Nível de prioridade', '<input id="lab-range" type="range" min="1" max="5" value="3">')+status,
+    faixa: () => `<div class="lab-form">
+      ${priorityRange('lab-range','Nível de prioridade','primary',3)}
+      <fieldset><legend>Variantes de cor</legend>
+        ${priorityRange('lab-range-green','Nível de prioridade em verde','green',2)}
+        ${priorityRange('lab-range-amber','Nível de prioridade em âmbar','amber',4)}
+      </fieldset>
+      <div><button type="button" class="btn secondary" data-priority-reset>Restaurar prioridades</button></div>
+      ${status}
+    </div>`,
     selecao: () => form(select('Área',['Atendimento','Operações','Tecnologia'],'name="area"')+
       select('Unidades fictícias',['Belém','Marabá','Santarém'],'name="unidade" multiple size="3" aria-describedby="lab-hint"')+
       '<small id="lab-hint">Use Ctrl, Cmd ou Shift para selecionar mais de uma unidade.</small>'),
@@ -243,7 +259,7 @@ function banparaFormLab(view, page, {copy,card}) {
         <input id="lab-min" type="range" min="0" max="100" value="20" aria-label="Limite inicial">
         <input id="lab-max" type="range" min="0" max="100" value="80" aria-label="Limite final">
       </div>
-      <div class="lab-range-ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      ${rangeTicks([0,25,50,75,100])}
       ${status}
       <button type="button" class="btn secondary" data-range-reset>Restaurar intervalo</button>
     </fieldset>`,
@@ -1017,12 +1033,28 @@ function banparaFormLab(view, page, {copy,card}) {
     mountValidation(view.lastElementChild.querySelector('form'),additionalValidation);
   }
 
-  const updateRange = (control, read) => {
-    const update = () => announce(read());
-    control.addEventListener('input',update);
-    update();
-  };
-  if (page.id === 'faixa') updateRange($('#lab-range'),()=> 'Prioridade '+$('#lab-range').value+' de 5.');
+  if (page.id === 'faixa') {
+    const controls = all('.lab-single-range').map(example => {
+      const input = example.querySelector('input');
+      const output = example.querySelector('output');
+      const update = () => {
+        input.style.setProperty('--range-progress', (Number(input.value)-1)*25+'%');
+        output.value = 'Prioridade '+input.value+' de 5.';
+      };
+      input.addEventListener('input',update);
+      update();
+      return {input,update};
+    });
+    $('[data-priority-reset]').onclick = () => {
+      const status = $('[data-lab-status]');
+      status.textContent = '';
+      for (const {input,update} of controls) {
+        input.value = input.defaultValue;
+        update();
+      }
+      status.textContent = 'Prioridades restauradas.';
+    };
+  }
   if (page.id === 'faixa-dupla') {
     const min = $('#lab-min'), max = $('#lab-max');
     const track = $('.lab-range-track');
