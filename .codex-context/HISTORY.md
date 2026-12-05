@@ -147,3 +147,5 @@ O fechamento de Dashboards cobriu previsão por responsável no CRM, detalhes co
 Foram verificadas a agenda, chat, rotas de comércio e aprendizagem, caixa postal, eventos, Kanban e mural. A frente Aplicações chegou a 80 de 114 critérios verificados.
 
 O fechamento de Aplicações incluiu nível do curso, lista e ações de eventos, vínculos entre mural e atividade, estados de equipes e notificações, além da navegação, filtros e relatório de suporte. A frente chegou a 114/114. A frente Páginas abriu com três verificações na confirmação de e-mail em card.
+
+Foram mapeadas as 36 páginas da frente 5 com 175 critérios. O painel ganhou grupos por família para facilitar o acompanhamento. Foram preservadas as três verificações registradas na confirmação de e-mail em card. [Frente 5](../reports/frente5-paginas.md)

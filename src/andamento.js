@@ -83,7 +83,8 @@
           'https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/' + page.route;
       }
       if (record.evidence) {
-        append(append(links, 'li', ''), 'a', 'Ver evidências no GitHub').href =
+        const label = count ? 'Ver evidências no GitHub' : 'Ver mapeamento no GitHub';
+        append(append(links, 'li', ''), 'a', label).href =
           'https://github.com/wterrazas/modelo-ui/blob/main/' + record.evidence;
       }
       if (record.examples?.length) append(detail, 'p', 'Exemplos na referência: ' + record.examples.join(' · '));

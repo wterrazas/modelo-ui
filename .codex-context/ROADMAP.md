@@ -30,3 +30,5 @@ Por decisão do usuário, a frente 2 pode avançar com sete critérios em aberto
 Use o inventário e os exemplos da referência Falcon 3.26.0 para cadastrar critérios verificáveis por página e publique a base no painel. Nessa etapa, registre pendências de verificação. Execute as verificações das frentes 2 a 9 conforme o usuário solicitar.
 
 Aplicações concluiu os critérios mapeados. Em Páginas, continue o mapeamento pelas variantes de autenticação e depois pelos demais modelos da frente no inventário. A confirmação de e-mail em card já tem três verificações. [Evidências](../reports/frente5-paginas.md)
+
+Com o mapeamento da frente 5 concluído, a etapa seguinte é verificar os critérios por família. Comece pelas variantes de autenticação e siga pelos grupos listados no painel. [Frente 5](../reports/frente5-paginas.md)

@@ -2212,7 +2212,390 @@
       "Acionar a confirmação local pelo teclado e conferir a mensagem, o foco e a prevenção de acionamento repetido.",
       "Voltar pelo link de acesso e conferir a variante em card."
     ],
-    "pending": [],
+    "pending": [
+      "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/card/forgot-password": {
+    "verified": [],
+    "pending": [
+      "Localizar o campo de e-mail e a instrução de recuperação.",
+      "Enviar sem preencher e com e-mail malformado, conferir a indicação de erro e corrigir o campo.",
+      "Enviar e-mail fictício válido e conferir o retorno de recuperação simulada.",
+      "Abrir a redefinição pelo atalho disponível e retornar pela navegação de autenticação da mesma variante.",
+      "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/card/lock-screen": {
+    "verified": [],
+    "pending": [
+      "Abrir o bloqueio após uma sessão ativa e conferir a identificação fictícia e o estado bloqueado.",
+      "Tentar avançar com senha vazia ou curta, corrigir e conferir o controle Mostrar senha.",
+      "Desbloquear com senha fictícia válida e conferir a retomada da sessão da variante.",
+      "Recarregar ou navegar pelo histórico após bloquear e conferir que a sessão anterior segue bloqueada até nova entrada.",
+      "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/card/login": {
+    "verified": [],
+    "pending": [
+      "Conferir rótulos de e-mail e senha e navegar pelos campos na ordem com Tab.",
+      "Enviar vazio e com e-mail malformado, corrigir e verificar que a sessão só começa com dados fictícios válidos.",
+      "Alternar a visibilidade da senha pelo teclado e conferir que o valor digitado se conserva.",
+      "Enviar as credenciais fictícias com Enter e conferir a sessão da variante.",
+      "Abrir recuperação e cadastro e conferir os destinos da variante.",
+      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência.",
+      "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/card/logout": {
+    "verified": [],
+    "pending": [
+      "Abrir após um acesso fictício e conferir o estado de sessão ativa.",
+      "Encerrar pelo teclado e conferir confirmação e remoção das ações exclusivas da sessão ativa.",
+      "Recarregar a página e conferir que a sessão permanece encerrada.",
+      "Voltar ao acesso da mesma variante e repetir uma entrada fictícia.",
+      "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/card/register": {
+    "verified": [],
+    "pending": [
+      "Conferir campos de nome, e-mail, senha e confirmação e seus rótulos.",
+      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
+      "Enviar vazio, com e-mail malformado e com senhas divergentes e conferir a correção pelo teclado.",
+      "Alternar a visibilidade das senhas e conferir o indicador ao editar uma senha longa e então uma curta.",
+      "Enviar dados fictícios válidos, conferir confirmação e seguir para a tela de e-mail da variante.",
+      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência.",
+      "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/card/reset-password": {
+    "verified": [],
+    "pending": [
+      "Abrir a partir da recuperação da variante e conferir os dois campos da nova senha.",
+      "Tentar enviar uma senha curta e depois duas senhas diferentes, conferir o erro e corrigir.",
+      "Alternar a visibilidade dos dois campos e conferir a atualização do indicador de força.",
+      "Enviar senhas fictícias coincidentes e conferir a confirmação e o retorno ao acesso da variante.",
+      "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/simple/confirm-mail": {
+    "verified": [],
+    "pending": [
+      "Abrir a confirmação e conferir a orientação sobre o e-mail de demonstração.",
+      "Acionar a confirmação pelo teclado e conferir a mensagem, o foco e o bloqueio de nova confirmação.",
+      "Voltar ao acesso e conferir que o destino pertence à mesma variante.",
+      "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/simple/forgot-password": {
+    "verified": [],
+    "pending": [
+      "Localizar o campo de e-mail e a instrução de recuperação.",
+      "Enviar sem preencher e com e-mail malformado, conferir a indicação de erro e corrigir o campo.",
+      "Enviar e-mail fictício válido e conferir o retorno de recuperação simulada.",
+      "Abrir a redefinição pelo atalho disponível e retornar pela navegação de autenticação da mesma variante.",
+      "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/simple/lock-screen": {
+    "verified": [],
+    "pending": [
+      "Abrir o bloqueio após uma sessão ativa e conferir a identificação fictícia e o estado bloqueado.",
+      "Tentar avançar com senha vazia ou curta, corrigir e conferir o controle Mostrar senha.",
+      "Desbloquear com senha fictícia válida e conferir a retomada da sessão da variante.",
+      "Recarregar ou navegar pelo histórico após bloquear e conferir que a sessão anterior segue bloqueada até nova entrada.",
+      "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/simple/login": {
+    "verified": [],
+    "pending": [
+      "Conferir rótulos de e-mail e senha e navegar pelos campos na ordem com Tab.",
+      "Enviar vazio e com e-mail malformado, corrigir e verificar que a sessão só começa com dados fictícios válidos.",
+      "Alternar a visibilidade da senha pelo teclado e conferir que o valor digitado se conserva.",
+      "Enviar as credenciais fictícias com Enter e conferir a sessão da variante.",
+      "Abrir recuperação e cadastro e conferir os destinos da variante.",
+      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência.",
+      "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/simple/logout": {
+    "verified": [],
+    "pending": [
+      "Abrir após um acesso fictício e conferir o estado de sessão ativa.",
+      "Encerrar pelo teclado e conferir confirmação e remoção das ações exclusivas da sessão ativa.",
+      "Recarregar a página e conferir que a sessão permanece encerrada.",
+      "Voltar ao acesso da mesma variante e repetir uma entrada fictícia.",
+      "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/simple/register": {
+    "verified": [],
+    "pending": [
+      "Conferir campos de nome, e-mail, senha e confirmação e seus rótulos.",
+      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
+      "Enviar vazio, com e-mail malformado e com senhas divergentes e conferir a correção pelo teclado.",
+      "Alternar a visibilidade das senhas e conferir o indicador ao editar uma senha longa e então uma curta.",
+      "Enviar dados fictícios válidos, conferir confirmação e seguir para a tela de e-mail da variante.",
+      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência.",
+      "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/simple/reset-password": {
+    "verified": [],
+    "pending": [
+      "Abrir a partir da recuperação da variante e conferir os dois campos da nova senha.",
+      "Tentar enviar uma senha curta e depois duas senhas diferentes, conferir o erro e corrigir.",
+      "Alternar a visibilidade dos dois campos e conferir a atualização do indicador de força.",
+      "Enviar senhas fictícias coincidentes e conferir a confirmação e o retorno ao acesso da variante.",
+      "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/split/confirm-mail": {
+    "verified": [],
+    "pending": [
+      "Abrir a confirmação e conferir a orientação sobre o e-mail de demonstração.",
+      "Acionar a confirmação pelo teclado e conferir a mensagem, o foco e o bloqueio de nova confirmação.",
+      "Voltar ao acesso e conferir que o destino pertence à mesma variante.",
+      "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/split/forgot-password": {
+    "verified": [],
+    "pending": [
+      "Localizar o campo de e-mail e a instrução de recuperação.",
+      "Enviar sem preencher e com e-mail malformado, conferir a indicação de erro e corrigir o campo.",
+      "Enviar e-mail fictício válido e conferir o retorno de recuperação simulada.",
+      "Abrir a redefinição pelo atalho disponível e retornar pela navegação de autenticação da mesma variante.",
+      "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/split/lock-screen": {
+    "verified": [],
+    "pending": [
+      "Abrir o bloqueio após uma sessão ativa e conferir a identificação fictícia e o estado bloqueado.",
+      "Tentar avançar com senha vazia ou curta, corrigir e conferir o controle Mostrar senha.",
+      "Desbloquear com senha fictícia válida e conferir a retomada da sessão da variante.",
+      "Recarregar ou navegar pelo histórico após bloquear e conferir que a sessão anterior segue bloqueada até nova entrada.",
+      "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/split/login": {
+    "verified": [],
+    "pending": [
+      "Conferir rótulos de e-mail e senha e navegar pelos campos na ordem com Tab.",
+      "Enviar vazio e com e-mail malformado, corrigir e verificar que a sessão só começa com dados fictícios válidos.",
+      "Alternar a visibilidade da senha pelo teclado e conferir que o valor digitado se conserva.",
+      "Enviar as credenciais fictícias com Enter e conferir a sessão da variante.",
+      "Abrir recuperação e cadastro e conferir os destinos da variante.",
+      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência.",
+      "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/split/logout": {
+    "verified": [],
+    "pending": [
+      "Abrir após um acesso fictício e conferir o estado de sessão ativa.",
+      "Encerrar pelo teclado e conferir confirmação e remoção das ações exclusivas da sessão ativa.",
+      "Recarregar a página e conferir que a sessão permanece encerrada.",
+      "Voltar ao acesso da mesma variante e repetir uma entrada fictícia.",
+      "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/split/register": {
+    "verified": [],
+    "pending": [
+      "Conferir campos de nome, e-mail, senha e confirmação e seus rótulos.",
+      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
+      "Enviar vazio, com e-mail malformado e com senhas divergentes e conferir a correção pelo teclado.",
+      "Alternar a visibilidade das senhas e conferir o indicador ao editar uma senha longa e então uma curta.",
+      "Enviar dados fictícios válidos, conferir confirmação e seguir para a tela de e-mail da variante.",
+      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência.",
+      "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/split/reset-password": {
+    "verified": [],
+    "pending": [
+      "Abrir a partir da recuperação da variante e conferir os dois campos da nova senha.",
+      "Tentar enviar uma senha curta e depois duas senhas diferentes, conferir o erro e corrigir.",
+      "Alternar a visibilidade dos dois campos e conferir a atualização do indicador de força.",
+      "Enviar senhas fictícias coincidentes e conferir a confirmação e o retorno ao acesso da variante.",
+      "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/authentication/wizard": {
+    "verified": [],
+    "pending": [
+      "Conferir sequência e indicação da etapa atual ao alternar lista, barra de progresso e abas de revisão.",
+      "Tentar avançar com campos obrigatórios vazios ou inválidos e corrigir a partir do campo indicado.",
+      "Voltar a uma etapa anterior e avançar de novo sem perder as informações já inseridas.",
+      "Revisar os dados, editar uma seção pelo atalho e conferir os valores atualizados.",
+      "Confirmar a solicitação fictícia e conferir o recibo e o destino do foco.",
+      "Reiniciar a partir do recibo e conferir que a primeira etapa abre sem os dados anteriores."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/errors/404": {
+    "verified": [],
+    "pending": [
+      "Conferir o código 404 e a orientação para endereço inexistente na rota de demonstração.",
+      "Comparar o fluxo da página de erro com o acesso direto a um endereço local inválido e conferir se ambos oferecem uma saída.",
+      "Acionar a saída pelo teclado e conferir a chegada ao catálogo e o foco inicial."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/errors/500": {
+    "verified": [],
+    "pending": [
+      "Conferir o código 500 e a mensagem que identifica a falha simulada de serviço.",
+      "Conferir a orientação para recuperação ou nova tentativa e exercitar o destino oferecido.",
+      "Conferir pelo teclado a saída para uma página estável e repetir a abertura do erro sem perder a navegação."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/faq/faq-accordion": {
+    "verified": [],
+    "pending": [
+      "Conferir os títulos das perguntas e o estado inicial do acordeão.",
+      "Abrir e fechar uma resposta com teclado e conferir o estado expandido.",
+      "Abrir outra pergunta e conferir o fechamento da anterior e a ordem do foco.",
+      "Seguir um link dentro de uma resposta e conferir o destino e o retorno."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/faq/faq-alt": {
+    "verified": [],
+    "pending": [
+      "Conferir a organização visual das perguntas por assunto em desktop e a leitura linear em celular.",
+      "Selecionar uma categoria e conferir que somente suas respostas aparecem.",
+      "Retornar para Todas e conferir a recomposição da lista.",
+      "Acionar um link de uma resposta filtrada e conferir destino e retorno."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/faq/faq-basic": {
+    "verified": [],
+    "pending": [
+      "Conferir título, ordem e legibilidade das perguntas e respostas visíveis sem acionar controles.",
+      "Navegar entre as respostas e seus links pelo teclado.",
+      "Seguir um link explicativo e conferir a página de destino e o retorno ao FAQ."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/landing": {
+    "verified": [],
+    "pending": [
+      "Conferir se a página de apresentação mostra a proposta da biblioteca, a ação principal e os exemplos de uso.",
+      "Acionar as chamadas de catálogo e documentação e conferir os destinos.",
+      "Abrir os exemplos de tabela, formulário em etapas e gráfico e conferir o retorno à apresentação.",
+      "Conferir a ordem do conteúdo, o menu e as chamadas principais em desktop e celular."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/miscellaneous/associations": {
+    "verified": [],
+    "pending": [
+      "Conferir as equipes disponíveis, o estado inicial de associação e os nomes acessíveis dos controles.",
+      "Associar e desassociar uma equipe pelo teclado e conferir o retorno da alteração.",
+      "Recarregar e conferir a persistência do estado das equipes.",
+      "Abrir o gerenciamento de convites e conferir que o retorno conserva as associações."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/miscellaneous/invite-people": {
+    "verified": [],
+    "pending": [
+      "Conferir o estado sem convites e identificar os dados e destinatários aceitos pelo formulário.",
+      "Selecionar um perfil e uma equipe fictícios, registrar e conferir o par exibido na lista.",
+      "Tentar registrar o mesmo par novamente e conferir a mensagem e a ausência de duplicata.",
+      "Recarregar, conferir os convites e revisar alternativas de compartilhamento em modo demonstrativo quando comparadas à referência."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/miscellaneous/privacy-policy": {
+    "verified": [],
+    "pending": [
+      "Conferir os tópicos sobre dados fictícios, armazenamento local, exportação e serviços externos.",
+      "Navegar entre os tópicos e conferir a hierarquia de títulos e a leitura no celular.",
+      "Conferir a navegação por seções equivalente ao índice contextual da referência.",
+      "Abrir a preferência de armazenamento, conferir o destino e voltar ao conteúdo de privacidade."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/pricing/pricing-alt": {
+    "verified": [],
+    "pending": [
+      "Conferir os planos, recursos e preços lado a lado e a associação entre cada dado e seu plano.",
+      "Alternar mensal e anual pelo teclado e conferir valores, moeda e unidade.",
+      "Conferir as ações de escolha apresentadas na referência e seu tratamento demonstrativo.",
+      "Navegar pela comparação em tela estreita e conferir cabeçalhos e acesso aos dados sem cortar a página."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/pricing/pricing-default": {
+    "verified": [],
+    "pending": [
+      "Conferir os cards, nomes, diferenças de recursos e valores iniciais dos planos fictícios.",
+      "Alternar a cobrança de mensal para anual e voltar, conferindo os totais e a unidade.",
+      "Selecionar um plano pelo teclado e conferir a confirmação com o nome correto.",
+      "Conferir a leitura em tela estreita, a ordem do foco e o alcance das ações dos cards."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/starter": {
+    "verified": [],
+    "pending": [
+      "Conferir o título da estrutura mínima, a área de conteúdo e os próximos passos.",
+      "Abrir a edição no Page Builder pelo teclado e conferir o destino e o retorno.",
+      "Abrir os exemplos de layout e o guia de estilos e conferir os destinos.",
+      "Conferir a estrutura mínima e a ordem de navegação em desktop e celular."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/user/profile": {
+    "verified": [],
+    "pending": [
+      "Conferir identificação, informações de perfil e áreas de conteúdo da referência com dados fictícios.",
+      "Editar os campos do perfil demonstrativo, tentar enviar dados inválidos e conferir as indicações nos campos.",
+      "Salvar dados fictícios válidos, conferir o retorno e reabrir o perfil para revisar a persistência.",
+      "Conferir as ações do perfil e os destinos associados, inclusive acesso a preferências, quando disponíveis.",
+      "Conferir a leitura e a sequência de controles em desktop e celular."
+    ],
+    "evidence": "reports/frente5-paginas.md"
+  },
+  "pages/user/settings": {
+    "verified": [],
+    "pending": [
+      "Conferir as seções correspondentes a perfil e conta da referência e os controles oferecidos.",
+      "Alternar para claro e escuro e conferir a atualização da interface e do controle global.",
+      "Selecionar Automático e conferir a reação à mudança de preferência do navegador.",
+      "Recarregar e navegar até a página inicial para conferir a persistência da aparência.",
+      "Conferir o retorno e a persistência ao salvar preferências de conta fictícias."
+    ],
     "evidence": "reports/frente5-paginas.md"
   }
 }

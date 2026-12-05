@@ -14,6 +14,25 @@ const families = {
   charts: 'Gráficos', components: 'Componentes', forms: 'Formulários',
   icons: 'Ícones', maps: 'Mapas', tables: 'Tabelas', utilities: 'Utilitários CSS'
 };
+const pageFamilies = {
+  'authentication/card': 'Autenticação em card',
+  'authentication/simple': 'Autenticação simples',
+  'authentication/split': 'Autenticação em tela dividida',
+  authentication: 'Formulário em etapas',
+  errors: 'Páginas de erro',
+  faq: 'Perguntas frequentes',
+  landing: 'Apresentação e página inicial de modelo',
+  starter: 'Apresentação e página inicial de modelo',
+  miscellaneous: 'Associações, convites e privacidade',
+  pricing: 'Planos e preços',
+  user: 'Perfil e preferências'
+};
+function pageFamily(category, id) {
+  const [, section, variant] = id.split('/');
+  if (category === 'modules') return families[section];
+  if (category === 'pages') return pageFamilies[section + '/' + variant] ?? pageFamilies[section];
+}
+
 const roadmap = [
   { category: 'modules', label: 'Módulos da biblioteca', focus: 'Formulários, controles, componentes reutilizáveis e acessibilidade.' },
   { category: 'widgets', label: 'Widgets', focus: 'Indicadores e blocos reutilizados nos painéis.' },
@@ -57,7 +76,7 @@ const fronts = [...roadmap, ...additional].flatMap(({ category, label, focus }) 
     pages: entries.map(({ id, title, url, route }) => ({
       id, title, url, route,
       localTitle: localTitles.get(route),
-      family: category === 'modules' ? families[id.split('/')[1]] : undefined
+      family: pageFamily(category, id)
     })),
     mapped: mapped.length,
     verified,
