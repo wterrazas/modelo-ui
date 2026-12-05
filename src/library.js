@@ -913,6 +913,14 @@
       (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});
       banparaTableExamples(view,page,{card});
+      if(page.id==='navegacao'){
+        view.insertAdjacentHTML('beforeend',card('Perguntas em acordeão',`
+          <div class="lab-accordion">
+            <details name="perguntas-atendimento"><summary>Onde encontro os formulários?</summary><p>No grupo Formulários da biblioteca.</p></details>
+            <details name="perguntas-atendimento"><summary>Como volto ao início?</summary><p>Use o link Início no menu lateral.</p></details>
+            <details name="perguntas-atendimento"><summary>Os dados são reais?</summary><p>Os exemplos usam dados fictícios.</p></details>
+          </div>`));
+      }
     }
     else view.insertAdjacentHTML('beforeend','<p><a class="btn" href="#/catalogo">Voltar ao catálogo</a></p>');
     if (focusHeading) one('h1').focus({preventScroll:true});

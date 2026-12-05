@@ -4,14 +4,34 @@ function banparaComponentLab(view, page, {card, copy}) {
   const units = ['Atendimento','Operações','Tecnologia'];
   const groups = ['Solicitação recebida','Dados conferidos','Parecer publicado','Entrega confirmada'];
   const demos = {
-    alertas: () => `<div class="alert info lab-notice" id="demo-notice"><p>O catálogo de demonstrações foi atualizado.</p>${button('Dispensar','id="demo-dismiss"')}</div>
-      ${button('Mostrar aviso','id="demo-restore" hidden')}${status}`,
+    alertas: () => `<div class="alert info lab-notice" id="demo-notice"><p><span aria-hidden="true" class="lab-alert-symbol">ℹ</span> O catálogo de demonstrações foi atualizado.</p>${button('Dispensar','id="demo-dismiss"')}</div>
+      ${button('Mostrar aviso','id="demo-restore" hidden')}${status}
+      <div class="library-stack lab-alert-examples">
+        <p class="alert info">Informação. Consulte a fila de atendimento.</p>
+        <p class="alert success">Sucesso. A conferência foi concluída.</p>
+        <p class="alert warn">Atenção. O prazo vence hoje.</p>
+        <p class="alert danger">Erro. O registro precisa de correção.</p>
+        <section class="alert info" aria-labelledby="lab-alert-detail-title">
+          <h2 id="lab-alert-detail-title">Preparar uma solicitação</h2>
+          <p>Confira os dados fictícios antes de enviar.</p><a href="#/validacao">Abrir formulário de validação</a>
+        </section>
+      </div>`,
     badges: () => `<label class="lab-field">Situação <select id="demo-select"><option value="pending">Pendente</option><option value="review">Em análise</option>
-      <option value="done">Concluído</option></select></label><p>Solicitação fictícia <span class="badge warn" id="demo-badge">Pendente</span></p>${status}`,
+      <option value="done">Concluído</option></select></label>
+      <label class="lab-field">Acabamento <select id="demo-badge-style"><option value="soft">Sutil</option><option value="solid">Sólido</option></select></label>
+      <label><input id="demo-badge-round" type="checkbox"> Formato em cápsula</label><p>Solicitação fictícia <span class="badge warn" id="demo-badge">Pendente</span></p>${status}`,
     cards: () => `<div class="library-grid">${units.map((unit,index) => card(unit,
       `<p class="library-stat">${[14,21,6][index]}</p><p>Solicitações fictícias em aberto.</p><a href="#/consulta">Abrir consulta</a>`)).join('')}</div>`,
     recolhimento: () => `${button('Mostrar critérios','id="demo-toggle" aria-expanded="false" aria-controls="demo-panel"')}
-      <div id="demo-panel" class="lab-preview" hidden><p>Conferência do formulário e análise dos dados fictícios.</p><a href="#/validacao">Experimentar validação</a></div>`,
+      <div id="demo-panel" class="lab-preview" hidden><p>Conferência do formulário e análise dos dados fictícios.</p><a href="#/validacao">Experimentar validação</a></div>
+      <div class="library-row">
+        ${button('Alternar orientações','data-collapse="demo-guidelines" aria-expanded="false" aria-controls="demo-guidelines"')}
+        ${button('Alternar prazos','data-collapse="demo-deadlines" aria-expanded="false" aria-controls="demo-deadlines"')}
+        ${button('Alternar os dois painéis','id="demo-collapse-all" aria-controls="demo-guidelines demo-deadlines"')}
+      </div>
+      <p id="demo-guidelines" hidden>Revise a documentação antes de enviar.</p>
+      <p id="demo-deadlines" hidden>O prazo fictício é de dois dias úteis.</p>
+      ${status}`,
     menus: () => `<details id="demo-dropdown"><summary>Ações da solicitação</summary><div class="lab-menu">
       ${button('Copiar protocolo','data-action="copy"')}${button('Marcar para revisão','data-action="review"')}
       <a href="#/consulta">Abrir consulta</a></div></details>${status}`,
@@ -28,9 +48,23 @@ function banparaComponentLab(view, page, {card, copy}) {
       ${button('Anterior','id="demo-prev"')}<span id="demo-page" role="status"></span>${button('Próxima','id="demo-next"')}</div>`,
     progresso: () => `<label for="demo-progress">Andamento do checklist</label>
       <progress id="demo-progress" max="4" value="0"></progress>
+      <label class="lab-field">Variação da barra <select id="demo-progress-variant">
+        <option value="basic">Básica</option><option value="label">Rótulo no preenchimento</option>
+        <option value="height">Altura ampliada</option><option value="colored">Cor de sucesso</option>
+        <option value="multiple">Duas séries na mesma barra</option><option value="striped">Listrada</option>
+        <option value="animated">Listrada em movimento</option></select></label>
+      <div class="lab-progress-example" role="progressbar" aria-label="Exemplo de andamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="lab-progress-fill"></span><span class="lab-progress-secondary" hidden></span>
+      </div>
       <fieldset><legend>Etapas concluídas</legend>${groups.map(item=>`<label><input type="checkbox"> ${item}</label>`).join('')}</fieldset>${status}`,
-    carregamento: () => `${button('Simular carregamento','id="demo-load"')} ${button('Cancelar','id="demo-stop" disabled')}
-      <div id="demo-loading" aria-hidden="true" hidden class="lab-spinner"></div>${status}`,
+    carregamento: () => `<label class="lab-field">Indicador <select id="demo-spinner-kind">
+      <option value="ring">Circular</option><option value="grow">Expansão</option></select></label>
+      <label class="lab-field">Cor do indicador <select id="demo-spinner-color"><option value="primary">Primária</option><option value="success">Sucesso</option></select></label>
+      <label><input type="checkbox" id="demo-spinner-small"> Indicador compacto</label>
+      <div class="library-row">
+        <button type="button" class="btn" id="demo-load"><span class="lab-spinner lab-spinner-button" hidden aria-hidden="true"></span><span>Simular carregamento</span></button>
+        ${button('Cancelar','id="demo-stop" disabled')}
+      </div><div id="demo-loading" aria-hidden="true" hidden class="lab-spinner"></div>${status}`,
     'linha-tempo': () => `<label class="lab-field">Filtrar <select id="demo-timeline-filter"><option value="all">Todas as etapas</option>
       <option value="done">Concluídas</option><option value="pending">Pendentes</option></select></label>
       <ol class="lab-timeline">${groups.map((item,index)=>`<li data-state="${index<2?'done':'pending'}"><strong>${item}</strong>
@@ -55,11 +89,16 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     badges() {
       const select=$('#demo-select'), badge=$('#demo-badge');
-      select.onchange=()=>{
+      const style=$('#demo-badge-style'), round=$('#demo-badge-round');
+      function draw(){
         badge.textContent=select.selectedOptions[0].textContent;
         badge.className='badge '+{pending:'warn',review:'blue',done:''}[select.value];
+        badge.dataset.style=style.value;
+        badge.dataset.round=String(round.checked);
         announce('Situação atualizada para '+badge.textContent+'.');
-      };
+      }
+      select.onchange=style.onchange=round.onchange=draw;
+      draw();
     },
     recolhimento() {
       const control=$('#demo-toggle'), panel=$('#demo-panel');
@@ -67,6 +106,21 @@ function banparaComponentLab(view, page, {card, copy}) {
         panel.hidden=!panel.hidden;
         control.textContent=panel.hidden?'Mostrar critérios':'Ocultar critérios';
         control.setAttribute('aria-expanded',String(!panel.hidden));
+      };
+      const actions=all('[data-collapse]');
+      const targets=actions.map(action=>$('#'+action.dataset.collapse));
+      function updateTarget(index,open){
+        targets[index].hidden=!open;
+        actions[index].setAttribute('aria-expanded',String(open));
+      }
+      actions.forEach((action,index)=>{action.onclick=()=>{
+        updateTarget(index,targets[index].hidden);
+        announce(targets[index].hidden?'Painel recolhido.':'Painel aberto.');
+      };});
+      $('#demo-collapse-all').onclick=()=>{
+        const open=targets.some(target=>target.hidden);
+        targets.forEach((_,index)=>updateTarget(index,open));
+        announce(open?'Dois painéis abertos.':'Dois painéis recolhidos.');
       };
     },
     menus() {
@@ -127,28 +181,51 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     progresso() {
       const checks=all('input[type=checkbox]');
+      const variant=$('#demo-progress-variant'), example=$('.lab-progress-example');
+      const fill=$('.lab-progress-fill'), secondary=$('.lab-progress-secondary');
       const draw=()=>{
         const complete=checks.filter(check=>check.checked).length;
         $('#demo-progress').value=complete;
+        const percent=complete*25, multiple=variant.value==='multiple';
+        example.dataset.variant=variant.value;
+        example.setAttribute('aria-valuenow',String(percent));
+        if(multiple)example.setAttribute('aria-valuetext',`${percent}% concluído: ${Math.min(50,percent)}% da primeira série e ${Math.max(0,percent-50)}% da segunda`);
+        else example.removeAttribute('aria-valuetext');
+        fill.style.width=(multiple?Math.min(50,percent):percent)+'%';
+        secondary.hidden=!multiple;
+        secondary.style.width=Math.max(0,percent-50)+'%';
+        fill.textContent=variant.value==='label' && percent ? percent+'%' : '';
         announce(`${complete} de ${checks.length} etapas concluídas.`);
       };
       checks.forEach(check=>{check.onchange=draw;});
+      variant.onchange=draw;
       draw();
     },
     carregamento() {
       let timer;
       const load=$('#demo-load'), stop=$('#demo-stop'), spinner=$('#demo-loading');
+      const buttonSpinner=load.querySelector('.lab-spinner');
+      const kind=$('#demo-spinner-kind'), color=$('#demo-spinner-color'), small=$('#demo-spinner-small');
+      function draw(){
+        spinner.dataset.kind=kind.value;
+        spinner.dataset.color=color.value;
+        spinner.dataset.small=String(small.checked);
+      }
+      kind.onchange=color.onchange=small.onchange=draw;
+      draw();
       function finish(message) {
         clearTimeout(timer);
         if (!lab.isConnected) return;
-        spinner.hidden=true;
+        spinner.hidden=buttonSpinner.hidden=true;
+        load.removeAttribute('aria-busy');
         load.disabled=false;
         if (document.activeElement===stop) load.focus();
         stop.disabled=true;
         announce(message);
       }
       load.onclick=()=>{
-        spinner.hidden=false;
+        spinner.hidden=buttonSpinner.hidden=false;
+        load.setAttribute('aria-busy','true');
         stop.disabled=false;
         stop.focus();
         load.disabled=true;

@@ -220,29 +220,31 @@
     "evidence": "reports/graficos-exemplos.md"
   },
   "modules/components/accordion": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Expandir e recolher perguntas",
       "Conferir estados e foco enquanto se alternam seções"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/alerts": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Alerts with icon» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Basic Examples» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Additional Content» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Dismissing» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Alerts with icon",
       "Basic Examples",
       "Additional Content",
       "Dismissing"
-    ]
+    ],
+    "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/anchor": {
     "verified": [],
@@ -280,13 +282,14 @@
     ]
   },
   "modules/components/badges": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Badges sutis",
       "Badges sólidos",
       "Variantes em cápsula"
     ],
-    "examples": []
+    "pending": [],
+    "examples": [],
+    "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/bottom-bar": {
     "verified": [],
@@ -426,15 +429,16 @@
     ]
   },
   "modules/components/collapse": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Multiple Targets» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Multiple Targets"
-    ]
+    ],
+    "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/cookie-notice": {
     "verified": [
@@ -794,8 +798,7 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/progress-bar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Label» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Height» com a rota local e verificar seus estados.",
@@ -804,6 +807,7 @@
       "Comparar o exemplo «Striped» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Animated» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Label",
@@ -812,7 +816,8 @@
       "Multiple bars",
       "Striped",
       "Animated"
-    ]
+    ],
+    "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/scrollspy": {
     "verified": [
@@ -852,8 +857,7 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/spinners": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Colors» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Growing spinner» com a rota local e verificar seus estados.",
@@ -861,6 +865,7 @@
       "Comparar o exemplo «Size» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Buttons» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Colors",
@@ -868,7 +873,8 @@
       "Growing colors",
       "Size",
       "Buttons"
-    ]
+    ],
+    "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/timeline": {
     "verified": [],
