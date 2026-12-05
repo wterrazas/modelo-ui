@@ -3,1440 +3,2768 @@
     "id": "modules/charts/chartjs",
     "example": "Bar Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Line Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Doughnut Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Pie Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Polar Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Radar Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Bubble Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Scatter Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Combo Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/d3js",
     "example": "Packed Bubble Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "rótulos"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Basic bar chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Horizontal bar chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar chart with negative value",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Series bar chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked horizontal bar chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar race chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Gradient bar chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Mixed chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Water fall chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar timeline Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked vertical chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Basic candlestick chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Candlestick mixed chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Basic gauge chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge progress chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge ring chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi ring chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi title chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge grade chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "World map",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "Usa map",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Single Series Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/how-to-use",
     "example": "Echart inside a Tab",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic line chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic area line chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked line chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked area chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line marker chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Area pieces chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Step line chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line gradient chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Dynamic line chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line log chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Share dataset",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Rounded Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Multiple Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Label Align",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Edge Align",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Nested Pies",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Customized Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Multiple Chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Basic scatter chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Bubble chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Quartet scatter chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Single axis scatter chart",
     "width": 1440,
-    "theme": "light"
+    "height": 900,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Bar Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Line Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Doughnut Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Pie Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Polar Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Radar Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Bubble Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Scatter Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Combo Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/d3js",
     "example": "Packed Bubble Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "rótulos"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Basic bar chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Horizontal bar chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar chart with negative value",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Series bar chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked horizontal bar chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar race chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Gradient bar chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Mixed chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Water fall chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar timeline Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked vertical chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Basic candlestick chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Candlestick mixed chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Basic gauge chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge progress chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge ring chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi ring chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi title chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge grade chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "World map",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "Usa map",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Single Series Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/how-to-use",
     "example": "Echart inside a Tab",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic line chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic area line chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked line chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked area chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line marker chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Area pieces chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Step line chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line gradient chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Dynamic line chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line log chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Share dataset",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Rounded Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Multiple Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Label Align",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Edge Align",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Nested Pies",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Customized Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Multiple Chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Basic scatter chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Bubble chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Quartet scatter chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Single axis scatter chart",
     "width": 1440,
-    "theme": "dark"
+    "height": 900,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Bar Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Line Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Doughnut Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Pie Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Polar Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Radar Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Bubble Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Scatter Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Combo Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/d3js",
     "example": "Packed Bubble Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "rótulos"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Basic bar chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Horizontal bar chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar chart with negative value",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Series bar chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked horizontal bar chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar race chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Gradient bar chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Mixed chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Water fall chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar timeline Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked vertical chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Basic candlestick chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Candlestick mixed chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Basic gauge chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge progress chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge ring chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi ring chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi title chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge grade chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "World map",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "Usa map",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Single Series Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/how-to-use",
     "example": "Echart inside a Tab",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic line chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic area line chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked line chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked area chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line marker chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Area pieces chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Step line chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line gradient chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Dynamic line chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line log chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Share dataset",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Rounded Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Multiple Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Label Align",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Edge Align",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Nested Pies",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Customized Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Multiple Chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Basic scatter chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Bubble chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Quartet scatter chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Single axis scatter chart",
     "width": 390,
-    "theme": "light"
+    "height": 844,
+    "theme": "light",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Bar Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Line Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Doughnut Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Pie Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Polar Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Radar Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Bubble Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Scatter Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/chartjs",
     "example": "Combo Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/d3js",
     "example": "Packed Bubble Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "rótulos"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Basic bar chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Horizontal bar chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar chart with negative value",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Series bar chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked horizontal bar chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar race chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Gradient bar chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Mixed chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Water fall chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Bar timeline Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/bar-charts",
     "example": "Stacked vertical chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Basic candlestick chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom"
+    ]
   },
   {
     "id": "modules/charts/echarts/candlestick-charts",
     "example": "Candlestick mixed chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "zoom",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Basic gauge chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge progress chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge ring chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi ring chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge multi title chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/gauge-charts",
     "example": "Gauge grade chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "World map",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/geo-map",
     "example": "Usa map",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/heatmap-charts",
     "example": "Heatmap Single Series Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/how-to-use",
     "example": "Echart inside a Tab",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic line chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Basic area line chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked line chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Stacked area chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line marker chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Area pieces chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Step line chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line gradient chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Dynamic line chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "etapas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Line log chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/line-charts",
     "example": "Share dataset",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Doughnut Rounded Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Multiple Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Label Align",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Pie Edge Align",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/pie-charts",
     "example": "Nested Pies",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Customized Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/radar-charts",
     "example": "Radar Multiple Chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Basic scatter chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Bubble chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas",
+      "legenda"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Quartet scatter chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   },
   {
     "id": "modules/charts/echarts/scatter-charts",
     "example": "Single axis scatter chart",
     "width": 390,
-    "theme": "dark"
+    "height": 844,
+    "theme": "dark",
+    "interactions": [
+      "dados",
+      "abas"
+    ]
   }
 ]

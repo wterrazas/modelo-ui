@@ -39,15 +39,43 @@ const partialMatches = {
   'pages/pricing/pricing-default':'precos','pages/errors/404':'erro-404','pages/errors/500':'erro-500',
   'demo/navbar-top':'layout-topo','modules/maps/leaflet-map':'mapas'
 };
-const integralEvidence = await json('reports/equivalencia-integral-utilitarios.json', {});
+const integralEvidence = new Set();
 const requiredScenarios = ['1440x900-dark', '1440x900-light', '390x844-dark', '390x844-light'];
-for (const [id, entry] of Object.entries(integralEvidence)) {
-  const scenarios = entry.scenarios.map(({width, height, theme}) => `${width}x${height}-${theme}`).sort();
-  if (!inventory.some(item => item.id === id && item.analysis === 'html-analyzed') ||
-      entry.route !== '#/' + partialMatches[id] ||
-      scenarios.join() !== requiredScenarios.join()) {
-    throw new Error('Evidência de equivalência integral inválida: ' + id);
+for (const family of ['utilitarios', 'componentes']) {
+  const entries = await json(`reports/equivalencia-integral-${family}.json`, {});
+  for (const [id, entry] of Object.entries(entries)) {
+    const scenarios = entry.scenarios.map(({width, height, theme}) => `${width}x${height}-${theme}`).sort();
+    if (integralEvidence.has(id) ||
+        !inventory.some(item => item.id === id && item.analysis === 'html-analyzed') ||
+        entry.route !== '#/' + partialMatches[id] ||
+        scenarios.join() !== requiredScenarios.join()) {
+      throw new Error('Evidência de equivalência integral inválida: ' + id);
+    }
+    integralEvidence.add(id);
   }
+}
+// These chart pages passed the page-level review. The guide and maps have independent criteria.
+const confirmedCharts = [
+  'modules/charts/chartjs', 'modules/charts/d3js',
+  ...['bar', 'candlestick', 'gauge', 'heatmap', 'line', 'pie', 'radar', 'scatter']
+    .map(chart => 'modules/charts/echarts/' + chart + '-charts')
+];
+const chartResults = await json('reports/chart-examples.json', []);
+const criteria = await json('reports/andamento-criterios.json', {});
+for (const id of confirmedCharts) {
+  const examples = criteria[id]?.examples ?? [];
+  const results = chartResults.filter(row => row.id === id);
+  const scenarioKeys = new Set(results.map(({example, width, height, theme}) =>
+    JSON.stringify([example, width, height, theme])));
+  const expectedKeys = examples.flatMap(example => [[390, 844], [1440, 900]].flatMap(([width, height]) =>
+    ['light', 'dark'].map(theme => JSON.stringify([example, width, height, theme]))));
+  if (!examples.length || results.length !== expectedKeys.length ||
+      expectedKeys.some(key => !scenarioKeys.has(key)) ||
+      results.some(row => !row.interactions?.includes('dados') || !row.interactions?.includes('abas')) ||
+      !partialMatches[id] || integralEvidence.has(id)) {
+    throw new Error('Evidência incompleta para o gráfico: ' + id);
+  }
+  integralEvidence.add(id);
 }
 const evidence = new Map((await json('reports/structural-evidence.json', [])).map(row=>[row.id,row]));
 const audit = await json('reports/accessibility-full.json', []);
@@ -78,7 +106,7 @@ for(const item of inventory) {
   const capture = captures.find(candidate=>candidate.id===item.id);
   item.captures = capture?.captures ?? [];
   item.route = page?.route ?? null;
-  item.implementation = !page ? 'pending' : Object.hasOwn(integralEvidence, item.id) ? 'complete' : 'partial';
+  item.implementation = !page ? 'pending' : integralEvidence.has(item.id) ? 'complete' : 'partial';
   item.tests = checks.results.find(test=>test.id===id && test.passed) ? 'local-route-smoke-passed' : 'pending';
   item.visual = await visualEvidence(item);
   const themes=audit.filter(row=>row.route===id);

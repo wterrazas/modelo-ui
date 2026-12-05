@@ -412,8 +412,9 @@ body.dark .lab :is(input,textarea,select){color-scheme:dark}
 .ui-skeleton span:nth-child(2){width:80%}
 .ui-skeleton span:nth-child(3){width:60%}
 .ui-popover{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;max-width:min(25rem,85vw);padding:1rem}
-.ui-sort-list{padding-left:1.35rem}
+.ui-sort-list{padding-left:1.35rem;min-height:3rem}
 .ui-sort-list li{padding:.45rem;margin:.3rem 0;border:1px solid var(--line);border-radius:5px;cursor:grab}
+.ui-sort-list [data-sort-handle]{display:block;touch-action:none}
 .ui-sort-list .library-row{margin:.35rem 0 0}
 .ui-tooltip-host{position:relative}
 .ui-tooltip{position:absolute;z-index:1;left:0;top:calc(100% + .25rem);width:11rem;max-width:70vw;padding:.4rem;
@@ -1100,8 +1101,8 @@ button.action-block{width:100%;justify-content:center}
 .lab-switch input[role="switch"]::after{content:'';position:absolute;inset:.13rem auto auto .14rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--text)}
 .lab-switch input[role="switch"]:checked{background:var(--primary)}
 .lab-switch input[role="switch"]:checked::after{left:1.12rem;background:var(--card)}
-.lab form[data-select-size="compact"] select:not(#lab-native-size){padding:.24rem .4rem}
-.lab form[data-select-size="large"] select:not(#lab-native-size){padding:.7rem .8rem}
+#library-view .lab form[data-select-size="compact"] select:not(#lab-native-size){padding:.24rem .4rem}
+#library-view .lab form[data-select-size="large"] select:not(#lab-native-size){padding:.7rem .8rem}
 .lab .lab-floating :is(textarea,select){padding:1.35rem .7rem .35rem}
 .lab-floating :is(textarea:focus,textarea:not(:placeholder-shown),select)+label{top:.25rem;font-size:.75rem}
 #library-view .lab-floating label{color:var(--text)}
@@ -1413,3 +1414,6 @@ body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error
 }
 .lab-navigation-card .lab-nav-aside { max-height: 17rem; overflow: auto; }
 #lab-demo-indicators { margin-top: .8rem; }
+
+.lab-rating{display:block;width:max-content;font-size:2rem;line-height:1.2;color:var(--muted);cursor:pointer}
+.lab-rating::before{content:"★★★★★";background:linear-gradient(to right,var(--primary) var(--rating-fill,0%),var(--muted) 0);background-clip:text;color:transparent}

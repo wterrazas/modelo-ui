@@ -47,13 +47,14 @@ function banparaEChartConfig(id, index, frame, colors) {
   const config = {animation:false,color:[primary,secondary,accent,'#657db7','#438173','#a367ad'],textStyle:{color:text},
     tooltip:{trigger:'item',confine:true}};
   const axes = {xAxis:category,yAxis:value,grid:{left:18,right:22,top:30,bottom:12,containLabel:true}};
+  const legend = (data, top=0) => ({type:'scroll',data,top,left:8,right:8,textStyle:{color:text}});
+  const toolbox = (feature) => ({top:0,right:8,iconStyle:{borderColor:text},feature});
   const series = (type, data=base, name='Solicitações', extra={}) => ({type,data,name,...extra});
   const lines = (extra={})=>[series('line',base,'Solicitações',extra),series('line',resolved,'Resoluções',extra)];
   const columns = (extra={})=>[series('bar',base,'Solicitações',extra),series('bar',resolved,'Resoluções',extra)];
 
   if(id==='grafico-barras'){
     const horizontal = [1,5,6].includes(index);
-    const stacked = [4,5,11].includes(index);
     const ranking = [...base].map((n,i)=>n+(frame%3)*(i%2===0?13:-5));
     const waterfall = base.map((n,i)=>i===0?n:n-base[i-1]);
     const floor = base.map((n,i)=>i===0?0:Math.min(n,base[i-1]));
@@ -62,7 +63,7 @@ function banparaEChartConfig(id, index, frame, colors) {
       columns(), columns({stack:'total'}), columns({stack:'total'}),
       [series('bar',ranking,'Solicitações',{realtimeSort:true})],
       [series('bar',base,'Solicitações',{itemStyle:{color:gradient}})],
-      [series('bar'),series('line',resolved,'Resoluções')],
+      [series('bar'),series('bar',resolved,'Resoluções'),series('line',base.map((n,i)=>(n+resolved[i])/2),'Média')],
       [series('bar',floor,'Base',{stack:'saldo',silent:true,itemStyle:{color:'transparent'},tooltip:{show:false}}),
         series('bar',waterfall.map(n=>({value:Math.abs(n), signed:n, itemStyle:{color:n<0?accent:secondary}})),'Variação',{stack:'saldo'})],
       [series('bar',base.map((n,i)=>n+frame*(i+2)))],
@@ -70,7 +71,15 @@ function banparaEChartConfig(id, index, frame, colors) {
     ];
     let layout=horizontal?{...axes,xAxis:value,yAxis:{...category,inverse:index===6}}:axes;
     if(index===6) layout={...layout,yAxis:{...layout.yAxis,max:months.length-1}};
-    return {...config,...layout,tooltip:{trigger:'axis',confine:true},series:bars[index]};
+    const option={...config,...layout,tooltip:{trigger:'axis',confine:true},series:bars[index]};
+    if([4,5,8,10,11].includes(index)){
+      option.legend=legend(option.series.map(item=>item.name),[4,5,8].includes(index)?25:0);
+      option.grid={...layout.grid,top:[4,5,8].includes(index)?60:32};
+    }
+    if([4,5].includes(index)) option.toolbox=toolbox({magicType:{type:['stack']}});
+    if(index===8) option.toolbox=toolbox({magicType:{type:['line','bar']},restore:{},saveAsImage:{}});
+    if(index===7) option.dataZoom=[{type:'inside'}];
+    return option;
   }
   if(id==='grafico-linhas'||id==='echarts-guia'){
     if(id==='echarts-guia') return {...config,...axes,series:[series('bar')]};
@@ -92,6 +101,7 @@ function banparaEChartConfig(id, index, frame, colors) {
       option.dataset={source:[['Mês','Solicitações','Resoluções'],...months.map((month,i)=>[month,base[i],resolved[i]])]};
       option.series=['Solicitações','Resoluções'].map(name=>({type:'line',name,encode:{x:'Mês',y:name}}));
     }
+    if([4,10].includes(index)) option.legend=legend(option.series.map(item=>item.name));
     return option;
   }
   if(id==='grafico-velas'){
@@ -99,13 +109,19 @@ function banparaEChartConfig(id, index, frame, colors) {
     const candle=series('candlestick',prices,'Abertura, fechamento, mínima e máxima',{
       itemStyle:{color:secondary,color0:accent,borderColor:secondary,borderColor0:accent}
     });
-    if(index===0) return {...config,...axes,tooltip:{trigger:'axis',confine:true},series:[candle]};
-    return {...config,...axes,tooltip:{trigger:'axis',confine:true},grid:[
-      {...axes.grid,bottom:'32%'},{...axes.grid,top:'74%',bottom:26}
-    ],xAxis:[{...category,axisLabel:{show:false}},{...category,gridIndex:1}],
-    yAxis:[value,{...value,gridIndex:1}],dataZoom:[{type:'inside',xAxisIndex:[0,1]}],
-    series:[candle,series('line',base.map(n=>n+3),'Tendência'),
-      series('bar',resolved,'Volume',{xAxisIndex:1,yAxisIndex:1})]};
+    const tooltip={trigger:'axis',confine:true};
+    if(index===0) return {...config,...axes,tooltip,series:[candle],dataZoom:[{type:'inside'}],
+      toolbox:toolbox({dataZoom:{yAxisIndex:false},restore:{}})};
+    const movingAverage = prices.map((_,i)=> i<4 ? null :
+      prices.slice(i-4,i+1).reduce((sum,item)=>sum+item[1],0)/5);
+    return {...config,...axes,tooltip,legend:legend(['Velas','Média de 5 períodos','Volume']),
+      axisPointer:{link:[{xAxisIndex:[0,1]}]},
+      grid:[{...axes.grid,top:58,bottom:'35%'},{...axes.grid,top:'75%',bottom:26}],
+      xAxis:[{...category,axisLabel:{show:false}},{...category,gridIndex:1}],
+      yAxis:[value,{...value,gridIndex:1}],
+      dataZoom:[{type:'slider',xAxisIndex:[0,1],top:30,height:15},{type:'inside',xAxisIndex:[0,1]}],
+      series:[{...candle,name:'Velas'},series('line',movingAverage,'Média de 5 períodos',{smooth:true,showSymbol:false}),
+        series('bar',resolved,'Volume',{xAxisIndex:1,yAxisIndex:1})]};
   }
   if(id==='grafico-medidor'){
     const items = [{name:'Atendimento',value:74},{name:'Operações',value:58},{name:'Qualidade',value:88}];
@@ -131,21 +147,24 @@ function banparaEChartConfig(id, index, frame, colors) {
       [pie(base,{label:{color:text,alignTo:'edge',edgeDistance:8}})],
       [pie(base.slice(0,3),{radius:[0,'27%'],label:{position:'inside',color:'#fff'}}),pie(base,{radius:['39%','60%']})]
     ];
-    return {...config,series:variants[index]};
+    const option={...config,series:variants[index]};
+    if([0,1,2,6].includes(index)) option.legend=legend(months);
+    return option;
   }
   if(id==='grafico-radar'){
     const radar={radius:'56%',axisName:{color:text},indicator:months.map(name=>({name,max:65}))};
     const items=[{name:'Solicitações',value:base},{name:'Resoluções',value:resolved}];
-    if(index===2) return {...config,radar:[{...radar,center:['25%','50%'],radius:'29%'},{...radar,center:['75%','50%'],radius:'29%'}],
+    const radarConfig={...config,legend:legend(items.map(item=>item.name))};
+    if(index===2) return {...radarConfig,radar:[{...radar,center:['25%','50%'],radius:'29%'},{...radar,center:['75%','50%'],radius:'29%'}],
       series:items.map((item,i)=>series('radar',[item],item.name,{radarIndex:i}))};
-    return {...config,radar:{...radar,...(index===1?{shape:'circle',splitLine:{lineStyle:{color:grid}}}:{})},
+    return {...radarConfig,radar:{...radar,...(index===1?{shape:'circle',splitLine:{lineStyle:{color:grid}}}:{})},
       series:[series('radar',items,'Indicadores',index===1?{areaStyle:{opacity:.24},symbol:'diamond'}:{})]};
   }
   if(id==='grafico-dispersao'){
     const points=chartExamplePoints;
     if(index===3) return {...config,singleAxis:{type:'category',data:months,left:24,right:24,top:'30%',height:'45%',axisLabel:{color:text}},
       series:[series('scatter',points.map(([x,y])=>[x-1,y]),'Solicitações',{coordinateSystem:'singleAxis',symbolSize:n=>n[1]/4})]};
-    return {...config,...axes,xAxis:{...value,min:index===2?-4:0,max:7},yAxis:{...value,min:index===2?-65:0,max:65},
+    return {...config,...axes,...(index===1?{legend:legend(['Solicitações'])}:{}),xAxis:{...value,min:index===2?-4:0,max:7},yAxis:{...value,min:index===2?-65:0,max:65},
       series:[series('scatter',index===2?points.map(([x,y,r],i)=>[i%2?-x/2:x,i%3?-y:y,r]):points,'Solicitações',{
         symbolSize:index===1?n=>n[2]/2:10,
         ...(index===2?{markLine:{symbol:'none',data:[{xAxis:0},{yAxis:0}]}}:{})})]};
@@ -153,7 +172,7 @@ function banparaEChartConfig(id, index, frame, colors) {
   if(id==='grafico-calor'){
     const data=base.flatMap((n,i)=>index===1?[[i,0,n]]:[[i,0,n],[i,1,resolved[i]]]);
     return {...config,...axes,grid:{...axes,bottom:48},yAxis:{...category,data:index===1?['Atendimento']:['Atendimento','Operações']},
-      visualMap:{min:0,max:65,calculable:true,orient:'horizontal',left:'center',bottom:0,inRange:{color:['#f1e6ad',secondary,primary]},textStyle:{color:text}},
+      visualMap:{show:index===0,min:0,max:65,calculable:true,orient:'horizontal',left:'center',bottom:0,inRange:{color:['#f1e6ad',secondary,primary]},textStyle:{color:text}},
       series:[series('heatmap',data,'Chamados',{label:{show:true,color:text}})]};
   }
   const data=index===0?[{name:'Brazil',value:85},{name:'Canada',value:71},{name:'Portugal',value:56}]
@@ -181,7 +200,7 @@ async function banparaRenderChartExamples(view, page, {card, escape, copy}) {
       <div role="tabpanel" id="chart-example-preview" aria-labelledby="chart-example-preview-tab" tabindex="0">
         <div class="chart-example-stage" aria-hidden="true"></div>
         <p role="status" id="chart-example-status">Carregando exemplo…</p>
-        <details><summary>Dados do exemplo</summary><div class="library-table"><table><caption>Valores simulados</caption>
+        <details><summary>Dados do exemplo</summary><div class="library-table" tabindex="0" role="region" aria-label="Dados tabulares do gráfico"><table><caption>Valores simulados</caption>
           <thead><tr><th scope="col">Série</th><th scope="col">Rótulo</th><th scope="col">Valor</th></tr></thead><tbody></tbody>
         </table></div></details>
       </div>
@@ -236,6 +255,10 @@ async function banparaRenderChartExamples(view, page, {card, escape, copy}) {
   function tableRows(option) {
     const names = chartExampleMonths;
     if(packed) return option.children.map(({name,value})=>['Chamados',name,value]);
+    if(page.id==='grafico-calor'){
+      return option.series[0].data.map(([column,row,value])=>
+        [option.yAxis.data[row],option.xAxis.data[column],value]);
+    }
     if(option.dataset) return option.dataset.source.slice(1).flatMap(([name,a,b])=>[['Solicitações',name,a],['Resoluções',name,b]]);
     const data = chartJs?option.data.datasets:option.series;
     return data.filter(item=>!item.silent).flatMap(item=>item.data.flatMap((entry,i)=>{

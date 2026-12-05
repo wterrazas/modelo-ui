@@ -377,8 +377,9 @@ function banparaFormLab(view, page, {copy,card}) {
       ${status}
       <button type="button" class="btn secondary" data-range-reset>Restaurar intervalo</button>
     </fieldset>`,
-    avaliacao: () => form(`<fieldset><legend>Avalie o atendimento fictício</legend>
-      ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
+    avaliacao: () => form(`<fieldset><legend>Avalie o atendimento fictício</legend><span class="lab-rating" aria-hidden="true"></span>
+      <div class="library-row">${Array.from({length:10},(_,i)=>(i+1)/2).map(value=>
+        `<label><input type="radio" name="estrelas" required value="${value}"> ${value.toLocaleString('pt-BR')} ${value===1?'estrela':'estrelas'}</label>`).join('')}</div></fieldset>`,'Registrar avaliação')
   };
 
   function filePicker(prefix,single){
@@ -630,7 +631,7 @@ function banparaFormLab(view, page, {copy,card}) {
       const values = new FormData(localForm);
       const selections = values.getAll('canal');
       const units = values.getAll('unidade');
-      if (values.has('estrelas')) announce('Avaliação de '+values.get('estrelas')+' registrada nesta demonstração.');
+      if (values.has('estrelas')) announce('Avaliação de '+Number(values.get('estrelas')).toLocaleString('pt-BR')+' registrada nesta demonstração.');
       else if (values.has('frequencia')) announce('Frequência '+values.get('frequencia').toLowerCase()+'. Canais: '+(selections.join(', ') || 'nenhum')+'.');
       else if (values.has('area') && page.id === 'selecao') announce('Área: '+values.get('area')+'. Unidades: '+(units.join(', ') || 'nenhuma')+'.');
       else announce('Dados de exemplo validados.');
@@ -1437,6 +1438,21 @@ function banparaFormLab(view, page, {copy,card}) {
     master.onchange=()=>{channels.forEach(channel=>{channel.checked=master.checked;});sync();};
     channels.forEach(channel=>{channel.onchange=sync;});
     sync();
+  }
+  if (page.id === 'avaliacao') {
+    const preview=$('.lab-rating');
+    const show=value=>preview.style.setProperty('--rating-fill',value*20+'%');
+    const selected=()=>Number(localForm.elements.estrelas.value);
+    const at=event=>{
+      const box=preview.getBoundingClientRect();
+      return Math.min(10,Math.max(1,Math.ceil((event.clientX-box.left)/box.width*10)))/2;
+    };
+    localForm.addEventListener('change', event => {
+      if(event.target.name==='estrelas') show(selected());
+    });
+    preview.onpointermove=event=>{if(event.pointerType==='mouse') show(at(event));};
+    preview.onpointerleave=()=>show(selected());
+    preview.onclick=event=>localForm.querySelector(`input[name="estrelas"][value="${at(event)}"]`).click();
   }
   if (page.id === 'selecao') {
     const size=$('#lab-native-size');

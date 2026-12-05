@@ -57,3 +57,5 @@ O item 2 está em 202/208 referências auditadas. As seis restantes dependem do 
 A equivalência integral está em 8/208 páginas. A meta de 60% corresponde a 125 páginas. Os próximos grupos de utilitários ainda exigem as variantes responsivas e de impressão e as combinações de dimensionamento e posicionamento documentadas.
 
 A segunda rodada levou a equivalência integral a 13/208 páginas. Ainda faltam 195 para fechar o item. Entre os utilitários, Dimensionamento, Cores de links e Barra de rolagem têm variantes ou integrações em aberto.
+
+A terceira rodada levou a equivalência integral a 33/208 páginas. Permanecem 175 referências parciais, incluindo o mapa e o guia de ECharts. [Relatório](../reports/equivalencia-integral-rodada-3.md)

@@ -35,7 +35,7 @@ function banparaComponentLab(view, page, {card, copy}) {
       <label><input id="demo-badge-round" type="checkbox"> Formato em cápsula</label><p>Solicitação fictícia <span class="badge warn" id="demo-badge">Pendente</span></p>${status}`,
     cards: () => `<div class="library-grid">${units.map((unit,index) => card(unit,
       `<p class="library-stat">${[14,21,6][index]}</p><p>Solicitações fictícias em aberto.</p><a href="#/consulta">Abrir consulta</a>`)).join('')}</div>`,
-    recolhimento: () => `${button('Mostrar critérios','id="demo-toggle" aria-expanded="false" aria-controls="demo-panel"')}
+    recolhimento: () => `<a class="btn secondary" id="demo-toggle-link" href="#demo-panel" role="button" aria-expanded="false" aria-controls="demo-panel">Alternar critérios pelo link</a> ${button('Mostrar critérios','id="demo-toggle" aria-expanded="false" aria-controls="demo-panel"')}
       <div id="demo-panel" class="lab-preview" hidden><p>Conferência do formulário e análise dos dados fictícios.</p><a href="#/validacao">Experimentar validação</a></div>
       <div class="library-row">
         ${button('Alternar orientações','data-collapse="demo-guidelines" aria-expanded="false" aria-controls="demo-guidelines"')}
@@ -126,10 +126,16 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     recolhimento() {
       const control=$('#demo-toggle'), panel=$('#demo-panel');
-      control.onclick=()=>{
+      const linkControl=$('#demo-toggle-link');
+      control.onclick=linkControl.onclick=event=>{
+        event.preventDefault();
         panel.hidden=!panel.hidden;
         control.textContent=panel.hidden?'Mostrar critérios':'Ocultar critérios';
         control.setAttribute('aria-expanded',String(!panel.hidden));
+        linkControl.setAttribute('aria-expanded',String(!panel.hidden));
+      };
+      linkControl.onkeydown=event=>{
+        if(event.key===' '){event.preventDefault();linkControl.click();}
       };
       const actions=all('[data-collapse]');
       const targets=actions.map(action=>$('#'+action.dataset.collapse));

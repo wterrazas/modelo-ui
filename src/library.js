@@ -1018,7 +1018,8 @@
   }
 
   function route(focusHeading = true) {
-    const hash=location.hash;
+    const section=location.hash.match(/^#\/ancoras#(ui-section-[0-9]+)$/);
+    const hash=section ? '#/ancoras' : location.hash;
     const expanded=hash.startsWith('#/');
     home.hidden=expanded;
     view.hidden=!expanded;
@@ -1056,6 +1057,12 @@
       }
     }
     else errorPage({id:'erro-404'});
+    const destination=section && document.getElementById(section[1]);
+    if(destination){
+      destination.focus({preventScroll:true});
+      destination.scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
     if (focusHeading) one('h1').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   }

@@ -21,4 +21,4 @@ A [matriz de exemplos](chart-examples.json) registra a seleção por teclado, a 
 
 Reproduza os testes com `npm run build` e `python scripts/verify-chart-examples.py`. Use `BANPARA_CHART_REPORT` para gravar o relatório fora do checkout e `BANPARA_CHART_CAPTURES` para capturar as primeiras variantes de Chart.js, barras e linhas.
 
-A coleção foi comparada no nível dos exemplos enumerados. A referência tem implementação e dados próprios. A promoção para equivalência integral depende ainda da revisão de detalhes de interação da referência, da revisão visual de todos os estados e de validação manual com leitor de tela.
+A coleção foi comparada no nível dos exemplos enumerados. A referência tem implementação e dados próprios. A terceira rodada confirmou dez páginas após a revisão dos exemplos e dos controles de interação. O mapa geográfico e o guia ECharts ainda estão em auditoria. [Terceira rodada](equivalencia-integral-rodada-3.md)

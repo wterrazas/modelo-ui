@@ -37,7 +37,11 @@ def e2e(browser):
                 expect(page.locator('#library-view h1')).to_have_text(route['title'])
             root=page.locator('#approved-home' if route['kind']=='home' else '#library-view')
             links=root.locator('a[href^="#/"]').evaluate_all('links => [...new Set(links.map(link => link.hash))].sort()')
-            unresolved=sorted(set(links)-registered_routes)
+            section_links = set()
+            if route['id'] == 'ancoras':
+                section_links = set(root.locator('.ui-outline section[id]').evaluate_all(
+                    'sections => sections.map(section => "#/ancoras#" + section.id)'))
+            unresolved=sorted(set(links)-registered_routes-section_links)
             rendered_links.append(dict(route=route['id'],links=links,unknown=unresolved))
             assert not unresolved, f'Rotas internas sem destino registrado: {unresolved}'
             results.append(dict(id=route['id'], passed=True))

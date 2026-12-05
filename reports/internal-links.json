@@ -1725,6 +1725,9 @@
   {
     "route": "ancoras",
     "links": [
+      "#/ancoras#ui-section-0",
+      "#/ancoras#ui-section-1",
+      "#/ancoras#ui-section-2",
       "#/catalogo",
       "#/chamados-cards",
       "#/grafico-linhas"

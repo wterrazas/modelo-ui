@@ -26,7 +26,7 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     ['status','Status online','OP']
   ];
   const outlineContent=()=>sections.map(([title,desc,route],i)=>`<section id="ui-section-${i}" tabindex="-1">
-    <h3>${title}</h3><p>${desc}</p>${link('Abrir '+title.toLowerCase(),route)}</section>`).join('');
+    <h3>${title}</h3>${page.id==='ancoras'? `<a href="#/ancoras#ui-section-${i}">Link para ${title}</a>`:''}<p>${desc}</p>${link('Abrir '+title.toLowerCase(),route)}</section>`).join('');
   const outlineLinks=()=>sections.map(([title],i)=>button(title,`data-ui-scroll="${i}"`)).join('');
   const video=`<video class="ui-video" controls playsinline preload="metadata" poster="media/graficos.png">
     <source src="media/catalogo.webm" type="video/webm"><track src="media/catalogo.vtt" kind="captions" srclang="pt-BR" label="Português" default>`
@@ -46,7 +46,7 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     <div id="ui-carousel-positions" class="library-row" role="group" aria-label="Ir para um slide" hidden></div>${status}</section>`;
   const screens={
     ancoras:()=>`<div class="library-row">${sections.map(([title],i)=>
-      `<a href="#ui-section-${i}" data-ui-scroll="${i}">${title}</a>`).join('')}</div><div class="ui-outline">${outlineContent()}</div>`,
+      `<a href="#/ancoras#ui-section-${i}" data-ui-scroll="${i}">${title}</a>`).join('')}</div><div class="ui-outline">${outlineContent()}</div>`,
     'indice-rolagem':()=>`<div class="library-row" role="group" aria-label="Seções da prévia">${outlineLinks()}</div>
       <div class="ui-outline ui-scrollspy" tabindex="0" role="region" aria-label="Conteúdo com rolagem">${outlineContent()}</div>`,
     'icones-animados':()=>`${variants('Animação do ícone',[['standard','Rotação'],['loading','Carregamento'],['featured','Destaque']])}<div class="library-row"><span class="ui-animation" id="ui-animation" data-ui-variant-target="standard" aria-hidden="true">↻</span>
@@ -76,7 +76,7 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       <div class="library-row">${button('Apenas essenciais','data-consent="essential"')}${button('Aceitar preferência opcional','data-consent="optional"')}</div></div>
       ${button('Alterar escolha','id="ui-consent-edit" hidden')}${status}`,
     'contador-animado':()=>`<div class="ui-surface"><h3>Valor demonstrativo</h3><output class="library-stat" id="ui-count" aria-hidden="true">0</output></div>
-      <label for="ui-count-format">Formato</label> <select id="ui-count-format"><option value="integer">Número inteiro</option><option value="decimal">Decimal</option><option value="currency">Valor em reais</option></select>
+      <label for="ui-count-format">Formato</label> <select id="ui-count-format"><option value="integer">Número inteiro</option><option value="decimal">Decimal</option><option value="currency">Valor em reais</option><option value="slow">Duração de 10 segundos</option><option value="ungrouped">Sem separador de milhares</option><option value="space">Espaço entre milhares</option><option value="suffix">Sufixo mil</option></select>
       ${button('Iniciar contagem','id="ui-count-start"')}${status}`,
     'plugins-legados':()=>`<div class="library-row">${button('Inicializar demonstração','id="ui-init"')}${button('Desativar demonstração','id="ui-disable" disabled')}</div>
       <details id="ui-legacy-target" hidden><summary>Conteúdo inicializado</summary><p>O painel pode ser aberto pelo teclado.</p></details>
@@ -124,7 +124,10 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       ${field('Buscar no catálogo','<input type="search" id="ui-search" placeholder="Ex.: gráfico" aria-controls="ui-results">')}
       ${button('Limpar busca','id="ui-search-clear" disabled')}</form>
       ${status}<ul id="ui-results" aria-label="Resultados da busca"></ul>`,
-    'lista-ordenavel':()=>`<ol id="ui-sort-list" class="ui-sort-list"></ol>${status}`,
+    'lista-ordenavel':()=>`<div class="library-grid" id="ui-sort-groups">
+      <section><h3 id="ui-sort-pending">Pendentes</h3><ol id="ui-sort-list" class="ui-sort-list" data-sort-group="0" aria-labelledby="ui-sort-pending"></ol></section>
+      <section><h3 id="ui-sort-ready">Em revisão</h3><ol class="ui-sort-list" data-sort-group="1" aria-labelledby="ui-sort-ready"></ol></section>
+    </div>${status}`,
     dicas:()=>`<div class="library-row ui-tooltip-area"><div class="ui-tooltip-host">
       ${button('Indicador A','aria-describedby="ui-tip-a"')}<span class="ui-tooltip" id="ui-tip-a" role="tooltip">Chamados abertos no período.</span></div>
       <div class="ui-tooltip-host">${button('Indicador B','aria-describedby="ui-tip-b"')}<span class="ui-tooltip" id="ui-tip-b" role="tooltip">Chamados resolvidos no período.</span></div></div>`,
@@ -176,13 +179,15 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         const mode = event.target.value;
         surface.dataset.surface = mode;
         control.hidden = video.hidden = mode !== 'video';
-        video.pause();
+        if (mode==='video' && !reduced()) void playVideo();
+        else video.pause();
       };
-      control.onclick = async () => {
+      async function playVideo() {
         if (!video.paused) { video.pause(); return; }
         try { await video.play(); }
         catch { control.textContent = 'Tentar reproduzir vídeo de fundo'; }
-      };
+      }
+      control.onclick = playVideo;
       video.onplay = () => { control.textContent = 'Pausar vídeo de fundo'; };
       video.onpause = () => { control.textContent = 'Reproduzir vídeo de fundo'; };
     },
@@ -294,28 +299,37 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     'contador-animado'() {
       const output=$('#ui-count'), format=$('#ui-count-format'), control=$('#ui-count-start');
       const options={
-        integer:{target:128,style:{}},
+        integer:{target:36487},
         decimal:{target:36.48,style:{minimumFractionDigits:2,maximumFractionDigits:2}},
-        currency:{target:36487,style:{style:'currency',currency:'BRL'}}
+        currency:{target:36487,style:{style:'currency',currency:'BRL'}},
+        slow:{target:23542,duration:10000},
+        ungrouped:{target:36487,style:{useGrouping:false}},
+        space:{target:36487,separator:' '},
+        suffix:{target:36.487,style:{minimumFractionDigits:2,maximumFractionDigits:2},suffix:' mil'}
+      };
+      const formatter=({style,separator,suffix=''})=>{
+        const number=new Intl.NumberFormat('pt-BR',style);
+        return value=>number.formatToParts(value).map(part=>
+          part.type==='group' && separator!==undefined ? separator : part.value).join('')+suffix;
       };
       format.onchange=()=>{
-        output.textContent=new Intl.NumberFormat('pt-BR',options[format.value].style).format(0);
+        output.textContent=formatter(options[format.value])(0);
         announce('');
       };
       control.onclick=()=>{
-        const {target,style}=options[format.value];
-        const number=new Intl.NumberFormat('pt-BR',style);
+        const option=options[format.value];
+        const number=formatter(option);
         const start=performance.now();
         const reduce=reduced();
         control.disabled=format.disabled=true;
         function frame(timestamp) {
           if(!root.isConnected) return;
-          const fraction=reduce?1:Math.min((timestamp-start)/650,1);
-          output.textContent=number.format(target*fraction);
+          const fraction=reduce?1:Math.min((timestamp-start)/(option.duration ?? 650),1);
+          output.textContent=number(option.target*fraction);
           if(fraction<1) requestAnimationFrame(frame);
           else {
             control.disabled=format.disabled=false;
-            announce('Contagem concluída: '+number.format(target)+'.');
+            announce('Contagem concluída: '+number(option.target)+'.');
           }
         }
         requestAnimationFrame(frame);
@@ -417,7 +431,13 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         draw();
         dialog.showModal();
       };
-      dialog.onclose=()=>{if(trigger?.isConnected)trigger.focus();};
+      function closeGallery(event) {
+        event.preventDefault();
+        dialog.close();
+        if(trigger?.isConnected)trigger.focus();
+      }
+      dialog.oncancel=closeGallery;
+      dialog.querySelector('form').onsubmit=closeGallery;
       $('#ui-gallery-pane').onclick=event=>{if(event.target.closest('a'))dialog.close();};
     },
     esqueleto() {
@@ -470,47 +490,85 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       control.oninput();
     },
     'lista-ordenavel'() {
-      const items=['Conferir dados','Analisar solicitação','Comunicar resultado','Arquivar registro'];
-      let dragIndex=null;
-      const list=$('#ui-sort-list');
+      const groups=[['Conferir dados','Analisar solicitação','Comunicar resultado','Arquivar registro'],
+        ['Validar relatório','Revisar atendimento']];
+      const labels=['Pendentes','Em revisão'];
+      const board=$('#ui-sort-groups');
+      const lists=all('[data-sort-group]');
+      let drag=null, touchDrag=null;
       function render() {
-        list.innerHTML=items.map((item,index)=>`<li draggable="true" data-sort-item="${index}"><span>${item}</span>
-          <div class="library-row">
-          ${button('Subir',`data-shift="-1" aria-label="Subir ${item}" ${index===0?'disabled':''}`)}
-          ${button('Descer',`data-shift="1" aria-label="Descer ${item}" ${index===items.length-1?'disabled':''}`)}</div></li>`).join('');
+        lists.forEach((list,group)=>{
+          list.innerHTML=groups[group].map((item,index)=>`<li draggable="true" data-sort-item="${index}"><span data-sort-handle>${item}</span>
+            <div class="library-row">
+            ${button('Subir',`data-shift="-1" aria-label="Subir ${item}" ${index===0?'disabled':''}`)}
+            ${button('Descer',`data-shift="1" aria-label="Descer ${item}" ${index===groups[group].length-1?'disabled':''}`)}
+            ${button('Mover para '+labels[1-group],`data-transfer aria-label="Mover para ${labels[1-group]}: ${item}"`)}</div></li>`).join('');
+        });
       }
       function move(from,to,direction) {
-        if(from===null || from===to || to<0 || to>=items.length) return;
-        const [item]=items.splice(from,1);
-        items.splice(to,0,item);
+        if(from.group===to.group && from.index===to.index) return;
+        if(to.index<0 || to.index>groups[to.group].length) return;
+        const [item]=groups[from.group].splice(from.index,1);
+        groups[to.group].splice(to.index,0,item);
         render();
-        const row=$('[data-sort-item="'+to+'"]');
-        (row.querySelector('[data-shift="'+direction+'"]:not(:disabled)') || row.querySelector('button:not(:disabled)')).focus();
-        announce(item+' movido para a posição '+(to+1)+'.');
+        const row=lists[to.group].children[to.index];
+        const next = direction && (row.querySelector(`[data-shift="${direction}"]:not(:disabled)`) ||
+          row.querySelector('[data-shift]:not(:disabled)'));
+        (next || row.querySelector('[data-transfer]')).focus();
+        announce(item+' movido para a posição '+(to.index+1)+' em '+labels[to.group]+'.');
       }
-      list.onclick=event=>{
-        const action=event.target.closest('[data-shift]');
-        if(!action)return;
-        const from=Number(action.closest('li').dataset.sortItem), direction=Number(action.dataset.shift);
-        move(from,from+direction,direction);
+      function location(element) {
+        const list=element.closest('[data-sort-group]');
+        const row=element.closest('[data-sort-item]');
+        if(!list) return null;
+        const group=Number(list.dataset.sortGroup);
+        return {group,index:row?Number(row.dataset.sortItem):groups[group].length};
+      }
+      board.onclick=event=>{
+        const action=event.target.closest('[data-shift],[data-transfer]');
+        if(!action) return;
+        const from=location(action);
+        if(action.hasAttribute('data-transfer')){
+          const group=1-from.group;
+          move(from,{group,index:groups[group].length},0);
+        }else{
+          const direction=Number(action.dataset.shift);
+          move(from,{group:from.group,index:from.index+direction},direction);
+        }
       };
-      list.ondragstart=event=>{
+      board.ondragstart=event=>{
         const row=event.target.closest('[data-sort-item]');
-        if(!row)return;
-        dragIndex=Number(row.dataset.sortItem);
-        event.dataTransfer.setData('text/plain',row.querySelector('span').textContent);
+        if(!row) return;
+        drag=location(row);
+        event.dataTransfer.setData('text/plain',groups[drag.group][drag.index]);
         event.dataTransfer.effectAllowed='move';
       };
-      list.ondragover=event=>{if(dragIndex!==null && event.target.closest('[data-sort-item]'))event.preventDefault();};
-      list.ondrop=event=>{
-        const row=event.target.closest('[data-sort-item]');
-        if(!row || dragIndex===null)return;
+      board.ondragover=event=>{if(drag && location(event.target)) event.preventDefault();};
+      function drop(from,to) {
+        if(!to) return;
+        if(from.group===to.group && to.index===groups[to.group].length) to.index--;
+        move(from,to,Math.sign(to.index-from.index));
+      }
+      board.ondrop=event=>{
+        if(!drag) return;
         event.preventDefault();
-        const to=Number(row.dataset.sortItem);
-        move(dragIndex,to,Math.sign(to-dragIndex));
-        dragIndex=null;
+        drop(drag,location(event.target));
+        drag=null;
       };
-      list.ondragend=()=>{dragIndex=null;};
+      board.ondragend=()=>{drag=null;};
+      board.onpointerdown=event=>{
+        const handle=event.target.closest('[data-sort-handle]');
+        if(event.pointerType!=='touch' || !handle) return;
+        touchDrag={pointer:event.pointerId,from:location(handle)};
+        handle.setPointerCapture(event.pointerId);
+      };
+      board.onpointerup=event=>{
+        if(touchDrag?.pointer!==event.pointerId) return;
+        const target=document.elementFromPoint(event.clientX,event.clientY);
+        drop(touchDrag.from,target && location(target));
+        touchDrag=null;
+      };
+      board.onpointercancel=()=>{touchDrag=null;};
       render();
     },
     dicas() {
@@ -645,6 +703,11 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     const visited=index=>indexButtons.forEach((button,i)=>button.setAttribute('aria-current',i===index?'location':'false'));
     const confined=panel.classList.contains('ui-scrollspy');
     const startOf=block=>block.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-panel.clientTop;
+    if(page.id==='ancoras'){
+      const active=blocks.findIndex(block=>location.hash.endsWith('#'+block.id));
+      visited(Math.max(0,active));
+      return;
+    }
     for(const [index,control] of indexButtons.entries())control.onclick=event=>{
       event.preventDefault();
       visited(index);
