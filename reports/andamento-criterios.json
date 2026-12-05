@@ -2682,69 +2682,69 @@
     "evidence": "reports/frente6-demonstracoes.md"
   },
   "documentation/customization/configuration": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Localizar a configuração do catálogo e distinguir registro de páginas, associação de renderizadores e execução do build.",
       "Conferir a lista de opções de configuração locais, seus valores iniciais e efeitos na biblioteca.",
       "Copiar o exemplo pelo teclado e comparar o conteúdo recebido com o trecho exibido.",
       "Reproduzir em uma cópia do projeto o fluxo de registro de uma rota, geração e abertura direta.",
       "Seguir o link do guia para o catálogo e confirmar o retorno ao ponto de documentação."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/customization/dark-mode": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Identificar as variáveis de texto, superfícies e bordas e comparar os exemplos nos dois temas.",
       "Exercitar mudanças entre Claro, Escuro e Automático e conferir a persistência e a resposta às preferências do sistema.",
       "Conferir os estados de foco, controles nativos e legibilidade dos exemplos nos dois temas.",
       "Copiar o CSS apresentado e confirmar que as variáveis do exemplo existem no protótipo local.",
       "Abrir Preferências a partir do guia e voltar pelo histórico."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/customization/plugin": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Distinguir o carregamento direto de scripts locais e o fluxo com dependências gerenciadas pelo npm.",
       "Conferir a ordem de carregamento e a associação a um renderizador e a uma rota.",
       "Copiar o exemplo de integração e comparar os nomes dos scripts com os arquivos distribuídos.",
       "Executar um exemplo de integração e conferir a inicialização, o uso por teclado e a orientação de licenças.",
       "Abrir a demonstração de Controles de formulário e retornar ao guia."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/customization/styling": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Localizar tokens do protótipo, estilos próprios da biblioteca e a ordem em que são aplicados no build.",
       "Copiar o exemplo de composição de um card e conferir suas classes em uma página de teste.",
       "Reproduzir uma alteração de aparência em uma cópia local e confirmar o resultado nos dois temas.",
       "Conferir leitura e navegação do exemplo em desktop e celular, inclusive a rolagem de código longo.",
       "Seguir o vínculo para Fundos de seção e retornar à documentação."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/design-file": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Identificar a origem do protótipo aprovado, os registros de design e as capturas usados na biblioteca.",
       "Copiar os caminhos apresentados e conferir se cada arquivo ou diretório existe no repositório.",
       "Comparar os tokens de cor e uma variante de componente entre o protótipo, o registro e a biblioteca.",
       "Conferir as orientações de acesso e uso dos arquivos de design disponíveis no projeto.",
       "Abrir Design Tokens a partir do guia e retornar pelo histórico."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/faq": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir as perguntas sobre configuração, uso, personalização e compilação cobertas pela documentação.",
       "Abrir e fechar respostas pelo teclado e conferir os estados e a ordem de foco.",
       "Comparar os procedimentos descritos nas respostas com os comandos, rotas e arquivos atuais.",
       "Seguir vínculos de respostas a exemplos ou guias e conferir o retorno ao FAQ.",
       "Conferir legibilidade, hierarquia e navegação em celular nos temas claro e escuro."
     ],
+    "pending": [],
     "evidence": "reports/frente7-documentacao.md"
   },
   "documentation/getting-started": {

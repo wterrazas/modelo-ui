@@ -11,14 +11,16 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
     ['Dados','Como são salvos os registros?',`Os dados fictícios ficam no navegador. Consulte ${link('a página sobre privacidade','privacidade')}.`],
     ['Dados','Como exporto resultados?',`A ${link('tabela avançada','tabela-avancada')} exporta os resultados dos filtros em CSV ou JSON.`],
     ['Aparência','Como altero o tema?',`Selecione claro, escuro ou automático em ${link('Preferências','preferencias')}.`],
-    ['Aparência','Onde encontro os tokens?',`Abra ${link('Design Tokens','tokens')} para ver os valores de ambos os temas.`]
+    ['Aparência','Onde encontro os tokens?',`Abra ${link('Design Tokens','tokens')} para ver os valores de ambos os temas.`],
+    ['Configuração','Onde registro uma rota?',`Edite a lista de páginas em <code>scripts/registry.mjs</code> ou em seu módulo de páginas. Gere o registro com <code>node scripts/registry.mjs</code>. Veja o ${link('guia de configuração','guia-configuracao')}.`],
+    ['Compilação','Como gero a biblioteca e o painel?',`Execute <code>npm run build</code> para gerar <code>dist/</code> e <code>npm run build:andamento</code> para gerar <code>dist-andamento/</code>. Consulte o ${link('Guia de build','guia-build')}.`]
   ];
   const chapters={
-    'guia-configuracao':['Registre uma rota em scripts/registry.mjs e associe o tipo ao renderizador de src/library.js.', 'node scripts/registry.mjs\nnpm run build', 'Catálogo','catalogo'],
-    'guia-tema-escuro':['Use propriedades CSS do protótipo para texto, superfícies e bordas. O modo automático acompanha o navegador.', '.card {\n  background: var(--card);\n  color: var(--text);\n  border-color: var(--line);\n}', 'Preferências','preferencias'],
-    'guia-plugins':['Carregue os scripts locais antes de library.js e associe o renderizador a uma rota. Para componentes de terceiros, documente a licença e teste os estados de teclado.', '<script src="form-lab.js"></script>\n<script src="library.js"></script>', 'Controles de formulário','campos'],
-    'guia-estilos':['Os tokens da página aprovada ficam em prototype.css. Use classes da biblioteca para compor cards, espaçamento e controles.', '<section class="card pad">\n  <h2>Título da seção</h2>\n  <p>Conteúdo da demonstração.</p>\n</section>', 'Fundos de seção','fundos-componentes'],
-    'guia-design':['Use a página inicial aprovada como fonte visual. Os registros JSON documentam componentes e tokens. As capturas locais mostram estados responsivos.', 'reference/modelo-banpara-hero-original.html\ncomponent-registry.json\ndesign-tokens.json\ncaptures/implementation/', 'Design Tokens','tokens'],
+    'guia-configuracao':['Registre a página em scripts/registry.mjs ou no módulo da família. Defina id único, título, grupo e tipo. O id gera a rota e o tipo escolhe o renderizador em src/library.js. Use o tipo docs para um guia baseado no cartão de documentação. A página inicial usa #inicio, as demais rotas usam #/id. O tema inicial é claro em um navegador sem preferências salvas. Associe um ícone Bootstrap ao id em src/sidebar-icons.json e gere page-registry.json antes do build.', 'node scripts/registry.mjs\nnpm run build', 'Catálogo','catalogo'],
+    'guia-tema-escuro':['Use propriedades CSS do protótipo para texto, superfícies e bordas. O modo automático acompanha a preferência do sistema. Claro e Escuro são escolhas explícitas e ficam salvas no navegador. Em Preferências, alterne os modos e confira a superfície deste cartão.', '.card {\n  background: var(--card);\n  color: var(--text);\n  border-color: var(--line);\n}', 'Preferências','preferencias'],
+    'guia-plugins':['Scripts próprios em src/ são copiados no build. Dependências gerenciadas pelo npm são instaladas com npm ci e os recursos usados entram em dist/vendor/ pelo scripts/build.mjs. Carregue form-lab.js antes de library.js, que associa o tipo form-lab ao renderizador. Para bibliotecas de terceiros, registre a licença em THIRD-PARTY-LICENSES.md e teste a operação por teclado.', '<script src="form-lab.js"></script>\n<script src="library.js"></script>', 'Controles de formulário','campos'],
+    'guia-estilos':['O build extrai prototype.css do HTML aprovado. Em seguida, library.css acrescenta os estilos da biblioteca. Use card e pad para compor superfícies e espaçamento e prefira variáveis de tema para texto, bordas e fundos.', '<section class="card pad">\n  <h2>Título da seção</h2>\n  <p>Conteúdo da demonstração.</p>\n</section>', 'Fundos de seção','fundos-componentes'],
+    'guia-design':['Use a página inicial aprovada como fonte visual. Os registros JSON documentam componentes e tokens. As capturas locais mostram estados responsivos. Consulte os caminhos abaixo em um checkout do repositório. Use o HTML e os registros versionados para conferir cada alteração visual.', 'reference/modelo-banpara-hero-original.html\ncomponent-registry.json\ndesign-tokens.json\ncaptures/implementation/', 'Design Tokens','tokens'],
     'guia-build':['O build da biblioteca gera dist/. O build do painel é executado separadamente e gera dist-andamento/. Use a prévia da biblioteca na porta 3000 ou sirva o painel em uma segunda porta. Publique os dois diretórios separadamente.', 'npm ci\nnpm run build\nnpm run preview\n\n# Em outro terminal, para abrir o painel na porta 3001\nnpm run build:andamento\npython -m http.server 3001 --bind 127.0.0.1 --directory dist-andamento', 'Documentação','documentacao']
   };
   if (chapters[page.id]) {
@@ -26,10 +28,11 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
     show('Como usar',`<div class="library-prose"><p>${body}</p><pre>${escape(code)}</pre>
     ${button('Copiar exemplo','id="supporting-copy"')}<p>${link(label,target)}</p></div>`);
     $('#supporting-copy').onclick=()=>copy(code);
+    if (page.id==='guia-estilos') show('Resultado do exemplo',code);
     return;
   }
-  if (page.id.startsWith('faq-')) {
-    const byCategory=page.id==='faq-categorias', accordion=page.id==='faq-acordeao';
+  if (page.id==='faq' || page.id.startsWith('faq-')) {
+    const byCategory=page.id==='faq-categorias', accordion=['faq','faq-acordeao'].includes(page.id);
     show('Perguntas e respostas',`<div class="library-prose">${byCategory?'<label>Categoria <select id="supporting-faq-category"><option>Todas</option><option>Navegação</option><option>Dados</option><option>Aparência</option></select></label>':''}
       <div id="supporting-faq" ${byCategory?'class="library-grid"':''}></div></div>`);
     function draw(category='Todas') {

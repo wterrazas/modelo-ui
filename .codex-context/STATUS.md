@@ -188,3 +188,7 @@ Demonstrações concluiu 42/42 nas sete páginas mapeadas. Documentação tem 8/
 A frente 7 está em 10/40 critérios após os testes de Primeiros passos e Build em clone limpo. As duas saídas foram servidas por HTTP, e os vínculos e a cópia foram conferidos nos dois temas em desktop e celular emulado.
 
 O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade. O build do painel conferiu 10 critérios verificados e 30 pendentes na frente 7.
+
+A frente 7 está em 40/40 critérios. Os seis guias restantes foram exercitados em desktop e celular emulado, nos dois temas. Sete critérios permanecem abertos em Módulos da biblioteca. O inventário conserva 208 páginas com equivalência parcial. [Evidências](../reports/frente7-documentacao.md#fechamento-dos-30-critérios-restantes)
+
+O comando `npm test` passou com 333 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. O build do painel confirmou 908 de 915 critérios verificados nas sete frentes.

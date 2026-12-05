@@ -802,6 +802,10 @@
   }
 
   function simple(page) {
+    if (page.id==='faq') {
+      banparaSupportingPages(view,page,{card,escape,read,save,copy});
+      return;
+    }
     const structure = {
       buttons: ['Variantes e seleção', '<div class="library-row">'+button('Primário','data-demo="Primário"')+'<button class="btn secondary" data-demo="Secundário">Secundário</button><button class="btn" disabled>Indisponível</button></div><p><label><input type="checkbox"> Receber atualizações</label></p>'],
       feedback: ['Diálogo e aviso', '<div class="library-row">'+button('Abrir confirmação','id="demo-dialog"')+button('Mostrar aviso','data-demo="Notificação"')+'</div><dialog id="lib-dialog" aria-labelledby="lib-dialog-heading"><h2 id="lib-dialog-heading">Confirmar operação</h2><p>Esta ação é uma demonstração.</p><form method="dialog"><button class="btn secondary" value="cancel">Cancelar</button> <button class="btn" value="ok">Confirmar</button></form></dialog>'],

@@ -571,8 +571,11 @@
     "links": [
       "#/catalogo",
       "#/guia-build",
-      "#/playground",
+      "#/guia-configuracao",
+      "#/operacoes",
       "#/preferencias",
+      "#/privacidade",
+      "#/tabela-avancada",
       "#/tokens"
     ],
     "unknown": []
@@ -2066,6 +2069,8 @@
     "route": "faq-simples",
     "links": [
       "#/catalogo",
+      "#/guia-build",
+      "#/guia-configuracao",
       "#/operacoes",
       "#/preferencias",
       "#/privacidade",
@@ -2078,6 +2083,8 @@
     "route": "faq-acordeao",
     "links": [
       "#/catalogo",
+      "#/guia-build",
+      "#/guia-configuracao",
       "#/operacoes",
       "#/preferencias",
       "#/privacidade",
@@ -2090,6 +2097,8 @@
     "route": "faq-categorias",
     "links": [
       "#/catalogo",
+      "#/guia-build",
+      "#/guia-configuracao",
       "#/operacoes",
       "#/preferencias",
       "#/privacidade",

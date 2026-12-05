@@ -40,3 +40,10 @@ Em Demonstrações, faltam 21 critérios. Priorize subgrupos, navegação recolh
 Demonstrações concluiu os critérios mapeados. Documentação está mapeada e pronta para a rodada de verificação. [Documentação](../reports/frente7-documentacao.md)
 
 Na frente 7, Primeiros passos e Build somam 10 critérios verificados de 40. Os próximos guias são Configuração e Tema escuro. Consulte [as evidências](../reports/frente7-documentacao.md#verificação-de-primeiros-passos-e-build).
+
+## Sequência proposta após o fechamento da Documentação
+
+1. Fechar os sete critérios de Módulos da biblioteca. Começar por YouTube e Vimeo, em seguida preparar a credencial restrita do Street View. Na mesma rodada, testar data e máscaras em aparelhos físicos, e editor, máscaras e validação com leitor de tela.
+2. Fechar as lacunas de equivalência por família. Priorizar os componentes mais reutilizados e seus estados de erro, carregamento, vazio e teclado. Depois revisar gráficos, widgets, tabelas e fluxos de aplicações. Atualizar cada classificação após a auditoria da página correspondente.
+3. Fazer a homologação transversal. Comparar estados interativos com o protótipo aprovado em desktop e celular nos dois temas, concluir a revisão de acessibilidade e obter o Manual de Identidade Visual e a marca escura. Confirmar o escopo de internacionalização, densidade e RTL antes de implementar.
+4. Homologar a distribuição no Business com os dois projetos separados. Restaurar acesso de escrita desde o início desta sequência, publicar os dois builds e repetir a verificação por URL. Medir Lighthouse nas rotas representativas e registrar os resultados.
