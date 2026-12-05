@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andamento do Modelo Banpará UI</title>
+  <link rel="stylesheet" href="prototype.css">
+  <link rel="stylesheet" href="andamento.css">
+  <script src="andamento.js" defer></script>
+</head>
+<body>
+<main class="progress-page">
+  <header>
+    <a href="./#/documentacao">Voltar à documentação</a>
+    <h1>Andamento do Modelo Banpará UI</h1>
+  </header>
+  <section aria-labelledby="overview">
+    <h2 id="overview">Visão geral do projeto</h2>
+    <p>Os percentuais abaixo medem etapas do inventário do Falcon 3.26.0. O percentual geral de conclusão depende de uma lista completa de critérios por página.</p>
+    <div id="progress-metrics" class="progress-grid"></div>
+    <p id="progress-status" role="status">Carregando o inventário…</p>
+  </section>
+  <section aria-labelledby="fronts">
+    <h2 id="fronts">Equivalência por frente</h2>
+    <p>Uma página conta como integral somente após a verificação de todos os seus critérios.</p>
+    <div id="progress-fronts"></div>
+  </section>
+  <section aria-labelledby="pending">
+    <h2 id="pending">Pendências registradas</h2>
+    <ul>
+      <li><a href="./#/validacao">Validação</a> — conferir as regras e os estados restantes dos campos da referência.</li>
+      <li><a href="./#/data">Datas</a> — revisar os seletores restantes e conferir controles nativos em aparelhos físicos.</li>
+      <li><a href="./#/mascara">Máscaras</a> — revisar diferenças de colagem e edição em relação à referência.</li>
+      <li>Acessibilidade — testar com leitores de tela.</li>
+    </ul>
+    <a href="https://github.com/wterrazas/modelo-ui/blob/main/reports/formularios-estados.md">Evidências e lacunas dos formulários no GitHub</a>
+  </section>
+  <section aria-labelledby="history">
+    <h2 id="history">Comparar entregas</h2>
+    <p>As verificações aprovadas incluem rotas e fluxos. A suíte pode crescer a cada entrega.</p>
+    <label for="progress-delivery">Entrega em análise</label>
+    <select id="progress-delivery" disabled></select>
+    <div id="progress-comparison" aria-live="polite"></div>
+  </section>
+  <footer><a href="coverage.json">Resumo do inventário</a> · <a href="coverage-pages.json">Inventário por página</a> · <a href="https://github.com/wterrazas/modelo-ui/commits/main/">Histórico no GitHub</a></footer>
+</main>
+</body>
+</html>

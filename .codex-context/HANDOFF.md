@@ -63,3 +63,7 @@ Em `#/faixa`, use Home, End e as setas para ajustar cada uma das três prioridad
 ## Retomada do editor
 
 A entrega do editor partiu de `557481e`. Em `#/editor`, selecione linhas e use **Título** ou **Lista**. Use Ctrl ou Command com B ou I para alternar a formatação de um trecho. A prévia interpreta a estrutura e exibe HTML digitado como texto. O próximo recorte pode revisar alinhamento, links e ferramentas de edição a partir do inventário do Falcon. O checkout anterior preserva o trabalho local de preenchimento parcial em validação.
+
+## Painel de andamento
+
+Abra **Documentação → Ver andamento do projeto** ou `/andamento.html`. O build combina `coverage.json` e `coverage-pages.json` com os marcos em `reports/andamento-entregas.json`. Ao acrescentar uma entrega ao histórico, use o SHA do commit que contém os resultados, confirme a quantidade de verificações aprovadas em `reports/e2e.json` daquele commit e registre totais, parciais e integrais do seu `coverage.json`. Insira a entrega mais recente no início. Registre a mudança de escopo ao comparar bases diferentes. Mantenha pendências do painel alinhadas com os relatórios e preserve a classificação parcial até a verificação completa dos critérios.

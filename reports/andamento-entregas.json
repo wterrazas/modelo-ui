@@ -1,0 +1,29 @@
+[
+  {
+    "commit": "ce7e1f5d5c8a026dcced87df47d509548ad118bc",
+    "label": "Editor Markdown",
+    "summary": "Foram ampliados os comandos de edição e a prévia do editor Markdown.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 0,
+    "partial": 208
+  },
+  {
+    "commit": "557481e2a04ef6bb64cac4409f60709bff47122a",
+    "label": "Faixa simples",
+    "summary": "Foram ampliados os exemplos de faixa simples com escala, cores e restauração.",
+    "checks": 332,
+    "reference": 208,
+    "complete": 0,
+    "partial": 208
+  },
+  {
+    "commit": "5add50a8b290f5142631c7ba6093b92ef8a0f848",
+    "label": "Transferência do Business",
+    "summary": "Consolidação inicial do trabalho do Business no GitHub.",
+    "checks": 289,
+    "reference": 208,
+    "complete": 0,
+    "partial": 208
+  }
+]

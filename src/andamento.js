@@ -1,0 +1,86 @@
+(() => {
+  let storedTheme = 'light';
+  try {
+    storedTheme = JSON.parse(localStorage.getItem('library-theme-mode')) ?? localStorage.getItem('mb-theme');
+  } catch {
+    // The default remains available when storage is blocked.
+  }
+  const darkMode = matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme() {
+    document.body.classList.toggle('dark', storedTheme === 'dark' || (storedTheme === 'automatic' && darkMode.matches));
+  }
+  applyTheme();
+  darkMode.addEventListener('change', applyTheme);
+
+  const find = id => document.getElementById('progress-' + id);
+  const percent = (numerator, denominator) => denominator
+    ? new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 }).format(numerator / denominator)
+    : 'Sem base';
+
+  function append(parent, tag, content) {
+    const element = document.createElement(tag);
+    element.textContent = content;
+    parent.append(element);
+    return element;
+  }
+
+  function metric(label, figure, detail) {
+    const card = append(find('metrics'), 'div', '');
+    card.className = 'progress-metric';
+    append(card, 'span', label);
+    append(card, 'strong', figure);
+    append(card, 'span', detail);
+  }
+
+  function renderComparison(deliveries, index) {
+    const current = deliveries[index];
+    const previous = deliveries[index + 1];
+    const target = find('comparison');
+    target.replaceChildren();
+    append(target, 'p', current.summary);
+    append(target, 'p', `${current.checks} verificações aprovadas · ${current.complete} de ${current.reference} páginas com equivalência integral · ${current.partial} parciais.`);
+    if (previous) {
+      const delta = current.checks - previous.checks;
+      const change = delta > 0 ? '+' + delta : String(delta);
+      append(target, 'p', `Em relação a ${previous.commit.slice(0, 7)}: ${change} verificações aprovadas. Escopo de referência: ${previous.reference} → ${current.reference} páginas. Equivalência integral: ${previous.complete} → ${current.complete} páginas.`);
+    } else {
+      append(target, 'p', 'Primeira entrega registrada no painel.');
+    }
+    const source = append(target, 'a', 'Abrir commit ' + current.commit.slice(0, 7));
+    source.href = 'https://github.com/wterrazas/modelo-ui/commit/' + current.commit;
+  }
+
+  async function render() {
+    const response = await fetch('andamento.json');
+    if (!response.ok) throw new Error('Inventário indisponível');
+    const { coverage, fronts, deliveries } = await response.json();
+    metric('Referências analisadas', percent(coverage.analyzed, coverage.reference), `${coverage.analyzed} de ${coverage.reference} páginas`);
+    metric('Correspondência parcial', percent(coverage.partial, coverage.reference), `${coverage.partial} de ${coverage.reference} páginas`);
+    metric('Equivalência integral', percent(coverage.complete, coverage.reference), `${coverage.complete} de ${coverage.reference} páginas`);
+    find('status').textContent = `${coverage.localRoutes} rotas no catálogo · ${coverage.mobileReviewed} páginas com revisão estrutural em celular · ${coverage.accessibilityAudited} referências com auditoria automatizada registrada.`;
+
+    const table = append(find('fronts'), 'table', '');
+    table.setAttribute('aria-label', 'Equivalência por frente');
+    const header = table.createTHead().insertRow();
+    for (const title of ['Frente', 'Parciais', 'Integrais / escopo']) append(header, 'th', title).scope = 'col';
+    const body = table.createTBody();
+    for (const front of fronts) {
+      const row = body.insertRow();
+      append(row, 'th', front.label).scope = 'row';
+      append(row, 'td', String(front.partial));
+      append(row, 'td', `${front.complete}/${front.total} · ${percent(front.complete, front.total)}`);
+    }
+
+    const select = find('delivery');
+    for (const [index, delivery] of deliveries.entries()) {
+      append(select, 'option', delivery.label + ' · ' + delivery.commit.slice(0, 7)).value = String(index);
+    }
+    select.addEventListener('change', () => renderComparison(deliveries, Number(select.value)));
+    select.disabled = false;
+    renderComparison(deliveries, 0);
+  }
+
+  render().catch(() => {
+    find('status').textContent = 'O inventário está indisponível. Atualize a página para tentar novamente.';
+  });
+})();

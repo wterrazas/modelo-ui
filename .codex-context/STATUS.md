@@ -114,3 +114,9 @@ A faixa simples passou pela verificação visual e de teclado em desktop e celul
 O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. O teste de regressão ampliado da faixa simples passou em execução direcionada.
 
 O editor foi exercitado com título, lista, alternância de formato por teclado, limite de texto e HTML literal. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/editor-formatting.json).
+
+## Painel de andamento
+
+A Documentação dá acesso a `/andamento.html` com a visão geral do inventário, equivalência por categoria, pendências e comparação de entregas por commit. A primeira série histórica reúne `5add50a`, `557481e` e `ce7e1f5`, com 289, 332 e 333 verificações aprovadas registradas nos respectivos commits. A equivalência integral segue em 0 de 208. O roteiro mantém em aberto a definição completa de critérios por página, necessária para medir conclusão global.
+
+O acesso pela Documentação, a mudança de entrega por teclado, a permanência da visão geral, o encaixe na largura da tela e a auditoria axe-core foram verificados em Chromium a 1440 × 900 e 390 × 844 nos temas claro e escuro, sem violações detectadas.
