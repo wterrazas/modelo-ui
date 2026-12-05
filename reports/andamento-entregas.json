@@ -1,5 +1,14 @@
 [
   {
+    "commit": "b40c5af076702de8e4b5c44c44d64dc5907180d7",
+    "label": "Segunda rodada de equivalência integral",
+    "summary": "O inventário chegou a 13 páginas confirmadas com a revisão de cinco utilitários.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 13,
+    "partial": 195
+  },
+  {
     "commit": "18c3c194a63cec0900aac524a73d6699603ffb5c",
     "label": "Equivalência integral dos utilitários CSS",
     "summary": "Oito páginas passaram pela verificação de todas as variantes demonstradas na referência.",
