@@ -11,7 +11,7 @@ O inventário reúne 36 páginas. A revisão começou pela variante em card da c
 O roteiro `scripts/verify-applications.py` exercita o fluxo em Chromium em 1440 × 900 e 390 × 844, nos temas claro e escuro. Essas três verificações continuam registradas na confirmação em card.
 
 
-## Mapeamento das 36 páginas
+## Mapeamento inicial das 36 páginas
 
 A base cruza as rotas Banpará com os componentes e as capturas de cada página do Falcon 3.26.0. Os critérios incluem também comportamentos locais que permitem exercitar fluxos com dados fictícios. Cada item do painel abre a referência e a página correspondente na biblioteca.
 
@@ -32,3 +32,22 @@ A base cruza as rotas Banpará com os componentes e as capturas de cada página 
 O mapeamento inclui lacunas que precisam de revisão, como as ações alternativas e os termos na autenticação, o índice da página de privacidade e as opções de conta em Preferências. A verificação deve exercitar o estado indicado em cada item. Nas páginas com mudança de estado, confira também a correção de erros, o foco, a navegação por teclado e a persistência quando prevista. Revise a composição em desktop e celular, nos temas claro e escuro, antes de registrar equivalência integral. A classificação atual das 36 páginas é parcial.
 
 [Critérios por página no painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/#criterios-frente-5) · [Registro versionado dos critérios](andamento-criterios.json)
+
+## Rodada de autenticação
+
+A frente chegou a 100 de 175 critérios verificados em 36 páginas mapeadas. Foram acrescentadas 97 verificações. A tabela registra os resultados acumulados das três variantes de autenticação.
+
+| Fluxo | Card | Simples | Tela dividida | O que foi exercitado |
+| --- | ---: | ---: | ---: | --- |
+| Confirmação de e-mail | 4/4 | 4/4 | 4/4 | Orientação, confirmação por Enter, foco na mensagem, prevenção de nova confirmação e retorno ao acesso da mesma variante. |
+| Recuperação | 5/5 | 5/5 | 5/5 | Campos e instrução, envio vazio e malformado, correção, envio simulado, link de redefinição e retorno à variante. |
+| Bloqueio | 5/5 | 5/5 | 5/5 | Bloqueio de sessão ativa, identificação fictícia, rejeição de senha ausente ou curta, revelação, recarga, navegação pelo histórico e retomada. |
+| Acesso | 6/7 | 6/7 | 6/7 | Ordem do Tab, validação de e-mail e senha, revelação com preservação do valor, entrada por Enter e links de recuperação e cadastro. |
+| Encerramento | 5/5 | 5/5 | 5/5 | Sessão ativa após acesso, saída pelo teclado, remoção de ações da sessão ativa, recarga e nova entrada. |
+| Cadastro | 5/7 | 5/7 | 5/7 | Rótulos, envio vazio e e-mail malformado, divergência e correção de senhas, força e revelação, confirmação e encaminhamento ao e-mail. |
+| Redefinição | 5/5 | 5/5 | 0/5 | Em card e simples, entrada pela recuperação, confirmação, divergência, senha curta, revelação, força, envio e retorno. Na variante dividida, a chegada à rota foi exercitada como parte da recuperação. |
+| **Total** | **35/38** | **35/38** | **30/38** | **100 critérios verificados.** |
+
+O roteiro `scripts/verify-pages.py` executou os fluxos em Chromium em 1440 × 900 e 390 × 844, nos temas claro e escuro. Ele conferiu foco, controles, composição centralizada das variantes card e simples e empilhamento da tela dividida em celular. O teste inspecionou os dados locais para confirmar que a senha fictícia usada no roteiro não foi armazenada. O bloqueio passou a exibir o estado e a identificação fictícia.
+
+Os 14 critérios pendentes de autenticação incluem Lembrar acesso, opções alternativas, termos de cadastro e redefinição em tela dividida. Outros 61 critérios estão pendentes nas demais famílias. A equivalência integral permanece parcial nas 36 páginas.

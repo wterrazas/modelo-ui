@@ -2210,229 +2210,234 @@
     "verified": [
       "Abrir a confirmação em card e conferir a orientação sobre o e-mail demonstrativo.",
       "Acionar a confirmação local pelo teclado e conferir a mensagem, o foco e a prevenção de acionamento repetido.",
-      "Voltar pelo link de acesso e conferir a variante em card."
-    ],
-    "pending": [
+      "Voltar pelo link de acesso e conferir a variante em card.",
       "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/card/forgot-password": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Localizar o campo de e-mail e a instrução de recuperação.",
       "Enviar sem preencher e com e-mail malformado, conferir a indicação de erro e corrigir o campo.",
       "Enviar e-mail fictício válido e conferir o retorno de recuperação simulada.",
       "Abrir a redefinição pelo atalho disponível e retornar pela navegação de autenticação da mesma variante.",
       "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/card/lock-screen": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir o bloqueio após uma sessão ativa e conferir a identificação fictícia e o estado bloqueado.",
       "Tentar avançar com senha vazia ou curta, corrigir e conferir o controle Mostrar senha.",
       "Desbloquear com senha fictícia válida e conferir a retomada da sessão da variante.",
       "Recarregar ou navegar pelo histórico após bloquear e conferir que a sessão anterior segue bloqueada até nova entrada.",
       "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/card/login": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir rótulos de e-mail e senha e navegar pelos campos na ordem com Tab.",
       "Enviar vazio e com e-mail malformado, corrigir e verificar que a sessão só começa com dados fictícios válidos.",
       "Alternar a visibilidade da senha pelo teclado e conferir que o valor digitado se conserva.",
       "Enviar as credenciais fictícias com Enter e conferir a sessão da variante.",
       "Abrir recuperação e cadastro e conferir os destinos da variante.",
-      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência.",
       "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "pending": [
+      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência."
     ],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/card/logout": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir após um acesso fictício e conferir o estado de sessão ativa.",
       "Encerrar pelo teclado e conferir confirmação e remoção das ações exclusivas da sessão ativa.",
       "Recarregar a página e conferir que a sessão permanece encerrada.",
       "Voltar ao acesso da mesma variante e repetir uma entrada fictícia.",
       "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/card/register": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir campos de nome, e-mail, senha e confirmação e seus rótulos.",
-      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
       "Enviar vazio, com e-mail malformado e com senhas divergentes e conferir a correção pelo teclado.",
       "Alternar a visibilidade das senhas e conferir o indicador ao editar uma senha longa e então uma curta.",
       "Enviar dados fictícios válidos, conferir confirmação e seguir para a tela de e-mail da variante.",
-      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência.",
       "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
+    ],
+    "pending": [
+      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
+      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência."
     ],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/card/reset-password": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir a partir da recuperação da variante e conferir os dois campos da nova senha.",
       "Tentar enviar uma senha curta e depois duas senhas diferentes, conferir o erro e corrigir.",
       "Alternar a visibilidade dos dois campos e conferir a atualização do indicador de força.",
       "Enviar senhas fictícias coincidentes e conferir a confirmação e o retorno ao acesso da variante.",
       "Conferir a estrutura em card, a ordem do foco e a legibilidade em celular e desktop nos temas claro e escuro."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/simple/confirm-mail": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir a confirmação e conferir a orientação sobre o e-mail de demonstração.",
       "Acionar a confirmação pelo teclado e conferir a mensagem, o foco e o bloqueio de nova confirmação.",
       "Voltar ao acesso e conferir que o destino pertence à mesma variante.",
       "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/simple/forgot-password": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Localizar o campo de e-mail e a instrução de recuperação.",
       "Enviar sem preencher e com e-mail malformado, conferir a indicação de erro e corrigir o campo.",
       "Enviar e-mail fictício válido e conferir o retorno de recuperação simulada.",
       "Abrir a redefinição pelo atalho disponível e retornar pela navegação de autenticação da mesma variante.",
       "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/simple/lock-screen": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir o bloqueio após uma sessão ativa e conferir a identificação fictícia e o estado bloqueado.",
       "Tentar avançar com senha vazia ou curta, corrigir e conferir o controle Mostrar senha.",
       "Desbloquear com senha fictícia válida e conferir a retomada da sessão da variante.",
       "Recarregar ou navegar pelo histórico após bloquear e conferir que a sessão anterior segue bloqueada até nova entrada.",
       "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/simple/login": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir rótulos de e-mail e senha e navegar pelos campos na ordem com Tab.",
       "Enviar vazio e com e-mail malformado, corrigir e verificar que a sessão só começa com dados fictícios válidos.",
       "Alternar a visibilidade da senha pelo teclado e conferir que o valor digitado se conserva.",
       "Enviar as credenciais fictícias com Enter e conferir a sessão da variante.",
       "Abrir recuperação e cadastro e conferir os destinos da variante.",
-      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência.",
       "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "pending": [
+      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência."
     ],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/simple/logout": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir após um acesso fictício e conferir o estado de sessão ativa.",
       "Encerrar pelo teclado e conferir confirmação e remoção das ações exclusivas da sessão ativa.",
       "Recarregar a página e conferir que a sessão permanece encerrada.",
       "Voltar ao acesso da mesma variante e repetir uma entrada fictícia.",
       "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/simple/register": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir campos de nome, e-mail, senha e confirmação e seus rótulos.",
-      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
       "Enviar vazio, com e-mail malformado e com senhas divergentes e conferir a correção pelo teclado.",
       "Alternar a visibilidade das senhas e conferir o indicador ao editar uma senha longa e então uma curta.",
       "Enviar dados fictícios válidos, conferir confirmação e seguir para a tela de e-mail da variante.",
-      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência.",
       "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
+    ],
+    "pending": [
+      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
+      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência."
     ],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/simple/reset-password": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir a partir da recuperação da variante e conferir os dois campos da nova senha.",
       "Tentar enviar uma senha curta e depois duas senhas diferentes, conferir o erro e corrigir.",
       "Alternar a visibilidade dos dois campos e conferir a atualização do indicador de força.",
       "Enviar senhas fictícias coincidentes e conferir a confirmação e o retorno ao acesso da variante.",
       "Conferir a composição centralizada da variante simples, a ordem do foco e a legibilidade em celular e desktop nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/split/confirm-mail": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir a confirmação e conferir a orientação sobre o e-mail de demonstração.",
       "Acionar a confirmação pelo teclado e conferir a mensagem, o foco e o bloqueio de nova confirmação.",
       "Voltar ao acesso e conferir que o destino pertence à mesma variante.",
       "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/split/forgot-password": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Localizar o campo de e-mail e a instrução de recuperação.",
       "Enviar sem preencher e com e-mail malformado, conferir a indicação de erro e corrigir o campo.",
       "Enviar e-mail fictício válido e conferir o retorno de recuperação simulada.",
       "Abrir a redefinição pelo atalho disponível e retornar pela navegação de autenticação da mesma variante.",
       "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/split/lock-screen": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir o bloqueio após uma sessão ativa e conferir a identificação fictícia e o estado bloqueado.",
       "Tentar avançar com senha vazia ou curta, corrigir e conferir o controle Mostrar senha.",
       "Desbloquear com senha fictícia válida e conferir a retomada da sessão da variante.",
       "Recarregar ou navegar pelo histórico após bloquear e conferir que a sessão anterior segue bloqueada até nova entrada.",
       "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/split/login": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir rótulos de e-mail e senha e navegar pelos campos na ordem com Tab.",
       "Enviar vazio e com e-mail malformado, corrigir e verificar que a sessão só começa com dados fictícios válidos.",
       "Alternar a visibilidade da senha pelo teclado e conferir que o valor digitado se conserva.",
       "Enviar as credenciais fictícias com Enter e conferir a sessão da variante.",
       "Abrir recuperação e cadastro e conferir os destinos da variante.",
-      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência.",
       "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "pending": [
+      "Conferir a presença e o comportamento demonstrativo de Lembrar acesso e das opções alternativas de entrada exibidas na referência."
     ],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/split/logout": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir após um acesso fictício e conferir o estado de sessão ativa.",
       "Encerrar pelo teclado e conferir confirmação e remoção das ações exclusivas da sessão ativa.",
       "Recarregar a página e conferir que a sessão permanece encerrada.",
       "Voltar ao acesso da mesma variante e repetir uma entrada fictícia.",
       "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
     ],
+    "pending": [],
     "evidence": "reports/frente5-paginas.md"
   },
   "pages/authentication/split/register": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir campos de nome, e-mail, senha e confirmação e seus rótulos.",
-      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
       "Enviar vazio, com e-mail malformado e com senhas divergentes e conferir a correção pelo teclado.",
       "Alternar a visibilidade das senhas e conferir o indicador ao editar uma senha longa e então uma curta.",
       "Enviar dados fictícios válidos, conferir confirmação e seguir para a tela de e-mail da variante.",
-      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência.",
       "Conferir a separação entre contexto e formulário em desktop, a ordem do foco e o empilhamento em celular nos dois temas."
+    ],
+    "pending": [
+      "Conferir orientação e link de termos, e o estado de aceitação antes de enviar, conforme a referência.",
+      "Retornar ao acesso e conferir o tratamento demonstrativo das opções alternativas de cadastro da referência."
     ],
     "evidence": "reports/frente5-paginas.md"
   },

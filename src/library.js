@@ -631,7 +631,9 @@
       'reset-password':'Redefinição demonstrativa concluída.',
       register:'Cadastro fictício validado.'
     };
-    display(registration?'Dados da conta fictícia':recovery?'Dados para recuperar acesso':reset?'Nova senha fictícia':'Dados de acesso',`<form id="auth-form">${registration?field('Nome fictício','auth-name'):''}
+    display(registration?'Dados da conta fictícia':recovery?'Dados para recuperar acesso':reset?'Nova senha fictícia':lock?'Desbloquear sessão demonstrativa':'Dados de acesso',`
+      ${lock?'<p><strong>Pessoa de demonstração</strong></p><p>Sessão bloqueada. Informe uma senha fictícia para continuar.</p>':''}
+      <form id="auth-form">${registration?field('Nome fictício','auth-name'):''}
       ${reset||lock?'':field('E-mail fictício','auth-email','email','required autocomplete="off"')}
       ${pass?field('Senha fictícia','auth-password','password','required minlength="8" autocomplete="new-password"'):''}
       ${confirmation?field('Repita a senha fictícia','auth-confirm-password','password','required minlength="8" autocomplete="new-password"'):''}

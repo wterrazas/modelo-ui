@@ -149,3 +149,5 @@ Foram verificadas a agenda, chat, rotas de comércio e aprendizagem, caixa posta
 O fechamento de Aplicações incluiu nível do curso, lista e ações de eventos, vínculos entre mural e atividade, estados de equipes e notificações, além da navegação, filtros e relatório de suporte. A frente chegou a 114/114. A frente Páginas abriu com três verificações na confirmação de e-mail em card.
 
 Foram mapeadas as 36 páginas da frente 5 com 175 critérios. O painel ganhou grupos por família para facilitar o acompanhamento. Foram preservadas as três verificações registradas na confirmação de e-mail em card. [Frente 5](../reports/frente5-paginas.md)
+
+A frente 5 chegou a 100/175 critérios. Foram verificados 97 critérios adicionais nas variantes de autenticação. O bloqueio de sessão passou a identificar a pessoa fictícia e a explicar como retomar o acesso. [Frente 5](../reports/frente5-paginas.md#rodada-de-autenticação)

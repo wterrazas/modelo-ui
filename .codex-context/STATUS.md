@@ -176,3 +176,5 @@ Aplicações chegou a 80/114 critérios verificados (70,2%). Restam 34 critério
 Aplicações concluiu 114/114 critérios nas 38 páginas mapeadas. Páginas começou com três critérios verificados na confirmação de e-mail em card e 1/36 páginas mapeadas. A classificação de equivalência integral segue a auditoria por página. [Aplicações](../reports/frente4-aplicacoes.md#fechamento-dos-34-critérios) · [Páginas](../reports/frente5-paginas.md)
 
 A frente Páginas tem 36/36 páginas mapeadas e 175 critérios. A confirmação de e-mail em card conserva três verificações. Há 172 critérios pendentes e 36 páginas com equivalência parcial. [Frente 5](../reports/frente5-paginas.md)
+
+A frente Páginas chegou a 100/175 critérios verificados nas 36 páginas mapeadas. A rodada acrescentou 97 verificações de autenticação e deixou 75 pendências. [Frente 5](../reports/frente5-paginas.md#rodada-de-autenticação)
