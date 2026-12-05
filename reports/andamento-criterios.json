@@ -982,19 +982,18 @@
   },
   "modules/forms/advance/advance-select": {
     "verified": [
-      "Filtrar unidades, selecionar e preservar a seleção mesmo em uma busca sem resultados."
-    ],
-    "pending": [
+      "Filtrar unidades, selecionar e preservar a seleção mesmo em uma busca sem resultados.",
       "Comparar o exemplo «Multiple Select Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Single Select Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Validation Example» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Multiple Select Example",
       "Single Select Example",
       "Validation Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/formularios-selecoes.md"
   },
   "modules/forms/advance/date-picker": {
     "evidence": "reports/formularios-estados.md",
@@ -1113,9 +1112,7 @@
   },
   "modules/forms/basic/checks": {
     "verified": [
-      "Combinar caixa de seleção e opção exclusiva e confirmar os valores no envio."
-    ],
-    "pending": [
+      "Combinar caixa de seleção e opção exclusiva e confirmar os valores no envio.",
       "Comparar o exemplo «Checks» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Indeterminate» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Radios» com a rota local e verificar seus estados.",
@@ -1123,6 +1120,7 @@
       "Comparar o exemplo «Check Inline» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Radio Inline» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Checks",
       "Indeterminate",
@@ -1131,7 +1129,7 @@
       "Check Inline",
       "Radio Inline"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/formularios-selecoes.md"
   },
   "modules/forms/basic/form-control": {
     "verified": [],
@@ -1214,30 +1212,32 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/forms/basic/select": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Default» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizing» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Default",
       "Sizing"
-    ]
+    ],
+    "evidence": "reports/formularios-selecoes.md"
   },
   "modules/forms/floating-labels": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Form Validation» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Textarea» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Selects» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Form Validation",
       "Textarea",
       "Selects"
-    ]
+    ],
+    "evidence": "reports/formularios-selecoes.md"
   },
   "modules/forms/validation": {
     "evidence": "reports/formularios-estados.md#verificação-no-cloud",

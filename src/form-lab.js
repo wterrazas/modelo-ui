@@ -187,10 +187,12 @@ function banparaFormLab(view, page, {copy,card}) {
     campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
       label('Observações','<textarea name="observacoes" maxlength="250"></textarea>')),
     marcacao: () => form(`<fieldset><legend>Canais de aviso</legend>
-      <label><input type="checkbox" name="canal" value="E-mail"> E-mail</label>
-      <label><input type="checkbox" name="canal" value="Portal"> Portal</label></fieldset>
-      <fieldset><legend>Frequência</legend><label><input type="radio" name="frequencia" value="Diária" checked> Diária</label>
-      <label><input type="radio" name="frequencia" value="Semanal"> Semanal</label></fieldset>`),
+      <label class="lab-master-check"><input id="lab-all-channels" type="checkbox"> Selecionar todos os canais</label>
+      <div class="lab-inline-options"><label><input type="checkbox" name="canal" value="E-mail"> E-mail</label>
+      <label><input type="checkbox" name="canal" value="Portal"> Portal</label></div></fieldset>
+      <fieldset><legend>Frequência</legend><div class="lab-inline-options"><label><input type="radio" name="frequencia" value="Diária" checked> Diária</label>
+      <label><input type="radio" name="frequencia" value="Semanal"> Semanal</label></div></fieldset>
+      <label class="lab-switch"><input type="checkbox" role="switch" name="resumo" value="sim"> Resumo semanal</label>`),
     'grupo-input': () => form(`<label class="lab-field"><span>Valor fictício em reais</span><span class="lab-input-group"><span aria-hidden="true">R$</span>
       <input name="valor" type="number" min="0" step="0.01" required></span></label>
       <label class="lab-field"><span>Identificador do portal</span><span class="lab-input-group"><span aria-hidden="true">@</span>
@@ -210,9 +212,13 @@ function banparaFormLab(view, page, {copy,card}) {
     </div>`,
     selecao: () => form(select('Área',['Atendimento','Operações','Tecnologia'],'name="area"')+
       select('Unidades fictícias',['Belém','Marabá','Santarém'],'name="unidade" multiple size="3" aria-describedby="lab-hint"')+
-      '<small id="lab-hint">Use Ctrl, Cmd ou Shift para selecionar mais de uma unidade.</small>'),
-    'rotulo-flutuante': () => form(`<div class="lab-floating"><input id="lab-float" name="email" type="email" placeholder=" " required>
-      <label for="lab-float">E-mail fictício</label></div>`),
+      '<small id="lab-hint">Use Ctrl, Cmd ou Shift para selecionar mais de uma unidade.</small>'+
+      '<label class="lab-field">Tamanho dos seletores <select id="lab-native-size"><option value="normal">Padrão</option><option value="compact">Compacto</option><option value="large">Amplo</option></select></label>'),
+    'rotulo-flutuante': () => form(`<div class="lab-floating"><input id="lab-float" name="email" type="email" placeholder=" " required aria-describedby="lab-float-error">
+      <label for="lab-float">E-mail fictício</label></div><p id="lab-float-error" role="status" hidden></p>
+      <div class="lab-floating"><textarea id="lab-float-note" name="observacoes" placeholder=" " maxlength="250"></textarea><label for="lab-float-note">Observações</label></div>
+      <div class="lab-floating"><select id="lab-float-area" name="area"><option value="">Selecione</option>
+      <option>Atendimento</option><option>Operações</option></select><label for="lab-float-area">Área</label></div>`),
     wizard: () => `<div class="wizard-progress">
       <p id="lab-step" class="muted" role="status"></p>
       <ol aria-label="Etapas da solicitação">${['Contato','Solicitação','Revisão'].map((title,index)=>
@@ -239,7 +245,12 @@ function banparaFormLab(view, page, {copy,card}) {
     'selecao-avancada': () => `${text('Filtrar unidades','id="lab-filter" type="search" autocomplete="off"')}
       <fieldset id="lab-options"><legend>Resultados</legend>${['Belém','Marabá','Santarém','Castanhal','Altamira'].map(city=>
         `<label><input type="checkbox" value="${city}"> ${city}</label>`).join('')}</fieldset>
-      <p id="lab-no-matches" hidden>Nenhuma unidade encontrada.</p><ul id="lab-selection" aria-label="Unidades selecionadas"></ul>${status}`,
+      <p id="lab-no-matches" hidden>Nenhuma unidade encontrada.</p><ul id="lab-selection" aria-label="Unidades selecionadas"></ul>${status}
+      <form class="lab-form" id="lab-single-unit" novalidate>
+      <label class="lab-field">Unidade principal <select id="lab-primary-unit" required aria-describedby="lab-unit-error">
+      <option value="">Selecione</option><option>Belém</option><option>Marabá</option><option>Santarém</option></select></label>
+      <p id="lab-unit-error" role="status" hidden></p><button class="btn" type="submit">Confirmar unidade principal</button>
+      <p id="lab-unit-result" role="status"></p></form>`,
     editor: () => `<div class="library-row"><button type="button" class="btn secondary" data-format="**">Negrito</button>
       <button type="button" class="btn secondary" data-format="_">Itálico</button>
       <button type="button" class="btn secondary" data-editor-block="# ">Título</button>
@@ -1299,8 +1310,60 @@ function banparaFormLab(view, page, {copy,card}) {
     };
     draw();
   }
+  if (page.id === 'marcacao') {
+    const master=$('#lab-all-channels'), channels=all('[name="canal"]');
+    function sync(){
+      const count=channels.filter(channel=>channel.checked).length;
+      master.checked=count===channels.length;
+      master.indeterminate=count>0 && count<channels.length;
+    }
+    master.onchange=()=>{channels.forEach(channel=>{channel.checked=master.checked;});sync();};
+    channels.forEach(channel=>{channel.onchange=sync;});
+    sync();
+  }
+  if (page.id === 'selecao') {
+    const size=$('#lab-native-size');
+    size.onchange=()=>{localForm.dataset.selectSize=size.value;};
+  }
+  if (page.id === 'rotulo-flutuante') {
+    const email=$('#lab-float'), error=$('#lab-float-error');
+    function showError(){
+      error.hidden=false;
+      error.textContent=email.validity.valueMissing?'Informe um e-mail fictício.':'Informe um e-mail no formato nome@exemplo.test.';
+      email.setAttribute('aria-invalid','true');
+    }
+    email.addEventListener('invalid',showError);
+    email.addEventListener('input',()=>{
+      if(email.validity.valid){
+        error.hidden=true;
+        error.textContent='';
+        email.removeAttribute('aria-invalid');
+      }else if(!error.hidden)showError();
+    });
+  }
   if (page.id === 'selecao-avancada') {
     const filter=$('#lab-filter'), options=all('#lab-options input');
+    const single=$('#lab-single-unit'), primary=$('#lab-primary-unit');
+    const error=$('#lab-unit-error'), result=$('#lab-unit-result');
+    primary.onchange=()=>{
+      error.hidden=true;
+      error.textContent='';
+      result.textContent='';
+      primary.removeAttribute('aria-invalid');
+    };
+    single.onsubmit=event=>{
+      event.preventDefault();
+      if(!primary.value){
+        primary.setAttribute('aria-invalid','true');
+        error.hidden=false;
+        error.textContent='Selecione uma unidade principal.';
+        result.textContent='';
+        primary.focus();
+        return;
+      }
+      result.textContent='Unidade principal confirmada: '+primary.value+'.';
+    };
+
     filter.oninput=()=>{
       const search=filter.value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu,'');
       const matches=options.filter(input=>{

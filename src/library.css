@@ -1078,3 +1078,17 @@ button.action-block{width:100%;justify-content:center}
 #library-view #demo-drawer:is([data-placement="top"],[data-placement="bottom"]){width:100%;max-width:100%;height:auto}
 #library-view #demo-drawer[data-placement="top"]{margin:0 auto auto}
 #library-view #demo-drawer[data-placement="bottom"]{margin:auto auto 0}
+.lab-inline-options{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.lab-master-check{display:block;margin-bottom:.55rem}
+.lab-switch{display:flex;align-items:center;gap:.5rem}
+.lab-switch input[role="switch"]{appearance:none;position:relative;width:2.3rem;height:1.3rem;margin:0;border:1px solid var(--text);border-radius:1rem;background:var(--card)}
+.lab-switch input[role="switch"]::after{content:'';position:absolute;inset:.13rem auto auto .14rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--text)}
+.lab-switch input[role="switch"]:checked{background:var(--primary)}
+.lab-switch input[role="switch"]:checked::after{left:1.12rem;background:var(--card)}
+.lab form[data-select-size="compact"] select:not(#lab-native-size){padding:.24rem .4rem}
+.lab form[data-select-size="large"] select:not(#lab-native-size){padding:.7rem .8rem}
+.lab .lab-floating :is(textarea,select){padding:1.35rem .7rem .35rem}
+.lab-floating :is(textarea:focus,textarea:not(:placeholder-shown),select)+label{top:.25rem;font-size:.75rem}
+#library-view .lab-floating label{color:var(--text)}
+#library-view #lab-float-error,#library-view #lab-unit-error{color:#9b1935}
+body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error{color:#ffb8c9}
