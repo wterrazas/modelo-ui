@@ -893,10 +893,12 @@
     "route": "recuperacao",
     "links": [
       "#/catalogo",
+      "#/confirmacao-email",
       "#/login",
       "#/recuperacao",
       "#/redefinicao",
-      "#/registro"
+      "#/registro",
+      "#/suporte"
     ],
     "unknown": []
   },
@@ -962,10 +964,12 @@
     "route": "recuperacao-card",
     "links": [
       "#/catalogo",
+      "#/confirmacao-email-card",
       "#/login-card",
       "#/recuperacao-card",
       "#/redefinicao-card",
-      "#/registro-card"
+      "#/registro-card",
+      "#/suporte"
     ],
     "unknown": []
   },
@@ -1031,10 +1035,12 @@
     "route": "recuperacao-split",
     "links": [
       "#/catalogo",
+      "#/confirmacao-email-split",
       "#/login-split",
       "#/recuperacao-split",
       "#/redefinicao-split",
-      "#/registro-split"
+      "#/registro-split",
+      "#/suporte"
     ],
     "unknown": []
   },

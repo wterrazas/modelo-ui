@@ -175,3 +175,5 @@ A terceira rodada confirmou 20 páginas adicionais, divididas entre dez componen
 A quarta rodada confirmou mais 15 páginas de componentes, formulários e coleções de ícones. O inventário está em 48/208. As variantes verificadas e o roteiro de testes estão no [relatório da rodada](../reports/equivalencia-integral-rodada-4.md).
 
 A quinta rodada confirmou mais 17 páginas, entre guias, páginas de erro, histórico e seis componentes. O inventário está em 65/208. Os procedimentos e casos exercitados estão no [relatório da rodada](../reports/equivalencia-integral-rodada-5.md).
+
+A sexta rodada confirmou mais 13 páginas de autenticação. O inventário está em 78/208. O novo roteiro cobre confirmação, recuperação, redefinição e bloqueio nas três apresentações e encerramento na variante simples. [Relatório](../reports/equivalencia-integral-rodada-6.md)

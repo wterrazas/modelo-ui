@@ -63,3 +63,5 @@ A terceira rodada levou a equivalência integral a 33/208 páginas. Permanecem 1
 A quarta rodada levou a equivalência integral a 48/208 páginas. O inventário registra 160 referências parciais. [Relatório](../reports/equivalencia-integral-rodada-4.md)
 
 A quinta rodada levou a equivalência integral a 65/208 páginas. O inventário registra 143 referências parciais. [Relatório](../reports/equivalencia-integral-rodada-5.md)
+
+A sexta rodada levou a equivalência integral a 78/208 páginas. O inventário registra 130 referências parciais, incluindo as variantes de autenticação fora do recorte desta entrega. [Relatório](../reports/equivalencia-integral-rodada-6.md)

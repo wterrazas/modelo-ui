@@ -41,7 +41,7 @@ const partialMatches = {
 };
 const integralEvidence = new Set();
 const requiredScenarios = ['1440x900-dark', '1440x900-light', '390x844-dark', '390x844-light'];
-for (const family of ['utilitarios', 'componentes', 'paginas']) {
+for (const family of ['utilitarios', 'componentes', 'paginas', 'autenticacao']) {
   const entries = await json(`reports/equivalencia-integral-${family}.json`, {});
   for (const [id, entry] of Object.entries(entries)) {
     const scenarios = entry.scenarios.map(({width, height, theme}) => `${width}x${height}-${theme}`).sort();

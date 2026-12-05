@@ -598,6 +598,8 @@
     };
   }
 
+  const authDeliveries = new Map();
+
   function authPage(page) {
     const {flow,variant} = page;
     const family = pages.filter(candidate=>candidate.kind==='auth' && candidate.variant===variant);
@@ -615,7 +617,7 @@
     const navigation = (links) => `<div class="library-links">${links.join('')}</div>`;
     function display(title, body) {
       const context = variant==='split' ? card('Acesso de demonstração',
-        '<p>Use uma conta fictícia para explorar as telas de acesso, recuperação e encerramento de sessão.</p>') : '';
+        '<p>Use uma conta fictícia para explorar as telas de acesso, recuperação e encerramento de sessão.</p><p><a href="#inicio">Voltar à página inicial</a></p>') : '';
       view.insertAdjacentHTML('beforeend',`<div class="library-auth library-auth-${variant}">${context}${card(title,body)}</div>`);
     }
     if (flow==='logout') {
@@ -623,13 +625,21 @@
         ${navigation([authLink('login','Abrir acesso'),...(session()?[authLink('lock-screen','Bloquear sessão')]:[])])}
         ${session()?button('Encerrar sessão','id="auth-signout"'):''}`);
       const control=one('#auth-signout');
-      if (control) control.onclick=()=>{sessionStorage.removeItem(sessionKey);route();};
+      if (control) control.onclick=()=>{
+        sessionStorage.removeItem(sessionKey);
+        authDeliveries.delete(variant);
+        route();
+      };
       return;
     }
     if (flow==='confirm-mail') {
+      const delivery=authDeliveries.get(variant);
+      const recipient=delivery?.email || 'pessoa@example.test';
       display('Confirmar e-mail fictício',`<p>A confirmação é simulada nesta tela. Nenhum e-mail será enviado.</p>
+        <p>Confira o destinatário da demonstração: <strong id="auth-recipient">${escape(recipient)}</strong>.</p>
         ${button('Confirmar e-mail','id="auth-confirm"')}<p id="auth-result" role="status"></p>
-        ${navigation([authLink('login','Voltar ao acesso')])}`);
+        ${navigation([authLink('login','Voltar ao acesso'),
+          ...(delivery?.flow==='forgot-password'?[authLink('reset-password','Abrir redefinição de senha')]:[])])}`);
       one('#auth-confirm').onclick=()=>{
         one('#auth-result').textContent='Endereço fictício confirmado.';
         one('#auth-confirm').disabled=true;
@@ -646,7 +656,9 @@
       register:'Cadastro fictício validado.'
     };
     display(registration?'Dados da conta fictícia':recovery?'Dados para recuperar acesso':reset?'Nova senha fictícia':lock?'Desbloquear sessão demonstrativa':'Dados de acesso',`
-      ${lock?'<p><strong>Pessoa de demonstração</strong></p><p>Sessão bloqueada. Informe uma senha fictícia para continuar.</p>':''}
+      ${lock?'<p class="library-row"><span class="ui-avatar" aria-hidden="true">PD</span><strong>Pessoa de demonstração</strong></p><p>Sessão bloqueada. Informe uma senha fictícia para continuar.</p>':''}
+      ${recovery?'<p>Informe o e-mail fictício para simular a criação de um link de recuperação.</p>':''}
+      ${reset?'<p>Preencha e confirme uma nova senha fictícia. Ela será descartada ao concluir.</p>':''}
       <form id="auth-form">${registration?field('Nome fictício','auth-name'):''}
       ${reset||lock?'':field('E-mail fictício','auth-email','email','required autocomplete="off"')}
       ${pass?field('Senha fictícia','auth-password','password','required minlength="8" autocomplete="new-password"'):''}
@@ -659,9 +671,11 @@
       <button class="btn">${recovery?'Simular recuperação':reset?'Simular redefinição':registration?'Simular cadastro':'Simular acesso'}</button>
       <p id="auth-result" role="status"></p>
       ${navigation([authLink('login','Acesso'),authLink('register','Cadastro fictício'),authLink('forgot-password','Recuperar acesso'),
-        ...(recovery?[authLink('reset-password','Abrir redefinição de senha')]:[]),
+        ...(recovery?[authLink('reset-password','Abrir redefinição de senha'),
+          '<a href="#/suporte">Preciso de ajuda para recuperar o acesso</a>']:[]),
         ...(registration?[authLink('confirm-mail','Abrir confirmação de e-mail')]:[])])}
       </form>
+      ${recovery?`<p id="auth-recovery-notice" hidden>${authLink('confirm-mail','Abrir aviso de recuperação')}</p>`:''}
       ${flow==='login'||registration?`<div class="library-row" aria-label="Opções de conta fictícia" role="group">
         ${['Google','Facebook'].map(provider=>button('Simular com '+provider,`data-auth-provider="${provider}"`)).join('')}
       </div>`:''}
@@ -728,12 +742,24 @@
     form.onsubmit=event=>{
       event.preventDefault();
       if (remembered) save(rememberKey,remembered.checked?email.value:'');
+      if (recovery || registration) authDeliveries.set(variant,{email:email.value,flow});
+      if (reset) authDeliveries.delete(variant);
       event.currentTarget.reset();
       if (pass) password.type='password';
       if (repeated) {repeated.type='password';repeated.setCustomValidity('');}
       if (registration || reset) one('#auth-strength').textContent='Use ao menos oito caracteres.';
-      if (messages[flow]) one('#auth-result').textContent=messages[flow];
-      else {sessionStorage.setItem(sessionKey,'active');location.hash=item('logout').route;}
+      if (messages[flow]) {
+        const result=one('#auth-result');
+        result.textContent=messages[flow];
+        if (recovery) one('#auth-recovery-notice').hidden=false;
+        if (recovery || reset) {
+          result.tabIndex=-1;
+          result.focus();
+        }
+      } else {
+        sessionStorage.setItem(sessionKey,'active');
+        location.hash=item('logout').route;
+      }
     };
   }
 

@@ -1,0 +1,15 @@
+# Sexta rodada de equivalência integral
+
+O inventário passou de 65 para 78 páginas confirmadas de um total de 208. A rodada comparou quatro fluxos de autenticação nas três apresentações do Falcon 3.26.0 e a página simples de encerramento de sessão. A biblioteca executa os fluxos com dados fictícios no navegador.
+
+| Fluxo | Páginas de referência | Comportamentos exercitados |
+| --- | --- | --- |
+| Confirmação de e-mail | [Simples](https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/confirm-mail.html) · [Card](https://prium.github.io/falcon/v3.26.0/pages/authentication/card/confirm-mail.html) · [Dividida](https://prium.github.io/falcon/v3.26.0/pages/authentication/split/confirm-mail.html) | Destinatário e orientação, confirmação por teclado, foco no resultado e retorno ao acesso da mesma variante. |
+| Recuperação de acesso | [Simples](https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/forgot-password.html) · [Card](https://prium.github.io/falcon/v3.26.0/pages/authentication/card/forgot-password.html) · [Dividida](https://prium.github.io/falcon/v3.26.0/pages/authentication/split/forgot-password.html) | Rejeição de e-mail vazio ou malformado, ajuda com retorno pelo histórico, envio simulado, aviso com o destinatário informado e acesso à redefinição da mesma variante. |
+| Redefinição de senha | [Simples](https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/reset-password.html) · [Card](https://prium.github.io/falcon/v3.26.0/pages/authentication/card/reset-password.html) · [Dividida](https://prium.github.io/falcon/v3.26.0/pages/authentication/split/reset-password.html) | Campos obrigatórios, senha curta, confirmação divergente, revelação, correção, retorno de foco, limpeza e retorno ao acesso. |
+| Bloqueio de sessão | [Simples](https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/lock-screen.html) · [Card](https://prium.github.io/falcon/v3.26.0/pages/authentication/card/lock-screen.html) · [Dividida](https://prium.github.io/falcon/v3.26.0/pages/authentication/split/lock-screen.html) | Identificação fictícia, retirada do estado de sessão ativa, senha obrigatória, recarga, histórico e retomada da sessão de demonstração. |
+| Encerramento de sessão | [Simples](https://prium.github.io/falcon/v3.26.0/pages/authentication/simple/logout.html) | Encerramento via teclado, remoção das ações da sessão ativa, recarga da tela encerrada e retorno ao acesso. |
+
+O endereço digitado na recuperação permanece em memória apenas para a simulação. A auditoria conferiu que nem esse endereço nem a senha fictícia ficam em armazenamento local ou de sessão. Os outros fluxos de autenticação continuam com a classificação registrada no inventário.
+
+A [matriz](equivalencia-integral-autenticacao.json) registra as 52 combinações das novas páginas em desktop de 1440 × 900 e celular emulado de 390 × 844, nos temas claro e escuro. Para reproduzir, execute `npm run build`, `python scripts/verify-integral-auth.py`, `python scripts/verify-pages.py`, `npm run report:coverage` e `npm run build:andamento`.

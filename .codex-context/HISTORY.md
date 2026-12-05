@@ -179,3 +179,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A quarta rodada confirmou mais 15 páginas. Foram completados estados de navegação, revelação de imagens, sobreposições, busca aproximada, animação de texto, seleção de emojis, faixas fracionárias e coleções de ícones.
 
 - A quinta rodada confirmou mais 17 páginas. Foram revistos guias de configuração e build, controles de tema, recuperação de erros, histórico, paginação, grupos, avatares, carregamento, carrossel e hierarquia.
+
+- A sexta rodada confirmou mais 13 páginas de autenticação. A recuperação passou a abrir o aviso com o destinatário da demonstração e a manter a variante até a redefinição.

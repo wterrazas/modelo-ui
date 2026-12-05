@@ -214,3 +214,5 @@ A equivalência integral chegou a 33/208 (15,87%) na terceira rodada. Foram conf
 A quarta rodada elevou a equivalência integral a 48/208 (23,08%). As 15 páginas da rodada foram verificadas em 60 combinações de tela e tema. [Relatório](../reports/equivalencia-integral-rodada-4.md)
 
 A quinta rodada elevou a equivalência integral a 65/208 (31,25%). As 17 páginas passaram em 68 combinações de tela e tema. [Relatório](../reports/equivalencia-integral-rodada-5.md)
+
+A sexta rodada elevou a equivalência integral a 78/208 (37,50%). As 13 páginas de autenticação foram verificadas em 52 combinações de tela e tema. [Relatório](../reports/equivalencia-integral-rodada-6.md)
