@@ -16,7 +16,7 @@
 
 - O fluxo de loja usa clientes fictícios predefinidos. Os valores de entrega são fixos por modalidade, o cupom é demonstrativo e a seleção de pagamento é local. O fluxo não processa pagamentos nem emite documentos fiscais. A aprendizagem registra inscrição e progresso de um aluno local, sem gerenciamento de turma ou avaliação. Eventos, mensagens e notificações sociais são locais. Nenhum convite, e-mail ou aviso é enviado.
 
-- O mapa regional usa projeção e dados vetoriais locais, com seleção, zoom e navegação no Leaflet. Pesquisa de endereços, serviços do Google Maps, camadas de ruas e Street View seguem pendentes.
+- O mapa regional usa projeção e dados vetoriais locais, com seleção, zoom e navegação no Leaflet. A incorporação do Street View requer a chave de navegador da Maps Embed API. Pesquisa de endereços e camadas de ruas seguem pendentes.
 - O catálogo mostra dez ícones de cada coleção. Carrossel, componentes legados e vídeo usam APIs nativas e mídias locais. As variantes de navegação são prévias interativas dentro do layout padrão.
 - O inventário vincula cada página descoberta a uma demonstração. O status continua parcial porque os estados, interações e casos das referências não foram verificados integralmente, página por página.
 

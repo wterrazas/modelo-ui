@@ -12,6 +12,8 @@ const html = original
   .replace('</main>', '</div></main>')
   .replace('</body>', '<script src="commerce.js"></script><script src="learning.js"></script><script src="support-flow.js"></script><script src="collaboration.js"></script><script src="chart-lab.js"></script><script src="utility-lab.js"></script><script src="component-lab.js"></script><script src="form-lab.js"></script><script src="interface-lab.js"></script><script src="navigation-lab.js"></script><script src="supporting-pages.js"></script><script src="external-lab.js"></script><script src="chart-examples.js"></script><script src="table-examples.js"></script><script src="action-examples.js"></script><script src="social-feed.js"></script><script src="mailbox.js"></script><script src="page-builder.js"></script><script src="playground.js"></script><script src="board.js"></script><script src="agenda.js"></script><script src="chat.js"></script><script src="library.js"></script></body>');
 await mkdir('dist', { recursive: true });
+const mapsEmbedBrowserKey = process.env.BANPARA_MAPS_EMBED_BROWSER_KEY?.trim() || '';
+await writeFile('dist/maps-config.json', JSON.stringify({ mapsEmbedBrowserKey }));
 await writeFile('dist/index.html', html);
 await writeFile('dist/prototype.css', css);
 await writeFile('dist/marca.png', Buffer.from(logo.split(',')[1], 'base64'));

@@ -56,3 +56,7 @@ Para atualizar o inventário e a matriz, rode `npm run report:coverage` após os
 3. Para a biblioteca, execute `npm run build` e use `dist/`. Para o painel, execute `npm run build:andamento` e copie `dist-andamento/` para `dist/` no checkout de publicação do painel.
 4. Em cada checkout de publicação, escreva `.openai/hosting.json` com o ID confirmado na sessão ativa e com `static.directory` apontando para `dist`. Associe a distribuição ao SHA do GitHub, envie o commit de distribuição, empacote e publique no Sites. Preserve o acesso dos projetos existentes e aguarde o resultado de ambas as publicações.
 5. Informe os URLs retornados, o SHA de origem e qualquer impedimento que persista na sessão atual. Registre no handoff os destinos usados para facilitar a retomada. O [manifesto da biblioteca](../.openai/hosting.json) e o [manifesto do painel](../.openai/andamento-hosting.json) guardam os IDs conhecidos.
+
+### Street View no mapa regional
+
+O build aceita `BANPARA_MAPS_EMBED_BROWSER_KEY` para o exemplo de Street View em `#/mapa-regional`. Use uma chave de navegador do Google Maps Platform restrita à Maps Embed API e aos referenciadores do ambiente de teste ou do Sites ativo. O valor é incluído no build estático e fica visível ao navegador. Execute `npm run build` com essa variável definida apenas quando houver uma chave adequada. Sem a variável, o exemplo oferece o link para o panorama público no Google Maps.

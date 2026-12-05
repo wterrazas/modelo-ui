@@ -355,3 +355,59 @@ async function banparaLeafletExample(view,{card}) {
     status.textContent='Não foi possível carregar o mapa.';
   }
 }
+
+async function banparaStreetViewExample(view, {card}) {
+  // Ponto turístico público usado pelo exemplo do Falcon.
+  const location = '43.0795932,-79.0776385';
+  const link = new URL('https://www.google.com/maps/@');
+  link.search = new URLSearchParams({
+    api: '1', map_action: 'pano', viewpoint: location, heading: '180', pitch: '-30'
+  });
+  view.insertAdjacentHTML('beforeend', card('Panorama do Street View', `
+    <section class="lab street-view-demo">
+      <div class="library-row">
+        <a id="street-view-link" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+        <button class="btn" type="button" aria-expanded="false" aria-controls="street-view-preview" hidden>Carregar panorama</button>
+      </div>
+      <p id="street-view-status" role="status"></p>
+      <div id="street-view-preview" hidden></div>
+    </section>`));
+  const section = view.querySelector('.street-view-demo');
+  section.querySelector('a').href = link.href;
+  const trigger = section.querySelector('button');
+  const preview = section.querySelector('#street-view-preview');
+  const status = section.querySelector('#street-view-status');
+  let key;
+  try {
+    const response = await fetch('maps-config.json');
+    if (response.ok) ({mapsEmbedBrowserKey:key} = await response.json());
+  } catch {
+    // O link do provedor permanece disponível se a configuração falhar.
+  }
+  if (!section.isConnected) return;
+  if (!key || typeof key !== 'string') {
+    status.textContent = 'Abra o panorama no Google Maps.';
+    return;
+  }
+  trigger.hidden = false;
+  trigger.onclick = () => {
+    const open = preview.hidden;
+    preview.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    trigger.textContent = open ? 'Fechar panorama' : 'Carregar panorama';
+    if (!open) {
+      preview.replaceChildren();
+      status.textContent = 'Panorama fechado.';
+      return;
+    }
+    const url = new URL('https://www.google.com/maps/embed/v1/streetview');
+    url.search = new URLSearchParams({key, location, heading:'180', pitch:'-30'});
+    const frame = document.createElement('iframe');
+    frame.src = url.href;
+    frame.title = 'Panorama do Street View nas Cataratas do Niágara';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    preview.append(frame);
+    status.textContent = 'Panorama solicitado. Se a imagem não abrir, use o link para o Google Maps.';
+  };
+}

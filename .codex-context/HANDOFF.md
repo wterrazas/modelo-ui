@@ -119,3 +119,5 @@ Destinos de publicação desta rodada no Sites da sessão ativa. [Biblioteca](ht
 A frente 1 está em 460/467 e a próxima revisão deve concentrar-se nos sete critérios ainda abertos. Confira os players externos, o panorama do Google Maps, os testes assistivos e em aparelho físico. Após verificar 467/467, inicie o mapeamento das 99 páginas das frentes 2 a 9. [Evidências e sete critérios pendentes](../reports/frente1-fechamento.md).
 
 Destinos no Sites da sessão ativa. [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [Painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/#criterios-frente-1).
+
+A integração opcional de Street View em `#/mapa-regional` está preparada. Use a chave de navegador com restrições descrita em [Ambiente](ENVIRONMENT.md#street-view-no-mapa-regional) para verificar o panorama real. O reteste dos players externos e o inventário de comandos do editor estão no [relatório de critérios finais](../reports/frente1-fechamento.md#integração-e-reteste-dos-critérios-finais). Permanecem sete critérios em aberto, e a próxima frente aguarda o fechamento.
