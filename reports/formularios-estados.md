@@ -232,3 +232,9 @@ Em `#/faixa`, os exemplos padrão, verde e âmbar usam a mesma escala de 1 a 5 e
 O Falcon usa TinyMCE para edição rica. O Banpará usa texto Markdown com prévia. A revisão acrescentou título e lista simples e exercitou formatação de seleção por teclado, limite de 2.000 caracteres e exibição de HTML como texto. A equivalência permanece parcial. [Editor](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/editor.html)
 
 A revisão visual e o axe-core cobriram título, lista e texto literal nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos 12 cenários. [Auditoria](editor-formatting.json)
+
+### Listas numeradas e citações no editor
+
+Em `#/editor`, os comandos **Lista numerada** e **Citação** aplicam ou removem a formatação das linhas selecionadas. A lista começa no número informado no Markdown digitado. A prévia usa elementos de lista ordenada e citação, mantendo HTML digitado como texto. A aplicação devolve o foco e a seleção ao editor.
+
+Foram exercitados por teclado a aplicação, a conversão de lista para citação, a remoção e a coexistência de listas ordenadas e não ordenadas. A revisão cobriu 1440 × 900 e 390 × 844 em Chromium, nos temas claro e escuro. As quatro combinações passaram no axe-core para o conteúdo da rota e sem rolagem horizontal. Alinhamento, links, demais ferramentas do editor de referência, leitores de tela e aparelhos físicos seguem em aberto.

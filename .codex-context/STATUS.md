@@ -122,3 +122,5 @@ O [Site de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt
 O acesso pela Documentação, a mudança de entrega por teclado, a permanência da visão geral, o encaixe na largura da tela e a auditoria axe-core foram verificados em Chromium a 1440 × 900 e 390 × 844 nos temas claro e escuro, sem violações detectadas.
 
 O painel apresenta uma sequência explícita de execução pela dependência entre as frentes. A primeira é **Módulos da biblioteca**, começando pelos formulários e pela acessibilidade. A ordem de execução é independente dos percentuais de equivalência.
+
+Na frente 1, o editor Markdown ganhou listas numeradas e citações com aplicação, conversão e remoção por teclado. A prévia mantém o HTML digitado como texto. Os quatro cenários de tela e tema passaram no fluxo focado e na auditoria automatizada. A frente tem 109 correspondências parciais e nenhuma página integral verificada. [Evidências](../reports/formularios-estados.md#listas-numeradas-e-citações-no-editor).

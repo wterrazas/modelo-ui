@@ -51,10 +51,8 @@ Para atualizar o inventário e a matriz, rode `npm run report:coverage` após os
 
 ## Publicação no Sites
 
-Ao entregar mudanças no site, sincronize a `main` no GitHub, execute `npm run build` a partir desse commit e atualize o mesmo projeto indicado em [`.openai/hosting.json`](../.openai/hosting.json). Use a skill do Sites para obter acesso ao repositório de publicação e preservar a configuração privada.
-
-No checkout separado do Sites, atualize o manifesto e a distribuição `dist/`. Identifique no commit de distribuição o SHA usado no GitHub. Envie o commit de distribuição para a branch configurada do Sites e publique um arquivo tar com o manifesto e a distribuição desse commit. Aguarde o resultado da publicação e use o URL retornado pelo Sites para o acesso. [Modelo Banpará UI no Sites](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site)
-
-### Site do painel de andamento
-
-O painel tem [endereço próprio](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/) e compartilha o repositório GitHub com a biblioteca. Execute `npm run build:andamento` na `main`. No checkout de publicação do painel, copie `dist-andamento/` para `dist/` e `.openai/andamento-hosting.json` para `.openai/hosting.json`. Use o projeto do painel para enviar, empacotar e publicar esse checkout. O build padrão da biblioteca produz somente o catálogo.
+1. A cada commit, registre no painel a mudança e as verificações realizadas. Envie o commit à `main` e gere os dois builds a partir dele.
+2. Use o conector do Sites da sessão logada no momento para localizar os dois projetos editáveis. Os manifestos versionados são atalhos quando os projetos pertencem à sessão ativa. Se um ID for de outra sessão, procure o projeto correspondente no Sites atual. Se ele estiver ausente, crie um projeto privado nessa sessão. Mantenha a biblioteca e o painel em projetos separados.
+3. Para a biblioteca, execute `npm run build` e use `dist/`. Para o painel, execute `npm run build:andamento` e copie `dist-andamento/` para `dist/` no checkout de publicação do painel.
+4. Em cada checkout de publicação, escreva `.openai/hosting.json` com o ID confirmado na sessão ativa e com `static.directory` apontando para `dist`. Associe a distribuição ao SHA do GitHub, envie o commit de distribuição, empacote e publique no Sites. Preserve o acesso dos projetos existentes e aguarde o resultado de ambas as publicações.
+5. Informe os URLs retornados, o SHA de origem e qualquer impedimento que persista na sessão atual. Registre no handoff os destinos usados para facilitar a retomada. O [manifesto da biblioteca](../.openai/hosting.json) e o [manifesto do painel](../.openai/andamento-hosting.json) guardam os IDs conhecidos.

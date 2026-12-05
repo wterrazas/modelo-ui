@@ -97,3 +97,5 @@ Os marcos até a transferência registram o desenvolvimento no workspace pessoal
 O catálogo passou a expor os indicadores reais do inventário e as entregas registradas no Git em uma página vinculada à Documentação. A visão geral permanece estável durante a comparação histórica. O histórico usa relatórios versionados por commit e mantém separadas a contagem de verificações e a equivalência integral.
 
 O painel ganhou um Site independente, publicado na raiz do próprio domínio. O build da biblioteca deixou de incluir a página e o atalho na Documentação. Ambos os Sites partem da mesma `main`, com comandos de build e manifestos de publicação próprios.
+
+O editor ganhou comandos de lista numerada e citação, com prévia semântica e preservação da seleção. A regra de publicação passou a exigir a atualização do painel e a publicação dos dois builds a cada commit no Sites da sessão logada no momento.

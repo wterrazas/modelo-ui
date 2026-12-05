@@ -42,9 +42,7 @@ A localização do calendário de intervalo foi comparada com **Localization** e
 
 Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como referência visual e o Falcon 3.26.0 como referência funcional. Mantenha as simulações com dados fictícios e registre avanços em [STATUS.md](STATUS.md) e [HISTORY.md](HISTORY.md). As capturas históricas de terceiros servem como evidência de comparação. Consulte as [licenças](../THIRD-PARTY-LICENSES.md) para distribuição.
 
-O repositório GitHub contém o código de desenvolvimento. Quando uma entrega mudar o site, publique a `main` no GitHub e atualize a distribuição estática no mesmo [Modelo Banpará UI no Sites](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site). O [guia de publicação](ENVIRONMENT.md#publicação-no-sites) descreve a retomada.
-
-Use o mesmo projeto configurado em `.openai/hosting.json` e associe cada distribuição ao commit correspondente da `main` quando o conector confirmar acesso.
+A cada commit na `main`, atualize o painel e publique a biblioteca e o painel no Sites da sessão logada no momento. Use os projetos editáveis na sessão ativa. Se faltarem, crie os correspondentes privados nessa sessão e registre seus endereços. Consulte o [guia de publicação](ENVIRONMENT.md#publicação-no-sites).
 
 ## Retomada da validação de formulários
 
@@ -69,3 +67,9 @@ A entrega do editor partiu de `557481e`. Em `#/editor`, selecione linhas e use *
 Abra o [Site de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/). O comando `npm run build:andamento` combina `coverage.json` e `coverage-pages.json` com os marcos em `reports/andamento-entregas.json`. Ao acrescentar uma entrega ao histórico, use o SHA do commit que contém os resultados, confirme a quantidade de verificações aprovadas em `reports/e2e.json` daquele commit e registre totais, parciais e integrais do seu `coverage.json`. Insira a entrega mais recente no início. Registre a mudança de escopo ao comparar bases diferentes. Mantenha pendências do painel alinhadas com os relatórios e preserve a classificação parcial até a verificação completa dos critérios.
 
 O painel ordena as frentes em `scripts/build-andamento.mjs`. Trabalhe uma frente por vez quando o usuário solicitar. A sequência começa por **Módulos da biblioteca**, no recorte de formulários e acessibilidade, segue para **Widgets** e **Dashboards** e depois avança para **Aplicações**, **Páginas**, **Demonstrações**, **Documentação**, **Índice** e **Histórico**. Registre evidências e atualize a documentação a cada entrega.
+
+## Frente 1 em andamento
+
+A frente reúne 109 referências de módulos. Use 44 páginas com equivalência integral verificada como primeiro patamar de pelo menos 40% do inventário dessa frente. O registro atual segue com 109 correspondências parciais. Para retomar, abra `#/editor`, selecione duas linhas e alterne entre **Lista numerada** e **Citação** por teclado. A próxima revisão deve inventariar as ferramentas restantes do editor e retornar aos critérios em aberto de validação, datas e máscaras. Registre os critérios e suas evidências antes de promover uma página a integral.
+
+Os Sites editáveis nesta sessão foram a [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/) e o [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/). Reconfirme os destinos no Sites da sessão que estiver ativa na próxima entrega.

@@ -243,7 +243,9 @@ function banparaFormLab(view, page, {copy,card}) {
     editor: () => `<div class="library-row"><button type="button" class="btn secondary" data-format="**">Negrito</button>
       <button type="button" class="btn secondary" data-format="_">Itálico</button>
       <button type="button" class="btn secondary" data-editor-block="# ">Título</button>
-      <button type="button" class="btn secondary" data-editor-block="- ">Lista</button></div>
+      <button type="button" class="btn secondary" data-editor-block="- ">Lista</button>
+      <button type="button" class="btn secondary" data-editor-block="1. ">Lista numerada</button>
+      <button type="button" class="btn secondary" data-editor-block="> ">Citação</button></div>
       ${label('Texto em Markdown','<textarea id="lab-editor" maxlength="2000">Selecione este texto para formatar.</textarea>')}
       <h2>Prévia</h2><div id="lab-preview" class="lab-preview"></div><button type="button" class="btn" id="lab-copy">Copiar Markdown</button>${status}`,
     emoji: () => `${label('Mensagem','<textarea id="lab-emoji-text" maxlength="180"></textarea>')}
@@ -1334,23 +1336,29 @@ function banparaFormLab(view, page, {copy,card}) {
         container.append(node);
       }
     }
+    const blockMarker = /^(?:# |> |- |\d{1,4}\. )/;
     function draw(){
       preview.replaceChildren();
       let list;
       for(const line of editor.value.split('\n')){
-        if(line.startsWith('- ') && line.length>2){
-          if(!list){
-            list=document.createElement('ul');
+        const marker = line.match(blockMarker)?.[0] || '';
+        const content = line.slice(marker.length);
+        const listType = marker === '- ' ? 'ul' : /^\d/.test(marker) ? 'ol' : '';
+        if (listType && content) {
+          if (list?.localName !== listType) {
+            list = document.createElement(listType);
+            if (listType === 'ol') list.start = Number.parseInt(marker, 10);
             preview.append(list);
           }
-          const item=document.createElement('li');
-          appendInline(item,line.slice(2));
+          const item = document.createElement('li');
+          appendInline(item, content);
           list.append(item);
           continue;
         }
-        list=null;
-        const block=document.createElement(line.startsWith('# ') && line.length>2?'h3':'div');
-        appendInline(block,block.tagName==='H3'?line.slice(2):line || '\u00a0');
+        list = null;
+        const tag = content && marker === '# ' ? 'h3' : content && marker === '> ' ? 'blockquote' : 'div';
+        const block = document.createElement(tag);
+        appendInline(block, tag === 'div' ? line || '\u00a0' : content);
         preview.append(block);
       }
     }
@@ -1385,8 +1393,13 @@ function banparaFormLab(view, page, {copy,card}) {
       const nextBreak=value.indexOf('\n',last);
       const end=nextBreak===-1?value.length:nextBreak;
       const lines=value.slice(start,end).split('\n');
-      const remove=lines.every(line=>line.startsWith(marker));
-      const updated=lines.map(line=>remove?line.slice(marker.length):marker+line.replace(/^(?:# |\- )/,'')).join('\n');
+      const ordered = marker === '1. ';
+      const remove = lines.every(line => ordered ? /^\d{1,4}\. /.test(line) : line.startsWith(marker));
+      const updated = lines.map((line, index) => {
+        const content = line.replace(blockMarker, '');
+        if (remove) return content;
+        return (ordered ? `${index + 1}. ` : marker) + content;
+      }).join('\n');
       replaceText(updated,start,end,start,start+updated.length);
     };
     editor.onkeydown=event=>{
