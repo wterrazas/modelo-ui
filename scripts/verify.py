@@ -2391,7 +2391,7 @@ def e2e(browser):
                 opener.focus()
                 tab.keyboard.press('Enter')
                 dialog=tab.get_by_role('dialog',name='Acesso fictício')
-                email=dialog.get_by_label('E-mail fictício')
+                email=dialog.get_by_label('E-mail fictício',exact=True)
                 expect(email).to_be_focused()
                 email.fill('pessoa@example.test')
                 tab.evaluate("""() => new Promise(resolve => {

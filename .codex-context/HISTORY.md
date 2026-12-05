@@ -153,3 +153,5 @@ Foram mapeadas as 36 páginas da frente 5 com 175 critérios. O painel ganhou gr
 A frente 5 chegou a 100/175 critérios. Foram verificados 97 critérios adicionais nas variantes de autenticação. O bloqueio de sessão passou a identificar a pessoa fictícia e a explicar como retomar o acesso. [Frente 5](../reports/frente5-paginas.md#rodada-de-autenticação)
 
 A frente Páginas concluiu 175/175 critérios. A rodada verificou as 75 pendências e completou controles locais de autenticação, páginas de erro, navegação da privacidade, convites, preços, perfil e preferências. [Frente 5](../reports/frente5-paginas.md#fechamento-dos-75-critérios)
+
+A suíte de autenticação em celular passou a localizar o campo de e-mail pelo rótulo exato após a inclusão da opção de lembrar o e-mail.
