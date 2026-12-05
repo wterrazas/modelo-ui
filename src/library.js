@@ -747,7 +747,6 @@
     }
     if (page.kind==='docs' && page.id==='documentacao') {
       view.insertAdjacentHTML('beforeend',card('Referência técnica',`<div class="library-prose">
-        <p><a href="andamento.html">Ver andamento do projeto</a></p>
         <details open><summary>Arquitetura</summary><p>A página inicial é gerada a partir do protótipo aprovado. O catálogo e as rotas internas usam HTML, CSS e JavaScript, com exemplos sem backend.</p></details>
         <details><summary>Como criar uma página</summary><p>Adicione a rota no registro, implemente a demonstração e teste o acesso direto. O fragmento indica a página sem precisar de reescrita de URL no servidor.</p></details>
         <details><summary>Temas e tokens</summary><p>Use as propriedades CSS do protótipo para cor, superfícies e bordas. As preferências estão disponíveis em <a href="#/preferencias">Aparência</a>.</p><p><a href="#/tokens">Consultar valores dos tokens</a></p></details>

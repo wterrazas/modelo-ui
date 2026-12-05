@@ -54,3 +54,7 @@ Para atualizar o inventário e a matriz, rode `npm run report:coverage` após os
 Ao entregar mudanças no site, sincronize a `main` no GitHub, execute `npm run build` a partir desse commit e atualize o mesmo projeto indicado em [`.openai/hosting.json`](../.openai/hosting.json). Use a skill do Sites para obter acesso ao repositório de publicação e preservar a configuração privada.
 
 No checkout separado do Sites, atualize o manifesto e a distribuição `dist/`. Identifique no commit de distribuição o SHA usado no GitHub. Envie o commit de distribuição para a branch configurada do Sites e publique um arquivo tar com o manifesto e a distribuição desse commit. Aguarde o resultado da publicação e use o URL retornado pelo Sites para o acesso. [Modelo Banpará UI no Sites](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site)
+
+### Site do painel de andamento
+
+O painel tem [endereço próprio](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/) e compartilha o repositório GitHub com a biblioteca. Execute `npm run build:andamento` na `main`. No checkout de publicação do painel, copie `dist-andamento/` para `dist/` e `.openai/andamento-hosting.json` para `.openai/hosting.json`. Use o projeto do painel para enviar, empacotar e publicar esse checkout. O build padrão da biblioteca produz somente o catálogo.

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "npm run build && npm run preview",
     "build": "node scripts/build.mjs",
+    "build:andamento": "node scripts/build-andamento.mjs",
     "preview": "python -m http.server 3000 --bind 127.0.0.1 --directory dist",
     "test": "npm run build && python scripts/verify.py",
     "test:e2e": "python scripts/verify.py --mode e2e",

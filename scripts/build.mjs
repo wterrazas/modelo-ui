@@ -59,27 +59,3 @@ for (const name of ['activity','bell','book-open','calendar','check','download',
 await mkdir('dist/vendor/licenses',{recursive:true});
 await mkdir('dist/vendor/feather',{recursive:true});
 for (const [target,source] of Object.entries(vendorAssets)) await cp('node_modules/'+source,'dist/vendor/'+target);
-
-const coverage = JSON.parse(await readFile('coverage.json', 'utf8'));
-const referencePages = JSON.parse(await readFile('coverage-pages.json', 'utf8'));
-const labels = {
-  modules: 'Módulos da biblioteca', app: 'Aplicações', pages: 'Páginas',
-  documentation: 'Documentação', dashboard: 'Dashboards', demo: 'Demonstrações',
-  changelog: 'Histórico', index: 'Índice', widgets: 'Widgets'
-};
-const perCategory = new Map();
-for (const page of referencePages) {
-  if (!perCategory.has(page.category)) perCategory.set(page.category, []);
-  perCategory.get(page.category).push(page);
-}
-const fronts = Array.from(perCategory, ([category, entries]) => ({
-  label: labels[category] ?? category,
-  total: entries.length,
-  partial: entries.filter(page => page.implementation === 'partial').length,
-  complete: entries.filter(page => page.implementation === 'complete').length
-})).sort((first, second) => second.total - first.total);
-const deliveries = JSON.parse(await readFile('reports/andamento-entregas.json', 'utf8'));
-await writeFile('dist/andamento.json', JSON.stringify({ coverage, fronts, deliveries }));
-for (const filename of ['andamento.html', 'andamento.css', 'andamento.js']) {
-  await cp('src/' + filename, 'dist/' + filename);
-}

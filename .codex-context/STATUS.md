@@ -117,6 +117,6 @@ O editor foi exercitado com título, lista, alternância de formato por teclado,
 
 ## Painel de andamento
 
-A Documentação dá acesso a `/andamento.html` com a visão geral do inventário, equivalência por categoria, pendências e comparação de entregas por commit. A primeira série histórica reúne `5add50a`, `557481e` e `ce7e1f5`, com 289, 332 e 333 verificações aprovadas registradas nos respectivos commits. A equivalência integral segue em 0 de 208. O roteiro mantém em aberto a definição completa de critérios por página, necessária para medir conclusão global.
+O [Site de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/) tem a visão geral do inventário, equivalência por categoria, pendências e comparação de entregas por commit. A primeira série histórica reúne `5add50a`, `557481e` e `ce7e1f5`, com 289, 332 e 333 verificações aprovadas registradas nos respectivos commits. A equivalência integral segue em 0 de 208. O roteiro mantém em aberto a definição completa de critérios por página, necessária para medir conclusão global.
 
 O acesso pela Documentação, a mudança de entrega por teclado, a permanência da visão geral, o encaixe na largura da tela e a auditoria axe-core foram verificados em Chromium a 1440 × 900 e 390 × 844 nos temas claro e escuro, sem violações detectadas.
