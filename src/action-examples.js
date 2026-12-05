@@ -5,6 +5,10 @@ function banparaActionExamples(view,page,{card}) {
   const dropdown=`<details><summary>Mais ações</summary>${command('Consultar')}</details>`;
   const tools=(body,classes='')=>`<div class="action-toolbar ${classes}" role="group" aria-label="Ações da demonstração">${body}</div>`;
   const close=(style,label)=>action('<span aria-hidden="true">×</span>',`data-example-dismiss aria-label="${label}"`,style);
+  const tones=[
+    ['primary','Primário'],['secondary','Secundário'],['success','Sucesso'],['danger','Perigo'],
+    ['warning','Aviso'],['info','Informação'],['light','Claro'],['dark','Escuro']
+  ];
   const buttons=[
     ['Botões do modelo',command('Confirmar')+command('Voltar','secondary')],
     ['Sólidos',command('Enviar')+command('Registrar','action-success')],
@@ -41,14 +45,12 @@ function banparaActionExamples(view,page,{card}) {
   if(page.id!=='feedback'){
     const isCards=page.id==='cards';
     const examples=isCards?cards:buttons;
-    const cardTones=[
-      ['primary','Primário'],['secondary','Secundário'],['success','Sucesso'],['danger','Perigo'],
-      ['warning','Aviso'],['info','Informação'],['light','Claro'],['dark','Escuro']
-    ];
     view.insertAdjacentHTML('beforeend',card(page.id==='botoes'?'Variantes de botões':'Variantes de cartões',`
       <section class="action-examples" aria-label="Variantes de componentes">
         <label>Exemplo <select id="action-example-choice">${examples.map(([label],i)=>`<option value="${i}">${label}</option>`).join('')}</select></label>
-        ${isCards?`<label id="action-card-tone-field" hidden>Cor do cartão <select id="action-card-tone">${cardTones.map(([value,label])=>
+        ${isCards?`<label id="action-card-tone-field" hidden>Cor do cartão <select id="action-card-tone">${tones.map(([value,label])=>
+          `<option value="${value}">${label}</option>`).join('')}</select></label>`:''}
+        ${!isCards?`<label id="action-button-tone-field" hidden>Tom dos botões <select id="action-button-tone">${tones.map(([value,label])=>
           `<option value="${value}">${label}</option>`).join('')}</select></label>`:''}
         <div class="action-example-preview"></div>
         <p role="status" class="action-example-status"></p>
@@ -57,14 +59,15 @@ function banparaActionExamples(view,page,{card}) {
     const choice=root.querySelector('select');
     const stage=root.querySelector('.action-example-preview');
     const status=root.querySelector('[role="status"]');
-    const field=root.querySelector('#action-card-tone-field');
-    const tone=root.querySelector('#action-card-tone');
+    const field=root.querySelector(isCards?'#action-card-tone-field':'#action-button-tone-field');
+    const tone=root.querySelector(isCards?'#action-card-tone':'#action-button-tone');
     if(tone)tone.onchange=()=>{stage.dataset.tone=tone.value;};
     function draw(){
       const [label,markup]=examples[Number(choice.value)];
       stage.innerHTML=markup;
       if(tone) {
-        field.hidden=!['Cor de fundo','Borda do cartão'].includes(label);
+        field.hidden=!(isCards?['Cor de fundo','Borda do cartão']:['Sólidos','Contorno']).includes(label);
+        if(!isCards)stage.dataset.buttonStyle=field.hidden?'':label==='Sólidos'?'solid':'outline';
         stage.dataset.tone=field.hidden?'':tone.value;
       }
       status.textContent='';
@@ -112,9 +115,19 @@ function banparaActionExamples(view,page,{card}) {
       <span id="action-dialog-tip" role="tooltip" class="ui-tooltip">Dados de demonstração.</span></div>
       ${action('Abrir contexto','popovertarget="action-dialog-popover"')}
       <div popover id="action-dialog-popover"><p>Confira as informações antes de confirmar.</p></div>`;
-    content.innerHTML=value==='context'?contextual:value==='long'
+    const fields=`<form id="action-dialog-fields">
+      <label>Rótulo <select required><option value="">Selecione</option><option>Atendimento</option><option>Operações</option></select></label>
+      <label>Descrição <textarea required maxlength="140"></textarea></label>
+      <button class="btn">Registrar exemplo</button><p role="status"></p></form>`;
+    content.innerHTML=value==='static'?fields:value==='context'?contextual:value==='long'
       ?Array.from({length:16},(_,i)=>`<p>Etapa ${i+1} da conferência fictícia.</p>`).join('')
       :'<p>Confira os dados antes de fechar o diálogo.</p>';
+    const form=content.querySelector('form');
+    if(form)form.onsubmit=event=>{
+      event.preventDefault();
+      form.querySelector('[role="status"]').textContent='Exemplo registrado para '+form.querySelector('select').value+'.';
+      form.reset();
+    };
     content.toggleAttribute('tabindex',value==='long');
     if(value==='long'){
       content.tabIndex=0;

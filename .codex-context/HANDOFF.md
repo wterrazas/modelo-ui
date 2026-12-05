@@ -181,3 +181,5 @@ A sexta rodada confirmou mais 13 páginas de autenticação. O inventário está
 A sétima rodada acrescenta oito páginas de autenticação, dez de utilitários CSS e duas de FAQ. Para reproduzir, execute os três roteiros do relatório antes de regenerar a cobertura. Retome pelas 110 páginas ainda parciais e confira as variantes do fluxo antes de confirmar cada referência. [Relatório](../reports/equivalencia-integral-rodada-7.md)
 
 A oitava rodada acrescentou dez componentes e levou a equivalência integral a 108/208 páginas. Reproduza com o roteiro de componentes e atualize o lote 1. Restam 100 referências parciais. A próxima rodada pode fechar variantes de botões, menus e gavetas. [Relatório](../reports/equivalencia-integral-rodada-8.md)
+
+A nona rodada confirmou doze componentes e levou a equivalência integral a 120/208. As matrizes estão no relatório. Restam 88 referências parciais e cinco confirmações para atingir a meta intermediária de 125. [Relatório](../reports/equivalencia-integral-rodada-9.md)

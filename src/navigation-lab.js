@@ -14,9 +14,11 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
   const top=['combined','double','horizontal','top'].includes(type);
   const configurable=Object.hasOwn(types,page.id);
   const demo=!configurable;
-  const supportsSearch=type==='double' || (configurable && type==='top');
+  const auditedBar=configurable && type!=='stack';
+  const scrollShade=auditedBar && ['top','double'].includes(type);
+  const supportsSearch=type==='double' || (configurable && ['top','horizontal'].includes(type));
   const state=history.state?.navigationDemo;
-  let selected=(demo || type==='stack') && state?.page===page.id ? state : null;
+  let selected=state?.page===page.id ? state : null;
   const destinationLinks=rows=>rows.map(([label,target])=>`<a href="#/${target}">${label}</a>`).join('');
   const subgroups=()=>demo ? `<div class="lab-demo-groups">${links.map((group,index)=>`
     <details ${selected?.group===index?'open':''} data-demo-group="${index}">
@@ -33,6 +35,10 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
         <option value="accent">Vibrante</option>${sidebar?'<option value="card">Cartão</option>':''}</select></label>
       ${sidebar?'<label><input type="checkbox" id="lab-nav-compact"> Espaçamento compacto</label>':''}
       ${supportsSearch?searchField:''}
+      ${auditedBar?`<label>Comportamento responsivo <select id="lab-nav-breakpoint">
+        <option value="manual">Abertura manual</option><option value="always">Sempre recolhida ao abrir</option>
+        ${[576,768,992,1200,1400].map(width=>`<option value="${width}" ${type==='combined' && width===768?'selected':''}>A partir de ${width} px</option>`).join('')}</select></label>`:''}
+      ${scrollShade?'<label><input type="checkbox" id="lab-nav-shade"> Escurecer ao rolar</label>':''}
       </div>`:''}
     <div id="lab-navigation" class="lab-navigation lab-navigation-${type}">
       <button type="button" class="btn secondary" id="lab-nav-toggle" aria-expanded="true" aria-controls="lab-nav-preview">Recolher navegação</button>
@@ -40,6 +46,7 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
       ${top?`<header class="lab-nav-top"><strong>Área de trabalho</strong>
         ${horizontalLinks ? `<nav class="library-row" aria-label="Exemplo de navegação horizontal">${destinationLinks(horizontalLinks)}</nav>` : choices('Escolher seção superior')}
         ${demo && supportsSearch?searchField:''}
+        ${type==='horizontal'?'<details id="lab-nav-extra"><summary>Mais destinos</summary><nav aria-label="Mais destinos"><a href="#/catalogo">Explorar catálogo</a><a href="#/documentacao">Ler documentação</a></nav></details>':''}
         ${type!=='double'?subgroups():''}
       </header>`:''}
       ${type==='double'?'<div class="lab-nav-sub" id="lab-nav-sub"></div>':''}
@@ -47,6 +54,7 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
         ${sidebar?`<div class="lab-nav-aside"><strong>Áreas</strong>${choices('Escolher seção lateral')}${subgroups()}</div>`:''}
         <section class="lab-nav-content"><h3 id="lab-nav-section"></h3><div id="lab-nav-links"></div></section>
       </div>
+      ${scrollShade?'<div id="lab-nav-scroll-body" hidden><h3>Área de atendimento</h3><p>Percorra esta área para ver a cor da barra mudar.</p></div>':''}
     </div></div>${type==='stack'?`<p><label><input id="lab-nav-stack" type="checkbox" checked> Empilhar links</label>
       <label>Disposição <select id="lab-nav-link-layout"><option value="plain">Links</option><option value="pills">Cápsulas</option>
       <option value="fill">Preencher</option><option value="justify">Larguras iguais</option></select></label></p>`:''}
@@ -87,10 +95,10 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
     } else if (horizontalLinks) {
       linkBox.innerHTML='<p>Indicadores de atendimento e pendências.</p><a href="#/operacoes">Abrir visão do dia</a>';
     } else {
-      linkBox.innerHTML=`<nav class="library-row" aria-label="Links de ${group}">${contents}${type==='stack'?'<span class="lab-nav-disabled" role="link" aria-disabled="true">Indisponível</span>':''}</nav>`;
+      linkBox.innerHTML=`<nav class="library-row" aria-label="Links de ${group}">${contents}${['stack','horizontal'].includes(type)?'<span class="lab-nav-disabled" role="link" aria-disabled="true">Indisponível</span>':''}</nav>`;
     }
     for (const link of root.querySelectorAll('nav a')) {
-      if(link.hash===selected?.destination || (type==='stack' && !selected?.destination && link===linkBox.querySelector('nav a')))link.setAttribute('aria-current','page');
+      if(link.hash===selected?.destination || (configurable && !selected?.destination && link===linkBox.querySelector('nav a')))link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
     if(notice) notice.textContent=`${group}: ${rows.length} destino(s).`;
@@ -98,7 +106,7 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
   }
   for (const button of controls) button.onclick=()=>{
     if(search)search.value='';
-    if(type==='stack')selected=null;
+    if(configurable)selected=null;
     draw(Number(button.dataset.navSelect));
   };
   if(search) {
@@ -113,6 +121,71 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
     snapshot();
   }
   toggle.onclick=()=>showNavigation(preview.hidden);
+  if(auditedBar) {
+    const breakpoint=view.querySelector('#lab-nav-breakpoint');
+    const topGroup=type==='combined'?preview.querySelector('.lab-nav-top .lab-nav-choices'):null;
+    const topBar=preview.querySelector('.lab-nav-top');
+    const aside=preview.querySelector('.lab-nav-aside');
+    const lateralGroup=topGroup?aside.querySelector('.lab-nav-choices'):null;
+    const syncLayout=()=>{
+      const mode=breakpoint.value;
+      const narrow=Number(mode)>0 && innerWidth<Number(mode);
+      if(topGroup) {
+        (narrow?aside:topBar).append(topGroup);
+        lateralGroup.hidden=narrow;
+      }
+      showNavigation(mode!=='always' && !narrow);
+    };
+    const events=new AbortController();
+    breakpoint.onchange=syncLayout;
+    window.addEventListener('resize',()=>{
+      if(breakpoint.value!=='manual')syncLayout();
+    },{signal:events.signal});
+    window.addEventListener('hashchange',()=>events.abort(),{once:true});
+    syncLayout();
+    if(scrollShade) {
+      const shade=view.querySelector('#lab-nav-shade');
+      const extra=view.querySelector('#lab-nav-scroll-body');
+      shade.onchange=()=>{
+        preview.classList.toggle('lab-nav-scroll-shade',shade.checked);
+        extra.hidden=!shade.checked;
+        preview.scrollTop=0;
+        preview.classList.remove('lab-nav-shaded');
+        if(shade.checked) {
+          preview.tabIndex=0;
+          preview.setAttribute('role','region');
+          preview.setAttribute('aria-label','Prévia de navegação com rolagem');
+        } else {
+          preview.removeAttribute('tabindex');
+          preview.removeAttribute('role');
+          preview.removeAttribute('aria-label');
+        }
+        snapshot();
+      };
+      preview.onscroll=()=>preview.classList.toggle('lab-nav-shaded',shade.checked && preview.scrollTop>24);
+    }
+  }
+  if(configurable) {
+    root.onkeydown=event=>{
+      if(event.key!=='Escape' || preview.hidden)return;
+      const details=event.target.closest('details[open]');
+      if(details) {
+        details.open=false;
+        details.querySelector('summary').focus();
+      } else {
+        showNavigation(false);
+        toggle.focus();
+      }
+      event.preventDefault();
+    };
+    root.addEventListener('click',event=>{
+      const link=event.target.closest('nav a[href]');
+      if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      history.replaceState({...history.state,navigationDemo:{
+        page:page.id,group:current,destination:link.hash,query:search?.value ?? ''
+      }},'');
+    });
+  }
   if(demo) {
     const narrow=matchMedia('(max-width: 650px)');
     const syncLayout=()=>showNavigation(!narrow.matches);
@@ -149,13 +222,6 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
   if(layout)layout.onchange=()=>{root.dataset.linkLayout=layout.value;};
   const stack=view.querySelector('#lab-nav-stack');
   if(stack) stack.onchange=()=>root.classList.toggle('lab-nav-stacked',stack.checked);
-  if(stack) {
-    root.classList.add('lab-nav-stacked');
-    linkBox.addEventListener('click',event=>{
-      const link=event.target.closest('nav a');
-      if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
-      history.replaceState({...history.state,navigationDemo:{page:page.id,group:current,destination:link.hash}},'');
-    });
-  }
+  if(stack) root.classList.add('lab-nav-stacked');
   draw(current);
 }

@@ -808,6 +808,361 @@ def navs(page, base):
     expect(nav.locator('[aria-current=page]')).to_have_text('Catálogo')
 
 
+def buttons(page, _):
+    choice = page.locator('#action-example-choice')
+    preview = page.locator('.action-example-preview')
+    status = page.locator('.action-example-status')
+    expect(choice.locator('option')).to_have_count(17)
+    for label in ('Sólidos','Contorno'):
+        choice.select_option(label=label)
+        expect(preview).to_have_attribute('data-button-style','solid' if label=='Sólidos' else 'outline')
+        colors = set()
+        for tone in TONES:
+            page.locator('#action-button-tone').select_option(tone)
+            target = preview.get_by_role('button').first
+            colors.add(target.evaluate("(e, key) => getComputedStyle(e)[key]",'backgroundColor' if label=='Sólidos' else 'borderTopColor'))
+        assert len(colors)==len(TONES)
+    for option, name in [('Fechar','Fechar aviso'),('Fechar em fundo escuro','Fechar aviso escuro'),('Fechar no padrão do modelo','Fechar painel fictício')]:
+        choice.select_option(label=option)
+        preview.get_by_role('button',name=name).press('Enter')
+        expect(preview.locator('.action-close-surface')).to_be_hidden()
+        expect(choice).to_be_focused()
+    choice.select_option(label='Tamanhos')
+    heights=[control.bounding_box()['height'] for control in preview.get_by_role('button').all()]
+    assert heights[0]<heights[1]<heights[2]
+    choice.select_option(label='Com ícone')
+    expect(preview.get_by_role('button',name='Confirmar').locator('span')).to_have_attribute('aria-hidden','true')
+    choice.select_option(label='Cápsula')
+    expect(preview.get_by_role('button')).to_have_css('border-radius','999px')
+    for label,count in [('Grupo básico',2),('Barra de ferramentas',3),('Tamanho do grupo',2),('Grupo vertical',2)]:
+        choice.select_option(label=label)
+        expect(preview.get_by_role('group').get_by_role('button')).to_have_count(count)
+    choice.select_option(label='Barra com campo')
+    preview.get_by_role('button',name='Buscar').press('Enter')
+    expect(status).to_have_text('Informe o protocolo.')
+    preview.get_by_label('Protocolo').fill('EX-09')
+    preview.get_by_role('button',name='Buscar').press('Enter')
+    expect(status).to_contain_text('EX-09')
+    choice.select_option(label='Grupo vertical com menu')
+    expect(preview.get_by_role('group',name='Ações da demonstração')).to_have_css('flex-direction','column')
+    preview.get_by_text('Mais ações').press('Enter')
+    preview.get_by_role('button',name='Consultar').press('Enter')
+    expect(status).to_contain_text('Consultar')
+    choice.select_option(label='Estado indisponível')
+    expect(preview.get_by_role('button',name='Bloqueado')).to_be_disabled()
+    choice.select_option(label='Botão de largura total')
+    assert abs(preview.get_by_role('button').bounding_box()['width']-preview.bounding_box()['width'])<2
+
+
+def dropdowns(page, base):
+    menu = page.locator('#demo-menu-preview')
+    stage = page.locator('#demo-menu-stage')
+    choice = page.locator('#demo-menu-variant')
+    for mode in ('example','link','variant','split','size','items','active','disabled','align','header','divider','form'):
+        choice.select_option(mode)
+        toggle = stage.locator('[aria-controls=demo-menu-preview]')
+        toggle.press('Enter')
+        expect(toggle).to_have_attribute('aria-expanded','true')
+        expect(menu).to_be_visible()
+        if mode=='active':
+            expect(menu.get_by_role('link',name='Abrir consulta')).to_have_attribute('aria-current','true')
+        if mode=='disabled':
+            expect(menu.get_by_role('link',name='Exportação indisponível')).to_have_attribute('aria-disabled','true')
+        if mode=='align':
+            expect(stage).to_have_css('align-items','end')
+        if mode=='header':
+            expect(menu.get_by_text('Solicitação fictícia')).to_be_visible()
+        if mode=='divider':
+            expect(menu.get_by_role('separator')).to_be_visible()
+        toggle.press('ArrowDown')
+        expect(menu.get_by_role('link',name='Abrir consulta')).to_be_focused()
+        page.keyboard.press('ArrowDown')
+        expect(menu.get_by_role('button',name='Marcar para revisão')).to_be_focused()
+        page.keyboard.press('Escape')
+        expect(menu).to_be_hidden()
+        expect(toggle).to_be_focused()
+    choice.select_option('direction')
+    for direction,axis in [('up','column-reverse'),('start','row-reverse'),('end','row'),('down','column')]:
+        page.locator('#demo-menu-direction').select_option(direction)
+        stage.locator('[aria-controls]').press('Enter')
+        expect(stage).to_have_css('flex-direction',axis)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    choice.select_option('split')
+    stage.get_by_role('button',name='Revisar agora').press('Enter')
+    expect(page.locator('#demo-status')).to_have_text('Solicitação marcada para revisão.')
+    choice.select_option('form')
+    stage.locator('[aria-controls]').press('Enter')
+    menu.get_by_role('button',name='Aplicar código').press('Enter')
+    field=menu.get_by_label('Código fictício')
+    expect(field).to_be_focused()
+    field.fill('EX-09')
+    field.press('Enter')
+    expect(menu).to_be_hidden()
+    expect(page.locator('#demo-status')).to_have_text('Código fictício aplicado.')
+    stage.locator('[aria-controls]').press('Enter')
+    menu.get_by_role('link',name='Abrir consulta').press('Enter')
+    expect(page).to_have_url(base+'#/consulta')
+    page.go_back()
+
+
+def modals(page, _):
+    primary=page.locator('#demo-dialog')
+    primary.press('Enter')
+    confirmation=page.get_by_role('dialog',name='Confirmar operação')
+    expect(confirmation).to_be_visible()
+    confirmation.get_by_role('button',name='Cancelar').press('Enter')
+    expect(confirmation).to_be_hidden()
+    expect(primary).to_be_focused()
+    mode=page.locator('#action-dialog-mode')
+    open_dialog=page.locator('#action-dialog-open')
+    dialog=page.locator('#action-dialog')
+    close=dialog.get_by_role('button',name='Fechar demonstração')
+    open_dialog.press('Enter')
+    expect(close).to_be_focused()
+    page.keyboard.press('Escape')
+    expect(dialog).to_be_hidden()
+    expect(open_dialog).to_be_focused()
+    mode.select_option('static')
+    open_dialog.press('Enter')
+    page.keyboard.press('Escape')
+    expect(dialog).to_be_visible()
+    submit=dialog.get_by_role('button',name='Registrar exemplo')
+    submit.press('Enter')
+    expect(dialog.get_by_label('Rótulo')).to_be_focused()
+    dialog.get_by_label('Rótulo').select_option('Operações')
+    dialog.get_by_label('Descrição').fill('Revisão fictícia')
+    submit.press('Enter')
+    expect(dialog.get_by_role('status')).to_have_text('Exemplo registrado para Operações.')
+    close.press('Enter')
+    mode.select_option('context')
+    open_dialog.press('Enter')
+    dialog.get_by_role('button',name='Conferir dica').focus()
+    expect(dialog.get_by_role('tooltip')).to_be_visible()
+    context=dialog.locator('#action-dialog-popover')
+    dialog.get_by_role('button',name='Abrir contexto').press('Enter')
+    expect(context).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(context).to_be_hidden()
+    close.press('Enter')
+    mode.select_option('long')
+    open_dialog.press('Enter')
+    body=dialog.get_by_role('region',name='Etapas da conferência')
+    assert body.evaluate('e => e.scrollHeight>e.clientHeight')
+    body.press('End')
+    page.wait_for_function('e => e.scrollTop>0',arg=body.element_handle())
+    close.press('Enter')
+    expect(open_dialog).to_be_focused()
+
+
+def toasts(page, base):
+    mode=page.locator('#demo-toast-mode')
+    add=page.locator('#demo-toast-add')
+    stack=page.locator('#demo-toast-stack')
+    cards=stack.get_by_role('article')
+    placement=page.locator('#demo-toast-placement')
+    for direction in ('top-start','top-center','top-end','middle-center','bottom-start','bottom-center','bottom-end'):
+        placement.select_option(direction)
+        expect(stack).to_have_css('justify-self',direction.split('-')[1])
+        expect(stack).to_have_css('align-self',{'bottom':'end','middle':'center','top':'start'}[direction.split('-')[0]])
+    for kind in ('basic','stack','live','glass','color','custom'):
+        mode.select_option(kind)
+        add.press('Enter')
+        add.press('Enter')
+        expect(cards).to_have_count(2 if kind=='stack' else 1)
+        expect(cards.first).to_have_attribute('data-variant',kind)
+        if kind=='live':
+            expect(page.locator('#demo-toast-status')).to_contain_text('acaba de chegar')
+        if kind=='glass':
+            assert '0.72' in cards.first.evaluate('e => getComputedStyle(e).backgroundColor')
+        if kind=='custom':
+            cards.first.get_by_role('link',name='Conferir solicitação').press('Enter')
+            expect(page).to_have_url(base+'#/consulta')
+            page.go_back()
+        else:
+            cards.first.get_by_role('button').press('Enter')
+            expect(page.locator('#demo-toast-status')).to_contain_text('dispensada')
+            expect(cards.first.get_by_role('button') if kind=='stack' else add).to_be_focused()
+
+
+def offcanvas(page, base):
+    chooser=page.locator('#demo-drawer-placement')
+    trigger=page.locator('#demo-drawer-open')
+    panel=page.locator('#demo-drawer')
+    for placement in ('left','right','top','bottom'):
+        chooser.select_option(placement)
+        trigger.press('Enter')
+        expect(panel).to_have_attribute('data-placement',placement)
+        expect(panel.locator('[autofocus]')).to_be_focused()
+        box=panel.bounding_box()
+        viewport=page.viewport_size
+        edge={'left':box['x'],'right':viewport['width']-box['x']-box['width'],
+              'top':box['y'],'bottom':viewport['height']-box['y']-box['height']}[placement]
+        assert abs(edge)<2,(placement,box)
+        page.keyboard.press('Escape')
+        expect(panel).to_be_hidden()
+        expect(trigger).to_be_focused()
+    page.locator('#demo-drawer-static').check()
+    trigger.press('Enter')
+    page.keyboard.press('Escape')
+    expect(panel).to_be_visible()
+    panel.get_by_role('button',name='Fechar painel').press('Enter')
+    expect(trigger).to_be_focused()
+    page.locator('#demo-drawer-static').uncheck()
+    for backdrop, modal, overflow in [('modal',True,'hidden'),('scroll',True,'visible'),('plain',False,'visible')]:
+        page.locator('#demo-drawer-backdrop').select_option(backdrop)
+        trigger.press('Enter')
+        expect(panel).to_be_visible()
+        assert panel.evaluate("e => e.matches(':modal')")==modal
+        expect(page.locator('html')).to_have_css('overflow',overflow)
+        panel.get_by_role('button',name='Fechar painel').press('Enter')
+        expect(trigger).to_be_focused()
+    trigger.press('Enter')
+    panel.get_by_role('link',name='Abrir consulta').press('Enter')
+    expect(page).to_have_url(base+'#/consulta')
+    page.go_back()
+
+
+def calendar_component(page, base):
+    month=page.locator('#ui-month')
+    initial=month.inner_text()
+    page.locator('#ui-month-next').press('Enter')
+    assert month.inner_text()!=initial
+    marker=page.locator('[data-calendar-mark]')
+    expect(marker).to_have_attribute('data-ui-day','10')
+    marker.press('Enter')
+    expect(marker).to_have_attribute('aria-pressed','true')
+    expect(marker).to_be_focused()
+    event=page.locator('#ui-calendar-month-event').get_by_role('button')
+    event.press('Enter')
+    dialog=page.get_by_role('dialog',name='Conferência de solicitações')
+    expect(dialog.locator('#ui-calendar-event-date')).to_contain_text('10 de')
+    dialog.get_by_role('button',name='Fechar compromisso').press('Enter')
+    expect(event).to_be_focused()
+    page.locator('#ui-calendar-mode').select_option('agenda')
+    agenda=page.locator('#ui-calendar-agenda')
+    expect(agenda).to_be_visible()
+    expect(page.locator('#ui-days')).to_be_hidden()
+    page.get_by_role('button',name='Próxima semana').press('Enter')
+    expect(agenda).to_contain_text('17 de')
+    agenda.get_by_role('button').press('Enter')
+    dialog.get_by_role('link',name='Abrir agenda completa').press('Enter')
+    expect(page).to_have_url(base+'#/calendario')
+    page.go_back()
+    page.get_by_role('button',name='Hoje',exact=True).press('Enter')
+    expect(month).to_have_text(initial)
+
+
+def bootstrap_carousel(page, base):
+    carousel=page.locator('.ui-carousel')
+    mode=page.locator('[data-ui-variant]')
+    slide=page.locator('#ui-slide')
+    status=carousel.get_by_role('status')
+    expect(status).to_contain_text('Slide 1 de 3')
+    carousel.get_by_role('button',name='Anterior').press('Enter')
+    expect(status).to_contain_text('Slide 3 de 3')
+    slide.press('ArrowRight')
+    expect(status).to_contain_text('Slide 1 de 3')
+    mode.select_option('styled')
+    carousel.get_by_role('button',name='Slide 2',exact=True).press('Enter')
+    expect(status).to_contain_text('Slide 2 de 3')
+    expect(carousel.get_by_role('button',name='Slide 2',exact=True)).to_be_focused()
+    mode.select_option('caption')
+    expect(slide.locator('figcaption')).to_contain_text('Revisão de formulário')
+    assert slide.get_by_role('img').evaluate('el=>el.decode().then(()=>el.naturalWidth>0)')
+    mode.select_option('fade')
+    expect(slide.get_by_role('img')).to_have_css('animation-name','ui-carousel-fade')
+    start=carousel.get_by_role('button',name='Iniciar rotação')
+    start.press('Enter')
+    page.clock.fast_forward(3100)
+    expect(status).to_contain_text('Slide 3 de 3')
+    carousel.get_by_role('button',name='Parar rotação').press('Enter')
+    page.clock.fast_forward(3100)
+    expect(status).to_contain_text('Slide 3 de 3')
+    page.emulate_media(reduced_motion='reduce')
+    expect(slide.get_by_role('img')).to_have_css('animation-name','none')
+    start.press('Enter')
+    expect(status).to_contain_text('movimento reduzido')
+    slide.get_by_role('link',name='Abrir demonstração').press('Enter')
+    expect(page).to_have_url(base+'#/finalizar-pedido')
+    page.go_back()
+
+
+def navigation_variant(page, base):
+    nav=page.locator('#lab-navigation')
+    preview=page.locator('#lab-nav-preview')
+    top=nav.locator('.lab-nav-top')
+    aside=nav.locator('.lab-nav-aside')
+    toggle=nav.locator('#lab-nav-toggle')
+    style=page.locator('#lab-nav-style')
+    route=page.url.split('#/')[-1]
+    width=page.viewport_size['width']
+    behavior=page.locator('#lab-nav-breakpoint')
+    if route=='nav-combinada':
+        parent=aside if width<768 else top
+        expect(parent.get_by_role('group',name='Escolher seção superior',include_hidden=True)).to_have_count(1)
+    behavior.select_option('768')
+    expect(toggle).to_have_attribute('aria-expanded','false' if width<768 else 'true')
+    if route=='nav-combinada':
+        lateral=aside.get_by_role('group',name='Escolher seção lateral',include_hidden=True)
+        if width<768:
+            expect(lateral).to_have_attribute('hidden','')
+        else:
+            expect(lateral).to_be_visible()
+    behavior.select_option('always')
+    expect(preview).to_be_hidden()
+    toggle.press('Enter')
+    expect(preview).to_be_visible()
+    nav.locator('button[data-nav-select]').first.press('Escape')
+    expect(toggle).to_be_focused()
+    expect(preview).to_be_hidden()
+    behavior.select_option('manual')
+    visible_bar=top if top.count() else aside
+    colors=set()
+    for skin in ('default','inverted','accent'):
+        style.select_option(skin)
+        expect(preview).to_have_attribute('data-style',skin)
+        colors.add(visible_bar.evaluate('e=>getComputedStyle(e).backgroundColor'))
+    assert len(colors)==3,colors
+    if aside.count():
+        style.select_option('card')
+        expect(aside).to_have_css('border-radius','9.6px')
+        page.locator('#lab-nav-compact').check()
+        expect(preview).to_have_class(re.compile('lab-nav-compact'))
+    style.select_option('default')
+    if route=='nav-horizontal':
+        extra=nav.locator('#lab-nav-extra')
+        extra.locator('summary').press('Enter')
+        expect(extra.get_by_role('link',name='Ler documentação')).to_be_visible()
+        extra.get_by_role('link',name='Ler documentação').press('Escape')
+        expect(extra.locator('summary')).to_be_focused()
+        expect(nav.get_by_role('link',name='Indisponível')).to_have_attribute('aria-disabled','true')
+    if route in ('nav-superior','nav-dupla'):
+        shade=page.locator('#lab-nav-shade')
+        shade.check()
+        region=page.get_by_role('region',name='Prévia de navegação com rolagem')
+        region.press('End')
+        expect(top).to_have_css('background-color','rgb(8, 31, 96)')
+        region.press('Home')
+        expect(preview).not_to_have_class(re.compile('lab-nav-shaded'))
+        shade.uncheck()
+    if route in ('nav-superior','nav-dupla','nav-horizontal'):
+        search=page.get_by_label('Filtrar destinos')
+        search.fill('inexistente')
+        expect(preview).to_contain_text('Nenhum destino encontrado.')
+        search.fill('consulta')
+        expect(preview.get_by_role('link',name='Consulta de registros')).to_be_visible()
+    control=nav.get_by_role('button',name='Biblioteca',exact=True).first
+    control.press('Enter')
+    for choice in nav.get_by_role('button',name='Biblioteca',exact=True).all():
+        expect(choice).to_have_attribute('aria-pressed','true')
+    nav.get_by_role('link',name='Formulários',exact=True).press('Enter')
+    expect(page).to_have_url(base+'#/campos')
+    page.go_back()
+    if not preview.is_visible():
+        toggle.press('Enter')
+    expect(nav.get_by_role('link',name='Formulários',exact=True)).to_have_attribute('aria-current','page')
+
+
 CASES = {
     'modules/components/anchor': ('#/ancoras', anchor),
     'modules/components/background': ('#/fundos-componentes', background),
@@ -844,6 +1199,18 @@ CASES = {
     'modules/components/bottom-bar': ('#/barra-inferior', bottom_bar),
     'modules/components/cookie-notice': ('#/aviso-cookies', cookie_notice),
     'modules/components/navs-and-tabs/navs': ('#/nav-pilhas', navs),
+    'modules/components/buttons': ('#/botoes', buttons),
+    'modules/components/dropdowns': ('#/menus', dropdowns),
+    'modules/components/modals': ('#/feedback', modals),
+    'modules/components/toasts': ('#/feedback', toasts),
+    'modules/components/offcanvas': ('#/gaveta', offcanvas),
+    'modules/components/calendar': ('#/calendario-componente', calendar_component),
+    'modules/components/carousel/bootstrap': ('#/carrossel', bootstrap_carousel),
+    'modules/components/navs-and-tabs/combo-navbar': ('#/nav-combinada', navigation_variant),
+    'modules/components/navs-and-tabs/double-top-navbar': ('#/nav-dupla', navigation_variant),
+    'modules/components/navs-and-tabs/navbar': ('#/nav-horizontal', navigation_variant),
+    'modules/components/navs-and-tabs/top-navbar': ('#/nav-superior', navigation_variant),
+    'modules/components/navs-and-tabs/vertical-navbar': ('#/nav-vertical', navigation_variant),
 }
 
 def main():
@@ -860,7 +1227,7 @@ def main():
                     page.on('pageerror', lambda error: errors.append(str(error)))
                     page.add_init_script(f"localStorage.setItem('library-theme-mode', JSON.stringify('{theme}'))")
                     try:
-                        if audit in (typed, spinners, cookie_notice):
+                        if audit in (typed, spinners, cookie_notice, bootstrap_carousel):
                             page.clock.install()
                         page.goto(base + route)
                         expect(page.locator('#library-view h1')).to_be_visible()

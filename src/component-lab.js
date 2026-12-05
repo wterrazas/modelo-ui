@@ -66,7 +66,10 @@ function banparaComponentLab(view, page, {card, copy}) {
     gaveta: () => `<label>Posição da gaveta <select id="demo-drawer-placement">
       <option value="right">Direita</option><option value="left">Esquerda</option><option value="top">Topo</option><option value="bottom">Base</option></select></label>
       <label><input id="demo-drawer-static" type="checkbox"> Fundo estático</label>
-      ${button('Abrir detalhes','id="demo-drawer-open"')}
+      <label class="lab-field">Fundo e rolagem <select id="demo-drawer-backdrop">
+      <option value="modal">Com fundo e rolagem bloqueada</option><option value="scroll">Com fundo e rolagem da página</option>
+      <option value="plain">Sem fundo e com rolagem da página</option></select></label>
+      ${button('Abrir detalhes','id="demo-drawer-open" aria-haspopup="dialog"')}
       <dialog class="lab-drawer" id="demo-drawer" aria-labelledby="demo-drawer-title"><h2 id="demo-drawer-title">Solicitação fictícia</h2>
       <p>Protocolo DEMO-0042. Fila de atendimento.</p><a href="#/consulta" id="demo-drawer-link">Abrir consulta</a>
       <form method="dialog"><button class="btn secondary" autofocus>Fechar painel</button></form></dialog>`,
@@ -215,7 +218,17 @@ function banparaComponentLab(view, page, {card, copy}) {
         control.onclick = event => { event.preventDefault(); set(panel.hidden); };
         stage.onkeydown = event => {
           if (event.key==='Escape' && !panel.hidden) { event.preventDefault(); set(false); }
+          else menuKeys(event);
         };
+        function menuKeys(event) {
+          if(panel.hidden || !['ArrowDown','ArrowUp'].includes(event.key) || event.target.closest('form')) return;
+          const actions=[...panel.querySelectorAll('a[href], button[data-menu-review]')];
+          const current=actions.indexOf(document.activeElement);
+          const step=event.key==='ArrowDown'?1:-1;
+          const next=current===-1?(step===1?0:actions.length-1):(current+step+actions.length)%actions.length;
+          event.preventDefault();
+          actions[next].focus();
+        }
         const review = () => { announce('Solicitação marcada para revisão.'); set(false); };
         stage.querySelector('[data-menu-review]').onclick = review;
         const primary = stage.querySelector('[data-menu-primary]');
@@ -255,11 +268,15 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     gaveta() {
       const dialog=$('#demo-drawer'), trigger=$('#demo-drawer-open');
-      const placement=$('#demo-drawer-placement'), fixed=$('#demo-drawer-static');
+      const placement=$('#demo-drawer-placement'), fixed=$('#demo-drawer-static'), backdrop=$('#demo-drawer-backdrop');
       trigger.onclick=()=>{
         dialog.dataset.placement=placement.value;
-        dialog.setAttribute('closedby',fixed.checked?'none':'any');
-        dialog.showModal();
+        dialog.dataset.backdrop=backdrop.value;
+        dialog.setAttribute('closedby',fixed.checked?'none':backdrop.value==='plain'?'closerequest':'any');
+        if(backdrop.value==='plain') {
+          dialog.show();
+          dialog.querySelector('[autofocus]').focus();
+        } else dialog.showModal();
       };
       dialog.addEventListener('cancel',event=>{if(fixed.checked)event.preventDefault();});
       $('#demo-drawer-link').onclick=()=>dialog.close();

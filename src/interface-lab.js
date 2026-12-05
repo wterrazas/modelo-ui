@@ -45,7 +45,7 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     : [['default','Básico'],['styled','Com indicadores'],['caption','Com legendas'],['fade','Com transição gradual']])}
     <section class="ui-carousel" aria-label="Demonstrações em destaque" aria-roledescription="carrossel" data-touch="${touch}">
     <div class="library-row">${button('Anterior','id="ui-carousel-prev"')}${button('Próximo','id="ui-carousel-next"')}</div>
-    ${touch?button('Iniciar rotação','id="ui-carousel-rotate" hidden'):''}
+    ${button('Iniciar rotação',`id="ui-carousel-rotate" ${touch?'hidden':''}`)}
     <div id="ui-slide" tabindex="0" role="group" aria-label="Slide atual"></div>
     <div id="ui-carousel-positions" class="library-row" role="group" aria-label="Ir para um slide" hidden></div>${status}</section>`;
   const screens={
@@ -75,8 +75,8 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       ${field('Separador da trilha','<select id="ui-crumb-divider"><option value="slash">Barra</option><option value="chevron">Divisor textual</option><option value="svg">Divisor SVG</option></select>')}
       <nav aria-label="Trilha demonstrativa" id="ui-crumbs"></nav>`,
     'calendario-componente':()=>`${field('Visualização do calendário','<select id="ui-calendar-mode"><option value="month">Mês</option><option value="agenda">Agenda da semana</option></select>')}
-      <div class="library-row">${button('Mês anterior','id="ui-month-prev"')}<strong id="ui-month" role="status"></strong>
-      ${button('Próximo mês','id="ui-month-next"')}</div><div class="library-calendar ui-calendar" id="ui-days"></div><ul id="ui-calendar-agenda" hidden></ul>
+      <div class="library-row">${button('Hoje','id="ui-calendar-today"')}${button('Mês anterior','id="ui-month-prev"')}<strong id="ui-month" role="status"></strong>
+      ${button('Próximo mês','id="ui-month-next"')}</div><div class="library-calendar ui-calendar" id="ui-days"></div><ul id="ui-calendar-agenda" hidden></ul><div id="ui-calendar-month-event" hidden></div>
       <dialog id="ui-calendar-event" aria-labelledby="ui-calendar-event-title">
       <h2 id="ui-calendar-event-title">Conferência de solicitações</h2><p id="ui-calendar-event-date"></p>
       <p>Atendimento · 10h às 10h30</p><a href="#/calendario">Abrir agenda completa</a>
@@ -289,10 +289,16 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       const mode = $('#ui-calendar-mode');
       const agenda = $('#ui-calendar-agenda');
       const grid = $('#ui-days');
+      const monthEvent = $('#ui-calendar-month-event');
       const dialog = $('#ui-calendar-event');
+      $('#ui-calendar-today').onclick=()=>{
+        selected=new Date();
+        shown=new Date(selected.getFullYear(),selected.getMonth(),1);
+        draw();
+      };
       let eventTrigger;
       dialog.onclose = () => { if (eventTrigger?.isConnected) eventTrigger.focus(); };
-      agenda.onclick = event => {
+      agenda.onclick = monthEvent.onclick = event => {
         const control = event.target.closest('[data-calendar-event]');
         if (!control) return;
         eventTrigger = control;
@@ -306,12 +312,15 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         const last=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
         agenda.hidden = mode.value === 'month';
         grid.hidden = !agenda.hidden;
-        agenda.innerHTML = `<li>${dateLabel.format(selected)} · 10h
-          ${button('Abrir conferência de solicitações','data-calendar-event')}</li>`;
+        const eventControl=button('Abrir conferência de solicitações','data-calendar-event');
+        agenda.innerHTML=`<li>${dateLabel.format(selected)} · 10h ${eventControl}</li>`;
+        const sameMonth=selected.getFullYear()===shown.getFullYear() && selected.getMonth()===shown.getMonth();
+        monthEvent.hidden=!agenda.hidden || !sameMonth || selected.getDate()!==10;
+        monthEvent.innerHTML=`<p>${dateLabel.format(selected)} · 10h ${eventControl}</p>`;
         grid.innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(day=>`<span>${day}</span>`).join('')+
           '<span></span>'.repeat(shown.getDay())+Array.from({length:last},(_,i)=>{
             const date=new Date(shown.getFullYear(),shown.getMonth(),i+1);
-            return button(i+1,`data-ui-day="${i+1}" aria-pressed="${date.toDateString()===selected.toDateString()}" aria-label="${dateLabel.format(date)}"`);
+            return button(i+1,`data-ui-day="${i+1}" aria-pressed="${date.toDateString()===selected.toDateString()}" aria-label="${dateLabel.format(date)}${i===9?' · conferência de solicitações':''}" ${i===9?'data-calendar-mark':''}`);
           }).join('');
         announce('Data escolhida: '+dateLabel.format(selected)+'.');
       }
@@ -808,6 +817,10 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       if (rotate) rotate.textContent = 'Iniciar rotação';
     }
     if (rotate) rotate.onclick = () => {
+      if (reduced() && container.dataset.touch==='false') {
+        announce('A preferência por movimento reduzido está ativa.');
+        return;
+      }
       if (interval) { stopRotation(); return; }
       rotate.textContent = 'Parar rotação';
       interval = setInterval(() => {

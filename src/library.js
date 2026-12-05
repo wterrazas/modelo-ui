@@ -866,14 +866,20 @@
           <option value="basic">Básica</option><option value="stack">Empilhadas</option><option value="live">Ao vivo</option>
           <option value="glass">Translúcida</option><option value="color">Com cor</option><option value="custom">Conteúdo personalizado</option>
         </select></label>
+        <label class="lab-field">Posição na prévia <select id="demo-toast-placement">
+          ${[['start','Início'],['center','Centro'],['end','Fim']].flatMap(([side,label])=>[
+            `<option value="top-${side}">Topo · ${label}</option>`,`<option value="bottom-${side}">Base · ${label}</option>`
+          ]).join('')}<option value="middle-center">Centro da prévia</option></select></label>
         ${button('Exibir notificação','id="demo-toast-add"')}
         <p role="status" id="demo-toast-status"></p>
-        <div id="demo-toast-stack" class="library-stack"></div>
+        <div class="lab-toast-stage"><div id="demo-toast-stack" class="library-stack" data-placement="top-start"></div></div>
       </div>`));
       const mode = one('#demo-toast-mode');
       const add = one('#demo-toast-add');
       const stack = one('#demo-toast-stack');
       const message = one('#demo-toast-status');
+      const placement = one('#demo-toast-placement');
+      placement.onchange = () => { stack.dataset.placement = placement.value; };
       let sequence = 0;
       mode.onchange = () => { stack.replaceChildren(); message.textContent = ''; };
       add.onclick = () => {
