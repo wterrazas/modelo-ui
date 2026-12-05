@@ -1,0 +1,54 @@
+{
+  "modules/forms/validation": {
+    "evidence": "reports/formularios-estados.md#verificação-no-cloud",
+    "verified": [
+      "Exibir erros no envio vazio ou parcial e levar o foco ao resumo.",
+      "Corrigir campos de texto por teclado e confirmar o envio fictício.",
+      "Exigir seleção e aceite antes de confirmar.",
+      "Mostrar feedback positivo e negativo no exemplo com balões."
+    ],
+    "pending": [
+      "Conferir as regras e os estados restantes dos campos da referência.",
+      "Conferir os fluxos com leitor de tela."
+    ]
+  },
+  "modules/forms/advance/date-picker": {
+    "evidence": "reports/formularios-estados.md",
+    "verified": [
+      "Validar um período vazio ou invertido, corrigir pelo resumo e confirmar.",
+      "Selecionar intervalo por teclado, inclusive em ordem inversa e no mesmo dia.",
+      "Criar, atualizar e reaplicar períodos personalizados.",
+      "Aplicar hora e data com hora em seletores independentes."
+    ],
+    "pending": [
+      "Conferir as interações restantes dos calendários e seletores da referência.",
+      "Exercitar os seletores nativos em dispositivos físicos."
+    ]
+  },
+  "modules/forms/advance/input-mask": {
+    "evidence": "reports/formularios-estados.md",
+    "verified": [
+      "Editar CEP e telefone junto aos separadores e corrigir pelo resumo.",
+      "Rejeitar data inválida e aceitar a correção para ano bissexto.",
+      "Corrigir horários nos formatos de 12 e 24 horas.",
+      "Normalizar a colagem de valores em reais e validar os limites."
+    ],
+    "pending": [
+      "Comparar as regras restantes de colagem e edição com os exemplos da referência.",
+      "Verificar teclado virtual em aparelhos físicos e testar com leitor de tela."
+    ]
+  },
+  "modules/forms/advance/editor": {
+    "evidence": "reports/formularios-estados.md#editor-de-texto",
+    "verified": [
+      "Alternar negrito e itálico na seleção por teclado.",
+      "Aplicar título e lista simples e atualizar a prévia.",
+      "Aplicar lista numerada, converter em citação e remover a formatação por teclado.",
+      "Manter HTML digitado como texto e respeitar o limite de 2.000 caracteres."
+    ],
+    "pending": [
+      "Revisar alinhamento e ferramentas de links da referência.",
+      "Inventariar os demais comandos da referência e testar com leitor de tela."
+    ]
+  }
+}

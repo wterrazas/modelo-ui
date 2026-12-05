@@ -99,3 +99,5 @@ O catálogo passou a expor os indicadores reais do inventário e as entregas reg
 O painel ganhou um Site independente, publicado na raiz do próprio domínio. O build da biblioteca deixou de incluir a página e o atalho na Documentação. Ambos os Sites partem da mesma `main`, com comandos de build e manifestos de publicação próprios.
 
 O editor ganhou comandos de lista numerada e citação, com prévia semântica e preservação da seleção. A regra de publicação passou a exigir a atualização do painel e a publicação dos dois builds a cada commit no Sites da sessão logada no momento.
+
+O painel passou a detalhar critérios verificados e pendentes por página, com links para as evidências. A visão de cada frente mostra o total de critérios conhecidos e quantas páginas entraram no cálculo.

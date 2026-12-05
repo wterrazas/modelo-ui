@@ -73,3 +73,7 @@ O painel ordena as frentes em `scripts/build-andamento.mjs`. Trabalhe uma frente
 A frente reúne 109 referências de módulos. Use 44 páginas com equivalência integral verificada como primeiro patamar de pelo menos 40% do inventário dessa frente. O registro atual segue com 109 correspondências parciais. Para retomar, abra `#/editor`, selecione duas linhas e alterne entre **Lista numerada** e **Citação** por teclado. A próxima revisão deve inventariar as ferramentas restantes do editor e retornar aos critérios em aberto de validação, datas e máscaras. Registre os critérios e suas evidências antes de promover uma página a integral.
 
 Os Sites editáveis nesta sessão foram a [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/) e o [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/). Reconfirme os destinos no Sites da sessão que estiver ativa na próxima entrega.
+
+### Critérios verificados por página
+
+O painel calcula a verificação parcial a partir de `reports/andamento-criterios.json`, com registros indexados pelos IDs de `coverage-pages.json`. Em cada página mapeada, liste os comportamentos conhecidos em `verified` ou `pending` e aponte `evidence` para o relatório que comprova os testes. Mova um critério para `verified` só com evidência. O percentual usa o total conhecido e muda quando o escopo mapeado cresce. As páginas sem lista ficam como **Sem base de critérios**. A equivalência integral continua vindo do inventário.

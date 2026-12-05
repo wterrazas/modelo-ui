@@ -22,3 +22,5 @@
 .progress-page th,.progress-page td{white-space:normal;overflow-wrap:anywhere}
 .progress-page th:first-child{width:52%}
 .progress-page th:nth-child(2){width:20%}
+.progress-page details{margin-block:.6rem;padding-inline-start:.5rem}
+.progress-page summary{padding-block:.35rem;overflow-wrap:anywhere}

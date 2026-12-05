@@ -24,6 +24,15 @@ for (const page of referencePages) {
   if (!perCategory.has(page.category)) perCategory.set(page.category, []);
   perCategory.get(page.category).push(page);
 }
+const criteria = JSON.parse(await readFile('reports/andamento-criterios.json', 'utf8'));
+const referenceIds = new Set(referencePages.map(page => page.id));
+for (const [id, record] of Object.entries(criteria)) {
+  if (!referenceIds.has(id)) throw new Error('Referência de critérios desconhecida: ' + id);
+  if (!record.evidence || !Array.isArray(record.verified) || !Array.isArray(record.pending)
+      || !record.verified.length && !record.pending.length) {
+    throw new Error('Base de critérios inválida: ' + id);
+  }
+}
 const planned = new Set(roadmap.map(front => front.category));
 const additional = Array.from(perCategory.keys())
   .filter(category => !planned.has(category))
@@ -31,7 +40,14 @@ const additional = Array.from(perCategory.keys())
 const fronts = [...roadmap, ...additional].flatMap(({ category, label, focus }) => {
   const entries = perCategory.get(category);
   if (!entries) return [];
+  const mapped = entries.filter(page => Object.hasOwn(criteria, page.id));
+  const verified = mapped.reduce((count, page) => count + criteria[page.id].verified.length, 0);
+  const pending = mapped.reduce((count, page) => count + criteria[page.id].pending.length, 0);
   return [{
+    pages: entries.map(({ id, title, url }) => ({ id, title, url })),
+    mapped: mapped.length,
+    verified,
+    pending,
     label,
     focus,
     total: entries.length,
@@ -40,7 +56,7 @@ const fronts = [...roadmap, ...additional].flatMap(({ category, label, focus }) 
   }];
 });
 const deliveries = JSON.parse(await readFile('reports/andamento-entregas.json', 'utf8'));
-await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries }));
+await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria }));
 await cp('src/andamento.html', output + '/index.html');
 for (const filename of ['andamento.css', 'andamento.js']) {
   await cp('src/' + filename, output + '/' + filename);

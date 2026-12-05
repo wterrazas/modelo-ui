@@ -50,10 +50,41 @@
     source.href = 'https://github.com/wterrazas/modelo-ui/commit/' + current.commit;
   }
 
+  function renderCriteria(front, index, criteria) {
+    const group = append(find('criteria'), 'details', '');
+    group.id = 'criterios-frente-' + (index + 1);
+    group.open = index === 0;
+    append(group, 'summary', `${index + 1}. ${front.label} · ${front.mapped}/${front.total} páginas mapeadas`);
+    if (!front.mapped) append(group, 'p', 'Sem base de critérios nesta frente.');
+    for (const page of front.pages.filter(page => criteria[page.id])) {
+      const record = criteria[page.id];
+      const count = record.verified.length;
+      const total = count + record.pending.length;
+      const detail = append(group, 'details', '');
+      append(detail, 'summary', `${page.title} · ${count}/${total} verificados · ${percent(count, total)}`);
+      const evidence = append(detail, 'a', 'Ver evidências no GitHub');
+      evidence.href = 'https://github.com/wterrazas/modelo-ui/blob/main/' + record.evidence;
+      for (const [label, items] of [['Verificado', record.verified], ['Pendente', record.pending]]) {
+        const list = append(detail, 'ul', '');
+        for (const item of items) append(list, 'li', label + ' · ' + item);
+      }
+    }
+    const unmapped = front.pages.filter(page => !criteria[page.id]);
+    if (unmapped.length) {
+      const detail = append(group, 'details', '');
+      append(detail, 'summary', `Sem base de critérios · ${unmapped.length} páginas`);
+      const list = append(detail, 'ul', '');
+      for (const page of unmapped) {
+        const link = append(append(list, 'li', ''), 'a', page.title);
+        link.href = page.url;
+      }
+    }
+  }
+
   async function render() {
     const response = await fetch('andamento.json');
     if (!response.ok) throw new Error('Inventário indisponível');
-    const { coverage, fronts, deliveries } = await response.json();
+    const { coverage, fronts, deliveries, criteria } = await response.json();
     metric('Referências analisadas', percent(coverage.analyzed, coverage.reference), `${coverage.analyzed} de ${coverage.reference} páginas`);
     metric('Correspondência parcial', percent(coverage.partial, coverage.reference), `${coverage.partial} de ${coverage.reference} páginas`);
     metric('Equivalência integral', percent(coverage.complete, coverage.reference), `${coverage.complete} de ${coverage.reference} páginas`);
@@ -69,6 +100,15 @@
       const heading = append(row, 'th', `${index + 1}. ${front.label}`);
       heading.scope = 'row';
       append(heading, 'small', front.focus);
+      const mappedTotal = front.verified + front.pending;
+      const detail = front.mapped
+        ? `Critérios verificados: ${front.verified}/${mappedTotal} · ${percent(front.verified, mappedTotal)} em ${front.mapped} de ${front.total} páginas`
+        : 'Critérios: sem base';
+      append(heading, 'small', detail);
+      const link = append(append(heading, 'small', ''), 'a', 'Ver critérios por página');
+      link.href = '#criterios-frente-' + (index + 1);
+      renderCriteria(front, index, criteria);
+      link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true; });
       append(row, 'td', String(front.partial));
       append(row, 'td', `${front.complete}/${front.total} · ${percent(front.complete, front.total)}`);
     }
