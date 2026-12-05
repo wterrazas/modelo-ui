@@ -743,8 +743,7 @@
     ];
     const items=examples.map(([title,text,href])=>card(title,`<p>${text}</p><a href="${href}">Abrir ${title.toLowerCase()}</a>`));
     if (page.id === 'layout-topo') {
-      view.insertAdjacentHTML('beforeend',`<div class="library-stack"><div class="card pad library-row" role="navigation" aria-label="Exemplo de navegação horizontal">
-      ${examples.map(([title,,href])=>`<a class="btn secondary" href="${href}">${title}</a>`).join('')}</div>${items[0]}</div>`);
+      banparaNavigationLab(view,page,{card},examples.map(([title,,href])=>[title,href.slice(2)]));
     } else if (page.id === 'layout-contextual') {
       view.insertAdjacentHTML('beforeend',`<div class="library-contextual">${card('Nesta página', '<div class="library-links">'+button('Visão do dia','data-layout="0"')+' '+button('Tarefas','data-layout="1"')+' '+button('Agenda','data-layout="2"')+'</div>')}<div id="layout-selection">${items[0]}</div></div>`);
       queries('[data-layout]').forEach(control=>{control.onclick=()=>{

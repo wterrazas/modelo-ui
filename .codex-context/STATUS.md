@@ -182,3 +182,5 @@ A frente Páginas chegou a 100/175 critérios verificados nas 36 páginas mapead
 Aplicações permanece em 114/114 e Páginas concluiu 175/175 critérios nas 36 páginas mapeadas. A auditoria de equivalência integral continua parcial por página. [Frente 5](../reports/frente5-paginas.md#fechamento-dos-75-critérios)
 
 Demonstrações está mapeada em 7/7 páginas e chegou a 21/42 critérios verificados (50%). As sete variantes de navegação mantêm equivalência parcial. [Frente 6](../reports/frente6-demonstracoes.md)
+
+Demonstrações concluiu 42/42 nas sete páginas mapeadas. Documentação tem 8/8 páginas mapeadas com 40 critérios pendentes. [Documentação](../reports/frente7-documentacao.md)

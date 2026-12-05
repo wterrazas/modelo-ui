@@ -157,3 +157,5 @@ A frente Páginas concluiu 175/175 critérios. A rodada verificou as 75 pendênc
 A suíte de autenticação em celular passou a localizar o campo de e-mail pelo rótulo exato após a inclusão da opção de lembrar o e-mail.
 
 Demonstrações foi mapeada em 42 critérios para sete páginas. Foram verificados 21 critérios, e as variantes em card, invertida e em destaque voltaram a aplicar seus estilos de menu. [Frente 6](../reports/frente6-demonstracoes.md)
+
+Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documentação foi mapeada em 40 critérios para oito páginas. [Documentação](../reports/frente7-documentacao.md)

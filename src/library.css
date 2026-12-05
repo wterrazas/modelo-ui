@@ -1378,3 +1378,23 @@ body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error
 .widget-example [data-widget-welcome][hidden] { display: none; }
 
 .pricing-comparison { min-width: 34rem; }
+
+#library-view #lab-nav-toggle { margin: .7rem; }
+.lab-demo-groups { display: grid; gap: .4rem; min-width: 0; }
+.lab-nav-top > .lab-demo-groups { flex-basis: 100%; }
+.lab-nav-aside > .lab-demo-groups { margin-top: .8rem; }
+.lab-demo-groups details { padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; }
+.lab-demo-groups summary { cursor: pointer; }
+.lab-demo-groups nav { display: grid; gap: .2rem; margin-top: .3rem; }
+.lab-demo-groups :is(summary, a) { overflow-wrap: anywhere; }
+#library-view .lab-demo-groups [aria-current="page"] { font-weight: 700; }
+#library-view .lab-navigation:is(.lab-navigation-inverted,.lab-navigation-accent) .lab-demo-groups :is(details, a) {
+  border-color: #b5c1e3;
+  color: #fff;
+}
+#library-view .lab-navigation:is(.lab-navigation-inverted,.lab-navigation-accent) .lab-demo-groups :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.lab-navigation-card .lab-nav-aside { max-height: 17rem; overflow: auto; }
+#lab-demo-indicators { margin-top: .8rem; }

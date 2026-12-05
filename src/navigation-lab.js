@@ -1,4 +1,4 @@
-function banparaNavigationLab(view,page,{card}) {
+function banparaNavigationLab(view,page,{card},horizontalLinks) {
   const groups={
     Operações:[['Painel operacional','operacoes'],['Fila de chamados','chamados-cards'],['Consulta de registros','consulta']],
     Biblioteca:[['Catálogo','catalogo'],['Formulários','campos'],['Gráficos','grafico-linhas']],
@@ -9,11 +9,21 @@ function banparaNavigationLab(view,page,{card}) {
     'nav-combinada':'combined','nav-dupla':'double','nav-horizontal':'horizontal',
     'nav-pilhas':'stack','nav-superior':'top','nav-vertical':'vertical'
   };
-  const type=page.type || types[page.id];
+  const type=horizontalLinks ? 'top' : page.type || types[page.id];
   const sidebar=['combined','vertical','card','inverted','accent','stack'].includes(type);
   const top=['combined','double','horizontal','top'].includes(type);
   const configurable=Object.hasOwn(types,page.id);
-  const supportsSearch=configurable && ['top','double'].includes(type);
+  const demo=!configurable;
+  const supportsSearch=type==='double' || (configurable && type==='top');
+  const state=history.state?.navigationDemo;
+  let selected=demo && state?.page===page.id ? state : null;
+  const destinationLinks=rows=>rows.map(([label,target])=>`<a href="#/${target}">${label}</a>`).join('');
+  const subgroups=()=>demo ? `<div class="lab-demo-groups">${links.map((group,index)=>`
+    <details ${selected?.group===index?'open':''} data-demo-group="${index}">
+      <summary>Atalhos de ${group}</summary>
+      <nav aria-label="Atalhos de ${group}">${destinationLinks(groups[group])}</nav>
+    </details>`).join('')}</div>` : '';
+  const searchField='<label>Filtrar destinos <input id="lab-nav-search" type="search"></label>';
   const choices=(name)=>`<div class="lab-nav-choices" role="group" aria-label="${name}">${links.map((label,index)=>
     `<button type="button" class="btn secondary" data-nav-select="${index}" aria-pressed="${index===0}">${label}</button>`).join('')}</div>`;
   view.insertAdjacentHTML('beforeend',card('Prévia navegável',`
@@ -22,21 +32,26 @@ function banparaNavigationLab(view,page,{card}) {
         <option value="default">Padrão</option><option value="inverted">Invertida</option>
         <option value="accent">Vibrante</option>${sidebar?'<option value="card">Cartão</option>':''}</select></label>
       ${sidebar?'<label><input type="checkbox" id="lab-nav-compact"> Espaçamento compacto</label>':''}
-      ${supportsSearch?'<label>Filtrar destinos <input id="lab-nav-search" type="search"></label>':''}
+      ${supportsSearch?searchField:''}
       </div>`:''}
     <div id="lab-navigation" class="lab-navigation lab-navigation-${type}">
-      ${configurable?'<button type="button" class="btn secondary" id="lab-nav-toggle" aria-expanded="true" aria-controls="lab-nav-preview">Recolher navegação</button>':''}
+      <button type="button" class="btn secondary" id="lab-nav-toggle" aria-expanded="true" aria-controls="lab-nav-preview">Recolher navegação</button>
       <div id="lab-nav-preview">
-      ${top?`<header class="lab-nav-top"><strong>Área de trabalho</strong>${choices('Escolher seção superior')}</header>`:''}
+      ${top?`<header class="lab-nav-top"><strong>Área de trabalho</strong>
+        ${horizontalLinks ? `<nav class="library-row" aria-label="Exemplo de navegação horizontal">${destinationLinks(horizontalLinks)}</nav>` : choices('Escolher seção superior')}
+        ${demo && supportsSearch?searchField:''}
+        ${type!=='double'?subgroups():''}
+      </header>`:''}
       ${type==='double'?'<div class="lab-nav-sub" id="lab-nav-sub"></div>':''}
       <div class="lab-nav-body ${sidebar?'lab-nav-has-sidebar':''}">
-        ${sidebar?`<div class="lab-nav-aside"><strong>Áreas</strong>${choices('Escolher seção lateral')}</div>`:''}
+        ${sidebar?`<div class="lab-nav-aside"><strong>Áreas</strong>${choices('Escolher seção lateral')}${subgroups()}</div>`:''}
         <section class="lab-nav-content"><h3 id="lab-nav-section"></h3><div id="lab-nav-links"></div></section>
       </div>
     </div></div>${type==='stack'?`<p><label><input id="lab-nav-stack" type="checkbox" checked> Empilhar links</label>
       <label>Disposição <select id="lab-nav-link-layout"><option value="plain">Links</option><option value="pills">Cápsulas</option>
       <option value="fill">Preencher</option><option value="justify">Larguras iguais</option></select></label></p>`:''}
-    ${configurable?'<p id="lab-nav-notice" role="status"></p><details><summary>Ver HTML da prévia</summary><pre id="lab-nav-markup"></pre></details>':''}`));
+    <p id="lab-nav-notice" role="status"></p>
+    ${configurable?'<details><summary>Ver HTML da prévia</summary><pre id="lab-nav-markup"></pre></details>':''}`));
   const root=view.querySelector('#lab-navigation');
   const controls=[...root.querySelectorAll('[data-nav-select]')];
   const section=root.querySelector('#lab-nav-section');
@@ -45,7 +60,15 @@ function banparaNavigationLab(view,page,{card}) {
   const style=view.querySelector('#lab-nav-style'), toggle=view.querySelector('#lab-nav-toggle');
   const search=view.querySelector('#lab-nav-search'), markup=view.querySelector('#lab-nav-markup');
   const notice=view.querySelector('#lab-nav-notice');
-  let current=0;
+  let current=selected?.group ?? 0;
+  let panelContext;
+  if (demo) {
+    view.insertAdjacentHTML('beforeend',card('Painel da demonstração',`
+      <p id="lab-demo-context"></p><a href="#/operacoes">Abrir painel de operações</a>
+      <div id="lab-demo-indicators" class="library-stack"></div>`));
+    panelContext=view.querySelector('#lab-demo-context');
+    banparaRevenueWidget(view.querySelector('#lab-demo-indicators'),{card});
+  }
   function snapshot(){
     if(markup) markup.textContent=preview.outerHTML;
   }
@@ -53,14 +76,23 @@ function banparaNavigationLab(view,page,{card}) {
     current=index;
     for (const button of controls) button.setAttribute('aria-pressed',String(Number(button.dataset.navSelect)===index));
     const group=links[index];
-    section.textContent=group;
+    section.textContent=horizontalLinks ? 'Visão do dia' : group;
+    if(panelContext)panelContext.textContent='Seção selecionada: '+group+'.';
     const term=search?.value.trim().toLocaleLowerCase('pt-BR') || '';
     const rows=groups[group].filter(([label])=>label.toLocaleLowerCase('pt-BR').includes(term));
-    const contents=rows.map(([label,target])=>`<a href="#/${target}">${label}</a>`).join('') || '<p>Nenhum destino encontrado.</p>';
+    const contents=destinationLinks(rows) || '<p>Nenhum destino encontrado.</p>';
     if(type==='double') {
       root.querySelector('#lab-nav-sub').innerHTML=`<nav class="library-row" aria-label="Links da seção">${contents}</nav>`;
       linkBox.textContent='Escolha um destino na segunda barra.';
-    } else linkBox.innerHTML=`<nav class="library-row" aria-label="Links de ${group}">${contents}</nav>`;
+    } else if (horizontalLinks) {
+      linkBox.innerHTML='<p>Indicadores de atendimento e pendências.</p><a href="#/operacoes">Abrir visão do dia</a>';
+    } else {
+      linkBox.innerHTML=`<nav class="library-row" aria-label="Links de ${group}">${contents}</nav>`;
+    }
+    for (const link of root.querySelectorAll('nav a')) {
+      if(link.hash===selected?.destination)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
     if(notice) notice.textContent=`${group}: ${rows.length} destino(s).`;
     snapshot();
   }
@@ -70,12 +102,37 @@ function banparaNavigationLab(view,page,{card}) {
   };
   if(search)search.oninput=()=>draw(current);
   if(style)style.onchange=()=>{preview.dataset.style=style.value;snapshot();};
-  if(toggle)toggle.onclick=()=>{
-    preview.hidden=!preview.hidden;
-    toggle.setAttribute('aria-expanded',String(!preview.hidden));
-    toggle.textContent=preview.hidden?'Expandir navegação':'Recolher navegação';
+  function showNavigation(open) {
+    preview.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'Recolher navegação':'Expandir navegação';
     snapshot();
-  };
+  }
+  toggle.onclick=()=>showNavigation(preview.hidden);
+  if(demo) {
+    const narrow=matchMedia('(max-width: 650px)');
+    const syncLayout=()=>showNavigation(!narrow.matches);
+    // A rota substitui a prévia quando o usuário sai da demonstração.
+    narrow.addEventListener('change',syncLayout);
+    window.addEventListener('hashchange',()=>narrow.removeEventListener('change',syncLayout),{once:true});
+    showNavigation(!narrow.matches);
+    root.addEventListener('keydown',event=>{
+      if(event.key!=='Escape' || preview.hidden)return;
+      event.preventDefault();
+      event.stopPropagation();
+      showNavigation(false);
+      toggle.focus();
+    });
+    root.querySelectorAll('[data-demo-group] > summary').forEach(summary=>{
+      summary.onclick=()=>{if(!summary.parentElement.open)draw(Number(summary.parentElement.dataset.demoGroup));};
+    });
+    root.addEventListener('click',event=>{
+      const link=event.target.closest('[data-demo-group] a');
+      if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      selected={page:page.id,group:Number(link.closest('[data-demo-group]').dataset.demoGroup),destination:link.hash};
+      history.replaceState({...history.state,navigationDemo:selected},'');
+    });
+  }
   const compact=view.querySelector('#lab-nav-compact');
   if(compact)compact.onchange=()=>{preview.classList.toggle('lab-nav-compact',compact.checked);snapshot();};
   const layout=view.querySelector('#lab-nav-link-layout');
@@ -83,5 +140,5 @@ function banparaNavigationLab(view,page,{card}) {
   const stack=view.querySelector('#lab-nav-stack');
   if(stack) stack.onchange=()=>root.classList.toggle('lab-nav-stacked',stack.checked);
   if(stack) root.classList.add('lab-nav-stacked');
-  draw(0);
+  draw(current);
 }

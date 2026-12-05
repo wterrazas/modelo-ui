@@ -46,6 +46,7 @@ def horizontal(page, view, base, source):
         expect(link).to_be_focused()
     for label, destination in zip(labels, ('operacoes', 'kanban', 'calendario')):
         open_and_return(page, nav.get_by_role('link', name=label), source, base+destination)
+        open_for_layout(page,view)
         expect(links).to_have_text(list(labels))
 
 
@@ -73,6 +74,7 @@ def navigation(page, view, base, source, variant):
         expect(control).to_be_focused()
         expect(second.get_by_role('link')).to_have_text(['Catálogo','Formulários','Gráficos'])
         open_and_return(page, second.get_by_role('link', name='Formulários'), source, base+'campos')
+        open_for_layout(page,view)
         expect(second.get_by_role('link', name='Painel operacional')).to_be_visible()
         return
 
@@ -109,7 +111,132 @@ def navigation(page, view, base, source, variant):
         open_and_return(page, section.get_by_role('link', name='Preferências'), source, base+'preferencias')
     else:
         open_and_return(page, section.get_by_role('link', name='Formulários'), source, base+'campos')
+    open_for_layout(page,view)
     expect(section.get_by_role('heading')).to_have_text('Operações')
+
+
+def open_for_layout(page, view):
+    if page.viewport_size['width'] <= 650:
+        view.locator('#lab-nav-toggle').press('Enter')
+
+
+def close_demonstration(page, view, base, source, variant):
+    page.goto(source)
+    page.reload()
+    panel = view.get_by_role('heading',name='Painel da demonstração')
+    expect(panel).to_be_visible()
+    toggle = view.locator('#lab-nav-toggle')
+    preview = view.locator('#lab-nav-preview')
+    narrow = page.viewport_size['width'] <= 650
+    expect(toggle).to_have_attribute('aria-expanded','false' if narrow else 'true')
+    if narrow:
+        expect(preview).to_be_hidden()
+        toggle.press('Enter')
+    expect(preview).to_be_visible()
+
+    if variant == 'double':
+        field = preview.get_by_role('searchbox',name='Filtrar destinos')
+        links = preview.get_by_role('navigation',name='Links da seção')
+        field.fill('chamados')
+        expect(links.get_by_role('link')).to_have_text(['Fila de chamados'])
+        field.fill('inexistente')
+        expect(links).to_contain_text('Nenhum destino encontrado.')
+        field.fill('')
+        expect(links.get_by_role('link')).to_have_count(3)
+        preview.get_by_role('button',name='Biblioteca').press('Enter')
+        expect(links.get_by_role('link')).to_have_text(['Catálogo','Formulários','Gráficos'])
+    else:
+        menus = preview.locator('.lab-demo-groups')
+        expect(menus).to_have_count(2 if variant=='combined' else 1)
+        if variant=='combined':
+            top_group=menus.first.locator('summary').filter(has_text='Administração')
+            top_group.press('Enter')
+            expect(menus.first.get_by_role('link',name='Preferências')).to_be_visible()
+            expect(preview.get_by_role('group',name='Escolher seção lateral').get_by_role('button',name='Administração')).to_have_attribute('aria-pressed','true')
+        group=menus.last.locator('summary').filter(has_text='Biblioteca')
+        group.press('Enter')
+        expect(group).to_be_focused()
+        subgroup=menus.last.get_by_role('link',name='Formulários')
+        expect(subgroup).to_be_visible()
+        page.keyboard.press('Tab')
+        expect(menus.last.get_by_role('link',name='Catálogo')).to_be_focused()
+        open_and_return(page, subgroup, source, base+'campos')
+        if narrow:
+            toggle.press('Enter')
+        for menu in menus.all():
+            expect(menu.get_by_role('link',name='Formulários')).to_have_attribute('aria-current','page')
+        expect(view.locator('#lab-demo-context')).to_have_text('Seção selecionada: Biblioteca.')
+
+        if variant in ('inverted','accent'):
+            # Exercise normal, expanded, and current destinations while measuring actual text contrast.
+            contrast = r"""node => {
+              const luminance = rgb => {
+                const channels = rgb.match(/\d+(?:\.\d+)?/g).slice(0,3)
+                  .map(value => Number(value)/255)
+                  .map(value => value <= .04045 ? value/12.92 : ((value+.055)/1.055)**2.4);
+                return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+              };
+              let background = node;
+              while (getComputedStyle(background).backgroundColor==='rgba(0, 0, 0, 0)') background=background.parentElement;
+              const values=[luminance(getComputedStyle(node).color),luminance(getComputedStyle(background).backgroundColor)];
+              return (Math.max(...values)+.05)/(Math.min(...values)+.05);
+            }"""
+            aside = preview.locator('.lab-nav-aside')
+            for locator in (
+                aside.locator('summary').first,
+                group,
+                subgroup,
+                aside.get_by_role('link',name='Catálogo'),
+            ):
+                locator.focus()
+                expect(locator).to_be_focused()
+                assert locator.evaluate(contrast) >= 4.5
+                assert locator.evaluate("node => getComputedStyle(node).outlineStyle==='solid' && parseFloat(getComputedStyle(node).outlineWidth)>=2")
+
+        if variant == 'card':
+            aside=preview.locator('.lab-nav-aside')
+            for summary in menus.last.locator('details > summary').all():
+                if not summary.evaluate("node => node.parentElement.open"):
+                    summary.press('Enter')
+            assert aside.evaluate('node => node.scrollHeight > node.clientHeight')
+            last=menus.last.get_by_role('link',name='Templates')
+            last.focus()
+            expect(last).to_be_focused()
+            page.wait_for_function("document.querySelector('.lab-nav-aside').scrollTop > 0")
+            old_size=page.viewport_size
+            try:
+                page.set_viewport_size({'width':760,'height':old_size['height']})
+                expect(preview).to_be_visible()
+                last.focus()
+                expect(last).to_be_focused()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            finally:
+                page.set_viewport_size(old_size)
+            if narrow:
+                expect(preview).to_be_hidden()
+                toggle.press('Enter')
+
+    expect(view.locator('#lab-demo-context')).to_have_text("Seção selecionada: Administração." if variant=="card" else "Seção selecionada: Biblioteca.")
+    month=view.get_by_label('Mês da receita')
+    month.select_option('2')
+    expect(view.locator('#widget-revenue-total')).to_contain_text('Março')
+    previous=view.get_by_role('checkbox',name='Mês anterior')
+    previous.press('Space')
+    expect(view.get_by_role('columnheader',name='Mês anterior')).to_have_count(0)
+    expect(view.get_by_role('columnheader',name='Mês selecionado')).to_be_visible()
+    toggle.focus()
+    page.keyboard.press('Tab')
+    page.keyboard.press('Escape')
+    expect(preview).to_be_hidden()
+    expect(toggle).to_be_focused()
+    expect(panel).to_be_visible()
+    expect(month).to_have_value('2')
+    toggle.press('Enter')
+    expect(preview).to_be_visible()
+    toggle.press('Space')
+    expect(preview).to_be_hidden()
+    link=view.get_by_role('link',name='Abrir painel de operações')
+    open_and_return(page, link, source, base+'operacoes')
 
 
 if __name__ == '__main__':
@@ -129,10 +256,12 @@ if __name__ == '__main__':
                         page.goto(source)
                         expect(view.locator('h1')).to_be_visible()
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
+                        open_for_layout(page,view)
                         if variant == 'horizontal':
                             horizontal(page, view, base, source)
                         else:
                             navigation(page, view, base, source, variant)
+                        close_demonstration(page,view,base,source,variant)
                     print(width, theme, '7 demonstrações OK', flush=True)
                 finally:
                     page.close()

@@ -36,3 +36,5 @@ Com o mapeamento da frente 5 concluído, a etapa seguinte é verificar os crité
 Páginas concluiu a verificação dos critérios mapeados. A próxima frente em ordem é Demonstrações. [Frente 5](../reports/frente5-paginas.md#fechamento-dos-75-critérios)
 
 Em Demonstrações, faltam 21 critérios. Priorize subgrupos, navegação recolhida e integração das variantes com os controles do painel de referência. [Frente 6](../reports/frente6-demonstracoes.md)
+
+Demonstrações concluiu os critérios mapeados. Documentação está mapeada e pronta para a rodada de verificação. [Documentação](../reports/frente7-documentacao.md)
