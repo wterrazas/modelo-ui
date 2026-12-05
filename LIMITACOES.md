@@ -23,3 +23,5 @@
 - O e-mail opera com equipes fictícias, sem servidor, envio externo, anexos ou sincronização entre dispositivos. A lixeira é reversível. O mural representa uma única pessoa neste navegador e guarda uma reação por publicação.
 
 - O calendário permite editar início e término no diálogo e arrastar compromissos entre dias. Nas vistas diária e semanal, compromissos com início e término definidos têm um controle de ajuste por arraste, toque ou teclado. O término fica no mesmo dia e depois do início. O diálogo permite definir os horários e ajustar o término em passos de 15 minutos. O chat é local, com presença e leitura simuladas. Anexos guardam metadados de exemplo e não são enviados.
+
+- A demonstração `#/faixa-dupla` usa dois controles nativos independentes com uma faixa visual compartilhada. A comparação ainda abrange parcialmente o Range Slider, que também oferece dois pontos de ajuste na mesma trilha e marcações de escala.

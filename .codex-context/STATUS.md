@@ -100,3 +100,7 @@ O comando `npm test` passou com 332 verificações de ponta a ponta, 10 compara�
 O prefixo `@` do identificador passou a compartilhar a borda do campo, e o aceite passou a usar as cores de erro e confirmação. Foram verificados os estados inicial, inválido, válido e limpo em 390 × 844 e 1440 × 900, nos temas claro e escuro. [Revisão dos formulários](../reports/formularios-estados.md#feedback-visual-nos-grupos-de-campos).
 
 Nesta revisão, `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações na seleção de regras WCAG da suíte. A checagem adicional com todos os critérios confirmou a ocorrência preexistente de `landmark-unique` com dois resumos abertos.
+
+A faixa dupla e a correção de nomes dos resumos foram verificadas em quatro combinações de tamanho e tema. As duas regiões de erro abertas simultaneamente passaram na regra `landmark-unique` do axe-core. A faixa dupla foi exercitada com limites coincidentes, separação por tecla de seta e restauração dos valores.
+
+O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações detectadas.

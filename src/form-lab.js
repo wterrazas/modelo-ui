@@ -234,8 +234,13 @@ function banparaFormLab(view, page, {copy,card}) {
           `<button type="button" class="btn secondary" data-emoji="${emoji}" aria-label="${title}">${emoji}</button>`).join('')}
       </div></details>`,
     arquivos: () => filePicker('lab-file',false)+filePicker('lab-file-single',true),
-    'faixa-dupla': () => `${label('Limite inicial','<input id="lab-min" type="range" min="0" max="100" value="20">')}
-      ${label('Limite final','<input id="lab-max" type="range" min="0" max="100" value="80">')}${status}`,
+    'faixa-dupla': () => `<fieldset class="lab-dual-range"><legend>Intervalo de 0 a 100</legend>
+      <div class="lab-range-track" aria-hidden="true"></div>
+      ${label('Limite inicial','<input id="lab-min" type="range" min="0" max="100" value="20">')}
+      ${label('Limite final','<input id="lab-max" type="range" min="0" max="100" value="80">')}
+      ${status}
+      <button type="button" class="btn secondary" data-range-reset>Restaurar intervalo</button>
+    </fieldset>`,
     avaliacao: () => form(`<fieldset><legend>Avalie o atendimento fictício</legend>
       ${[1,2,3,4,5].map(value=>`<label><input type="radio" name="estrelas" required value="${value}"> ${value} ${value===1?'estrela':'estrelas'}</label>`).join('')}</fieldset>`,'Registrar avaliação')
   };
@@ -384,10 +389,10 @@ function banparaFormLab(view, page, {copy,card}) {
     };
   }
 
-  function validationForm({fields,hint,action,presets,singleDate,dateTime,idPrefix='lab-validation',tooltips}){
+  function validationForm({title,fields,hint,action,presets,singleDate,dateTime,idPrefix='lab-validation',tooltips}){
     const calendarId=dateTime?'lab-date-time-calendar':singleDate?'lab-booking-calendar':'lab-period-calendar';
     const instructionId=calendarId+'-instruction';
-    return form(`<section class="lab-validation-summary" aria-labelledby="${idPrefix}-title" hidden>
+    return form(`<section class="lab-validation-summary" aria-label="Erros em ${title}" hidden>
       <h3 id="${idPrefix}-title" tabindex="-1"></h3>
       <ul>${fields.map(({name})=>`<li hidden><button type="button" data-validation-target="${name}"></button></li>`).join('')}</ul>
       </section>
@@ -1014,10 +1019,28 @@ function banparaFormLab(view, page, {copy,card}) {
   if (page.id === 'faixa') updateRange($('#lab-range'),()=> 'Prioridade '+$('#lab-range').value+' de 5.');
   if (page.id === 'faixa-dupla') {
     const min = $('#lab-min'), max = $('#lab-max');
-    const interval = () => 'Intervalo selecionado: '+min.value+' a '+max.value+'.';
-    min.oninput = () => {if (+min.value > +max.value) min.value=max.value; announce(interval());};
-    max.oninput = () => {if (+max.value < +min.value) max.value=min.value; announce(interval());};
-    announce(interval());
+    const track = $('.lab-range-track');
+    const reset = $('[data-range-reset]');
+    const updateInterval = () => {
+      track.style.setProperty('--range-start', min.value+'%');
+      track.style.setProperty('--range-end', max.value+'%');
+      const interval = 'Intervalo selecionado: '+min.value+' a '+max.value+'.';
+      if ($('[data-lab-status]').textContent !== interval) announce(interval);
+    };
+    min.oninput = () => {
+      if (+min.value > +max.value) min.value = max.value;
+      updateInterval();
+    };
+    max.oninput = () => {
+      if (+max.value < +min.value) max.value = min.value;
+      updateInterval();
+    };
+    reset.onclick = () => {
+      min.value = min.defaultValue;
+      max.value = max.defaultValue;
+      updateInterval();
+    };
+    updateInterval();
   }
   if (page.id === 'mascara') {
     function formatInput(control, format, editable = /\d/) {

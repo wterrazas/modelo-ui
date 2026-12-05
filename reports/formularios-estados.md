@@ -209,6 +209,12 @@ A ação **Limpar formulário** reinicia somente o exemplo em uso. Remove erros,
 
 Em `#/validacao`, o prefixo do identificador compartilha a borda do campo nos estados inicial, inválido e válido. O foco de teclado envolve o grupo e continua visível quando há erro. O aceite usa outline de erro e cor de confirmação quando marcado após a validação. O resumo e as mensagens dos campos continuam disponíveis durante a correção.
 
-Em uma checagem adicional do axe-core com todos os critérios ativos, dois resumos abertos com o mesmo número de erros acionaram a regra de boas práticas `landmark-unique`. Os títulos dos resumos são gerados pela contagem de erros. Cada região precisa de um nome que também identifique seu formulário.
+Em uma checagem adicional do axe-core com todos os critérios ativos, dois resumos abertos com o mesmo número de erros acionaram a regra de boas práticas `landmark-unique`. Os títulos dos resumos são gerados pela contagem de erros. O diagnóstico apontou a necessidade de identificar cada formulário no nome da região.
 
 A mesma ocorrência de `landmark-unique` foi reproduzida com o formulário do commit anterior.
+
+### Faixa dupla e resumos simultâneos
+
+O exemplo **Range Connect** da referência representa o intervalo em uma trilha compartilhada. Em `#/faixa-dupla`, dois controles nativos rotulados atualizam a faixa visual e permitem valores coincidentes. A ação **Restaurar intervalo** volta a 20–80 e mantém o foco. Os estados foram verificados em 390 × 844 e 1440 × 900, nos temas claro e escuro. [Capturas da referência](../captures/falcon/modules/forms/advance/range-slider).
+
+Em `#/validacao`, os nomes das regiões passaram a identificar cada formulário. A regra `landmark-unique` passou com dois resumos de mesma contagem abertos nas quatro combinações.

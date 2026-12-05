@@ -116,6 +116,21 @@ body.dark #library-view .lab-validation-field:not([data-valid]) .lab-validation-
 }
 .lab input[type=range]{width:100%;accent-color:var(--primary)}
 .lab fieldset{min-width:0;border:1px solid var(--line);border-radius:6px;padding:.75rem}
+.lab-dual-range .lab-range-track {
+  height: .5rem;
+  border-radius: 999px;
+  background: linear-gradient(to right,
+    var(--line) 0 var(--range-start),
+    var(--primary) var(--range-start) var(--range-end),
+    var(--line) var(--range-end) 100%);
+}
+.lab-dual-range .lab-field {
+  margin-block: .75rem;
+}
+.lab-dual-range input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 .lab fieldset > label{display:block;margin:.4rem 0}
 .lab-input-group{display:flex;align-items:center}
 .lab-input-group > span{padding:.6rem;background:var(--soft);border-radius:5px 0 0 5px}

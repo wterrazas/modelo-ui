@@ -19,6 +19,6 @@ Em `#/data`, já estão disponíveis a correção da ordem do período, o atalho
 
 Em `#/validacao`, a limpeza por formulário já reinicia a validação e devolve o foco ao primeiro campo. A próxima revisão compara o feedback visual dos grupos de campos, incluindo o prefixo do identificador e a seleção com aceite.
 
-O feedback visual do identificador e do aceite em `#/validacao` foi revisado. O próximo recorte é `#/faixa-dupla`, com foco na edição por teclado e no encontro dos limites.
+O feedback visual do identificador e do aceite em `#/validacao` foi revisado. Os resumos têm nomes distintos e passaram na regra `landmark-unique` com os dois cards inválidos abertos ao mesmo tempo.
 
-Na próxima rodada de acessibilidade de `#/validacao`, diferencie os nomes das regiões de resumo quando dois formulários exibirem o mesmo número de erros. Reproduza enviando os cards de seleção e de tooltips em branco, sem limpar o primeiro, e verifique a regra `landmark-unique` do axe-core.
+O intervalo em `#/faixa-dupla` tem faixa visual sincronizada e restauração dos valores iniciais. O próximo recorte compara marcações de escala e uma trilha com dois pontos de ajuste com os exemplos **With Pips** e **Range Connect** da referência, preservando o acesso individual por teclado.

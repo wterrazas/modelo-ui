@@ -83,3 +83,5 @@ Os marcos até a transferência registram o desenvolvimento no workspace pessoal
 - Ao retomar a `main` no Cloud, foi adicionada a limpeza independente dos três exemplos em `#/validacao`, com retorno de foco e reinício da validação.
 
 - O prefixo do identificador passou a compartilhar a borda de validação do campo. O aceite recebeu cores de feedback nos dois temas e manteve o destaque de foco.
+
+- A faixa dupla ganhou uma representação visual do intervalo e restauração dos valores 20–80. Os resumos de validação receberam nomes próprios por formulário, resolvendo a ocorrência de regiões com o mesmo nome.
