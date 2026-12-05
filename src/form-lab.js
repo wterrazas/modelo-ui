@@ -241,9 +241,11 @@ function banparaFormLab(view, page, {copy,card}) {
         `<label><input type="checkbox" value="${city}"> ${city}</label>`).join('')}</fieldset>
       <p id="lab-no-matches" hidden>Nenhuma unidade encontrada.</p><ul id="lab-selection" aria-label="Unidades selecionadas"></ul>${status}`,
     editor: () => `<div class="library-row"><button type="button" class="btn secondary" data-format="**">Negrito</button>
-      <button type="button" class="btn secondary" data-format="_">Itálico</button></div>
+      <button type="button" class="btn secondary" data-format="_">Itálico</button>
+      <button type="button" class="btn secondary" data-editor-block="# ">Título</button>
+      <button type="button" class="btn secondary" data-editor-block="- ">Lista</button></div>
       ${label('Texto em Markdown','<textarea id="lab-editor" maxlength="2000">Selecione este texto para formatar.</textarea>')}
-      <h3>Prévia</h3><div id="lab-preview" class="lab-preview"></div><button type="button" class="btn" id="lab-copy">Copiar Markdown</button>`,
+      <h2>Prévia</h2><div id="lab-preview" class="lab-preview"></div><button type="button" class="btn" id="lab-copy">Copiar Markdown</button>${status}`,
     emoji: () => `${label('Mensagem','<textarea id="lab-emoji-text" maxlength="180"></textarea>')}
       <details><summary>Inserir emoji</summary><div class="library-row">
         ${[['✅','Concluído'],['📌','Marcado'],['💬','Comentário'],['🎉','Celebração']].map(([emoji,title])=>
@@ -1318,27 +1320,83 @@ function banparaFormLab(view, page, {copy,card}) {
   }
   if (page.id === 'editor') {
     const editor=$('#lab-editor'), preview=$('#lab-preview');
-    function draw() {
-      const segments=editor.value.split(/(\*\*[^*\n]+\*\*|_[^_\n]+_)/);
-      preview.replaceChildren(...segments.map((segment,index)=>{
-        if (index%2===0) return document.createTextNode(segment);
+    function appendInline(container,text){
+      const segments=text.split(/(\*\*[^*\n]+\*\*|_[^_\n]+_)/);
+      for(const [index,segment] of segments.entries()){
+        if(index%2===0){
+          container.append(segment);
+          continue;
+        }
         const strong=segment.startsWith('**');
         const node=document.createElement(strong?'strong':'em');
         const size=strong?2:1;
         node.textContent=segment.slice(size,-size);
-        return node;
-      }));
+        container.append(node);
+      }
     }
-    for (const button of all('[data-format]')) button.onclick=()=>{
-      const marker=button.dataset.format;
-      const start=editor.selectionStart, end=editor.selectionEnd;
-      const selected=editor.value.slice(start,end) || 'texto';
-      if (editor.value.length + selected.length - (end-start) + 2*marker.length > editor.maxLength) return;
-      editor.setRangeText(marker+selected+marker,start,end,'end');
+    function draw(){
+      preview.replaceChildren();
+      let list;
+      for(const line of editor.value.split('\n')){
+        if(line.startsWith('- ') && line.length>2){
+          if(!list){
+            list=document.createElement('ul');
+            preview.append(list);
+          }
+          const item=document.createElement('li');
+          appendInline(item,line.slice(2));
+          list.append(item);
+          continue;
+        }
+        list=null;
+        const block=document.createElement(line.startsWith('# ') && line.length>2?'h3':'div');
+        appendInline(block,block.tagName==='H3'?line.slice(2):line || '\u00a0');
+        preview.append(block);
+      }
+    }
+    function replaceText(value,start,end,selectionStart,selectionEnd){
+      if(editor.value.length + value.length - (end-start) > editor.maxLength){
+        announce('A formatação ultrapassaria o limite de 2.000 caracteres.');
+        return;
+      }
+      editor.setRangeText(value,start,end);
       editor.focus();
+      editor.setSelectionRange(selectionStart,selectionEnd);
+      announce('');
       draw();
+    }
+    function formatInline(marker){
+      const {value,selectionStart:start,selectionEnd:end}=editor;
+      const selected=value.slice(start,end);
+      const size=marker.length;
+      if(selected && value.slice(start-size,start)===marker && value.slice(end,end+size)===marker){
+        replaceText(selected,start-size,end+size,start-size,end-size);
+        return;
+      }
+      const text=selected || 'texto';
+      replaceText(marker+text+marker,start,end,start+size,start+size+text.length);
+    }
+    for(const button of all('[data-format]'))button.onclick=()=>formatInline(button.dataset.format);
+    for(const button of all('[data-editor-block]'))button.onclick=()=>{
+      const marker=button.dataset.editorBlock;
+      const {value,selectionStart,selectionEnd}=editor;
+      const start=selectionStart?value.lastIndexOf('\n',selectionStart-1)+1:0;
+      const last=selectionEnd>start && value[selectionEnd-1]==='\n'?selectionEnd-1:selectionEnd;
+      const nextBreak=value.indexOf('\n',last);
+      const end=nextBreak===-1?value.length:nextBreak;
+      const lines=value.slice(start,end).split('\n');
+      const remove=lines.every(line=>line.startsWith(marker));
+      const updated=lines.map(line=>remove?line.slice(marker.length):marker+line.replace(/^(?:# |\- )/,'')).join('\n');
+      replaceText(updated,start,end,start,start+updated.length);
     };
-    editor.oninput=draw;
+    editor.onkeydown=event=>{
+      if((!event.ctrlKey && !event.metaKey) || event.altKey || event.shiftKey || event.isComposing)return;
+      const marker={b:'**',i:'_'}[event.key.toLowerCase()];
+      if(!marker)return;
+      event.preventDefault();
+      formatInline(marker);
+    };
+    editor.oninput=()=>{announce('');draw();};
     $('#lab-copy').onclick=()=>copy(editor.value);
     draw();
   }

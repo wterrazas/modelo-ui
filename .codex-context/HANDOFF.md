@@ -59,3 +59,7 @@ Em `#/faixa-dupla`, use End no limite inicial e Home no final para conferir que 
 ## Retomada da faixa simples
 
 Em `#/faixa`, use Home, End e as setas para ajustar cada uma das três prioridades, de 1 a 5. A trilha, os números e o valor exibido devem acompanhar o controle em uso. **Restaurar prioridades** repõe 3, 2 e 4 mantendo o foco no botão. A faixa simples usa controles nativos, e seus três exemplos têm nomes distintos. O próximo recorte é revisar o editor de texto, começando pela comparação de seus comandos e estados em `#/editor`. Nesta rodada, a credencial de escrita do Sites continuou indisponível.
+
+## Retomada do editor
+
+A entrega do editor partiu de `557481e`. Em `#/editor`, selecione linhas e use **Título** ou **Lista**. Use Ctrl ou Command com B ou I para alternar a formatação de um trecho. A prévia interpreta a estrutura e exibe HTML digitado como texto. O próximo recorte pode revisar alinhamento, links e ferramentas de edição a partir do inventário do Falcon. O checkout anterior preserva o trabalho local de preenchimento parcial em validação.

@@ -1,0 +1,86 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "titulo",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "lista",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "state": "literal",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "titulo",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "lista",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "state": "literal",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "titulo",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "lista",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "state": "literal",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "titulo",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "lista",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "state": "literal",
+    "violations": []
+  }
+]

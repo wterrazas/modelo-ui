@@ -112,3 +112,5 @@ O comando `npm test` passou com 332 verificações de ponta a ponta, 10 compara�
 A faixa simples passou pela verificação visual e de teclado em desktop e celular emulado, nos temas claro e escuro. Clique e toque mudaram o valor de uma variante sem alterar as outras. A restauração repôs 3, 2 e 4 e manteve o foco. O axe-core não apontou violações nas quatro verificações direcionadas.
 
 O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações. O teste de regressão ampliado da faixa simples passou em execução direcionada.
+
+O editor foi exercitado com título, lista, alternância de formato por teclado, limite de texto e HTML literal. O axe-core não detectou violações nos 12 estados auditados em desktop e celular emulado, nos dois temas. [Auditoria](../reports/editor-formatting.json).

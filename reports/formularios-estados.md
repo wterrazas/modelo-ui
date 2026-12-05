@@ -226,3 +226,9 @@ Em `#/faixa-dupla`, os pontos de ajuste ficam na mesma trilha, com marcações a
 ### Faixa simples e variantes de cor
 
 Em `#/faixa`, os exemplos padrão, verde e âmbar usam a mesma escala de 1 a 5 e o mesmo controle nativo. Cada exemplo exibe o nível atual por escrito e colore a trilha até o valor selecionado. A seção de variantes acompanha a comparação com **Colored Sliders**. [Capturas da referência](../captures/falcon/modules/forms/advance/range-slider).
+
+### Editor de texto
+
+O Falcon usa TinyMCE para edição rica. O Banpará usa texto Markdown com prévia. A revisão acrescentou título e lista simples e exercitou formatação de seleção por teclado, limite de 2.000 caracteres e exibição de HTML como texto. A equivalência permanece parcial. [Editor](https://prium.github.io/falcon/v3.26.0/modules/forms/advance/editor.html)
+
+A revisão visual e o axe-core cobriram título, lista e texto literal nos dois temas, em desktop e celular emulado. O axe-core não apontou violações nos 12 cenários. [Auditoria](editor-formatting.json)

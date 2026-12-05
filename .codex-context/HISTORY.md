@@ -78,6 +78,8 @@
 
 | Ações de período e agendamento | O período passou a oferecer inversão, redução a um dia, limpeza e duração inclusiva. O calendário de agendamento ganhou navegação ao limite final sem aplicar a data. |
 
+| Editor Markdown | O exemplo passou a aplicar títulos e listas e alternar negrito e itálico por teclado, com prévia local. |
+
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.
 
 - Ao retomar a `main` no Cloud, foi adicionada a limpeza independente dos três exemplos em `#/validacao`, com retorno de foco e reinício da validação.

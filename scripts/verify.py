@@ -1437,6 +1437,39 @@ def e2e(browser):
         page.get_by_text('Inserir emoji').click()
         page.get_by_role('button',name='Concluído').click()
         expect(page.get_by_label('Mensagem')).to_have_value('✅')
+    def editor_formatting():
+        for width,height in ((1440,900),(390,844)):
+            for theme in ('light','dark'):
+                tab=browser.new_page(viewport={'width':width,'height':height})
+                try:
+                    tab.goto(base+'/dist/#/editor')
+                    tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
+                    editor=tab.locator('#lab-editor')
+                    preview=tab.locator('#lab-preview')
+                    editor.fill('Relatório fictício')
+                    editor.press('Control+a')
+                    editor.press('Control+b')
+                    expect(preview.locator('strong')).to_have_text('Relatório fictício')
+                    expect(editor).to_be_focused()
+                    editor.press('Control+b')
+                    expect(editor).to_have_value('Relatório fictício')
+                    tab.get_by_role('button',name='Título',exact=True).press('Enter')
+                    expect(preview.get_by_role('heading',name='Relatório fictício')).to_be_visible()
+                    editor.fill('Primeira linha\n<b>Segunda linha</b>')
+                    editor.press('Control+a')
+                    tab.get_by_role('button',name='Lista',exact=True).press('Enter')
+                    expect(preview.get_by_role('listitem')).to_have_count(2)
+                    expect(preview.get_by_role('listitem').last).to_have_text('<b>Segunda linha</b>')
+                    expect(preview.locator('b')).to_have_count(0)
+                    tab.get_by_role('button',name='Lista',exact=True).press('Enter')
+                    expect(preview.get_by_role('list')).to_have_count(0)
+                    editor.fill('x'*2000)
+                    editor.press('Control+a')
+                    editor.press('Control+i')
+                    expect(tab.locator('[data-lab-status]')).to_contain_text('limite de 2.000 caracteres')
+                    assert len(editor.input_value())==2000
+                finally:
+                    tab.close()
     def local_files():
         tab=browser.new_page(viewport={'width':390,'height':844})
         try:
@@ -2251,7 +2284,7 @@ def e2e(browser):
         ('Validação de formulário: seleção e aceite obrigatório por teclado',validation_selection_and_acceptance),
         ('Validação de formulário: tooltips, correção e confirmação',validation_tooltips),
         ('Datas: hora e data com hora em controles nativos',native_date_time_validation),
-        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file),('Envio simulado: progresso, falha, nova tentativa e reinício',file_upload_simulation),('Envio múltiplo simulado: estados por arquivo e remoção',multiple_upload_simulation),('Envio em lote: pendentes, falhas e preservação de progresso',batch_upload_simulation),('Envio simulado: cancelamento por teclado e retomada em lote',cancel_upload_simulation)]:
+        ('Seleções, intervalo e avaliação',selections_and_ranges),('Editor e emoji',editor_emoji),('Editor: títulos, listas e atalhos de formatação',editor_formatting),('Arquivos locais: seleção, arraste, prévia e rejeições',local_files),('Arquivo único: substituição, rejeição e foco',single_local_file),('Envio simulado: progresso, falha, nova tentativa e reinício',file_upload_simulation),('Envio múltiplo simulado: estados por arquivo e remoção',multiple_upload_simulation),('Envio em lote: pendentes, falhas e preservação de progresso',batch_upload_simulation),('Envio simulado: cancelamento por teclado e retomada em lote',cancel_upload_simulation)]:
         check(name,exercise)
 
     def interactive_navigation():

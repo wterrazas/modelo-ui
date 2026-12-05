@@ -1157,6 +1157,10 @@
       "passed": true
     },
     {
+      "id": "Editor: títulos, listas e atalhos de formatação",
+      "passed": true
+    },
+    {
       "id": "Arquivos locais: seleção, arraste, prévia e rejeições",
       "passed": true
     },
