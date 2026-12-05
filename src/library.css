@@ -1053,3 +1053,28 @@ body.dark .lab-alert-examples .alert.danger{background:#4b2232;color:#ffd1da}
 .lab-pagination[data-size="large"] .btn{padding:.75rem 1rem}
 .lab-pagination[data-align="center"]{justify-content:center}
 .lab-pagination[data-align="end"]{justify-content:flex-end}
+.action-example-preview{display:flex;flex-wrap:wrap;gap:.6rem;align-items:start;margin-block:.8rem}
+.action-example-preview>.action-tile,.action-example-preview>.library-grid,.action-toolbar{width:100%;min-width:0}
+.action-toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.action-toolbar.action-vertical{flex-direction:column;align-items:start}
+#library-view .action-examples button.action-outline{background:transparent;color:var(--primary);border:1px solid currentColor}
+#library-view .action-examples button.action-success{background:#08684f;color:#fff}
+.action-small :is(button,a),button.action-small{padding:.28rem .5rem}
+button.action-large{padding:.75rem 1rem;font-size:1rem}
+button.action-pill{border-radius:999px}
+button.action-block{width:100%;justify-content:center}
+.action-close-surface{display:flex;gap:1rem;align-items:center;padding:.7rem;background:var(--soft)}
+.action-close-dark{background:#172842;color:#fff}
+#library-view .action-examples button.action-close-white{background:transparent;color:#fff;border:1px solid currentColor}
+.action-close-brand{border-radius:999px}
+.action-card-image{display:block;width:min(100%,20rem);max-height:10rem;object-fit:cover;object-position:top;margin-block:.5rem}
+.action-tile.action-image-background{min-height:10rem;background:linear-gradient(90deg,var(--card) 35%,transparent),url('media/formularios.png') right top / auto 100% no-repeat;color:var(--text)}
+.action-tile.action-image-background p{max-width:17rem;background:var(--card);padding:.3rem}
+.action-tile.action-soft{background:var(--soft)}
+.action-tile.action-bordered{border:2px solid var(--primary)}
+.action-dialog-content{max-height:min(50vh,23rem);overflow:auto;margin-block:.6rem}
+.action-dialog-content [popover]{padding:1rem}
+#library-view #demo-drawer[data-placement="left"]{margin:0 auto 0 0}
+#library-view #demo-drawer:is([data-placement="top"],[data-placement="bottom"]){width:100%;max-width:100%;height:auto}
+#library-view #demo-drawer[data-placement="top"]{margin:0 auto auto}
+#library-view #demo-drawer[data-placement="bottom"]{margin:auto auto 0}

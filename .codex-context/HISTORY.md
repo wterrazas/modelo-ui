@@ -121,3 +121,5 @@ A revisão de links, posicionamento, tipografia e alinhamento vertical concluiu 
 Foram ampliadas e verificadas as demonstrações de acordeão, alertas, badges, recolhimento, progresso e carregamento. As seis páginas fecharam 24 critérios do painel.
 
 As prévias de navegação ganharam controles de aparência, recolhimento, filtro e HTML. A trilha recebeu três separadores, as abas receberam cápsulas e a paginação recebeu opções de ícone, tamanho e alinhamento. A revisão corrigiu a seleção de seção ao voltar ao topo do índice de rolagem e verificou 39 critérios.
+
+As coleções de botões e cartões ganharam as variantes mapeadas. Foram acrescentados exemplos de modal com fundo estático, dica, popover e conteúdo longo, além das quatro posições e do fundo estático da gaveta. A revisão verificou 32 critérios.

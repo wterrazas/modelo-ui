@@ -41,7 +41,10 @@ function banparaComponentLab(view, page, {card, copy}) {
       aria-selected="${index===0}" aria-controls="demo-tabpanel-${index}" tabindex="${index===0?0:-1}">${item}</button>`).join('')}</div>
       ${['Solicitação de demonstração em análise.','Dados recebidos e conferidos.','Use o formulário em etapas para criar uma solicitação fictícia.'].map((body,index)=>
         `<div class="lab-preview" role="tabpanel" id="demo-tabpanel-${index}" aria-labelledby="demo-tab-${index}" tabindex="0" ${index?'hidden':''}><p>${body}</p></div>`).join('')}`,
-    gaveta: () => `${button('Abrir detalhes','id="demo-drawer-open"')}
+    gaveta: () => `<label>Posição da gaveta <select id="demo-drawer-placement">
+      <option value="right">Direita</option><option value="left">Esquerda</option><option value="top">Topo</option><option value="bottom">Base</option></select></label>
+      <label><input id="demo-drawer-static" type="checkbox"> Fundo estático</label>
+      ${button('Abrir detalhes','id="demo-drawer-open"')}
       <dialog class="lab-drawer" id="demo-drawer" aria-labelledby="demo-drawer-title"><h2 id="demo-drawer-title">Solicitação fictícia</h2>
       <p>Protocolo DEMO-0042. Fila de atendimento.</p><a href="#/consulta" id="demo-drawer-link">Abrir consulta</a>
       <form method="dialog"><button class="btn secondary" autofocus>Fechar painel</button></form></dialog>`,
@@ -163,7 +166,13 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     gaveta() {
       const dialog=$('#demo-drawer'), trigger=$('#demo-drawer-open');
-      trigger.onclick=()=>dialog.showModal();
+      const placement=$('#demo-drawer-placement'), fixed=$('#demo-drawer-static');
+      trigger.onclick=()=>{
+        dialog.dataset.placement=placement.value;
+        dialog.setAttribute('closedby',fixed.checked?'none':'any');
+        dialog.showModal();
+      };
+      dialog.addEventListener('cancel',event=>{if(fixed.checked)event.preventDefault();});
       $('#demo-drawer-link').onclick=()=>dialog.close();
       dialog.onclose=()=>{if(trigger.isConnected) trigger.focus();};
     },

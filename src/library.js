@@ -913,6 +913,7 @@
       (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});
       banparaTableExamples(view,page,{card});
+      banparaActionExamples(view,page,{card});
       if(page.id==='navegacao'){
         view.insertAdjacentHTML('beforeend',card('Perguntas em acordeão',`
           <div class="lab-accordion">

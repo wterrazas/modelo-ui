@@ -318,8 +318,7 @@
     "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/buttons": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Falcon Buttons» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Solid Buttons» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Outline Buttons» com a rota local e verificar seus estados.",
@@ -338,6 +337,7 @@
       "Comparar o exemplo «Disabled state» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Block buttons» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Falcon Buttons",
       "Solid Buttons",
@@ -356,7 +356,8 @@
       "Vertical variation with dropdown",
       "Disabled state",
       "Block buttons"
-    ]
+    ],
+    "evidence": "reports/componentes-acoes-dialogos.md"
   },
   "modules/components/calendar": {
     "verified": [
@@ -372,8 +373,7 @@
     "evidence": "reports/e2e.json"
   },
   "modules/components/cards": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Card with image» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Card with background» com a rota local e verificar seus estados.",
@@ -383,6 +383,7 @@
       "Comparar o exemplo «Card Styles» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Card Border» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Card with image",
@@ -392,7 +393,8 @@
       "Card Groups",
       "Card Styles",
       "Card Border"
-    ]
+    ],
+    "evidence": "reports/componentes-acoes-dialogos.md"
   },
   "modules/components/carousel/bootstrap": {
     "verified": [
@@ -535,19 +537,20 @@
     ]
   },
   "modules/components/modals": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Static backdrop» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Tooltips and Popovers» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Scrolling long content» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Static backdrop",
       "Tooltips and Popovers",
       "Scrolling long content"
-    ]
+    ],
+    "evidence": "reports/componentes-acoes-dialogos.md"
   },
   "modules/components/navs-and-tabs/combo-navbar": {
     "verified": [
@@ -666,17 +669,18 @@
     "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/offcanvas": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Placement» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Backdrop» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Placement",
       "Backdrop"
-    ]
+    ],
+    "evidence": "reports/componentes-acoes-dialogos.md"
   },
   "modules/components/pagination": {
     "verified": [
