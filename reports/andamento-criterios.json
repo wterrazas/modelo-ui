@@ -2596,5 +2596,96 @@
     ],
     "pending": [],
     "evidence": "reports/frente5-paginas.md"
+  },
+  "demo/combo-nav": {
+    "verified": [
+      "Conferir a barra superior e o menu lateral juntos, com empilhamento em celular e sem rolagem horizontal da página.",
+      "Selecionar Biblioteca pelo menu lateral e Administração pela barra superior com o teclado, conferindo o estado ativo sincronizado e os destinos de cada seção.",
+      "Abrir Preferências pelo atalho de Administração e voltar pelo histórico, conferindo o foco no título e a prévia operacional inicial."
+    ],
+    "pending": [
+      "Abrir subgrupos nos dois menus e conferir a sincronização do destino ativo após navegar entre páginas.",
+      "Conferir o menu recolhido em celular, a abertura pelo controle do cabeçalho e o retorno do foco ao fechar.",
+      "Exercitar os filtros e atalhos do painel de indicadores ao lado da navegação combinada."
+    ],
+    "evidence": "reports/frente6-demonstracoes.md"
+  },
+  "demo/navbar-double-top": {
+    "verified": [
+      "Conferir a primeira faixa, a segunda faixa de atalhos e o conteúdo abaixo, em ordem visual e sem rolagem horizontal em celular.",
+      "Selecionar Biblioteca pelo teclado na primeira faixa e conferir os três destinos atualizados na segunda e o foco na seção acionada.",
+      "Abrir Formulários pela segunda barra e voltar pelo histórico, conferindo o foco no título e a faixa operacional inicial."
+    ],
+    "pending": [
+      "Exercitar pesquisa e retornos na faixa de cabeçalho com busca da referência.",
+      "Conferir como os dois níveis se recolhem e reabrem no cabeçalho em tela estreita.",
+      "Comparar a troca entre grupos da segunda barra com o painel de indicadores e seus filtros."
+    ],
+    "evidence": "reports/frente6-demonstracoes.md"
+  },
+  "demo/navbar-top": {
+    "verified": [
+      "Conferir os três atalhos na faixa horizontal acima do conteúdo, sem menu lateral dentro da prévia.",
+      "Percorrer os três atalhos em ordem com Tab em desktop e celular sem rolagem horizontal da página.",
+      "Abrir Operações, Kanban e Calendário com Enter e conferir o retorno à faixa pelo histórico."
+    ],
+    "pending": [
+      "Abrir menus agrupados na barra superior e acessar itens internos pelo teclado.",
+      "Conferir recolhimento e abertura da faixa de navegação no cabeçalho móvel e retorno do foco.",
+      "Conferir a integração dos destinos da barra com os indicadores e filtros da página de referência."
+    ],
+    "evidence": "reports/frente6-demonstracoes.md"
+  },
+  "demo/navbar-vertical": {
+    "verified": [
+      "Conferir o menu vertical padrão ao lado do conteúdo em desktop e acima dele em celular, sem corte horizontal.",
+      "Selecionar Biblioteca pelo teclado e conferir a indicação de seção ativa, foco e os três destinos disponíveis.",
+      "Abrir Formulários pelo menu de destinos e voltar pelo histórico, conferindo o foco no título e a seção inicial."
+    ],
+    "pending": [
+      "Abrir grupos e subgrupos do menu vertical e conferir a indicação do destino atual.",
+      "Conferir o acionador e o fechamento do menu vertical recolhido no cabeçalho em celular.",
+      "Exercitar o painel por trás da navegação vertical, incluindo filtros dos indicadores e atalhos dos cards."
+    ],
+    "evidence": "reports/frente6-demonstracoes.md"
+  },
+  "demo/navbar-vertical-card": {
+    "verified": [
+      "Conferir a moldura e os cantos do menu em card, lateral em desktop e empilhado em celular.",
+      "Selecionar Biblioteca no card pelo teclado e conferir estado ativo, foco e destinos apresentados.",
+      "Abrir Formulários a partir da seção do card e voltar pelo histórico, conferindo o foco no título e a seção inicial."
+    ],
+    "pending": [
+      "Conferir agrupamento expansível e destaque do destino ativo dentro do card.",
+      "Conferir rolagem do menu em card com muitos itens e redimensionamento sem ocultar opções.",
+      "Exercitar os controles do painel adjacente e a navegação recolhida em telas estreitas."
+    ],
+    "evidence": "reports/frente6-demonstracoes.md"
+  },
+  "demo/navbar-vertical-inverted": {
+    "verified": [
+      "Conferir a superfície azul-escura e o título claro do menu invertido, com painel lateral em desktop e empilhado em celular.",
+      "Selecionar Biblioteca pelo teclado e conferir que a indicação ativa, o foco e os destinos mudam na variante invertida.",
+      "Abrir Formulários e voltar pelo histórico, conferindo o foco no título e a volta à seção inicial da variante invertida."
+    ],
+    "pending": [
+      "Medir contraste e visibilidade do indicador de foco e dos estados normal, ativo e expandido em todos os níveis do menu invertido.",
+      "Conferir a abertura de subgrupos e o destaque do destino atual após navegar para um item interno.",
+      "Exercitar o painel de indicadores e a abertura da navegação invertida em formato recolhido no celular."
+    ],
+    "evidence": "reports/frente6-demonstracoes.md"
+  },
+  "demo/navbar-vertical-vibrant": {
+    "verified": [
+      "Conferir a superfície azul destacada e o título claro do menu, lateral em desktop e empilhado em celular.",
+      "Selecionar Biblioteca pelo teclado e conferir estado ativo, foco e destinos na variante em destaque.",
+      "Abrir Formulários e voltar pelo histórico, conferindo o foco no título e a seção inicial da variante em destaque."
+    ],
+    "pending": [
+      "Conferir legibilidade e foco nos itens de subgrupos ao longo da superfície destacada em ambos os temas.",
+      "Conferir a expansão dos grupos e a navegação até um destino interno sem perder a indicação de página atual.",
+      "Exercitar a convivência do menu em destaque com os indicadores e com o cabeçalho móvel recolhido."
+    ],
+    "evidence": "reports/frente6-demonstracoes.md"
   }
 }

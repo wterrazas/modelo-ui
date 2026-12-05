@@ -155,3 +155,5 @@ A frente 5 chegou a 100/175 critérios. Foram verificados 97 critérios adiciona
 A frente Páginas concluiu 175/175 critérios. A rodada verificou as 75 pendências e completou controles locais de autenticação, páginas de erro, navegação da privacidade, convites, preços, perfil e preferências. [Frente 5](../reports/frente5-paginas.md#fechamento-dos-75-critérios)
 
 A suíte de autenticação em celular passou a localizar o campo de e-mail pelo rótulo exato após a inclusão da opção de lembrar o e-mail.
+
+Demonstrações foi mapeada em 42 critérios para sete páginas. Foram verificados 21 critérios, e as variantes em card, invertida e em destaque voltaram a aplicar seus estilos de menu. [Frente 6](../reports/frente6-demonstracoes.md)

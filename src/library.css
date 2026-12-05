@@ -357,9 +357,9 @@ body.dark .lab :is(input,textarea,select){color-scheme:dark}
 .lab-nav-aside,.lab-nav-content,.lab-nav-sub{padding:.85rem;min-width:0}
 .lab-nav-aside{background:var(--soft)}
 .lab-nav-aside .lab-nav-choices{margin-top:.5rem;flex-direction:column;align-items:stretch}
-.lab-nav-card .lab-nav-aside{margin:.65rem;border:1px solid var(--line);border-radius:8px}
-.lab-nav-inverted .lab-nav-aside{background:#081F60;color:#fff}
-.lab-nav-accent .lab-nav-aside{background:#2F368E;color:#fff}
+.lab-navigation-card .lab-nav-aside{margin:.65rem;border:1px solid var(--line);border-radius:8px}
+.lab-navigation-inverted .lab-nav-aside{background:#081F60;color:#fff}
+.lab-navigation-accent .lab-nav-aside{background:#2F368E;color:#fff}
 .lab-nav-content h3{margin-top:0}
 .lab-nav-stacked #lab-nav-links nav{align-items:flex-start;flex-direction:column}
 #library-view .lab-navigation nav a{text-decoration:underline;padding:.35rem .5rem}

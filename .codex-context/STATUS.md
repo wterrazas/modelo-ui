@@ -180,3 +180,5 @@ A frente Páginas tem 36/36 páginas mapeadas e 175 critérios. A confirmação 
 A frente Páginas chegou a 100/175 critérios verificados nas 36 páginas mapeadas. A rodada acrescentou 97 verificações de autenticação e deixou 75 pendências. [Frente 5](../reports/frente5-paginas.md#rodada-de-autenticação)
 
 Aplicações permanece em 114/114 e Páginas concluiu 175/175 critérios nas 36 páginas mapeadas. A auditoria de equivalência integral continua parcial por página. [Frente 5](../reports/frente5-paginas.md#fechamento-dos-75-critérios)
+
+Demonstrações está mapeada em 7/7 páginas e chegou a 21/42 critérios verificados (50%). As sete variantes de navegação mantêm equivalência parcial. [Frente 6](../reports/frente6-demonstracoes.md)
