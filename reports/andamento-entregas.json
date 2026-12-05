@@ -1,5 +1,14 @@
 [
   {
+    "commit": "67c94e342017b31f5563b50bb4fda40babe9688f",
+    "label": "Quarta rodada de equivalência integral",
+    "summary": "Foram confirmadas mais 15 páginas de componentes, formulários e ícones, totalizando 48.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 48,
+    "partial": 160
+  },
+  {
     "commit": "7c08c06ab0f56c9eb3768eb34cab096f4d253a02",
     "label": "Terceira rodada de equivalência integral",
     "summary": "Foram confirmadas mais 20 páginas de componentes, formulários e gráficos, totalizando 33.",
