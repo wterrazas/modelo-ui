@@ -1,5 +1,14 @@
 [
   {
+    "commit": "7c08c06ab0f56c9eb3768eb34cab096f4d253a02",
+    "label": "Terceira rodada de equivalência integral",
+    "summary": "Foram confirmadas mais 20 páginas de componentes, formulários e gráficos, totalizando 33.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 33,
+    "partial": 175
+  },
+  {
     "commit": "b40c5af076702de8e4b5c44c44d64dc5907180d7",
     "label": "Segunda rodada de equivalência integral",
     "summary": "O inventário chegou a 13 páginas confirmadas com a revisão de cinco utilitários.",
