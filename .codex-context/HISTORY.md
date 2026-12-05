@@ -129,3 +129,5 @@ Foram acrescentados estado parcial em caixas de seleção, interruptor, opções
 A rota `#/campos` recebeu exemplos de tamanhos, leitura, arquivo e sugestões. Cinco critérios passaram em Chromium nos dois tamanhos e temas. [Evidências](../reports/formularios-controles.md)
 
 Uma revisão de 23 páginas ampliou as variantes de Componentes e Formulários e verificou 102 critérios da frente 1 em duas larguras e dois temas. O painel chegou a 95,1%. [Evidências por rota](../reports/frente1-variantes.md).
+
+A revisão final acrescentou variantes de interação, submeteu os formulários e verificou mais 16 critérios. [Evidências e sete critérios pendentes](../reports/frente1-fechamento.md).

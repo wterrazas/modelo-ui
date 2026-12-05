@@ -31,9 +31,13 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
   const video=`<video class="ui-video" controls playsinline preload="metadata" poster="media/graficos.png">
     <source src="media/catalogo.webm" type="video/webm"><track src="media/catalogo.vtt" kind="captions" srclang="pt-BR" label="Português" default>`
     +'<a href="media/catalogo.webm">Baixar vídeo de demonstração</a></video>';
+  const providers = {
+    youtube: {label:'YouTube', embed:'https://www.youtube-nocookie.com/embed/bTqVqk7FSmY', watch:'https://www.youtube.com/watch?v=bTqVqk7FSmY'},
+    vimeo: {label:'Vimeo', embed:'https://player.vimeo.com/video/76979871?dnt=1', watch:'https://vimeo.com/76979871'}
+  };
   const status='<p id="ui-status" role="status"></p>';
   const carousel=(touch)=>`${variants('Variante do carrossel', touch
-    ? [['thumb','Com miniaturas'],['default','Sem miniaturas'],['dots','Sem setas'],['swipe','Somente gestos e teclado']]
+    ? [['thumb','Com miniaturas'],['default','Sem miniaturas'],['dots','Sem setas'],['swipe','Somente gestos e teclado'],['continuous','Sequência sem controles de posição']]
     : [['default','Básico'],['styled','Com indicadores'],['caption','Com legendas'],['fade','Com transição gradual']])}
     <section class="ui-carousel" aria-label="Demonstrações em destaque" aria-roledescription="carrossel" data-touch="${touch}">
     <div class="library-row">${button('Anterior','id="ui-carousel-prev"')}${button('Próximo','id="ui-carousel-next"')}</div>
@@ -58,8 +62,13 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     trilha:()=>`${field('Nível da navegação','<select id="ui-crumb-level"><option>Visão geral</option><option>Relatórios</option><option>Exportação</option></select>')}
       ${field('Separador da trilha','<select id="ui-crumb-divider"><option value="slash">Barra</option><option value="chevron">Divisor textual</option><option value="svg">Divisor SVG</option></select>')}
       <nav aria-label="Trilha demonstrativa" id="ui-crumbs"></nav>`,
-    'calendario-componente':()=>`<div class="library-row">${button('Mês anterior','id="ui-month-prev"')}<strong id="ui-month" role="status"></strong>
-      ${button('Próximo mês','id="ui-month-next"')}</div><div class="library-calendar ui-calendar" id="ui-days"></div>${status}`,
+    'calendario-componente':()=>`${field('Visualização do calendário','<select id="ui-calendar-mode"><option value="month">Mês</option><option value="agenda">Agenda da semana</option></select>')}
+      <div class="library-row">${button('Mês anterior','id="ui-month-prev"')}<strong id="ui-month" role="status"></strong>
+      ${button('Próximo mês','id="ui-month-next"')}</div><div class="library-calendar ui-calendar" id="ui-days"></div><ul id="ui-calendar-agenda" hidden></ul>
+      <dialog id="ui-calendar-event" aria-labelledby="ui-calendar-event-title">
+      <h2 id="ui-calendar-event-title">Conferência de solicitações</h2><p id="ui-calendar-event-date"></p>
+      <p>Atendimento · 10h às 10h30</p><a href="#/calendario">Abrir agenda completa</a>
+      <form method="dialog"><button class="btn secondary" autofocus>Fechar compromisso</button></form></dialog>${status}`,
     carrossel:()=>carousel(false),
     'carrossel-toque':()=>carousel(true),
     'aviso-cookies':()=>`<p>Escolha se a demonstração pode guardar uma preferência opcional neste navegador.</p>
@@ -88,7 +97,7 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       <div class="ui-surface" id="ui-group-content"></div>`,
     avatar:()=>`${field('Tamanho','<select id="ui-avatar-size"><option value="small">Pequeno</option><option value="medium" selected>Médio</option><option value="large">Grande</option></select>')}
       ${variants('Espaçamento dos avatares', [['regular','Regular'],['dense','Compacto']])}
-      <ul class="ui-avatar-group" id="ui-avatar-group" data-ui-variant-target="regular" data-size="medium">${badges.map(badge=>`<li>${badge}</li>`).join('')}</ul>
+      <ul class="ui-avatar-group" id="ui-avatar-group" data-ui-variant-target="regular" data-size="medium">${badges.map((badge,index)=>`<li title="${teams[index][1]}">${badge}</li>`).join('')}</ul>
       <ul class="ui-avatar-group" aria-label="Formatos de avatar">${avatarSamples.map(([variant,title,mark])=>
         `<li><span class="ui-avatar" data-avatar="${variant}" aria-hidden="true">${variant==='content'?image(media[0]):mark}</span><span>${title}</span></li>`).join('')}</ul>`,
     figuras:()=>`${variants('Alinhamento da legenda',[['start','Início'],['center','Centro'],['end','Fim']])}
@@ -104,23 +113,32 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       <dialog id="ui-gallery" aria-labelledby="ui-gallery-title"><h3 id="ui-gallery-title">Imagem ampliada</h3>
       <div id="ui-gallery-pane"></div><form method="dialog"><button class="btn secondary">Fechar galeria</button></form></dialog>`,
     esqueleto:()=>`${variants('Largura',[['100','Larga'],['75','Média'],['50','Estreita']])}
+      ${field('Conteúdo da consulta','<select id="ui-skeleton-content"><option value="lines">Linhas</option><option value="card">Cartão com imagem</option></select>')}
       ${field('Cor','<select id="ui-skeleton-color"><option value="neutral">Neutra</option><option value="accent">Destaque</option></select>')}
       ${field('Tamanho','<select id="ui-skeleton-size"><option value="regular">Padrão</option><option value="small">Pequeno</option><option value="large">Grande</option></select>')}
       <label><input id="ui-skeleton-motion" type="checkbox"> Animar durante a consulta</label>${button('Simular carregamento','id="ui-skeleton-start"')}<div class="ui-surface" id="ui-skeleton-area" data-ui-variant-target="100">Nenhuma consulta iniciada.</div>${status}`,
     popover:()=>`${button('Ver contexto do registro','popovertarget="ui-popover"')}<div popover id="ui-popover" class="ui-popover">
       <h3>Registro demonstrativo</h3><p>Este registro pertence à fila de atendimento.</p>
       ${button('Fechar contexto','popovertarget="ui-popover" popovertargetaction="hide"')}</div>`,
-    'busca-componente':()=>`${field('Buscar no catálogo','<input type="search" id="ui-search" placeholder="Ex.: gráfico">')}
-      ${status}<ul id="ui-results"></ul>`,
+    'busca-componente':()=>`<form role="search" aria-label="Busca de demonstrações">
+      ${field('Buscar no catálogo','<input type="search" id="ui-search" placeholder="Ex.: gráfico" aria-controls="ui-results">')}
+      ${button('Limpar busca','id="ui-search-clear" disabled')}</form>
+      ${status}<ul id="ui-results" aria-label="Resultados da busca"></ul>`,
     'lista-ordenavel':()=>`<ol id="ui-sort-list" class="ui-sort-list"></ol>${status}`,
     dicas:()=>`<div class="library-row ui-tooltip-area"><div class="ui-tooltip-host">
       ${button('Indicador A','aria-describedby="ui-tip-a"')}<span class="ui-tooltip" id="ui-tip-a" role="tooltip">Chamados abertos no período.</span></div>
       <div class="ui-tooltip-host">${button('Indicador B','aria-describedby="ui-tip-b"')}<span class="ui-tooltip" id="ui-tip-b" role="tooltip">Chamados resolvidos no período.</span></div></div>`,
     'texto-animado':()=>`<div class="ui-surface"><p id="ui-typed"></p></div>
       <div class="library-row">${button('Mostrar próxima frase','id="ui-typed-next"')}${button('Parar animação','id="ui-typed-stop" disabled')}</div>${status}`,
-    'video-incorporado':()=>`${video}<details><summary>Descrição das cenas</summary><ol>${media.map(item=>`<li>${item.alt}</li>`).join('')}</ol></details>`,
+    'video-incorporado':()=>`<div class="ui-video-frame">${video}</div><details><summary>Descrição das cenas</summary><ol>${media.map(item=>`<li>${item.alt}</li>`).join('')}</ol></details>`,
     'video-controles':()=>`${video}<div class="library-row">${button('Reproduzir','id="ui-video-play"')}${button('Voltar ao início','id="ui-video-restart"')}
-      ${field('Velocidade','<select id="ui-video-speed"><option value="1">Normal</option><option value="0.75">0,75×</option><option value="1.5">1,5×</option></select>')}</div>${status}`
+      ${field('Velocidade','<select id="ui-video-speed"><option value="1">Normal</option><option value="0.75">0,75×</option><option value="1.5">1,5×</option></select>')}</div>
+      <fieldset><legend>Players externos</legend>
+        <div class="library-row">${Object.entries(providers).map(([id,provider]) =>
+          button('Carregar ' + provider.label, `data-ui-video-provider="${id}" aria-controls="ui-provider-frame"`)
+        ).join('')}</div>
+        <div id="ui-provider-frame" hidden></div>
+      </fieldset>${status}`
   };
   view.insertAdjacentHTML('beforeend',card('Demonstração',`<div class="lab ui-interface">${screens[page.id]()}</div>`));
   const root=view.querySelector('.ui-interface');
@@ -202,12 +220,29 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       const today=new Date();
       let shown=new Date(today.getFullYear(),today.getMonth(),1);
       let selected=today;
+      const mode = $('#ui-calendar-mode');
+      const agenda = $('#ui-calendar-agenda');
+      const grid = $('#ui-days');
+      const dialog = $('#ui-calendar-event');
+      let eventTrigger;
+      dialog.onclose = () => { if (eventTrigger?.isConnected) eventTrigger.focus(); };
+      agenda.onclick = event => {
+        const control = event.target.closest('[data-calendar-event]');
+        if (!control) return;
+        eventTrigger = control;
+        $('#ui-calendar-event-date').textContent = dateLabel.format(selected);
+        dialog.showModal();
+      };
       const dateLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'});
       const monthLabel=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'});
       function draw() {
         $('#ui-month').textContent=monthLabel.format(shown);
         const last=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
-        $('#ui-days').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(day=>`<span>${day}</span>`).join('')+
+        agenda.hidden = mode.value === 'month';
+        grid.hidden = !agenda.hidden;
+        agenda.innerHTML = `<li>${dateLabel.format(selected)} · 10h
+          ${button('Abrir conferência de solicitações','data-calendar-event')}</li>`;
+        grid.innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(day=>`<span>${day}</span>`).join('')+
           '<span></span>'.repeat(shown.getDay())+Array.from({length:last},(_,i)=>{
             const date=new Date(shown.getFullYear(),shown.getMonth(),i+1);
             return button(i+1,`data-ui-day="${i+1}" aria-pressed="${date.toDateString()===selected.toDateString()}" aria-label="${dateLabel.format(date)}"`);
@@ -222,7 +257,18 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         $('[data-ui-day][aria-pressed=true]').focus();
       };
       for(const [selector,step] of [['#ui-month-prev',-1],['#ui-month-next',1]]) $(selector).onclick=()=>{
-        shown=new Date(shown.getFullYear(),shown.getMonth()+step,1);
+        if (mode.value === 'month') shown = new Date(shown.getFullYear(),shown.getMonth()+step,1);
+        else {
+          selected = new Date(selected.getFullYear(), selected.getMonth(), selected.getDate()+7*step);
+          shown = new Date(selected.getFullYear(), selected.getMonth(), 1);
+        }
+        draw();
+      };
+      mode.onchange = () => {
+        const monthly = mode.value === 'month';
+        $('#ui-month-prev').textContent = monthly ? 'Mês anterior' : 'Semana anterior';
+        $('#ui-month-next').textContent = monthly ? 'Próximo mês' : 'Próxima semana';
+        shown = new Date(selected.getFullYear(), selected.getMonth(), 1);
         draw();
       };
       draw();
@@ -387,12 +433,14 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         const control=event.currentTarget, area=$('#ui-skeleton-area');
         control.disabled=true;
         area.setAttribute('aria-busy','true');
-        area.innerHTML='<div class="ui-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>';
+        const isCard = $('#ui-skeleton-content').value === 'card';
+        area.innerHTML = `<div class="ui-skeleton" aria-hidden="true">${isCard?'<span class="ui-skeleton-photo"></span>':''}<span></span><span></span><span></span></div>`;
         announce('Carregando registros.');
         setTimeout(()=>{
           if(!root.isConnected) return;
           area.removeAttribute('aria-busy');
-          area.textContent='Consulta concluída. 3 registros carregados.';
+          if (isCard) area.innerHTML = figure(media[0]);
+          else area.textContent='Consulta concluída. 3 registros carregados.';
           announce('Registros carregados.');
           control.disabled=false;
         },650);
@@ -400,9 +448,21 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     },
     'busca-componente'() {
       const control=$('#ui-search');
+      const clear = $('#ui-search-clear');
+      control.form.onsubmit = event => {
+        event.preventDefault();
+        $('#ui-results a')?.focus();
+      };
+      clear.onclick = () => {
+        control.value = '';
+        control.oninput();
+        control.focus();
+      };
       control.oninput=()=>{
+        clear.disabled = !control.value;
         const term=normalize(control.value);
-        const results=term?pages.filter(item=>normalize(item.title+' '+item.group).includes(term)):pages.slice(0,6);
+        const terms = term.split(/\s+/);
+        const results = term ? pages.filter(item=>terms.every(word=>normalize(item.title+' '+item.group).includes(word))) : pages.slice(0,6);
         $('#ui-results').innerHTML=results.slice(0,12).map(item=>`<li><a href="${item.route}">${escape(item.title)}</a></li>`).join('') ||
           '<li>Nenhuma demonstração encontrada.</li>';
         announce(term?results.length+' demonstrações encontradas.':'Demonstrações selecionadas.');
@@ -497,6 +557,26 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       video.onplay=video.onpause=video.onended=sync;
       $('#ui-video-restart').onclick=()=>{video.currentTime=0;announce('Vídeo no início.');};
       $('#ui-video-speed').onchange=event=>{video.playbackRate=Number(event.target.value);};
+      const frame = $('#ui-provider-frame');
+      function closeProvider() {
+        frame.replaceChildren();
+        frame.hidden = true;
+      }
+      for (const trigger of all('[data-ui-video-provider]')) trigger.onclick = () => {
+        const provider = providers[trigger.dataset.uiVideoProvider];
+        video.pause();
+        frame.innerHTML = `<iframe class="ui-provider-video" title="Player do ${provider.label}"
+          src="${provider.embed}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <div class="library-row"><a href="${provider.watch}" target="_blank" rel="noopener noreferrer">Abrir no ${provider.label}</a>
+          ${button('Fechar vídeo externo','data-ui-video-close')}</div>`;
+        frame.hidden = false;
+        frame.querySelector('[data-ui-video-close]').onclick = () => {
+          closeProvider();
+          trigger.focus();
+          announce('Vídeo externo fechado.');
+        };
+        announce('Player do ' + provider.label + ' solicitado.');
+      };
     }
   };
   function carouselControls() {
@@ -526,8 +606,9 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       const mode = variant.value;
       container.dataset.mode = mode;
       slide.innerHTML = mode==='caption' ? figure(media[index]) : image(media[index]) + link('Abrir demonstração', media[index].route);
+      if (mode === 'continuous') slide.querySelector('img').onclick = () => { stopRotation(); move(1); };
       if (rotate) rotate.hidden = mode==='thumb';
-      $('#ui-carousel-prev').parentElement.hidden = ['dots','swipe'].includes(mode);
+      $('#ui-carousel-prev').parentElement.hidden = ['dots','swipe','continuous'].includes(mode);
       positions.hidden = !['thumb','styled','dots'].includes(mode);
       const previousFocus = document.activeElement?.dataset.slideIndex;
       positions.innerHTML = positions.hidden ? '' : media.map((item, i) => button(

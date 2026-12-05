@@ -115,3 +115,7 @@ Controles de formulário fechou 5/6 critérios. Valide a escolha no menu nativo 
 A frente 1 está em 444/467 critérios verificados (95,1%). Restam 23 critérios e o indicador de equivalência integral segue a auditoria de cada página. Consulte as entradas pendentes no painel e priorize as quatro variantes que ficaram abertas nesta rodada. Os seletores nativos em aparelho físico e os fluxos com leitor de tela ainda exigem testes manuais. Após concluir os 23 critérios, mapeie as 99 páginas das frentes 2 a 9. [Evidências por rota](../reports/frente1-variantes.md).
 
 Destinos de publicação desta rodada no Sites da sessão ativa. [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [Painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/#criterios-frente-1).
+
+A frente 1 está em 460/467 e a próxima revisão deve concentrar-se nos sete critérios ainda abertos. Confira os players externos, o panorama do Google Maps, os testes assistivos e em aparelho físico. Após verificar 467/467, inicie o mapeamento das 99 páginas das frentes 2 a 9. [Evidências e sete critérios pendentes](../reports/frente1-fechamento.md).
+
+Destinos no Sites da sessão ativa. [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [Painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/#criterios-frente-1).

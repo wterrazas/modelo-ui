@@ -156,3 +156,5 @@ Formulários está em 49/89 após a verificação de 15 critérios de marcação
 Controles de formulário está em 5/6. Formulários chegou a 54/89 e a frente 1 a 342/467, com 125 pendências. [Evidências](../reports/formularios-controles.md)
 
 A frente 1 alcançou 444/467 (95,1%). A rodada verificou 77 critérios de Componentes e 25 de Formulários em 23 páginas. Restam 11 em Componentes, 10 em Formulários e 2 em Mapas. [Evidências por rota](../reports/frente1-variantes.md).
+
+A frente 1 está em 460/467 critérios verificados (98,5%). Restam dois critérios em Componentes, quatro em Formulários e um em Mapas. [Evidências e sete critérios pendentes](../reports/frente1-fechamento.md).

@@ -175,6 +175,27 @@ function banparaFormLab(view, page, {copy,card}) {
         missing:'Informe uma cidade de exemplo.',invalid:'Use até 80 caracteres.',success:'Cidade preenchida.'}
     ]
   };
+  const addressValidation = {
+    title:'Cadastro e endereço fictícios',
+    action:'Validar cadastro e endereço',
+    idPrefix:'lab-address',
+    fields:[
+      {name:'nome',title:'Nome do cadastro',attributes:'required maxlength="80"',trim:true,
+        missing:'Informe o nome.',invalid:'Confira o nome.',success:'Nome conferido.'},
+      {name:'sobrenome',title:'Sobrenome do cadastro',attributes:'required maxlength="80"',trim:true,
+        missing:'Informe o sobrenome.',invalid:'Confira o sobrenome.',success:'Sobrenome conferido.'},
+      {name:'usuario',title:'Usuário do cadastro',prefix:'@',attributes:'required pattern="[A-Za-z0-9_]+"',
+        missing:'Informe o usuário.',invalid:'Use letras, números ou sublinhado.',success:'Usuário conferido.'},
+      {name:'cidade',title:'Município do cadastro',attributes:'required maxlength="80"',trim:true,
+        missing:'Informe o município.',invalid:'Confira o município.',success:'Município conferido.'},
+      {name:'estado',title:'Estado do cadastro',attributes:'required',options:['Pará','Amapá','Amazonas'],emptyOption:'Selecione um estado',
+        missing:'Selecione um estado.',invalid:'Confira o estado.',success:'Estado conferido.'},
+      {name:'cep',title:'CEP do cadastro',attributes:'required pattern="[0-9]{5}-[0-9]{3}" maxlength="9" inputmode="numeric"',
+        hint:'Use o formato 00000-000.',missing:'Informe o CEP.',invalid:'Use cinco dígitos, hífen e três dígitos.',success:'CEP conferido.'},
+      {name:'aceite',title:'Confirmar dados fictícios do cadastro',attributes:'required',checkbox:true,
+        missing:'Confirme os dados fictícios.',invalid:'Confirme os dados fictícios.',success:'Dados fictícios aceitos.'}
+    ]
+  };
   const rangeTicks = values => `<div class="lab-range-ticks" aria-hidden="true">
     ${values.map(value=>`<span>${value}</span>`).join('')}</div>`;
   const priorityRange = (id, title, theme, initial) => `<div class="lab-single-range" data-range-tone="${theme}">
@@ -207,8 +228,10 @@ function banparaFormLab(view, page, {copy,card}) {
     const zip = () => text('CEP fictício', 'inputmode="numeric"');
     const row = (variant, fields) => `<div class="lab-layout-row ${variant}">${fields}</div>`;
     return examples([
-      ['Formulário básico', text('E-mail de contato', 'type="email"') + text('Senha fictícia', 'type="password" autocomplete="off"') +
-        '<label><input type="checkbox"> Lembrar dados do exemplo</label>'],
+      ['Formulário básico', `<form id="lab-basic-layout" class="lab-form">
+        ${text('E-mail de contato', 'type="email" required')}${text('Senha fictícia', 'type="password" required autocomplete="off"')}
+        <label><input type="checkbox"> Lembrar dados do exemplo</label>
+        ${submit('Validar formulário básico')}<p role="status"></p></form>`],
       ['Formulário horizontal', row('lab-layout-horizontal', unit() + city())],
       ['Tamanhos no formulário horizontal', row('lab-layout-horizontal',
         text('Campo compacto', 'data-field-size="compact"') + text('Campo padrão') + text('Campo amplo', 'data-field-size="large"'))],
@@ -325,6 +348,11 @@ function banparaFormLab(view, page, {copy,card}) {
       <button type="button" class="btn secondary" data-editor-block="1. ">Lista numerada</button>
       <button type="button" class="btn secondary" data-editor-block="> ">Citação</button></div>
       ${label('Texto em Markdown','<textarea id="lab-editor" maxlength="2000">Selecione este texto para formatar.</textarea>')}
+      ${select('Alinhamento da prévia',['Início','Centro','Fim','Justificado'],'id="lab-editor-alignment"')}
+      <form class="lab-form" id="lab-editor-link">
+        ${text('Endereço do link','type="url" name="url" required placeholder="https://example.test"')}
+        ${submit('Inserir link na seleção')}
+      </form>
       <h2>Prévia</h2><div id="lab-preview" class="lab-preview"></div><button type="button" class="btn" id="lab-copy">Copiar Markdown</button>${status}`,
     emoji: () => `${label('Mensagem','<textarea id="lab-emoji-text" maxlength="180"></textarea>')}
       <details><summary>Inserir emoji</summary><div class="library-row">
@@ -536,9 +564,9 @@ function banparaFormLab(view, page, {copy,card}) {
         ${timeAdjustments()}
         <div class="library-row"><button type="button" class="btn secondary" data-apply-date-time>Aplicar data e hora</button></div>`:''}
       </details>`:''}
-      ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,checkbox})=>{
+      ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,emptyOption='Selecione uma área',checkbox})=>{
         const controlAttributes=`id="${id}" name="${name}" ${attributes}${prefix?` aria-labelledby="${id}-label"`:''}${hint?` aria-describedby="${id}-hint"`:''}`;
-        const input=options?`<select ${controlAttributes}><option value="">Selecione uma área</option>
+        const input=options?`<select ${controlAttributes}><option value="">${emptyOption}</option>
           ${options.map(option=>`<option>${option}</option>`).join('')}</select>`:
           `<input ${checkbox?'type="checkbox" ':''}${controlAttributes}>`;
         const control=checkbox?`<label class="lab-validation-check">${input}<span>${title}</span></label>`:
@@ -590,6 +618,11 @@ function banparaFormLab(view, page, {copy,card}) {
   const $ = selector => lab.querySelector(selector);
   const all = selector => [...lab.querySelectorAll(selector)];
   const announce = message => {$('[data-lab-status]').textContent = message;};
+  const basicLayout = $('#lab-basic-layout');
+  if (basicLayout) basicLayout.onsubmit = event => {
+    event.preventDefault();
+    basicLayout.querySelector('[role=status]').textContent = 'Dados fictícios conferidos.';
+  };
   const localForm = $('form');
   if (localForm && !validation) {
     localForm.onsubmit = event => {
@@ -1113,7 +1146,7 @@ function banparaFormLab(view, page, {copy,card}) {
     }
   }
   if(validation)mountValidation(localForm,validation);
-  const additionalForms={validacao:[selectionValidation,tooltipValidation],data:[dateTimeValidation,bookingDateValidation(new Date())]}[page.id] || [];
+  const additionalForms={validacao:[selectionValidation,tooltipValidation,addressValidation],data:[dateTimeValidation,bookingDateValidation(new Date())]}[page.id] || [];
   for(const additionalValidation of additionalForms){
     view.insertAdjacentHTML('beforeend',card(additionalValidation.title,`<div class="lab">${validationForm(additionalValidation)}</div>`));
     mountValidation(view.lastElementChild.querySelector('form'),additionalValidation);
@@ -1470,10 +1503,18 @@ function banparaFormLab(view, page, {copy,card}) {
   if (page.id === 'editor') {
     const editor=$('#lab-editor'), preview=$('#lab-preview');
     function appendInline(container,text){
-      const segments=text.split(/(\*\*[^*\n]+\*\*|_[^_\n]+_)/);
+      const segments=text.split(/(\[[^\]\n]+\]\(https?:\/\/[^\s()]+\)|\*\*[^*\n]+\*\*|_[^_\n]+_)/);
       for(const [index,segment] of segments.entries()){
         if(index%2===0){
           container.append(segment);
+          continue;
+        }
+        const link = segment.match(/^\[([^\]]+)\]\((https?:\/\/[^\s()]+)\)$/);
+        if (link) {
+          const anchor = document.createElement('a');
+          anchor.href = link[2];
+          anchor.textContent = link[1];
+          container.append(anchor);
           continue;
         }
         const strong=segment.startsWith('**');
@@ -1555,6 +1596,24 @@ function banparaFormLab(view, page, {copy,card}) {
       if(!marker)return;
       event.preventDefault();
       formatInline(marker);
+    };
+    const alignment = $('#lab-editor-alignment');
+    alignment.onchange = () => {
+      preview.style.textAlign = ['start','center','end','justify'][alignment.selectedIndex];
+    };
+    const linkForm = $('#lab-editor-link');
+    linkForm.onsubmit = event => {
+      event.preventDefault();
+      const url = linkForm.elements.namedItem('url');
+      if (!/^https?:\/\/[^\s()]+$/.test(url.value)) {
+        announce('Informe um endereço HTTP ou HTTPS sem espaços ou parênteses.');
+        url.focus();
+        return;
+      }
+      const {selectionStart:start, selectionEnd:end} = editor;
+      const caption = editor.value.slice(start,end).replace(/[\[\]\r\n]+/g,' ').trim() || 'Link';
+      const markup = `[${caption}](${url.value})`;
+      replaceText(markup,start,end,start,start+markup.length);
     };
     editor.oninput=()=>{announce('');draw();};
     $('#lab-copy').onclick=()=>copy(editor.value);

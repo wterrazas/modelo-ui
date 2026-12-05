@@ -365,16 +365,15 @@
   },
   "modules/components/calendar": {
     "verified": [
-      "Avançar um mês e selecionar um dia, com estado e confirmação atualizados."
-    ],
-    "pending": [
+      "Avançar um mês e selecionar um dia, com estado e confirmação atualizados.",
       "Navegar entre períodos e modos de visualização",
       "Abrir um compromisso e conferir suas opções"
     ],
+    "pending": [],
     "examples": [
       "Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/components/cards": {
     "verified": [
@@ -421,18 +420,17 @@
     "verified": [
       "Comparar o exemplo «Swiper with thumbnail» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Swiper without thumbnail» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Swiper without navigation» com a rota local e verificar seus estados."
-    ],
-    "pending": [
+      "Comparar o exemplo «Swiper without navigation» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Swiper without navigation example» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Swiper with thumbnail",
       "Swiper without thumbnail",
       "Swiper without navigation",
       "Swiper without navigation example"
     ],
-    "evidence": "reports/frente1-variantes.md"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/components/collapse": {
     "verified": [
@@ -716,11 +714,10 @@
       "Comparar o exemplo «Emoji» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Status» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizes» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Avatar Group» com a rota local e verificar seus estados."
-    ],
-    "pending": [
+      "Comparar o exemplo «Avatar Group» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Avatar Group Dense» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Circular",
       "Square",
@@ -733,7 +730,7 @@
       "Avatar Group",
       "Avatar Group Dense"
     ],
-    "evidence": "reports/frente1-variantes.md"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/components/pictures/figures": {
     "verified": [
@@ -793,11 +790,10 @@
       "Comparar o exemplo «Width» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Color» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizing» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Animation» com a rota local e verificar seus estados."
-    ],
-    "pending": [
+      "Comparar o exemplo «Animation» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Examples» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Examples",
       "Width",
@@ -805,7 +801,7 @@
       "Sizing",
       "Animation"
     ],
-    "evidence": "reports/frente1-variantes.md"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/components/popovers": {
     "verified": [
@@ -852,17 +848,16 @@
   },
   "modules/components/search": {
     "verified": [
-      "Informar ausência de resultados quando a busca não encontra uma demonstração."
-    ],
-    "pending": [
+      "Informar ausência de resultados quando a busca não encontra uma demonstração.",
       "Comparar o exemplo «Implementation» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Example of Search» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Implementation",
       "Example of Search"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/components/sortable": {
     "verified": [
@@ -970,14 +965,15 @@
     "evidence": "reports/movimento-reduzido.md"
   },
   "modules/components/videos/embed": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Exibir o vídeo incorporado nas proporções da referência",
       "Conferir o carregamento e os controles em tela estreita"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/components/videos/plyr": {
     "verified": [
@@ -1009,15 +1005,15 @@
     "evidence": "reports/formularios-selecoes.md"
   },
   "modules/forms/advance/date-picker": {
-    "evidence": "reports/formularios-estados.md",
+    "evidence": "reports/frente1-fechamento.md",
     "verified": [
       "Validar um período vazio ou invertido, corrigir pelo resumo e confirmar.",
       "Selecionar intervalo por teclado, inclusive em ordem inversa e no mesmo dia.",
       "Criar, atualizar e reaplicar períodos personalizados.",
-      "Aplicar hora e data com hora em seletores independentes."
+      "Aplicar hora e data com hora em seletores independentes.",
+      "Conferir as interações restantes dos calendários e seletores da referência."
     ],
     "pending": [
-      "Conferir as interações restantes dos calendários e seletores da referência.",
       "Exercitar os seletores nativos em dispositivos físicos."
     ],
     "examples": [
@@ -1031,15 +1027,15 @@
     ]
   },
   "modules/forms/advance/editor": {
-    "evidence": "reports/formularios-estados.md#editor-de-texto",
+    "evidence": "reports/frente1-fechamento.md",
     "verified": [
       "Alternar negrito e itálico na seleção por teclado.",
       "Aplicar título e lista simples e atualizar a prévia.",
       "Aplicar lista numerada, converter em citação e remover a formatação por teclado.",
-      "Manter HTML digitado como texto e respeitar o limite de 2.000 caracteres."
+      "Manter HTML digitado como texto e respeitar o limite de 2.000 caracteres.",
+      "Revisar alinhamento e ferramentas de links da referência."
     ],
     "pending": [
-      "Revisar alinhamento e ferramentas de links da referência.",
       "Inventariar os demais comandos da referência e testar com leitor de tela."
     ],
     "examples": [
@@ -1074,15 +1070,15 @@
     ]
   },
   "modules/forms/advance/input-mask": {
-    "evidence": "reports/formularios-estados.md",
+    "evidence": "reports/frente1-fechamento.md",
     "verified": [
       "Editar CEP e telefone junto aos separadores e corrigir pelo resumo.",
       "Rejeitar data inválida e aceitar a correção para ano bissexto.",
       "Corrigir horários nos formatos de 12 e 24 horas.",
-      "Normalizar a colagem de valores em reais e validar os limites."
+      "Normalizar a colagem de valores em reais e validar os limites.",
+      "Comparar as regras restantes de colagem e edição com os exemplos da referência."
     ],
     "pending": [
-      "Comparar as regras restantes de colagem e edição com os exemplos da referência.",
       "Verificar teclado virtual em aparelhos físicos e testar com leitor de tela."
     ],
     "examples": [
@@ -1148,11 +1144,10 @@
       "Comparar o exemplo «Sizing» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Readonly plain text» com a rota local e verificar seus estados.",
       "Comparar o exemplo «File Input» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «File Input Sizing» com a rota local e verificar seus estados."
-    ],
-    "pending": [
+      "Comparar o exemplo «File Input Sizing» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Datalist» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Sizing",
@@ -1161,7 +1156,7 @@
       "File Input Sizing",
       "Datalist"
     ],
-    "evidence": "reports/formularios-controles.md"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/forms/basic/input-group": {
     "verified": [
@@ -1193,11 +1188,10 @@
       "Comparar o exemplo «Grid - Auto Sizing» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Gutters» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Inline forms» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Utilities» com a rota local e verificar seus estados."
-    ],
-    "pending": [
+      "Comparar o exemplo «Utilities» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Basic form» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic form",
       "Horizontal form",
@@ -1210,7 +1204,7 @@
       "Inline forms",
       "Utilities"
     ],
-    "evidence": "reports/frente1-variantes.md"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/forms/basic/range": {
     "verified": [
@@ -1256,15 +1250,15 @@
     "evidence": "reports/formularios-selecoes.md"
   },
   "modules/forms/validation": {
-    "evidence": "reports/formularios-estados.md#verificação-no-cloud",
+    "evidence": "reports/frente1-fechamento.md",
     "verified": [
       "Exibir erros no envio vazio ou parcial e levar o foco ao resumo.",
       "Corrigir campos de texto por teclado e confirmar o envio fictício.",
       "Exigir seleção e aceite antes de confirmar.",
-      "Mostrar feedback positivo e negativo no exemplo com balões."
+      "Mostrar feedback positivo e negativo no exemplo com balões.",
+      "Conferir as regras e os estados restantes dos campos da referência."
     ],
     "pending": [
-      "Conferir as regras e os estados restantes dos campos da referência.",
       "Conferir os fluxos com leitor de tela."
     ],
     "examples": [
@@ -1334,17 +1328,17 @@
   },
   "modules/maps/google-map": {
     "verified": [
-      "Selecionar uma localização e ajustar o zoom na demonstração local."
+      "Selecionar uma localização e ajustar o zoom na demonstração local.",
+      "Comparar o exemplo «Example» com a rota local e verificar seus estados."
     ],
     "pending": [
-      "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Example of street view» com a rota local e verificar seus estados."
     ],
     "examples": [
       "Example",
       "Example of street view"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/frente1-fechamento.md"
   },
   "modules/maps/leaflet-map": {
     "verified": [

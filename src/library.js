@@ -868,7 +868,10 @@
   }
   const renderers = {
     'social-feed':page=>banparaSocialFeed(view,{card,escape,read,save,normalize}),
-    'external-chart':page=>banparaExternalChart(view,page,{card,copy}),
+    'external-chart':page=>{
+      banparaExternalChart(view,page,{card,copy});
+      if (page.id==='mapa-regional') banparaLeafletExample(view,{card});
+    },
     'external-icons':page=>banparaExternalIcons(view,page,{card,copy,escape,normalize}),
     supporting:page=>banparaSupportingPages(view,page,{card,escape,read,save,copy}),
     'interface-lab':page=>banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}),
