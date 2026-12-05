@@ -448,14 +448,15 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/countup": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Iniciar a contagem e conferir o valor final",
       "Conferir formatação e leitura do valor com movimento reduzido"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/movimento-reduzido.md"
   },
   "modules/components/dropdowns": {
     "verified": [],
@@ -929,14 +930,15 @@
     ]
   },
   "modules/components/typed-text": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Exibir a sequência de frases da animação",
       "Conferir pausa, movimento reduzido e leitura do conteúdo"
     ],
+    "pending": [],
     "examples": [
       "Example"
-    ]
+    ],
+    "evidence": "reports/movimento-reduzido.md"
   },
   "modules/components/videos/embed": {
     "verified": [],

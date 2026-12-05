@@ -89,3 +89,7 @@ As 12 rotas de gráficos têm **Exemplos do gráfico**, com 60 variantes inventa
 ### Catálogos, mapas, tabelas e fluxos adicionais
 
 Use `npm ci`, `npm run build` e `python scripts/verify-catalogs-maps-tables.py`. O mapa Leaflet consome geometria Natural Earth já distribuída localmente. A biblioteca usa os metadados instalados para Bootstrap Icons, Feather e Font Awesome Classic Solid, e o catálogo de ligaduras correspondente à fonte Material Icons em `src/material-icon-names.json`. Se mudar a versão de Material Icons, extraia novamente as ligaduras GSUB da fonte cheia da dependência. Consulte o [relatório de verificação](../reports/catalogos-mapas-tabelas.md) e o painel para retomar os critérios abertos, incluindo o exemplo de mapa regional e a vista de rua, além dos fluxos de formulários que exigem aparelhos físicos ou leitor de tela.
+
+### Ordem para as próximas frentes
+
+A próxima sessão deve continuar a verificação da frente 1. Após os 100% dos critérios mapeados dessa frente, cadastre critérios das 99 páginas das frentes 2 a 9. A verificação das frentes seguintes será conduzida conforme solicitação do usuário. Consulte o [roteiro](ROADMAP.md#ordem-de-mapeamento-e-verificação).

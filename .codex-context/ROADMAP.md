@@ -22,3 +22,9 @@ Em `#/validacao`, a limpeza por formulário já reinicia a validação e devolve
 O feedback visual do identificador e do aceite em `#/validacao` foi revisado. Os resumos têm nomes distintos e passaram na regra `landmark-unique` com os dois cards inválidos abertos ao mesmo tempo.
 
 O intervalo em `#/faixa-dupla` tem faixa visual sincronizada e restauração dos valores iniciais. A trilha agora tem dois pontos de ajuste e marcações de 25 em 25. A faixa simples cobre exemplos com prioridade de 1 a 5, escala numerada e três cores. O editor já cobre títulos, listas e atalhos de teclado. Próximo recorte: comparar alinhamento, links e ferramentas de edição. A conferência do toque em aparelho físico segue pendente.
+
+## Ordem de mapeamento e verificação
+
+Conclua 100% da verificação dos critérios mapeados da frente 1 antes de mapear as frentes 2 a 9. Registre os testes por página e mantenha o indicador de equivalência integral conforme a auditoria de cada página. Quando a frente 1 alcançar 100%, mapeie todas as 99 páginas restantes na ordem do painel: Widgets, Dashboards, Aplicações, Páginas, Demonstrações, Documentação, Índice e Histórico.
+
+Use o inventário e os exemplos da referência Falcon 3.26.0 para cadastrar critérios verificáveis por página e publique a base no painel. Nessa etapa, registre pendências de verificação. Execute as verificações das frentes 2 a 9 conforme o usuário solicitar.

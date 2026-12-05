@@ -48,7 +48,8 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       <div class="ui-surface" id="ui-consent"><h3>Preferência local</h3><p>A escolha pode ser alterada a qualquer momento.</p>
       <div class="library-row">${button('Apenas essenciais','data-consent="essential"')}${button('Aceitar preferência opcional','data-consent="optional"')}</div></div>
       ${button('Alterar escolha','id="ui-consent-edit" hidden')}${status}`,
-    'contador-animado':()=>`<div class="ui-surface"><h3>Chamados resolvidos</h3><output class="library-stat" id="ui-count">0</output></div>
+    'contador-animado':()=>`<div class="ui-surface"><h3>Valor demonstrativo</h3><output class="library-stat" id="ui-count" aria-hidden="true">0</output></div>
+      <label for="ui-count-format">Formato</label> <select id="ui-count-format"><option value="integer">Número inteiro</option><option value="decimal">Decimal</option><option value="currency">Valor em reais</option></select>
       ${button('Iniciar contagem','id="ui-count-start"')}${status}`,
     'plugins-legados':()=>`<p>A referência reúne componentes inicializados por plugins. Use este exemplo com controles nativos do navegador.</p>
       <div class="library-row">${button('Inicializar demonstração','id="ui-init"')}${button('Desativar demonstração','id="ui-disable" disabled')}</div>
@@ -164,16 +165,31 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       draw();
     },
     'contador-animado'() {
-      $('#ui-count-start').onclick=event=>{
-        const control=event.currentTarget;
+      const output=$('#ui-count'), format=$('#ui-count-format'), control=$('#ui-count-start');
+      const options={
+        integer:{target:128,style:{}},
+        decimal:{target:36.48,style:{minimumFractionDigits:2,maximumFractionDigits:2}},
+        currency:{target:36487,style:{style:'currency',currency:'BRL'}}
+      };
+      format.onchange=()=>{
+        output.textContent=new Intl.NumberFormat('pt-BR',options[format.value].style).format(0);
+        announce('');
+      };
+      control.onclick=()=>{
+        const {target,style}=options[format.value];
+        const number=new Intl.NumberFormat('pt-BR',style);
         const start=performance.now();
-        control.disabled=true;
+        const reduce=reduced();
+        control.disabled=format.disabled=true;
         function frame(timestamp) {
           if(!root.isConnected) return;
-          const fraction=reduced()?1:Math.min((timestamp-start)/650,1);
-          $('#ui-count').textContent=Math.floor(fraction*128);
+          const fraction=reduce?1:Math.min((timestamp-start)/650,1);
+          output.textContent=number.format(target*fraction);
           if(fraction<1) requestAnimationFrame(frame);
-          else {control.disabled=false;announce('Contagem concluída: 128 chamados.');}
+          else {
+            control.disabled=format.disabled=false;
+            announce('Contagem concluída: '+number.format(target)+'.');
+          }
         }
         requestAnimationFrame(frame);
       };
