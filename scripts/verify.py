@@ -2335,7 +2335,7 @@ def e2e(browser):
         expect(page.locator('#demo-notice')).to_be_visible()
         visit('progresso')
         page.get_by_role('checkbox',name='Dados conferidos').check()
-        expect(page.get_by_role('progressbar')).to_have_attribute('value','1')
+        expect(page.get_by_role('progressbar',name='Andamento do checklist')).to_have_attribute('value','1')
         visit('carregamento')
         page.get_by_role('button',name='Simular carregamento').click()
         page.get_by_role('button',name='Cancelar').click()

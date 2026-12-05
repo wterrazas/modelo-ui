@@ -144,3 +144,5 @@ Flexbox fechou 13/13 critérios mapeados. Utilitários CSS está em 51/72, e a f
 Utilitários CSS fechou 72/72 após a revisão das cinco páginas restantes. A frente 1 está em 227/467. Permanecem 183 critérios de Componentes, 55 de Formulários e dois de Mapas. [Evidências](../reports/utilitarios-revisao-final.md).
 
 Componentes avançou para 49/208. Foram verificados 24 critérios em acordeão, alertas, badges, recolhimento, progresso e carregamento. A frente 1 soma 251/467 critérios, com 216 pendentes. [Evidências](../reports/componentes-feedback.md).
+
+O teste de regressão do checklist identifica a barra pelo nome acessível, pois a página passou a exibir também uma barra de demonstração. A primeira execução encontrou a ambiguidade no seletor da suíte.
