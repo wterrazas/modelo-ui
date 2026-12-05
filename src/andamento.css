@@ -18,3 +18,7 @@
 .progress-page th{font-size:.9rem;text-transform:none;letter-spacing:normal}
 .progress-page footer{font-size:.9rem}
 .progress-page th small{display:block;font-weight:400;margin-top:2px}
+.progress-page table{table-layout:fixed}
+.progress-page th,.progress-page td{white-space:normal;overflow-wrap:anywhere}
+.progress-page th:first-child{width:52%}
+.progress-page th:nth-child(2){width:20%}
