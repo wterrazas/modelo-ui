@@ -17,3 +17,4 @@
 .progress-page p,.progress-page th,.progress-page footer{color:var(--text)}
 .progress-page th{font-size:.9rem;text-transform:none;letter-spacing:normal}
 .progress-page footer{font-size:.9rem}
+.progress-page th small{display:block;font-weight:400;margin-top:2px}

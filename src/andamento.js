@@ -60,13 +60,15 @@
     find('status').textContent = `${coverage.localRoutes} rotas no catálogo · ${coverage.mobileReviewed} páginas com revisão estrutural em celular · ${coverage.accessibilityAudited} referências com auditoria automatizada registrada.`;
 
     const table = append(find('fronts'), 'table', '');
-    table.setAttribute('aria-label', 'Equivalência por frente');
+    table.setAttribute('aria-label', 'Ordem de execução e equivalência por frente');
     const header = table.createTHead().insertRow();
     for (const title of ['Frente', 'Parciais', 'Integrais / escopo']) append(header, 'th', title).scope = 'col';
     const body = table.createTBody();
-    for (const front of fronts) {
+    for (const [index, front] of fronts.entries()) {
       const row = body.insertRow();
-      append(row, 'th', front.label).scope = 'row';
+      const heading = append(row, 'th', `${index + 1}. ${front.label}`);
+      heading.scope = 'row';
+      append(heading, 'small', front.focus);
       append(row, 'td', String(front.partial));
       append(row, 'td', `${front.complete}/${front.total} · ${percent(front.complete, front.total)}`);
     }
