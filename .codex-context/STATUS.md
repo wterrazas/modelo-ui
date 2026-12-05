@@ -134,3 +134,5 @@ A família Gráficos tem 64 de 64 critérios mapeados verificados, com 100% nas 
 Nesta rodada, as seis famílias solicitadas passaram de 46 para 103 critérios verificados de 403. Ícones fechou em 10/10 e Tabelas em 19/19. Mapas está em 3/5, Formulários em 34/89, Componentes em 21/208 e Utilitários CSS em 16/72. O [relatório de verificação](../reports/catalogos-mapas-tabelas.md) registra os fluxos e cenários. A meta de 100% das seis famílias permanece aberta.
 
 Os critérios conhecidos do contador e do texto animado foram exercitados com teclado, nos dois temas e nas duas larguras, com e sem movimento reduzido. Componentes está em 25/208. A frente 1 está em 171/467. As 99 páginas das frentes 2 a 9 aguardam o fechamento da frente 1 para o mapeamento, conforme a ordem solicitada. [Evidências](../reports/movimento-reduzido.md).
+
+Utilitários CSS passou a 25/72 com nove critérios de cor, exibição e dimensões testados por teclado e com impressão emulada. A frente 1 está em 180/467. [Relatório](../reports/utilitarios-exibicao.md).

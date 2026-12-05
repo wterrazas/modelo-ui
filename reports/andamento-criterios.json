@@ -1451,30 +1451,32 @@
     ]
   },
   "modules/utilities/colors": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Text colors» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Text opacity» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Text colors",
       "Text opacity"
-    ]
+    ],
+    "evidence": "reports/utilitarios-exibicao.md"
   },
   "modules/utilities/display": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Notation» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Hiding Elements» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Display in Prints» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Notation",
       "Example",
       "Hiding Elements",
       "Display in Prints"
-    ]
+    ],
+    "evidence": "reports/utilitarios-exibicao.md"
   },
   "modules/utilities/flex": {
     "verified": [],
@@ -1589,17 +1591,18 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/sizing": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Width (relative to parent)» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Height (relative to parent)» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Special classes (relative to viewport)» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Width (relative to parent)",
       "Height (relative to parent)",
       "Special classes (relative to viewport)"
-    ]
+    ],
+    "evidence": "reports/utilitarios-exibicao.md"
   },
   "modules/utilities/spacing": {
     "verified": [

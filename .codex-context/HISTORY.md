@@ -109,3 +109,5 @@ As 12 páginas de gráficos receberam coleções de exemplos com Chart.js, D3 e 
 A frente 1 ampliou os catálogos de ícones e acrescentou exemplos de indicadores, um mapa Leaflet local, as onze variações de tabelas básicas, paginação numerada e carregamento JSON. A rodada também registrou testes de formulários, componentes e utilitários CSS.
 
 O contador recebeu formatos inteiro, decimal e monetário. Os fluxos de contador e texto animado foram verificados com e sem preferência por movimento reduzido. O roteiro passou a registrar que o mapeamento das 99 páginas das frentes seguintes vem após a conclusão da frente 1.
+
+Os exemplos de Utilitários CSS receberam opacidade de texto, exibição por largura de tela e na impressão, altura relativa ao painel e medidas relativas à janela. Os nove critérios das três páginas foram registrados após os testes.
