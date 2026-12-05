@@ -1,5 +1,14 @@
 [
   {
+    "commit": "18c3c194a63cec0900aac524a73d6699603ffb5c",
+    "label": "Equivalência integral dos utilitários CSS",
+    "summary": "Oito páginas passaram pela verificação de todas as variantes demonstradas na referência.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 8,
+    "partial": 200
+  },
+  {
     "commit": "edbb9705cd024615b65bef5eca3fcf88787db124",
     "label": "Terceiro lote de equivalência funcional",
     "summary": "O painel chegou a 202 referências auditadas com a revisão de Páginas, Documentação, Índice e Histórico.",
