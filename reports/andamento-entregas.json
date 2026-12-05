@@ -1,5 +1,14 @@
 [
   {
+    "commit": "edbb9705cd024615b65bef5eca3fcf88787db124",
+    "label": "Terceiro lote de equivalência funcional",
+    "summary": "O painel chegou a 202 referências auditadas com a revisão de Páginas, Documentação, Índice e Histórico.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 0,
+    "partial": 208
+  },
+  {
     "commit": "ce7e1f5d5c8a026dcced87df47d509548ad118bc",
     "label": "Editor Markdown",
     "summary": "Foram ampliados os comandos de edição e a prévia do editor Markdown.",
