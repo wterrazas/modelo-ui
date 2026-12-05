@@ -623,5 +623,255 @@
         "theme": "dark"
       }
     ]
+  },
+  "modules/components/alerts": {
+    "route": "#/alertas",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/badges": {
+    "route": "#/badges",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/cards": {
+    "route": "#/cards",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/progress-bar": {
+    "route": "#/progresso",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/spinners": {
+    "route": "#/carregamento",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/timeline": {
+    "route": "#/linha-tempo",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/animated-icons": {
+    "route": "#/icones-animados",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/bottom-bar": {
+    "route": "#/barra-inferior",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/cookie-notice": {
+    "route": "#/aviso-cookies",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/components/navs-and-tabs/navs": {
+    "route": "#/nav-pilhas",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
   }
 }

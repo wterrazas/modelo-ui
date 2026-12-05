@@ -53,15 +53,23 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       `<a href="#/ancoras#ui-section-${i}" data-ui-scroll="${i}">${title}</a>`).join('')}</div><div class="ui-outline">${outlineContent()}</div>`,
     'indice-rolagem':()=>`<div class="library-row" role="group" aria-label="Seções da prévia">${outlineLinks()}</div>
       <div class="ui-outline ui-scrollspy" tabindex="0" role="region" aria-label="Conteúdo com rolagem">${outlineContent()}</div>`,
-    'icones-animados':()=>`${variants('Animação do ícone',[['standard','Rotação'],['loading','Carregamento'],['featured','Destaque']])}<div class="library-row"><span class="ui-animation" id="ui-animation" data-ui-variant-target="standard" aria-hidden="true">↻</span>
+    'icones-animados':()=>`${variants('Animação do ícone',[['standard','Rotação'],['loading','Carregamento'],['featured','Destaque']])}
+      <div class="library-row"><label>Cor do ícone <select id="ui-motion-tone"><option value="standard">Primária</option><option value="success">Sucesso</option><option value="danger">Perigo</option></select></label>
+      <label>Duração <select id="ui-motion-duration"><option value="default">Da variante</option><option value="500">Meio segundo</option><option value="2000">Dois segundos</option></select></label></div><div class="library-row"><span class="ui-animation" id="ui-animation" data-ui-variant-target="standard" aria-hidden="true">↻</span>
       ${button('Animar ícone','id="ui-animate"')}${button('Parar animação','id="ui-stop" disabled')}</div>${status}`,
     'fundos-componentes':()=>`${field('Fundo','<select id="ui-surface"><option value="plain">Superfície padrão</option><option value="soft">Tonalidade suave</option><option value="gradient">Gradiente</option><option value="image">Imagem</option><option value="video">Vídeo</option></select>')}
       <div class="ui-surface" id="ui-surface-preview"><h3>Canal de atendimento</h3><p>Revise o conteúdo da seção antes de publicá-la.</p>
       <video id="ui-background-video" src="media/catalogo.webm" muted playsinline loop preload="none" hidden aria-hidden="true"></video>
       ${button('Reproduzir vídeo de fundo','id="ui-background-play" hidden')}${link('Abrir central de suporte','chamados-cards')}</div>`,
-     'barra-inferior':()=>`${variants('Exibição da barra',[['basic','Sempre disponível'],['triggered','Acionada por botão']])}
+     'barra-inferior':()=>`${variants('Exibição da barra',[['basic','Sempre disponível'],['triggered','Acionada por botão'],['scroll','Acionada pela rolagem']])}
       <div class="library-row">${button('Mostrar atalhos','id="ui-bottom-toggle" aria-expanded="false" aria-controls="ui-bottom-bar" hidden')}
-      <label><input type="checkbox" id="ui-bottom-compact"> Somente em tela estreita</label></div><div class="ui-preview-shell"><section><h3>Atalhos no rodapé</h3><p>Use a barra para navegar entre as áreas da demonstração.</p></section>
+      <label><input type="checkbox" id="ui-bottom-compact"> Somente em tela estreita</label></div>
+      <div class="library-row" id="ui-bottom-options" hidden><label>Limite da janela <select id="ui-bottom-breakpoint">
+        <option value="0">Todas as larguras</option>${[576,768,992,1200,1400].map(width=>`<option value="${width}">${width} px</option>`).join('')}</select></label>
+      <label>Antecipação <select id="ui-bottom-offset"><option value="0">0 px</option><option value="40">40 px</option></select></label></div>
+      <div class="ui-preview-shell"><div id="ui-bottom-scroll">
+      <section id="ui-bottom-anchor"><h3>Atalhos no rodapé</h3><p>Use a barra para navegar entre as áreas da demonstração.</p></section>
+      <section id="ui-bottom-content" hidden><h3>Fila de atendimento</h3><p>Percorra a prévia para tirar o cabeçalho da área visível.</p></section></div>
       <nav id="ui-bottom-bar" class="library-row ui-bottom" aria-label="Atalhos inferiores">${link('Início','catalogo')}${link('Atividade','atividade-social')}${link('Conta','perfil')}</nav></div>`,
     trilha:()=>`${field('Nível da navegação','<select id="ui-crumb-level"><option>Visão geral</option><option>Relatórios</option><option>Exportação</option></select>')}
       ${field('Separador da trilha','<select id="ui-crumb-divider"><option value="slash">Barra</option><option value="chevron">Divisor textual</option><option value="svg">Divisor SVG</option></select>')}
@@ -78,7 +86,17 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     'aviso-cookies':()=>`<p>Escolha se a demonstração pode guardar uma preferência opcional neste navegador.</p>
       <div class="ui-surface" id="ui-consent"><h3>Preferência local</h3><p>A escolha pode ser alterada a qualquer momento.</p>
       <div class="library-row">${button('Apenas essenciais','data-consent="essential"')}${button('Aceitar preferência opcional','data-consent="optional"')}</div></div>
-      ${button('Alterar escolha','id="ui-consent-edit" hidden')}${status}`,
+      ${button('Alterar escolha','id="ui-consent-edit" hidden')}${status}
+      <fieldset class="library-stack"><legend>Configurar aviso temporário</legend>
+      <label><input type="checkbox" id="ui-consent-auto"> Exibir automaticamente</label>
+      <label>Atraso <select id="ui-consent-delay"><option value="0">Imediato</option><option value="3000">3 segundos</option></select></label>
+      <label><input type="checkbox" id="ui-consent-once"> Mostrar uma vez até expirar</label>
+      <label>Expiração <select id="ui-consent-expiry"><option value="10000">10 segundos</option><option value="7200000">2 horas</option></select></label>
+      <div class="library-row">${button('Iniciar cenário','id="ui-consent-start"')}${button('Alternar aviso temporário','id="ui-consent-toggle" aria-expanded="false" aria-controls="ui-consent-preview"')}</div>
+      <div class="ui-surface" id="ui-consent-preview" hidden><h3>Aviso de armazenamento</h3>
+      <p>Este cenário ilustra quando o aviso aparece e quando pode voltar a aparecer.</p><div class="library-row">
+      ${button('Entendi','data-dismiss-consent')}${button('Fechar aviso','data-dismiss-consent')}</div></div>
+      <p id="ui-consent-preview-status" role="status"></p></fieldset>`,
     'contador-animado':()=>`<div class="ui-surface"><h3>Valor demonstrativo</h3><output class="library-stat" id="ui-count" aria-hidden="true">0</output></div>
       <label for="ui-count-format">Formato</label> <select id="ui-count-format"><option value="integer">Número inteiro</option><option value="decimal">Decimal</option><option value="currency">Valor em reais</option><option value="slow">Duração de 10 segundos</option><option value="ungrouped">Sem separador de milhares</option><option value="space">Espaço entre milhares</option><option value="suffix">Sufixo mil</option></select>
       ${button('Iniciar contagem','id="ui-count-start"')}${status}`,
@@ -179,6 +197,11 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         icon.dataset.uiVariantTarget = variant.value;
         icon.textContent = {standard:'↻',loading:'◌',featured:'✦'}[variant.value];
       };
+      const tone=$('#ui-motion-tone'), duration=$('#ui-motion-duration');
+      tone.onchange=()=>{icon.dataset.tone=tone.value;};
+      duration.onchange=()=>{
+        icon.style.animationDuration=duration.value==='default'?'':duration.value+'ms';
+      };
       start.onclick=()=>{
         if(reduced()) {announce('A preferência por movimento reduzido está ativa.');return;}
         icon.classList.add('ui-spinning');
@@ -208,21 +231,43 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       video.onpause = () => { control.textContent = 'Reproduzir vídeo de fundo'; };
     },
     'barra-inferior'() {
-      const toggle = $('#ui-bottom-toggle');
-      const nav = $('#ui-bottom-bar');
-      const compact = $('#ui-bottom-compact');
+      const toggle = $('#ui-bottom-toggle'), nav = $('#ui-bottom-bar'), compact = $('#ui-bottom-compact');
+      const area = $('#ui-bottom-scroll'), target = $('#ui-bottom-anchor'), content = $('#ui-bottom-content');
+      const options = $('#ui-bottom-options'), breakpoint = $('#ui-bottom-breakpoint'), offset = $('#ui-bottom-offset');
       let open = false;
-      const render = () => {
-        const basic = variant.value === 'basic';
-        toggle.hidden = basic;
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = open?'Ocultar atalhos':'Mostrar atalhos';
-        nav.hidden = !basic && !open;
-        nav.classList.toggle('ui-bottom-compact', compact.checked);
+      function render() {
+        const scrollMode=variant.value==='scroll';
+        const manual=variant.value==='triggered';
+        toggle.hidden=!manual;
+        toggle.setAttribute('aria-expanded',String(open));
+        toggle.textContent=open?'Ocultar atalhos':'Mostrar atalhos';
+        const limit=Number(breakpoint.value);
+        const targetPassed=target.getBoundingClientRect().bottom<=area.getBoundingClientRect().top+Number(offset.value);
+        nav.hidden=manual ? !open : scrollMode && (!targetPassed || (limit>0 && innerWidth>=limit));
+        nav.classList.toggle('ui-bottom-compact',compact.checked);
+      }
+      variant.onchange=()=>{
+        const scrollMode=variant.value==='scroll';
+        open=false;
+        options.hidden=content.hidden=!scrollMode;
+        area.classList.toggle('ui-bottom-scrollable',scrollMode);
+        area.tabIndex=scrollMode?0:-1;
+        if(scrollMode){
+          area.setAttribute('role','region');
+          area.setAttribute('aria-label','Prévia com rolagem da barra inferior');
+        } else {
+          area.removeAttribute('role');
+          area.removeAttribute('aria-label');
+        }
+        area.scrollTop=0;
+        render();
       };
-      variant.onchange = () => { open = false; render(); };
-      compact.onchange = render;
-      toggle.onclick = () => { open = !open; render(); };
+      compact.onchange=breakpoint.onchange=offset.onchange=render;
+      toggle.onclick=()=>{open=!open;render();};
+      area.onscroll=render;
+      const resizeListener=new AbortController();
+      window.addEventListener('resize',render,{signal:resizeListener.signal});
+      window.addEventListener('hashchange',()=>resizeListener.abort(),{once:true});
     },
     trilha() {
       const select=$('#ui-crumb-level'), divider=$('#ui-crumb-divider');
@@ -310,6 +355,43 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
         draw();edit.focus();
       };
       edit.onclick=()=>{panel.hidden=false;edit.hidden=true;$('[data-consent]').focus();};
+      const preview=$('#ui-consent-preview'), toggle=$('#ui-consent-toggle');
+      const previewStatus=$('#ui-consent-preview-status');
+      const once=$('#ui-consent-once');
+      let timer;
+      let hiddenUntil=read('ui-consent-preview-expiry',0);
+      function showPreview(open, message) {
+        preview.hidden=!open;
+        toggle.setAttribute('aria-expanded',String(open));
+        previewStatus.textContent=message;
+      }
+      function showIfAvailable() {
+        if(once.checked && Date.now()<hiddenUntil){
+          showPreview(false,'O aviso continua dispensado até expirar.');
+          return;
+        }
+        showPreview(true,'Aviso exibido.');
+      }
+      $('#ui-consent-start').onclick=()=>{
+        clearTimeout(timer);
+        const automatic=$('#ui-consent-auto').checked;
+        showPreview(false,automatic?'Aguardando exibição automática.':'Use o botão para exibir o aviso.');
+        if(automatic)timer=setTimeout(showIfAvailable,Number($('#ui-consent-delay').value));
+      };
+      toggle.onclick=()=>{
+        clearTimeout(timer);
+        if(preview.hidden)showIfAvailable();
+        else showPreview(false,'Aviso ocultado.');
+      };
+      for(const control of all('[data-dismiss-consent]')) control.onclick=()=>{
+        if(once.checked) {
+          hiddenUntil=Date.now()+Number($('#ui-consent-expiry').value);
+          save('ui-consent-preview-expiry',hiddenUntil);
+        }
+        showPreview(false,'Aviso dispensado.');
+        toggle.focus();
+      };
+      window.addEventListener('hashchange',()=>clearTimeout(timer),{once:true});
       draw();
     },
     'contador-animado'() {

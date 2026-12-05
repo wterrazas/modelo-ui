@@ -39,10 +39,17 @@ function banparaActionExamples(view,page,{card}) {
   ];
 
   if(page.id!=='feedback'){
-    const examples=page.id==='botoes'?buttons:cards;
+    const isCards=page.id==='cards';
+    const examples=isCards?cards:buttons;
+    const cardTones=[
+      ['primary','Primário'],['secondary','Secundário'],['success','Sucesso'],['danger','Perigo'],
+      ['warning','Aviso'],['info','Informação'],['light','Claro'],['dark','Escuro']
+    ];
     view.insertAdjacentHTML('beforeend',card(page.id==='botoes'?'Variantes de botões':'Variantes de cartões',`
       <section class="action-examples" aria-label="Variantes de componentes">
         <label>Exemplo <select id="action-example-choice">${examples.map(([label],i)=>`<option value="${i}">${label}</option>`).join('')}</select></label>
+        ${isCards?`<label id="action-card-tone-field" hidden>Cor do cartão <select id="action-card-tone">${cardTones.map(([value,label])=>
+          `<option value="${value}">${label}</option>`).join('')}</select></label>`:''}
         <div class="action-example-preview"></div>
         <p role="status" class="action-example-status"></p>
       </section>`));
@@ -50,8 +57,16 @@ function banparaActionExamples(view,page,{card}) {
     const choice=root.querySelector('select');
     const stage=root.querySelector('.action-example-preview');
     const status=root.querySelector('[role="status"]');
+    const field=root.querySelector('#action-card-tone-field');
+    const tone=root.querySelector('#action-card-tone');
+    if(tone)tone.onchange=()=>{stage.dataset.tone=tone.value;};
     function draw(){
-      stage.innerHTML=examples[Number(choice.value)][1];
+      const [label,markup]=examples[Number(choice.value)];
+      stage.innerHTML=markup;
+      if(tone) {
+        field.hidden=!['Cor de fundo','Borda do cartão'].includes(label);
+        stage.dataset.tone=field.hidden?'':tone.value;
+      }
       status.textContent='';
     }
     choice.onchange=draw;

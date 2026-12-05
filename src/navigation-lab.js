@@ -16,7 +16,7 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
   const demo=!configurable;
   const supportsSearch=type==='double' || (configurable && type==='top');
   const state=history.state?.navigationDemo;
-  let selected=demo && state?.page===page.id ? state : null;
+  let selected=(demo || type==='stack') && state?.page===page.id ? state : null;
   const destinationLinks=rows=>rows.map(([label,target])=>`<a href="#/${target}">${label}</a>`).join('');
   const subgroups=()=>demo ? `<div class="lab-demo-groups">${links.map((group,index)=>`
     <details ${selected?.group===index?'open':''} data-demo-group="${index}">
@@ -87,10 +87,10 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
     } else if (horizontalLinks) {
       linkBox.innerHTML='<p>Indicadores de atendimento e pendências.</p><a href="#/operacoes">Abrir visão do dia</a>';
     } else {
-      linkBox.innerHTML=`<nav class="library-row" aria-label="Links de ${group}">${contents}</nav>`;
+      linkBox.innerHTML=`<nav class="library-row" aria-label="Links de ${group}">${contents}${type==='stack'?'<span class="lab-nav-disabled" role="link" aria-disabled="true">Indisponível</span>':''}</nav>`;
     }
     for (const link of root.querySelectorAll('nav a')) {
-      if(link.hash===selected?.destination)link.setAttribute('aria-current','page');
+      if(link.hash===selected?.destination || (type==='stack' && !selected?.destination && link===linkBox.querySelector('nav a')))link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
     if(notice) notice.textContent=`${group}: ${rows.length} destino(s).`;
@@ -98,6 +98,7 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
   }
   for (const button of controls) button.onclick=()=>{
     if(search)search.value='';
+    if(type==='stack')selected=null;
     draw(Number(button.dataset.navSelect));
   };
   if(search) {
@@ -148,6 +149,13 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
   if(layout)layout.onchange=()=>{root.dataset.linkLayout=layout.value;};
   const stack=view.querySelector('#lab-nav-stack');
   if(stack) stack.onchange=()=>root.classList.toggle('lab-nav-stacked',stack.checked);
-  if(stack) root.classList.add('lab-nav-stacked');
+  if(stack) {
+    root.classList.add('lab-nav-stacked');
+    linkBox.addEventListener('click',event=>{
+      const link=event.target.closest('nav a');
+      if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      history.replaceState({...history.state,navigationDemo:{page:page.id,group:current,destination:link.hash}},'');
+    });
+  }
   draw(current);
 }

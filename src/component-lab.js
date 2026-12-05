@@ -1,5 +1,10 @@
 function banparaComponentLab(view, page, {card, copy}) {
   const button = (title, attrs = '') => `<button type="button" class="btn" ${attrs}>${title}</button>`;
+  const tones = [
+    ['primary','Primário'],['secondary','Secundário'],['success','Sucesso'],['danger','Perigo'],
+    ['warning','Aviso'],['info','Informação'],['light','Claro'],['dark','Escuro']
+  ];
+  const toneOptions = (allowed=tones)=>allowed.map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
   const status = '<p role="status" id="demo-status"></p>';
   const units = ['Atendimento','Operações','Tecnologia'];
   const groups = ['Solicitação recebida','Dados conferidos','Parecer publicado','Entrega confirmada'];
@@ -19,6 +24,9 @@ function banparaComponentLab(view, page, {card, copy}) {
   const demos = {
     alertas: () => `<div class="alert info lab-notice" id="demo-notice"><p><span aria-hidden="true" class="lab-alert-symbol">ℹ</span> O catálogo de demonstrações foi atualizado.</p>${button('Dispensar','id="demo-dismiss"')}</div>
       ${button('Mostrar aviso','id="demo-restore" hidden')}${status}
+      <label class="lab-field">Tom do aviso <select id="demo-alert-tone">${toneOptions()}</select></label>
+      <label><input type="checkbox" id="demo-alert-icon"> Mostrar ícone</label>
+      <div class="lab-tone-sample" id="demo-alert-preview" data-tone="primary"><p><span aria-hidden="true" id="demo-alert-symbol" hidden></span> Confira os dados antes de concluir.</p></div>
       <div class="library-stack lab-alert-examples">
         <p class="alert info">Informação. Consulte a fila de atendimento.</p>
         <p class="alert success">Sucesso. A conferência foi concluída.</p>
@@ -32,8 +40,9 @@ function banparaComponentLab(view, page, {card, copy}) {
     badges: () => `<label class="lab-field">Situação <select id="demo-select"><option value="pending">Pendente</option><option value="review">Em análise</option>
       <option value="done">Concluído</option></select></label>
       <label class="lab-field">Acabamento <select id="demo-badge-style"><option value="soft">Sutil</option><option value="solid">Sólido</option></select></label>
+      <label class="lab-field">Tom do badge <select id="demo-badge-tone"><option value="auto">Da situação</option>${toneOptions()}</select></label>
       <label><input id="demo-badge-round" type="checkbox"> Formato em cápsula</label><p>Solicitação fictícia <span class="badge warn" id="demo-badge">Pendente</span></p>${status}`,
-    cards: () => `<div class="library-grid">${units.map((unit,index) => card(unit,
+    cards: () => `<div class="library-grid" id="demo-cards">${units.map((unit,index) => card(unit,
       `<p class="library-stat">${[14,21,6][index]}</p><p>Solicitações fictícias em aberto.</p><a href="#/consulta">Abrir consulta</a>`)).join('')}</div>`,
     recolhimento: () => `<a class="btn secondary" id="demo-toggle-link" href="#demo-panel" role="button" aria-expanded="false" aria-controls="demo-panel">Alternar critérios pelo link</a> ${button('Mostrar critérios','id="demo-toggle" aria-expanded="false" aria-controls="demo-panel"')}
       <div id="demo-panel" class="lab-preview" hidden><p>Conferência do formulário e análise dos dados fictícios.</p><a href="#/validacao">Experimentar validação</a></div>
@@ -76,21 +85,23 @@ function banparaComponentLab(view, page, {card, copy}) {
         <option value="height">Altura ampliada</option><option value="colored">Cor de sucesso</option>
         <option value="multiple">Duas séries na mesma barra</option><option value="striped">Listrada</option>
         <option value="animated">Listrada em movimento</option></select></label>
+      <label class="lab-field">Cor do preenchimento <select id="demo-progress-tone">${toneOptions(tones.filter(([name])=>!['secondary','light','dark'].includes(name)))}</select></label>
       <div class="lab-progress-example" role="progressbar" aria-label="Exemplo de andamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <span class="lab-progress-fill"></span><span class="lab-progress-secondary" hidden></span>
       </div>
       <fieldset><legend>Etapas concluídas</legend>${groups.map(item=>`<label><input type="checkbox"> ${item}</label>`).join('')}</fieldset>${status}`,
     carregamento: () => `<label class="lab-field">Indicador <select id="demo-spinner-kind">
       <option value="ring">Circular</option><option value="grow">Expansão</option></select></label>
-      <label class="lab-field">Cor do indicador <select id="demo-spinner-color"><option value="primary">Primária</option><option value="success">Sucesso</option></select></label>
+      <label class="lab-field">Cor do indicador <select id="demo-spinner-color">${toneOptions()}</select></label>
       <label><input type="checkbox" id="demo-spinner-small"> Indicador compacto</label>
       <div class="library-row">
         <button type="button" class="btn" id="demo-load"><span class="lab-spinner lab-spinner-button" hidden aria-hidden="true"></span><span>Simular carregamento</span></button>
         ${button('Cancelar','id="demo-stop" disabled')}
       </div><div id="demo-loading" aria-hidden="true" hidden class="lab-spinner"></div>${status}`,
-     'linha-tempo': () => `<label><input type="checkbox" id="demo-timeline-media"> Mostrar imagem da conferência</label><label class="lab-field">Filtrar <select id="demo-timeline-filter"><option value="all">Todas as etapas</option>
+     'linha-tempo': () => `<label class="lab-field">Disposição <select id="demo-timeline-layout">
+      <option value="vertical">Vertical</option><option value="zigzag">Alternada com mídia</option></select></label><label><input type="checkbox" id="demo-timeline-media"> Mostrar imagem da conferência</label><label class="lab-field">Filtrar <select id="demo-timeline-filter"><option value="all">Todas as etapas</option>
       <option value="done">Concluídas</option><option value="pending">Pendentes</option></select></label>
-      <ol class="lab-timeline">${groups.map((item,index)=>`<li data-state="${index<2?'done':'pending'}"><strong>${item}</strong>
+      <ol class="lab-timeline" data-layout="vertical">${groups.map((item,index)=>`<li data-state="${index<2?'done':'pending'}"><strong>${item}</strong>
       <p>${index<2?'Concluída em <time datetime="2026-12-02">2 de dezembro de 2026</time>': 'Pendente'}</p>${index===1?'<figure id="demo-timeline-image" class="ui-figure" hidden><img src="media/formularios.png" alt="Resumo do formulário de conferência"><figcaption>Dados da solicitação revisados.</figcaption></figure>':''}</li>`).join('')}</ol>${status}`,
     arvore: () => `<label class="lab-field">Variante da árvore <select id="demo-tree-mode">
       <option value="basic">Básica</option><option value="stripe">Listrada</option>
@@ -112,18 +123,27 @@ function banparaComponentLab(view, page, {card, copy}) {
       const notice=$('#demo-notice'), restore=$('#demo-restore'), dismiss=$('#demo-dismiss');
       dismiss.onclick=()=>{restore.hidden=false;notice.hidden=true;restore.focus();announce('Aviso dispensado.');};
       restore.onclick=()=>{notice.hidden=false;restore.hidden=true;dismiss.focus();announce('Aviso restaurado.');};
+      const tone=$('#demo-alert-tone'), icon=$('#demo-alert-icon'), symbol=$('#demo-alert-symbol');
+      const draw=()=>{
+        $('#demo-alert-preview').dataset.tone=tone.value;
+        symbol.textContent={success:'✓',danger:'×',warning:'!',info:'ℹ'}[tone.value] || '●';
+        symbol.hidden=!icon.checked;
+      };
+      tone.onchange=icon.onchange=draw;
+      draw();
     },
     badges() {
       const select=$('#demo-select'), badge=$('#demo-badge');
-      const style=$('#demo-badge-style'), round=$('#demo-badge-round');
+      const style=$('#demo-badge-style'), round=$('#demo-badge-round'), tone=$('#demo-badge-tone');
       function draw(){
         badge.textContent=select.selectedOptions[0].textContent;
         badge.className='badge '+{pending:'warn',review:'blue',done:''}[select.value];
         badge.dataset.style=style.value;
+        badge.dataset.tone=tone.value;
         badge.dataset.round=String(round.checked);
         announce('Situação atualizada para '+badge.textContent+'.');
       }
-      select.onchange=style.onchange=round.onchange=draw;
+      select.onchange=style.onchange=round.onchange=tone.onchange=draw;
       draw();
     },
     recolhimento() {
@@ -284,12 +304,13 @@ function banparaComponentLab(view, page, {card, copy}) {
     progresso() {
       const checks=all('input[type=checkbox]');
       const variant=$('#demo-progress-variant'), example=$('.lab-progress-example');
-      const fill=$('.lab-progress-fill'), secondary=$('.lab-progress-secondary');
+      const fill=$('.lab-progress-fill'), secondary=$('.lab-progress-secondary'), tone=$('#demo-progress-tone');
       const draw=()=>{
         const complete=checks.filter(check=>check.checked).length;
         $('#demo-progress').value=complete;
         const percent=complete*25, multiple=variant.value==='multiple';
         example.dataset.variant=variant.value;
+        example.dataset.tone=tone.value;
         example.setAttribute('aria-valuenow',String(percent));
         if(multiple)example.setAttribute('aria-valuetext',`${percent}% concluído: ${Math.min(50,percent)}% da primeira série e ${Math.max(0,percent-50)}% da segunda`);
         else example.removeAttribute('aria-valuetext');
@@ -300,7 +321,11 @@ function banparaComponentLab(view, page, {card, copy}) {
         announce(`${complete} de ${checks.length} etapas concluídas.`);
       };
       checks.forEach(check=>{check.onchange=draw;});
-      variant.onchange=draw;
+      variant.onchange=()=>{
+        if(variant.value==='colored')tone.value='success';
+        draw();
+      };
+      tone.onchange=draw;
       draw();
     },
     carregamento() {
@@ -311,6 +336,7 @@ function banparaComponentLab(view, page, {card, copy}) {
       function draw(){
         spinner.dataset.kind=kind.value;
         spinner.dataset.color=color.value;
+        spinner.dataset.tone=color.value;
         spinner.dataset.small=String(small.checked);
       }
       kind.onchange=color.onchange=small.onchange=draw;
@@ -338,7 +364,13 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     'linha-tempo'() {
       const filter=$('#demo-timeline-filter'), items=all('[data-state]');
-      $('#demo-timeline-media').onchange = event => { $('#demo-timeline-image').hidden = !event.target.checked; };
+      const layout=$('#demo-timeline-layout'), media=$('#demo-timeline-media');
+      layout.onchange=()=>{
+        $('.lab-timeline').dataset.layout=layout.value;
+        media.checked=layout.value==='zigzag';
+        media.dispatchEvent(new Event('change'));
+      };
+      media.onchange = event => { $('#demo-timeline-image').hidden = !event.target.checked; };
       filter.onchange=()=>{
         for (const item of items) item.hidden=filter.value!=='all' && item.dataset.state!==filter.value;
         announce(items.filter(item=>!item.hidden).length+' etapa(s) exibida(s).');

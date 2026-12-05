@@ -183,3 +183,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A sexta rodada confirmou mais 13 páginas de autenticação. A recuperação passou a abrir o aviso com o destinatário da demonstração e a manter a variante até a redefinição.
 
 - A sétima rodada acrescenta os fluxos de acesso e cadastro nas três apresentações, o encerramento em card e tela dividida, as variantes de dez utilitários e o feedback de utilidade no FAQ em lista. [Relatório](../reports/equivalencia-integral-rodada-7.md)
+
+- A oitava rodada confirmou dez componentes, incluindo a barra inferior acionada por rolagem, o aviso temporário com expiração e as variantes de cards, indicadores e links de navegação. [Relatório](../reports/equivalencia-integral-rodada-8.md)

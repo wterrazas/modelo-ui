@@ -505,6 +505,309 @@ def icons(page, _):
         expect(collection.locator('.full-icon-indicator').first).to_be_hidden()
 
 
+def select_tones(page, selector, sample, tones, property):
+    colors = set()
+    for tone in tones:
+        page.locator(selector).select_option(tone)
+        expect(sample).to_have_attribute('data-tone', tone)
+        colors.add(sample.evaluate('(e, prop) => getComputedStyle(e).getPropertyValue(prop)', property))
+    assert len(colors) == len(tones), colors
+
+
+TONES = 'primary secondary success danger warning info light dark'.split()
+
+
+def alerts(page, base):
+    preview = page.locator('#demo-alert-preview')
+    select_tones(page, '#demo-alert-tone', preview, TONES, 'background-color')
+    page.locator('#demo-alert-tone').select_option('danger')
+    icon = page.locator('#demo-alert-symbol')
+    icon_toggle = page.get_by_role('checkbox', name='Mostrar ícone')
+    expect(icon).to_be_hidden()
+    icon_toggle.press('Space')
+    expect(icon).to_have_text('×')
+    expect(icon).to_be_visible()
+    expect(icon).to_have_attribute('aria-hidden', 'true')
+    dismiss, restore = page.locator('#demo-dismiss'), page.locator('#demo-restore')
+    dismiss.press('Enter')
+    expect(page.locator('#demo-notice')).to_be_hidden()
+    expect(restore).to_be_focused()
+    expect(page.locator('#demo-status')).to_have_text('Aviso dispensado.')
+    restore.press('Enter')
+    expect(dismiss).to_be_focused()
+    page.get_by_role('link', name='Abrir formulário de validação').press('Enter')
+    expect(page).to_have_url(base + '#/validacao')
+    page.go_back()
+    expect(page.locator('#demo-notice')).to_be_visible()
+
+
+def badges(page, _):
+    badge = page.locator('#demo-badge')
+    selector = page.locator('#demo-select')
+    for value, label in [('pending','Pendente'),('review','Em análise'),('done','Concluído')]:
+        selector.select_option(value)
+        expect(badge).to_have_text(label)
+        expect(page.locator('#demo-status')).to_contain_text(label)
+    rounded = page.get_by_role('checkbox', name='Formato em cápsula')
+    for style in ('soft','solid'):
+        page.locator('#demo-badge-style').select_option(style)
+        expect(badge).to_have_attribute('data-style',style)
+        for shape in (False,True):
+            rounded.set_checked(shape)
+            expect(badge).to_have_attribute('data-round',str(shape).lower())
+            select_tones(page, '#demo-badge-tone', badge, TONES, 'background-color')
+    assert badge.evaluate('el => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetHeight / 2')
+
+
+def cards(page, base):
+    summary = page.locator('#demo-cards > .card')
+    expect(summary).to_have_count(3)
+    expect(summary.locator('.library-stat')).to_have_text(['14','21','6'])
+    mode = page.locator('#action-example-choice')
+    preview = page.locator('.action-example-preview')
+    mode.select_option(label='Cartão com imagem')
+    assert preview.get_by_role('img').evaluate('el => el.decode().then(() => el.naturalWidth > 0)')
+    mode.select_option(label='Imagem de fundo')
+    assert 'url(' in preview.locator('.action-image-background').evaluate('el => getComputedStyle(el).backgroundImage')
+    mode.select_option(label='Notificação')
+    preview.get_by_role('button',name='Dispensar notificação').press('Enter')
+    expect(preview.locator('.action-tile')).to_be_hidden()
+    expect(mode).to_be_focused()
+    mode.select_option(label='Grupo de cartões')
+    cards = preview.locator('.action-tile')
+    expect(cards).to_have_count(3)
+    if page.viewport_size['width'] == 390:
+        assert cards.nth(1).bounding_box()['y'] > cards.first.bounding_box()['y']
+    else:
+        assert cards.nth(1).bounding_box()['x'] > cards.first.bounding_box()['x']
+    mode.select_option(label='Estilos de cartão')
+    expect(cards).to_have_count(2)
+    for variant, prop in [('Cor de fundo','background-color'),('Borda do cartão','border-top-color')]:
+        mode.select_option(label=variant)
+        colors = set()
+        for tone in TONES:
+            page.locator('#action-card-tone').select_option(tone)
+            colors.add(cards.first.evaluate('(e,p) => getComputedStyle(e).getPropertyValue(p)', prop))
+        assert len(colors) == len(TONES), colors
+    summary.first.get_by_role('link',name='Abrir consulta').press('Enter')
+    expect(page).to_have_url(base + '#/consulta')
+    page.go_back()
+
+
+def progress(page, _):
+    checks = page.get_by_role('group', name='Etapas concluídas').get_by_role('checkbox')
+    bar = page.locator('.lab-progress-example')
+    fill, second = bar.locator('.lab-progress-fill'), bar.locator('.lab-progress-secondary')
+    for current, check in enumerate(checks.all(), 1):
+        check.press('Space')
+        expect(page.locator('#demo-progress')).to_have_attribute('value', str(current))
+        expect(bar).to_have_attribute('aria-valuenow', str(current*25))
+    checks.last.press('Space')
+    selector = page.locator('#demo-progress-variant')
+    selector.select_option('label')
+    expect(fill).to_have_text('75%')
+    selector.select_option('height')
+    assert bar.bounding_box()['height']>=24
+    selector.select_option('colored')
+    select_tones(page,'#demo-progress-tone',bar,['primary','success','danger','warning','info'],'--lab-tone')
+    selector.select_option('multiple')
+    expect(bar).to_have_attribute('aria-valuetext','75% concluído: 50% da primeira série e 25% da segunda')
+    assert abs(fill.bounding_box()['width'] - second.bounding_box()['width']*2) < 3
+    selector.select_option('striped')
+    assert 'linear-gradient' in fill.evaluate('el => getComputedStyle(el).backgroundImage')
+    selector.select_option('animated')
+    expect(fill).to_have_css('animation-name','lab-stripes')
+    page.emulate_media(reduced_motion='reduce')
+    expect(fill).to_have_css('animation-name','none')
+    expect(page.locator('#demo-status')).to_contain_text('3 de 4')
+
+
+def spinners(page, _):
+    spinner = page.locator('#demo-loading')
+    load, stop = page.locator('#demo-load'), page.locator('#demo-stop')
+    for kind, prop, animation in [('ring','border-top-color','lab-spin'),('grow','background-color','lab-grow')]:
+        page.locator('#demo-spinner-kind').select_option(kind)
+        load.press('Enter')
+        expect(load).to_have_attribute('aria-busy','true')
+        expect(stop).to_be_focused()
+        expect(spinner).to_have_css('animation-name',animation)
+        select_tones(page,'#demo-spinner-color',spinner,TONES,prop)
+        expect(load.locator('.lab-spinner')).to_be_visible()
+        stop.press('Enter')
+        expect(spinner).to_be_hidden()
+        expect(load).to_be_focused()
+        expect(page.locator('#demo-status')).to_have_text('Carregamento cancelado.')
+    page.locator('#demo-spinner-small').check()
+    page.emulate_media(reduced_motion='reduce')
+    load.press('Enter')
+    expect(spinner).to_have_css('width','16px')
+    expect(spinner).to_have_css('animation-name','none')
+    page.clock.fast_forward(1500)
+    expect(spinner).to_be_hidden()
+    expect(load).to_be_enabled()
+    expect(page.locator('#demo-status')).to_have_text('Carregamento concluído.')
+
+
+def timeline(page, _):
+    line = page.locator('.lab-timeline')
+    visible = line.locator('li:not([hidden])')
+    expect(visible).to_have_count(4)
+    for date in line.locator('time').all():
+        expect(date).to_have_attribute('datetime','2026-12-02')
+    page.locator('#demo-timeline-layout').select_option('zigzag')
+    image = line.get_by_role('img')
+    expect(image).to_be_visible()
+    assert image.evaluate('el => el.decode().then(() => el.naturalWidth > 0)')
+    first, second = visible.nth(0).bounding_box(), visible.nth(1).bounding_box()
+    assert (second['x'] > first['x']) == (page.viewport_size['width'] >= 768)
+    selector = page.locator('#demo-timeline-filter')
+    selector.select_option('pending')
+    expect(visible).to_have_count(2)
+    expect(image).to_have_count(0)
+    selector.select_option('done')
+    expect(visible).to_have_count(2)
+    expect(image).to_be_visible()
+    page.locator('#demo-timeline-layout').select_option('vertical')
+    expect(image).to_have_count(0)
+    selector.select_option('all')
+    expect(visible).to_have_count(4)
+
+
+def animated_icons(page, _):
+    selector = page.locator('[data-ui-variant]')
+    icon = page.locator('#ui-animation')
+    start, stop = page.locator('#ui-animate'), page.locator('#ui-stop')
+    for mode, animation in [('standard','lab-spin'),('loading','lab-spin'),('featured','ui-feature-pulse')]:
+        selector.select_option(mode)
+        expect(icon).to_have_attribute('data-ui-variant-target',mode)
+        start.press('Enter')
+        expect(icon).to_have_css('animation-name',animation)
+        stop.press('Enter')
+        expect(start).to_be_focused()
+        expect(icon).to_have_css('animation-name','none')
+    select_tones(page,'#ui-motion-tone',icon,['standard','success','danger'],'color')
+    start.press('Enter')
+    for choice, duration in [('500','0.5s'),('2000','2s')]:
+        page.locator('#ui-motion-duration').select_option(choice)
+        expect(icon).to_have_css('animation-duration',duration)
+    stop.press('Enter')
+    page.emulate_media(reduced_motion='reduce')
+    start.press('Enter')
+    expect(icon).to_have_css('animation-name','none')
+    expect(page.locator('#ui-status')).to_contain_text('movimento reduzido')
+
+
+def bottom_bar(page, base):
+    nav = page.locator('#ui-bottom-bar')
+    selector = page.locator('[data-ui-variant]')
+    expect(nav).to_be_visible()
+    compact = page.locator('#ui-bottom-compact')
+    compact.check()
+    if page.viewport_size['width'] >= 768:
+        expect(nav).to_be_hidden()
+    compact.uncheck()
+    selector.select_option('triggered')
+    expect(nav).to_be_hidden()
+    toggle = page.locator('#ui-bottom-toggle')
+    toggle.press('Enter')
+    expect(toggle).to_have_attribute('aria-expanded','true')
+    expect(nav).to_be_visible()
+    toggle.press('Enter')
+    expect(nav).to_be_hidden()
+    selector.select_option('scroll')
+    region = page.get_by_role('region',name='Prévia com rolagem da barra inferior')
+    expect(nav).to_be_hidden()
+    region.focus()
+    region.press('End')
+    expect(nav).to_be_visible()
+    page.locator('#ui-bottom-breakpoint').select_option('992')
+    if page.viewport_size['width'] >= 992:
+        expect(nav).to_be_hidden()
+    else:
+        expect(nav).to_be_visible()
+    page.locator('#ui-bottom-breakpoint').select_option('0')
+    region.press('Home')
+    expect(nav).to_be_hidden()
+    region.evaluate('el => el.scrollTo(0, el.firstElementChild.offsetHeight-15)')
+    expect(nav).to_be_hidden()
+    page.locator('#ui-bottom-offset').select_option('40')
+    expect(nav).to_be_visible()
+    nav.get_by_role('link',name='Atividade').press('Enter')
+    expect(page).to_have_url(base + '#/atividade-social')
+    page.go_back()
+
+
+def cookie_notice(page, _):
+    page.get_by_role('button',name='Apenas essenciais').press('Enter')
+    expect(page.locator('#ui-status')).to_have_text('Apenas armazenamento essencial.')
+    page.reload()
+    edit = page.get_by_role('button',name='Alterar escolha')
+    expect(edit).to_be_visible()
+    edit.press('Enter')
+    page.get_by_role('button',name='Aceitar preferência opcional').press('Enter')
+    expect(edit).to_be_focused()
+    expect(page.locator('#ui-status')).to_have_text('Preferência opcional aceita.')
+    preview = page.locator('#ui-consent-preview')
+    toggle = page.locator('#ui-consent-toggle')
+    start = page.locator('#ui-consent-start')
+    toggle.press('Enter')
+    expect(preview).to_be_visible()
+    toggle.press('Enter')
+    expect(preview).to_be_hidden()
+    page.locator('#ui-consent-auto').check()
+    page.locator('#ui-consent-delay').select_option('3000')
+    page.locator('#ui-consent-once').check()
+    start.press('Enter')
+    page.clock.fast_forward(1000)
+    expect(preview).to_be_hidden()
+    page.clock.fast_forward(2500)
+    expect(preview).to_be_visible()
+    preview.get_by_role('button',name='Entendi').press('Enter')
+    expect(toggle).to_be_focused()
+    toggle.press('Enter')
+    expect(preview).to_be_hidden()
+    expect(page.locator('#ui-consent-preview-status')).to_contain_text('até expirar')
+    page.reload()
+    page.locator('#ui-consent-once').check()
+    toggle.press('Enter')
+    expect(preview).to_be_hidden()
+    expect(page.locator('#ui-consent-preview-status')).to_contain_text('até expirar')
+    page.clock.fast_forward(10000)
+    toggle.press('Enter')
+    expect(preview).to_be_visible()
+    preview.get_by_role('button',name='Fechar aviso').press('Enter')
+    expect(preview).to_be_hidden()
+
+
+def navs(page, base):
+    nav = page.locator('#lab-nav-links nav')
+    expect(nav).to_have_css('flex-direction','column')
+    expect(nav.locator('[aria-current=page]')).to_have_text('Painel operacional')
+    expect(nav.get_by_role('link',name='Indisponível')).to_have_attribute('aria-disabled','true')
+    active = nav.get_by_role('link',name='Consulta de registros')
+    active.focus()
+    page.keyboard.press('Tab')
+    assert page.evaluate("document.activeElement.textContent.trim() !== 'Indisponível'")
+    page.locator('#lab-nav-stack').uncheck()
+    expect(nav).to_have_css('flex-direction','row')
+    layout = page.locator('#lab-nav-link-layout')
+    for option in ('pills','fill','justify'):
+        layout.select_option(option)
+        expect(page.locator('#lab-navigation')).to_have_attribute('data-link-layout',option)
+        if option == 'pills':
+            expect(active).to_have_css('border-radius','999px')
+        if option == 'fill':
+            expect(active).to_have_css('flex-basis','auto')
+        if option == 'justify':
+            expect(active).to_have_css('flex-basis','0px')
+    active.press('Enter')
+    expect(page).to_have_url(base + '#/consulta')
+    page.go_back()
+    expect(nav.locator('[aria-current=page]')).to_have_text('Consulta de registros')
+    page.locator('#lab-navigation').get_by_role('button',name='Biblioteca').press('Enter')
+    expect(nav.locator('[aria-current=page]')).to_have_text('Catálogo')
+
+
 CASES = {
     'modules/components/anchor': ('#/ancoras', anchor),
     'modules/components/background': ('#/fundos-componentes', background),
@@ -531,6 +834,16 @@ CASES = {
     'modules/icons/feather': ('#/feather', icons),
     'modules/icons/font-awesome': ('#/font-awesome', icons),
     'modules/icons/material-icons': ('#/material-icons', icons),
+    'modules/components/alerts': ('#/alertas', alerts),
+    'modules/components/badges': ('#/badges', badges),
+    'modules/components/cards': ('#/cards', cards),
+    'modules/components/progress-bar': ('#/progresso', progress),
+    'modules/components/spinners': ('#/carregamento', spinners),
+    'modules/components/timeline': ('#/linha-tempo', timeline),
+    'modules/components/animated-icons': ('#/icones-animados', animated_icons),
+    'modules/components/bottom-bar': ('#/barra-inferior', bottom_bar),
+    'modules/components/cookie-notice': ('#/aviso-cookies', cookie_notice),
+    'modules/components/navs-and-tabs/navs': ('#/nav-pilhas', navs),
 }
 
 def main():
@@ -547,7 +860,7 @@ def main():
                     page.on('pageerror', lambda error: errors.append(str(error)))
                     page.add_init_script(f"localStorage.setItem('library-theme-mode', JSON.stringify('{theme}'))")
                     try:
-                        if audit is typed:
+                        if audit in (typed, spinners, cookie_notice):
                             page.clock.install()
                         page.goto(base + route)
                         expect(page.locator('#library-view h1')).to_be_visible()

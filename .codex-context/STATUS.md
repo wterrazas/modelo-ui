@@ -218,3 +218,5 @@ A quinta rodada elevou a equivalência integral a 65/208 (31,25%). As 17 página
 A sexta rodada elevou a equivalência integral a 78/208 (37,50%). As 13 páginas de autenticação foram verificadas em 52 combinações de tela e tema. [Relatório](../reports/equivalencia-integral-rodada-6.md)
 
 A sétima rodada eleva a equivalência integral a 98/208 (47,12%). As 20 páginas acrescentam 80 combinações de tela e tema. [Relatório](../reports/equivalencia-integral-rodada-7.md)
+
+A oitava rodada elevou a equivalência integral a 108/208 (51,92%). Foram exercitados 40 cenários adicionais entre telas e temas. [Relatório](../reports/equivalencia-integral-rodada-8.md)

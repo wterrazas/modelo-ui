@@ -67,3 +67,5 @@ A quinta rodada levou a equivalência integral a 65/208 páginas. O inventário 
 A sexta rodada levou a equivalência integral a 78/208 páginas. O inventário registra 130 referências parciais, incluindo as variantes de autenticação fora do recorte desta entrega. [Relatório](../reports/equivalencia-integral-rodada-6.md)
 
 O objetivo de 125 páginas integralmente confirmadas está a 27 páginas. O inventário registra 98 confirmações e 110 referências parciais após a sétima rodada. [Relatório](../reports/equivalencia-integral-rodada-7.md)
+
+A oitava rodada fechou 108/208 referências. Faltam 17 confirmações para a meta de 125 páginas e 100 para fechar o inventário. [Relatório](../reports/equivalencia-integral-rodada-8.md)
