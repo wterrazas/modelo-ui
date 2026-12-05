@@ -23,6 +23,15 @@ As demonstrações foram adicionadas à página `#/painel-widgets`, com dados fi
 
 Os testes focados usaram Chromium em 1440 × 900 e 390 × 844, nos temas claro e escuro. A verificação incluiu foco e teclado, controles de tabela, navegação entre rotas, rolagem contida e axe na rota de Widgets. A suíte geral também exercita carrinho, conclusão, fatura e fluxos de colaboração nas rotas reutilizadas.
 
-Ainda estão pendentes formulários de conta, criação e mídia, integração e preferências e cartões complementares. Os atalhos de conta e mídia encaminham às rotas existentes e permanecem pendentes até o exercício das respectivas variantes de Widgets.
+Ao final daquele lote, ficaram pendentes formulários de conta, criação e mídia, integração e preferências e cartões complementares. Os atalhos de conta e mídia encaminhavam às rotas existentes até a implementação das variantes na página de Widgets.
 
 Para repetir a revisão focada, execute `npm run build` e `python scripts/verify-widgets.py` na raiz do projeto.
+
+## Fechamento de Widgets
+
+- **Formulários de conta.** Exercitados cadastro, acesso, recuperação, redefinição e perfil com experiência. O envio vazio foi bloqueado e a redefinição foi repetida com senhas divergentes e depois iguais. Campos de senha são limpos na confirmação fictícia.
+- **Criação e mídia.** Exercitadas postagem e mensagem locais, com conteúdo em branco e texto contendo marcação exibido literalmente. O teste selecionou foto única e múltiplos arquivos, incluindo um tipo recusado e o estado de confirmação simulada.
+- **Integração e preferências.** Exercitados convite local, destino de preferências, dispensa do aviso, progresso do checklist, cancelamento e confirmação de transferência e exclusão fictícias. O foco voltou aos acionadores dos diálogos.
+- **Cartões complementares.** Exercitada a troca de local e a atualização de clima e progresso. Foram conferidos reunião e pedido fictício e abertos os atalhos para catálogo, planos, reunião, agenda e pedido.
+
+Os 34 critérios mapeados estão verificados. A auditoria integral da página segue registrada à parte. As quatro últimas verificações foram repetidas em Chromium nos dois tamanhos e temas da rodada anterior.

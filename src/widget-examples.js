@@ -50,6 +50,25 @@ function banparaWidgetExamples(view, {card, escape}) {
     ], 'analytics']
   ];
   const fixedMetrics = new Set(['Usuários on-line','Duração média','Nota média','Instrutores','Cursos']);
+  const widgetForm = (contents, action, name) => `<form class="lab-form" data-widget-form="${name}">
+    ${contents}<button class="btn" type="submit">${action}</button>${status}</form>`;
+  const input = (label, attrs) => `<label class="lab-field"><span>${label}</span><input ${attrs}></label>`;
+  const accountModes = [['register','Cadastro'], ['login','Acesso'], ['recover','Recuperação'],
+    ['reset','Redefinição'], ['profile','Perfil e experiência']];
+  const accountFields = {
+    register: () => input('Nome fictício','name="name" required maxlength="80"') + input('E-mail fictício','type="email" name="email" required') +
+      input('Senha de exemplo','type="password" name="password" required minlength="8" autocomplete="new-password"'),
+    login: () => input('E-mail fictício','type="email" name="email" required') +
+      input('Senha de exemplo','type="password" name="password" required minlength="8" autocomplete="off"'),
+    recover: () => input('E-mail fictício','type="email" name="email" required'),
+    reset: () => input('Nova senha de exemplo','type="password" name="password" required minlength="8" autocomplete="new-password"') +
+      input('Repita a senha de exemplo','type="password" name="repeat" required minlength="8" autocomplete="new-password"'),
+    profile: () => input('Nome fictício','name="name" required maxlength="80"') + input('Experiência fictícia','name="experience" required maxlength="100"')
+  };
+  const accountConfirmation = {
+    register:'Cadastro fictício concluído.', login:'Acesso fictício confirmado.',
+    recover:'Pedido de recuperação simulado.', reset:'Redefinição fictícia concluída.', profile:'Perfil e experiência confirmados.'
+  };
   const sections = [
     ['Indicadores e gráficos', [
       ...summaryWidgets.map(([id,title,entries,target]) => [id,title,period()+`<div data-widget-render></div>${path('Ver painel relacionado',target)}`,
@@ -154,10 +173,51 @@ function banparaWidgetExamples(view, {card, escape}) {
           <button type="button" class="btn secondary" data-widget-follow aria-pressed="false">Acompanhar equipe</button>`],
       ['erros','Erros',`<ul><li>${path('Acesso restrito','erro-403')}</li><li>${path('Página indisponível','erro-404')}</li>
         <li>${path('Falha simulada','erro-500')}</li></ul>`],
-      ['conta','Formulários de conta',`<ul><li>${path('Cadastrar conta','registro')}</li><li>${path('Entrar','login')}</li>
-        <li>${path('Recuperar acesso','recuperacao')}</li><li>${path('Redefinir senha','redefinicao')}</li><li>${path('Alterar perfil e experiência','perfil')}</li></ul>`],
-      ['criacao','Criação e mídia',`<ul><li>${path('Criar postagem','social')}</li><li>${path('Criar mensagem','email-redigir')}</li>
-        <li>${path('Selecionar foto e arquivos','arquivos')}</li></ul>`],
+      ['conta','Formulários de conta', select('Fluxo de conta',accountModes,'data-widget-period')+
+        '<div data-widget-render></div>', value => widgetForm(accountFields[value](), 'Validar '+
+          accountModes.find(([id])=>id===value)[1].toLowerCase(), 'account-'+value)],
+      ['criacao','Criação e mídia', select('Exemplo de criação',[
+        ['post','Postagem'],['message','Mensagem'],['photo','Foto'],['files','Arquivos']
+      ],'data-widget-period')+'<div data-widget-render></div>', value => {
+        if (value==='photo' || value==='files') {
+          const options = value==='photo' ? 'accept="image/png,image/jpeg"' : 'accept="image/png,image/jpeg,application/pdf" multiple';
+          return widgetForm(input(value==='photo'?'Foto fictícia':'Arquivos fictícios',
+            `type="file" required name="attachments" ${options}`) + '<ul data-widget-attachments></ul>',
+            'Simular envio', value);
+        }
+        const contents = `${value==='message'?input('Destinatário fictício','type="email" required name="recipient"'):''}
+          <label class="lab-field"><span>${value==='post'?'Conteúdo da postagem':'Texto da mensagem'}</span>
+          <textarea required maxlength="500" name="content"></textarea></label><p data-widget-content></p>`;
+        return widgetForm(contents, value==='post'?'Publicar demonstração':'Enviar simulação', value);
+      }],
+      ['integracao','Integração e preferências',`<div class="library-row">
+        ${path('Abrir convites','convites')}${path('Abrir preferências','preferencias')}</div>
+        <div data-widget-welcome><p>Revise as informações de integração antes de solicitar acesso.</p>
+          <button class="btn secondary" type="button" data-widget-dismiss>Dispensar aviso</button></div>
+        <label class="lab-field"><span>Progresso da integração</span><progress max="2" value="0" data-widget-onboarding></progress></label>
+        <label><input type="checkbox" data-widget-step> Dados conferidos</label>
+        <label><input type="checkbox" data-widget-step> Convite revisado</label>
+        <p data-widget-owner>Titular fictício: Equipe de Atendimento.</p>
+        <div class="library-row">
+          <button class="btn secondary" type="button" data-widget-risk="transfer">Transferir titularidade fictícia</button>
+          <button class="btn secondary" type="button" data-widget-risk="delete">Excluir conta fictícia</button>
+        </div>${status}
+        <dialog aria-labelledby="widget-risk-title"><h3 id="widget-risk-title"></h3>
+          <p>A alteração fica nesta demonstração.</p>
+          <form method="dialog" class="library-row"><button class="btn secondary" value="cancel" autofocus>Cancelar</button>
+          <button class="btn" value="confirm">Confirmar simulação</button></form>
+        </dialog>`],
+      ['complementares','Cartões complementares',`<div class="library-row">
+        ${path('Boas-vindas e atalhos','catalogo')}${path('Comparar planos','planos-comparacao')}
+        ${path('Criar reunião','evento-novo')}${path('Consultar calendário','calendario')}${path('Ver detalhes do pedido','pedido')}
+        </div>${select('Local do exemplo',[['belem','Belém'],['maraba','Marabá']],'data-widget-period')}
+        <div data-widget-render></div>`, value => {
+          const local = value==='belem'?'Belém':'Marabá';
+          return `<dl><dt>Clima demonstrativo</dt><dd>${local} · ${value==='belem'?28:31} °C</dd>
+            <dt>Localização do projeto</dt><dd>${local}</dd><dt>Próxima reunião</dt><dd>Revisão da equipe · 10h</dd>
+            <dt>Pedido fictício</dt><dd>DEMO-042 · Em conferência</dd></dl>`+
+            measure([['Progresso da equipe',value==='belem'?72:58,100,'%']]);
+        }],
       ['comunicacao','Comunicação',`<article><h3>Discussão de atendimento</h3><p>Conferência semanal da fila.</p>${path('Abrir conversa','chat')}</article>
         <article><h3>Reunião da equipe</h3><p><time datetime="2026-12-07">7 de dezembro</time></p>${path('Consultar agenda','eventos')}</article>
         <article><h3>Verifique o e-mail</h3>${path('Abrir confirmação','confirmacao-email')}</article>`]
@@ -182,6 +242,89 @@ function banparaWidgetExamples(view, {card, escape}) {
       draw();
     }
   }
+  const workflowGroups = view.querySelector('[aria-labelledby=widget-section-2]');
+  workflowGroups.addEventListener('input', event => {
+    if (['password','repeat'].includes(event.target.name)) event.target.form.elements.namedItem('repeat')?.setCustomValidity('');
+  });
+  workflowGroups.addEventListener('submit', event => {
+    const form = event.target;
+    const flow = form.dataset.widgetForm;
+    if (!flow) return;
+    event.preventDefault();
+    const feedback = form.querySelector('[role=status]');
+    const account = flow.startsWith('account-') ? flow.slice(8) : null;
+    if (account) {
+      const {repeat,password} = form.elements;
+      if (repeat && repeat.value!==password.value) {
+        repeat.setCustomValidity('As senhas de exemplo devem ser iguais.');
+        repeat.reportValidity();
+        return;
+      }
+      for (const field of form.querySelectorAll('input[type=password]')) field.value = '';
+      feedback.textContent = accountConfirmation[account];
+      return;
+    }
+    const attachments = form.elements.namedItem('attachments');
+    if (attachments) {
+      const list = form.querySelector('[data-widget-attachments]');
+      const files = [...attachments.files];
+      const formats = flow==='photo'?['image/png','image/jpeg']:['image/png','image/jpeg','application/pdf'];
+      list.replaceChildren();
+      if (files.length>5 || files.some(file=>!formats.includes(file.type) || file.size>5*1024*1024)) {
+        feedback.textContent = 'Selecione até cinco arquivos aceitos de até 5 MiB por arquivo.';
+        attachments.focus();
+        return;
+      }
+      list.replaceChildren(...files.map(file => {
+        const item = document.createElement('li');
+        item.textContent = file.name;
+        return item;
+      }));
+      feedback.textContent = files.length===1?'Envio de um arquivo simulado.':`Envio de ${files.length} arquivos simulado.`;
+      return;
+    }
+    const content = form.elements.namedItem('content');
+    if (!content.value.trim()) {
+      feedback.textContent = 'Escreva o conteúdo da demonstração.';
+      content.focus();
+      return;
+    }
+    form.querySelector('[data-widget-content]').textContent = content.value.trim();
+    feedback.textContent = flow==='post'?'Postagem fictícia publicada.':'Mensagem fictícia confirmada.';
+  });
+  const onboarding = view.querySelector('[data-widget-example="integracao"]');
+  const progress = onboarding.querySelector('progress');
+  const dialog = onboarding.querySelector('dialog');
+  const onboardingStatus = onboarding.querySelector('[role=status]');
+  let riskTrigger;
+  onboarding.onchange = () => { progress.value = onboarding.querySelectorAll('[data-widget-step]:checked').length; };
+  onboarding.onclick = event => {
+    const dismiss = event.target.closest('[data-widget-dismiss]');
+    if (dismiss) {
+      dismiss.closest('[data-widget-welcome]').hidden = true;
+      onboarding.querySelector('[data-widget-step]').focus();
+      onboardingStatus.textContent = 'Aviso dispensado.';
+    }
+    const trigger = event.target.closest('[data-widget-risk]');
+    if (!trigger) return;
+    riskTrigger = trigger;
+    dialog.querySelector('h3').textContent = riskTrigger.textContent;
+    dialog.returnValue = '';
+    dialog.showModal();
+  };
+  dialog.onclose = () => {
+    riskTrigger?.focus();
+    if (dialog.returnValue!=='confirm') {
+      onboardingStatus.textContent = 'Operação cancelada.';
+      return;
+    }
+    const owner = onboarding.querySelector('[data-widget-owner]');
+    owner.textContent = riskTrigger.dataset.widgetRisk==='transfer'
+      ? 'Titular fictício: Equipe de Operações.'
+      : 'Conta fictícia excluída da demonstração.';
+    onboardingStatus.textContent = 'Alteração fictícia confirmada.';
+  };
+
   const task = view.querySelector('[data-widget-task]');
   task.onchange = () => {
     task.closest('.widget-example').querySelector('[role=status]').textContent = task.checked?'Tarefa concluída.':'Tarefa pendente.';

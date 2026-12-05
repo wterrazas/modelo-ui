@@ -1373,3 +1373,6 @@ body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error
 }
 .widget-candle::before { bottom: var(--wick-start); height: var(--wick-height); width: 2px; }
 .widget-candle::after { bottom: var(--body-start); height: var(--body-height); width: 1rem; }
+
+.widget-example [data-widget-welcome] { padding: .75rem; margin-block: .75rem; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--card); }
+.widget-example [data-widget-welcome][hidden] { display: none; }

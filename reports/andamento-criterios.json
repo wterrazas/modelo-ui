@@ -1770,14 +1770,99 @@
       "Comércio — conferir carrinho, resumo do pedido, faturamento mensal ou anual, informações e totais.",
       "Usuários e mural — conferir eventos, avisos, associações, seguidores, filtros, indicações, perfil e sugestões de acompanhamento.",
       "Erros — conferir apresentação e ação de retorno dos exemplos.",
-      "Comunicação — conferir cartão de discussão, cartão de evento e aviso de verificação de e-mail."
-    ],
-    "pending": [
+      "Comunicação — conferir cartão de discussão, cartão de evento e aviso de verificação de e-mail.",
       "Formulários de conta — conferir cadastro, login, recuperação, redefinição, experiência e perfil com validação.",
       "Criação e mídia — conferir postagem, mensagem, seleção de foto e envio múltiplo.",
       "Integração e preferências — conferir convite, aviso, estado de progresso, mudança de titularidade e confirmação de ações de risco simuladas.",
       "Cartões complementares — conferir boas-vindas, atalhos, plano, clima, reunião, calendário, detalhes do pedido, localização e progresso da equipe."
     ],
+    "pending": [],
     "evidence": "reports/frente2-widgets.md"
+  },
+  "dashboard/analytics": {
+    "verified": [
+      "Trocar o período por teclado e conferir a atualização das séries mensais, da tabela e da distribuição por canal."
+    ],
+    "pending": [
+      "Conferir usuários, sessões, taxa de rejeição e duração média, com variação e período de referência.",
+      "Conferir usuários on-line e a distribuição por navegador, país e dispositivo.",
+      "Conferir metas concluídas, valor e taxa de conversão.",
+      "Alternar o período de campanhas e conferir receita, cliques e tendência de rejeição.",
+      "Comparar as páginas mais visitadas e as tendências de usuários por horário.",
+      "Acionar sugestões analíticas de conteúdo, desempenho técnico e geografia e conferir o destino."
+    ],
+    "evidence": "reports/frente3-dashboards.md"
+  },
+  "dashboard/crm": {
+    "verified": [],
+    "pending": [
+      "Alterar a janela do painel e conferir novos contatos, usuários e leads.",
+      "Comparar fontes de leads, valores e percentuais por e-mail, rede, ligação e demais canais.",
+      "Navegar pelo funil e conferir volumes e conversão por etapa.",
+      "Conferir previsão, oportunidades fechadas, metas e comparativo por responsável.",
+      "Conferir regiões, duração de chamadas e conversão dos leads.",
+      "Concluir uma tarefa e abrir um contato recente, verificando o retorno à lista."
+    ],
+    "evidence": "reports/frente3-dashboards.md"
+  },
+  "dashboard/e-commerce": {
+    "verified": [],
+    "pending": [
+      "Conferir totais, vendas semanais, fatias de produto e de mercado e variações.",
+      "Conferir pedidos, itens, reembolsos, receita, expedição e processamento.",
+      "Comparar as etapas e taxas do funil de carrinho.",
+      "Conferir produtos em destaque e selecionar compras recentes para ação simulada.",
+      "Alternar período e conferir vendas, retorno de clientes e receita por ponto de venda.",
+      "Abrir os detalhes de um produto ou pedido e retornar ao painel."
+    ],
+    "evidence": "reports/frente3-dashboards.md"
+  },
+  "dashboard/lms": {
+    "verified": [],
+    "pending": [
+      "Conferir totais de alunos, instrutores, cursos e reembolsos.",
+      "Mudar período e conferir metas de receita, visitantes e objetivos semanais.",
+      "Conferir taxa média e gráfico de matrículas.",
+      "Alternar cursos pagos e gratuitos, classificações e avaliações.",
+      "Conferir palavras-chave, distribuição de usuários e despesas de marketing.",
+      "Abrir os dados de um curso e retornar ao painel por teclado."
+    ],
+    "evidence": "reports/frente3-dashboards.md"
+  },
+  "dashboard/project-management": {
+    "verified": [],
+    "pending": [
+      "Conferir atalhos iniciais, detalhes da equipe e criação de reunião.",
+      "Conferir progresso de equipe e projetos e comparar as séries semanais.",
+      "Conferir localizações do projeto e trocar o recorte temporal.",
+      "Conferir estatísticas, projetos e equipes na tabela.",
+      "Conferir atividade recente, membros e projetos em andamento.",
+      "Abrir e navegar pela agenda e exercitar a lista de tarefas."
+    ],
+    "evidence": "reports/frente3-dashboards.md"
+  },
+  "dashboard/saas": {
+    "verified": [],
+    "pending": [
+      "Conferir receita diária, usuários ativos, conversão, pedidos e variações.",
+      "Mudar mês de receita bruta e conferir comparação das séries e totais.",
+      "Conferir velas, previsão de horas, horas trabalhadas e renda.",
+      "Conferir lista de usuários, arquivos compartilhados e largura de banda.",
+      "Conferir a oferta de plano e navegação para seus detalhes.",
+      "Aplicar ação simulada em transações e conferir a atualização dos totais."
+    ],
+    "evidence": "reports/frente3-dashboards.md"
+  },
+  "dashboard/support-desk": {
+    "verified": [],
+    "pending": [
+      "Conferir os totais de chamados em espera, abertos, com prazo e sem atribuição.",
+      "Conferir prioridade dos não resolvidos e tendências do período.",
+      "Conferir respostas positivas e negativas da pesquisa de satisfação.",
+      "Alternar a divisão por origem, prioridade, estado e categoria dos volumes de chamados.",
+      "Selecionar registros e atribuir responsável, em desktop e celular.",
+      "Abrir um chamado e retornar à fila com a situação exibida."
+    ],
+    "evidence": "reports/frente3-dashboards.md"
   }
 }

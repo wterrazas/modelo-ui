@@ -164,3 +164,5 @@ Foram preparados o panorama opcional no mapa regional e o inventário dos comand
 A pedido do usuário, os sete critérios abertos da frente 1 foram adiados. A frente 2 começou pelo mapeamento da página Widgets e a verificação do filtro de receita bruta. São 34 critérios mapeados, um verificado e 33 pendentes. [Evidências](../reports/frente2-widgets.md)
 
 Widgets chegou a 30/34 critérios verificados (88,2%). A página permanece parcial. Restam formulários de conta, criação e mídia, integração e preferências e cartões complementares. [Evidências](../reports/frente2-widgets.md)
+
+Widgets chegou a 34/34 critérios verificados. Dashboards tem 7/7 páginas mapeadas, com 43 critérios e uma verificação concluída em Analytics. A classificação de equivalência integral permanece parcial. [Widgets](../reports/frente2-widgets.md) · [Dashboards](../reports/frente3-dashboards.md)

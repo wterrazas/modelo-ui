@@ -472,9 +472,9 @@
         const start=shares.slice(0,index).reduce((total,value)=>total+value,0);
         return `${colors[index]} ${start}% ${start+share}%`;
       });
-      return card(title,`<div class="ring" aria-hidden="true" style="background:conic-gradient(${slices.join(',')})">
+      return card(title,`${id==='analytics'?'<div id="dashboard-channel-distribution">':''}<div class="ring" aria-hidden="true" style="background:conic-gradient(${slices.join(',')})">
         <div><strong>${shares[0]}%</strong><span class="muted">${items[0]}</span></div></div>
-        ${items.map((item,index)=>`<div class="metricrow"><span><i class="dot" aria-hidden="true" style="background:${colors[index]}"></i>${item}</span><strong>${shares[index]}%</strong></div>`).join('')}`+link);
+        ${items.map((item,index)=>`<div class="metricrow"><span><i class="dot" aria-hidden="true" style="background:${colors[index]}"></i>${item}</span><strong>${shares[index]}%</strong></div>`).join('')}${id==='analytics'?'</div><p id="dashboard-channel-status" class="util-sr-only" role="status"></p>':''}`+link);
     }
     return card(title,`<div class="library-row">${items.map((item,index)=>`<span class="badge blue">${item} · ${[24,17,8][index]}</span>`).join('')}</div>`+link);
   }
@@ -531,6 +531,21 @@
       axis.innerHTML=rows.map(([label],index)=>`<text x="${x(index)}" y="200" text-anchor="middle">${label}</text>`).join('');
       one('#dashboard-series-data').innerHTML=rows.map(([month,a,b])=>`<tr><th scope="row">${month}</th><td>${a}</td><td>${b}</td></tr>`).join('');
       one('#dashboard-period-status').textContent=`${rows[0][0]} a ${rows.at(-1)[0]} · ${count} meses exibidos.`;
+      if (page.id==='analytics') {
+        const shares = count===3?[44,37,19]:[48,32,20];
+        const channel = one('#dashboard-channel-distribution');
+        const colors = ['var(--primary)','var(--chart-secondary)','var(--dashboard-tertiary)'];
+        let start = 0;
+        const slices = shares.map((share,index) => {
+          const slice = `${colors[index]} ${start}% ${start+share}%`;
+          start += share;
+          return slice;
+        });
+        channel.querySelector('.ring').style.background = `conic-gradient(${slices.join(',')})`;
+        channel.querySelector('.ring strong').textContent = shares[0]+'%';
+        channel.querySelectorAll('.metricrow strong').forEach((item,index)=>{item.textContent=shares[index]+'%';});
+        one('#dashboard-channel-status').textContent = `Distribuição em ${count} meses. Portal interno ${shares[0]}%, busca ${shares[1]}%, links diretos ${shares[2]}%.`;
+      }
     }
     one('#dashboard-export').onclick=()=>download(page.id+'.csv',
       '\ufeff'+[headings,...rows].map(row=>row.map(csvField).join(';')).join('\n'),'text/csv;charset=utf-8');
