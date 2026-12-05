@@ -167,8 +167,12 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
           ${revenueSeries.map(([month],index)=>`<option value="${index}">${month}</option>`).join('')}
         </select></label>
         <p class="library-stat" id="widget-revenue-total" role="status"></p>
+        <fieldset class="library-row"><legend>Séries da receita</legend>
+          <label><input type="checkbox" data-revenue-series="current" checked> Mês selecionado</label>
+          <label><input type="checkbox" data-revenue-series="previous" checked> Mês anterior</label>
+        </fieldset>
         <div class="library-table" role="region" aria-label="Comparação semanal da receita" tabindex="0"><table><caption>Receita por semana</caption><thead>
-          <tr><th scope="col">Semana</th><th scope="col">Mês selecionado</th><th scope="col">Mês anterior</th></tr></thead>
+          <tr><th scope="col">Semana</th><th scope="col" data-revenue-column="current">Mês selecionado</th><th scope="col" data-revenue-column="previous">Mês anterior</th></tr></thead>
           <tbody id="widget-revenue-rows"></tbody></table></div>
       </div>`);
       const revenueMonth = $('#widget-revenue-month');
@@ -178,11 +182,22 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
         const previousWeeks = revenueSeries[index-1]?.[1] ?? [850,990,1080,1140];
         $('#widget-revenue-total').textContent = month + ' · ' + currency.format(weeks.reduce((sum,value)=>sum+value,0));
         $('#widget-revenue-rows').innerHTML = weeks.map((value,index)=>`<tr><th scope="row">Semana ${index+1}</th>
-          <td><span class="widget-revenue-bar" aria-hidden="true" style="--revenue-share:${value/1630*100}%"></span>
-          <span>${currency.format(value)}</span></td><td>${currency.format(previousWeeks[index])}</td></tr>`).join('');
+          <td data-revenue-column="current"><span class="widget-revenue-bar" aria-hidden="true" style="--revenue-share:${value/1630*100}%"></span>
+          <span>${currency.format(value)}</span></td><td data-revenue-column="previous">
+          <span class="widget-revenue-bar widget-revenue-bar-previous" aria-hidden="true" style="--revenue-share:${previousWeeks[index]/1630*100}%"></span>
+          <span>${currency.format(previousWeeks[index])}</span></td></tr>`).join('');
       }
-      revenueMonth.onchange = drawRevenue;
+      const toggles = [...view.querySelectorAll('[data-revenue-series]')];
+      function syncRevenueSeries() {
+        for (const toggle of toggles) {
+          for (const cell of view.querySelectorAll(`[data-revenue-column="${toggle.dataset.revenueSeries}"]`)) cell.hidden = !toggle.checked;
+          toggle.disabled = toggle.checked && toggles.every(other=>other===toggle || !other.checked);
+        }
+      }
+      for (const toggle of toggles) toggle.onchange = syncRevenueSeries;
+      revenueMonth.onchange = () => { drawRevenue(); syncRevenueSeries(); };
       drawRevenue();
+      banparaWidgetExamples(view,{card,escape});
     }
   };
   render[page.id]();

@@ -162,3 +162,5 @@ A frente 1 está em 460/467 critérios verificados (98,5%). Restam dois critéri
 Foram preparados o panorama opcional no mapa regional e o inventário dos comandos do editor. Os retestes dos players têm evidência parcial. A frente 1 permanece em 460/467 (98,5%). [Evidências](../reports/frente1-fechamento.md)
 
 A pedido do usuário, os sete critérios abertos da frente 1 foram adiados. A frente 2 começou pelo mapeamento da página Widgets e a verificação do filtro de receita bruta. São 34 critérios mapeados, um verificado e 33 pendentes. [Evidências](../reports/frente2-widgets.md)
+
+Widgets chegou a 30/34 critérios verificados (88,2%). A página permanece parcial. Restam formulários de conta, criação e mídia, integração e preferências e cartões complementares. [Evidências](../reports/frente2-widgets.md)

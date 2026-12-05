@@ -1741,9 +1741,7 @@
   },
   "widgets": {
     "verified": [
-      "Receita bruta — selecionar o mês por teclado e conferir o total e os valores semanais do mês selecionado e do anterior."
-    ],
-    "pending": [
+      "Receita bruta — selecionar o mês por teclado e conferir o total e os valores semanais do mês selecionado e do anterior.",
       "Receita bruta — interagir com as séries do gráfico comparativo, com rótulos e valores acessíveis.",
       "Indicadores — conferir clientes, pedidos, receita, vendas semanais, totais de pedidos, variações e tendências.",
       "Participação — conferir fatias de mercado, produtos e fontes de tráfego, com legendas e valores.",
@@ -1772,11 +1770,13 @@
       "Comércio — conferir carrinho, resumo do pedido, faturamento mensal ou anual, informações e totais.",
       "Usuários e mural — conferir eventos, avisos, associações, seguidores, filtros, indicações, perfil e sugestões de acompanhamento.",
       "Erros — conferir apresentação e ação de retorno dos exemplos.",
+      "Comunicação — conferir cartão de discussão, cartão de evento e aviso de verificação de e-mail."
+    ],
+    "pending": [
       "Formulários de conta — conferir cadastro, login, recuperação, redefinição, experiência e perfil com validação.",
       "Criação e mídia — conferir postagem, mensagem, seleção de foto e envio múltiplo.",
       "Integração e preferências — conferir convite, aviso, estado de progresso, mudança de titularidade e confirmação de ações de risco simuladas.",
-      "Cartões complementares — conferir boas-vindas, atalhos, plano, clima, reunião, calendário, detalhes do pedido, localização e progresso da equipe.",
-      "Comunicação — conferir cartão de discussão, cartão de evento e aviso de verificação de e-mail."
+      "Cartões complementares — conferir boas-vindas, atalhos, plano, clima, reunião, calendário, detalhes do pedido, localização e progresso da equipe."
     ],
     "evidence": "reports/frente2-widgets.md"
   }

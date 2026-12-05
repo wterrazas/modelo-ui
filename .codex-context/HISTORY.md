@@ -135,3 +135,5 @@ A revisão final acrescentou variantes de interação, submeteu os formulários 
 O mapa regional recebeu integração opcional com a Maps Embed API e link para o panorama público. Foram registrados os retestes de vídeo e os comandos do editor Falcon.
 
 O usuário adiou sete pendências da frente 1 e iniciou a frente 2. A página Widgets recebeu critérios por conjunto funcional e um cartão de receita com comparação por mês.
+
+O lote de Widgets implementou exemplos de métricas, séries e tabelas, reutilizou rotas de comércio e colaboração, e verificou 29 critérios em quatro combinações de tela e tema.

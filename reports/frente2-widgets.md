@@ -5,3 +5,24 @@ A página Widgets reúne sete grupos de exemplos. O painel lista critérios por 
 Em `#/painel-widgets`, o cartão **Receita bruta fictícia** usa seis meses de dados simulados. Alterar o mês atualiza o total, as barras e a comparação dos valores semanais com o mês anterior. A tabela usa valores em reais e cabeçalhos de linha e coluna. O indicador original de solicitações permanece disponível acima do novo cartão.
 
 O teste focado conferiu janeiro, fevereiro e junho por teclado, a passagem de dezembro fictício para janeiro, o total, os valores das duas séries, a tabela e a ausência de rolagem horizontal da página. Foi executado no Chromium em 1440 × 900 e 390 × 844, nos temas claro e escuro, com axe no novo cartão. A equivalência das interações do gráfico de receita e das demais famílias segue em revisão no painel.
+
+## Lote de 29 critérios
+
+As demonstrações foram adicionadas à página `#/painel-widgets`, com dados fictícios. A cobertura é contabilizada por critério funcional. A página continua parcial enquanto houver exemplos pendentes ou diferenças na auditoria de equivalência integral.
+
+| Critérios | Fluxos exercitados |
+| --- | --- |
+| Receita bruta e indicadores comerciais | Alternar e restaurar séries do comparativo, conferir colunas e valores por semana. Mudar período e conferir clientes, pedidos, receita, vendas, variação e tendência. |
+| Participação, capacidade, audiência e conversão | Trocar as três distribuições e conferir que somam 100%. Conferir capacidade, espaço livre e banda economizada. Mudar período e conferir sessões, audiência por navegador, país e dispositivo, metas, taxas, gastos, buscas, retenção e região. |
+| Desempenho comercial, aprendizagem, metas e funil | Conferir itens, reembolsos, envios, balcão e portal, alunos, instrutores, notas, matrículas e taxa. Conferir progresso em relação ao limite e as etapas e taxas de conversão do funil. |
+| Projetos, velas, navegação de cursos e volumes de chamados | Conferir equipes e progresso por projeto. Mudar período e série do gráfico de velas e conferir valores tabulados. Alternar cursos novos e pagos. Conferir quatro estados de chamados em quatro divisões. |
+| Compras, clientes, cursos inscritos, pagamentos e arquivos | Exercitar seleção individual e de página, seleção entre páginas, ordenação, paginação, reembolso e arquivamento fictícios. Filtrar acesso de cursos e ordenar por avaliação. Conferir cartão mascarado, histórico e metadados dos arquivos. |
+| Experiência, tarefas, transações e atividade | Abrir destinos dos links de experiência e páginas mais vistas. Alternar período e situação da tarefa. Aplicar arquivamento e exclusão simulada a registros individuais e conferir o total. Conferir ordem e links da atividade recente. |
+| Sugestões, campanhas e suporte | Abrir destinos das sugestões de conteúdo, técnica e geografia. Trocar o período e conferir receita e cliques. Selecionar um chamado e atribuir responsável fictício, com confirmação. |
+| Comércio, mural, erros e comunicação | Alternar ciclo de cobrança e conferir totais, abrir os fluxos de carrinho e pedido. Filtrar pessoas, alternar acompanhamento e abrir atalhos associados. Abrir erros 403, 404 e 500 e retornar ao catálogo. Abrir conversa, agenda e aviso de confirmação por e-mail. |
+
+Os testes focados usaram Chromium em 1440 × 900 e 390 × 844, nos temas claro e escuro. A verificação incluiu foco e teclado, controles de tabela, navegação entre rotas, rolagem contida e axe na rota de Widgets. A suíte geral também exercita carrinho, conclusão, fatura e fluxos de colaboração nas rotas reutilizadas.
+
+Ainda estão pendentes formulários de conta, criação e mídia, integração e preferências e cartões complementares. Os atalhos de conta e mídia encaminham às rotas existentes e permanecem pendentes até o exercício das respectivas variantes de Widgets.
+
+Para repetir a revisão focada, execute `npm run build` e `python scripts/verify-widgets.py` na raiz do projeto.
