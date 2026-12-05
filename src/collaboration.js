@@ -1,3 +1,5 @@
+let activityPostToOpen;
+
 function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) {
   const link=(title,target)=>`<a href="#/${target}">${title}</a>`;
   const field=(label,control)=>`<label class="lab-field"><span>${label}</span>${control}</label>`;
@@ -82,20 +84,26 @@ function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) 
     'atividade-social'() {
       const posts=read('messages-social',socialSeed);
       view.insertAdjacentHTML('beforeend',card('Publicações recentes',`<ol>${[...posts].reverse().map(item=>
-        `<li><strong>${escape(item.subject)}</strong><p class="message-detail-text">${escape(item.content)}</p>
-        <p>${item.reacted?'1 reação':'0 reações'} · ${item.comments?.length || 0} comentário(s)</p></li>`).join('')}</ol>
+        `<li><a href="#/social" data-activity-post="${escape(item.id || 'publicacao-'+posts.indexOf(item))}">${escape(item.subject)}</a>
+        <p class="message-detail-text">${escape(item.content)}</p>
+        <p>Mural da equipe · ${item.reacted?'1 reação':'0 reações'} · ${item.comments?.length || 0} comentário(s)</p></li>`).join('')}</ol>
         <p>${link('Voltar ao mural','social')}</p>`));
+      view.querySelectorAll('[data-activity-post]').forEach(anchor=>{
+        anchor.onclick=()=>{activityPostToOpen=anchor.dataset.activityPost;};
+      });
     },
     seguidores() {
       const following=read('social-following',[]);
       view.insertAdjacentHTML('beforeend',card('Equipes do mural',`${field('Buscar equipe','<input id="social-team-query" type="search">')}
         <fieldset class="learning-lessons"><legend>Equipes acompanhadas</legend>${colleagues.map((name,index)=>`<label data-team="${index}">
         <input type="checkbox" value="${index}" ${following.includes(index)?'checked':''}> Acompanhar ${name}</label>`).join('')}</fieldset>
+        <p id="social-no-teams" role="status" hidden>Nenhuma equipe encontrada.</p>
         ${status}<p>${link('Ver notificações','notificacoes-sociais')} · ${link('Voltar ao mural','social')}</p>`));
       const boxes=[...view.querySelectorAll('[data-team]')];
       $('#social-team-query').oninput=event=>{
         const term=normalize(event.target.value);
         for (const box of boxes) box.hidden=!normalize(colleagues[Number(box.dataset.team)]).includes(term);
+        $('#social-no-teams').hidden=boxes.some(box=>!box.hidden);
       };
       boxes.forEach(box=>{
         const check=box.querySelector('input');

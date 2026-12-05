@@ -88,6 +88,7 @@
     const labels = {id:'Código',name:'Registro',area:'Área',status:'Situação'};
     const moveable = ['name','area','status'];
     const enhanced = Boolean(page.enhanced);
+    const tickets = page.id==='chamados';
     const selected = new Set();
     const statusOptions = statuses.map(status=>`<option>${status}</option>`).join('');
     const areas = ['Operações','Atendimento','Tecnologia'];
@@ -111,8 +112,8 @@
         <label>Situação <select id="record-status"><option value="">Todas</option>${statuses.map(s=>`<option>${s}</option>`).join('')}</select></label>
         ${button('Novo registro','id="record-new"')}
         <button type="button" class="btn secondary" id="record-export">Exportar CSV</button>
-        ${enhanced?`<label>Área <select id="record-filter-area"><option value="">Todas</option>${areas.map(area=>`<option>${area}</option>`).join('')}</select></label>
-        <label>Registros por página <select id="record-size"><option>5</option><option>10</option><option>15</option></select></label>
+        ${enhanced || tickets?`<label>Área <select id="record-filter-area"><option value="">Todas</option>${areas.map(area=>`<option>${area}</option>`).join('')}</select></label>`:''}
+        ${enhanced?`<label>Registros por página <select id="record-size"><option>5</option><option>10</option><option>15</option></select></label>
         `:''}
       </div>
       ${enhanced?`<details class="record-columns"><summary>Opções da tabela</summary>
@@ -133,9 +134,10 @@
       <dialog id="record-bulk-dialog" aria-labelledby="record-bulk-title"><h2 id="record-bulk-title">Alterar situação da seleção?</h2>
       <p id="record-bulk-description"></p><form method="dialog" class="library-row">
       <button class="btn secondary" value="cancel" autofocus>Cancelar</button><button class="btn" value="apply">Aplicar alteração</button></form></dialog>`:''}
-      <div class="library-table ${enhanced?'record-scroll':''}" ${enhanced?'tabindex="0" role="region" aria-label="Tabela de registros com rolagem"':''}><table><caption class="muted">Registros da demonstração</caption><thead><tr>
+      <div class="library-table ${enhanced?'record-scroll':''}" ${enhanced || tickets?'tabindex="0" role="region" aria-label="Tabela de registros com rolagem"':''}><table><caption class="muted">Registros da demonstração</caption><thead><tr>
       </tr></thead><tbody id="record-rows"></tbody></table></div>
       <div class="library-row">${button('Anterior','id="record-prev"')}<span id="record-count" role="status"></span>${button('Próxima','id="record-next"')}${page.id==='tabela-avancada'?'<label>Página <select id="record-page-number"></select></label>':''}</div>
+      ${tickets?'<p><a href="#/chamados-cards">Ver fila em cards</a></p>':''}
       ${enhanced?`      <div class="library-row record-bulk">
         <span id="record-selected" role="status"></span>
         ${button('Selecionar todos os resultados','id="record-select-all"')}
@@ -161,7 +163,7 @@
     const confirm = one('#record-confirm');
     const filtered = () => source.filter(row =>
       (!one('#record-status').value || row.status === one('#record-status').value)
-      && (!enhanced || !one('#record-filter-area').value || row.area === one('#record-filter-area').value)
+      && (!(enhanced || tickets) || !one('#record-filter-area').value || row.area === one('#record-filter-area').value)
       && normalize(row.name + ' ' + row.area).includes(normalize(one('#record-query').value)))
       .sort((a,b) => (group ? a[group].localeCompare(b[group], 'pt-BR') : 0)
         || direction * String(a[order]).localeCompare(String(b[order]), 'pt-BR', {numeric:true}));
@@ -228,7 +230,7 @@
         const actions=enhanced?`<details class="record-row-menu"><summary aria-label="Ações do registro ${row.id}">Ações</summary>
           ${button('Editar na linha',`data-inline="${row.id}" aria-expanded="${expanded===row.id}" aria-controls="record-detail-${row.id}"`)}${editButton}</details>`:editButton;
         return groupHeading+`<tr>${enhanced?`<td><input type="checkbox" data-select-record="${row.id}" aria-label="Selecionar registro ${row.id}"></td>`:''}
-          ${values}<td>${actions}</td></tr>`+(enhanced?detail(row,span):'');
+          ${values}<td>${tickets?`<a data-ticket="${row.id}" href="#/chamado" aria-label="Abrir chamado ${row.id}">Abrir chamado</a> `:''}${actions}</td></tr>`+(enhanced?detail(row,span):'');
       }).join('') || `<tr><td colspan="${span}">Nenhum registro encontrado.</td></tr>`;
       one('#record-count').textContent = rows.length ? `${offset+1}–${Math.min(offset+pageSize,rows.length)} de ${rows.length}` : '0 registros';
       const pageNumber=one('#record-page-number');
@@ -247,6 +249,12 @@
     }
     const recordsBody=one('#record-rows');
     recordsBody.onclick=event=>{
+      const ticket=event.target.closest('[data-ticket]');
+      if(ticket){
+        const focus=read('support-focus',{});
+        if(!save('support-focus',{...focus,ticket:Number(ticket.dataset.ticket),queue:'chamados'}))event.preventDefault();
+        return;
+      }
       const editor=event.target.closest('[data-record]');
       if(editor){edit(source.find(row=>row.id===Number(editor.dataset.record)));return;}
       const toggle=event.target.closest('[data-inline]');

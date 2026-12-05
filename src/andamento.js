@@ -143,6 +143,14 @@
     select.addEventListener('change', () => renderComparison(deliveries, Number(select.value)));
     select.disabled = false;
     renderComparison(deliveries, 0);
+    const openLinkedFront = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target?.matches('#progress-criteria > details')) return;
+      target.open = true;
+      target.scrollIntoView();
+    };
+    window.addEventListener('hashchange', openLinkedFront);
+    openLinkedFront();
   }
 
   render().catch(() => {

@@ -1993,11 +1993,10 @@
   "app/e-learning/course/course-details": {
     "verified": [
       "Inscrever-se e conferir o estado atualizado.",
-      "Navegar para área de aluno e conferir progresso."
-    ],
-    "pending": [
+      "Navegar para área de aluno e conferir progresso.",
       "Abrir curso e conferir resumo, nível e aulas."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/e-learning/course/course-grid": {
@@ -2092,12 +2091,11 @@
   },
   "app/events/event-list": {
     "verified": [
-      "Trocar visões, navegar por datas e usar busca e categoria."
-    ],
-    "pending": [
+      "Trocar visões, navegar por datas e usar busca e categoria.",
       "Abrir evento e conferir suas ações.",
       "Conferir criação e estado de lista vazia."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/kanban": {
@@ -2110,103 +2108,111 @@
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/social/activity-log": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir ordem e origem das atividades.",
       "Abrir destino de uma atividade e retornar.",
       "Conferir atualização após ação no mural."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/social/feed": {
     "verified": [
       "Publicar conteúdo fictício com validação.",
-      "Comentar e alternar reação com feedback."
-    ],
-    "pending": [
+      "Comentar e alternar reação com feedback.",
       "Conferir atualização da atividade e persistência."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/social/followers": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Buscar pessoas ou equipes e conferir resultado.",
       "Alternar acompanhamento e conservar estado.",
       "Conferir atualização de eventos relacionados e sem resultados."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/social/notifications": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir lista, estado de leitura e origem.",
       "Filtrar apenas não lidas e marcar como lida.",
       "Conferir persistência e estado vazio filtrado."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/support-desk/card-view": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Filtrar chamados por área ou situação.",
       "Abrir chamado selecionado e voltar aos cartões.",
       "Conferir cartões e estados vazios em tela estreita."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/support-desk/contact-details": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir contato selecionado e conferir dados e equipe.",
       "Conferir chamados associados e abrir um deles.",
       "Voltar aos contatos e conferir foco."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/support-desk/contacts": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Buscar ou filtrar contatos por área.",
       "Abrir perfil correto e conferir dados.",
       "Conferir estado vazio e navegação por teclado."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/support-desk/quick-links": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Exibir links úteis agrupados por finalidade.",
       "Acionar atalhos e conferir respectivos destinos.",
       "Retornar à lista e revisar navegação em celular."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/support-desk/reports": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Selecionar filtros e conferir totais e séries.",
       "Conferir relação com alterações na fila.",
       "Exportar demonstrativo e conferir dados do recorte."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/support-desk/table-view": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Buscar, filtrar e navegar na tabela de chamados.",
       "Selecionar chamado e abrir detalhes.",
       "Conferir estados da fila e rolagem acessível."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
   },
   "app/support-desk/tickets-preview": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Abrir chamado e conferir identificação, prioridade e responsável.",
       "Alterar situação ou responsável e registrar atualização.",
       "Retornar à fila e conferir atualização persistida."
     ],
+    "pending": [],
     "evidence": "reports/frente4-aplicacoes.md"
+  },
+  "pages/authentication/card/confirm-mail": {
+    "verified": [
+      "Abrir a confirmação em card e conferir a orientação sobre o e-mail demonstrativo.",
+      "Acionar a confirmação local pelo teclado e conferir a mensagem, o foco e a prevenção de acionamento repetido.",
+      "Voltar pelo link de acesso e conferir a variante em card."
+    ],
+    "pending": [],
+    "evidence": "reports/frente5-paginas.md"
   }
 }

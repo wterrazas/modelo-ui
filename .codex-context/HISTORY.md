@@ -145,3 +145,5 @@ Foram montados blocos específicos para os sete Dashboards, com reutilização d
 O fechamento de Dashboards cobriu previsão por responsável no CRM, detalhes com retorno no Comércio eletrônico e agenda e tarefas em Gestão de projetos. O fluxo da agenda abriu as verificações de Aplicações.
 
 Foram verificadas a agenda, chat, rotas de comércio e aprendizagem, caixa postal, eventos, Kanban e mural. A frente Aplicações chegou a 80 de 114 critérios verificados.
+
+O fechamento de Aplicações incluiu nível do curso, lista e ações de eventos, vínculos entre mural e atividade, estados de equipes e notificações, além da navegação, filtros e relatório de suporte. A frente chegou a 114/114. A frente Páginas abriu com três verificações na confirmação de e-mail em card.

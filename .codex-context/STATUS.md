@@ -172,3 +172,5 @@ A frente 3 alcançou 40/43 critérios verificados (93,0%). Restam previsão e me
 Dashboards chegou a 43/43 critérios mapeados verificados. Aplicações começou com 38/38 páginas mapeadas e 1/114 critérios verificados. A equivalência integral segue conforme a auditoria por página. [Aplicações](../reports/frente4-aplicacoes.md)
 
 Aplicações chegou a 80/114 critérios verificados (70,2%). Restam 34 critérios, discriminados por página no painel. [Evidências](../reports/frente4-aplicacoes.md)
+
+Aplicações concluiu 114/114 critérios nas 38 páginas mapeadas. Páginas começou com três critérios verificados na confirmação de e-mail em card e 1/36 páginas mapeadas. A classificação de equivalência integral segue a auditoria por página. [Aplicações](../reports/frente4-aplicacoes.md#fechamento-dos-34-critérios) · [Páginas](../reports/frente5-paginas.md)

@@ -38,7 +38,7 @@ function banparaSocialFeed(view,{card,escape,read,save,normalize}) {
     const query=normalize(search.value);
     list.innerHTML=[...posts].reverse().filter(item=>normalize(item.subject+' '+item.content).includes(query)).map(item=>{
       const id=escape(item.id);
-      return `<article class="social-post" data-social-post="${id}"><h3>${escape(item.subject)}</h3>
+      return `<article class="social-post" data-social-post="${id}"><h3 tabindex="-1">${escape(item.subject)}</h3>
         <p class="message-detail-text">${escape(item.content)}</p>
         <div class="library-row"><button type="button" class="btn secondary" data-social-like aria-pressed="${item.reacted}">Curtir · ${item.reacted?1:0}</button>
         <button type="button" class="btn secondary" data-social-comments aria-controls="social-comments-${id}" aria-expanded="${open.has(item.id)}">Comentários · ${item.comments.length}</button></div>
@@ -120,4 +120,9 @@ function banparaSocialFeed(view,{card,escape,read,save,normalize}) {
   };
   search.oninput=preserveComments;
   draw();
+  if(activityPostToOpen){
+    const heading=controlFor(activityPostToOpen,'h3');
+    activityPostToOpen=undefined;
+    queueMicrotask(()=>heading.focus());
+  }
 }

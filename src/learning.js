@@ -4,11 +4,11 @@ function banparaLearning(view, page, {card, escape, read, save, normalize}) {
     {id:2,name:'Equipe de Processos',bio:'Mantém práticas e guias para organizar o atendimento.'}
   ];
   const seed=[
-    {id:1,title:'Acessibilidade digital',category:'Interfaces',instructor:1,summary:'Use rótulos, contraste e navegação por teclado para tornar interfaces utilizáveis.',
+    {id:1,title:'Acessibilidade digital',category:'Interfaces',level:'Introdução',instructor:1,summary:'Use rótulos, contraste e navegação por teclado para tornar interfaces utilizáveis.',
       lessons:['Navegação por teclado','Rótulos e leitores de tela','Contraste e estados de foco']},
-    {id:2,title:'Introdução a processos',category:'Operações',instructor:2,summary:'Organize uma fila de trabalho, defina responsáveis e acompanhe o atendimento.',
+    {id:2,title:'Introdução a processos',category:'Operações',level:'Introdução',instructor:2,summary:'Organize uma fila de trabalho, defina responsáveis e acompanhe o atendimento.',
       lessons:['Identificação de etapas','Definição de responsáveis','Acompanhamento de indicadores']},
-    {id:3,title:'Design de interfaces',category:'Interfaces',instructor:1,summary:'Estruture telas e reutilize os elementos da biblioteca.',
+    {id:3,title:'Design de interfaces',category:'Interfaces',level:'Intermediário',instructor:1,summary:'Estruture telas e reutilize os elementos da biblioteca.',
       lessons:['Hierarquia de informação','Tokens visuais','Componentes reutilizáveis']}
   ];
   const storage='learning-demo';
@@ -61,7 +61,7 @@ function banparaLearning(view, page, {card, escape, read, save, normalize}) {
   function details() {
     const course=item();
     const completed=data.enrollments[course.id];
-    body.innerHTML=card(course.title,`<p>${escape(course.summary)}</p><p>Categoria: ${escape(course.category)} · Instrutor: ${teacherLink(course)}</p>
+    body.innerHTML=card(course.title,`<p>${escape(course.summary)}</p><p>Categoria: ${escape(course.category)} · Nível: ${escape(course.level || seed.find(entry=>entry.id===course.id)?.level || 'Não informado')} · Instrutor: ${teacherLink(course)}</p>
       ${completed?'<p>Inscrição confirmada nesta demonstração.</p>':'<button type="button" class="btn" id="learning-enroll">Inscrever-me</button>'}
       <fieldset class="learning-lessons"><legend>Aulas</legend>${course.lessons.map((lesson,index)=>`<label>
       <input type="checkbox" data-lesson="${index}" ${completed?.includes(index)?'checked':''} ${completed?'':'disabled'}>
@@ -94,6 +94,7 @@ function banparaLearning(view, page, {card, escape, read, save, normalize}) {
       ${field('Título do curso','<input name="title" required maxlength="75">')}
       ${field('Categoria','<select name="category"><option>Interfaces</option><option>Operações</option></select>')}
       ${field('Instrutor',`<select name="instructor">${instructors.map(person=>`<option value="${person.id}">${person.name}</option>`).join('')}</select>`)}
+      ${field('Nível','<select name="level"><option>Introdução</option><option>Intermediário</option><option>Avançado</option></select>')}
       ${field('Resumo','<textarea name="summary" required maxlength="240"></textarea>')}
       ${field('Aulas, uma por linha','<textarea name="lessons" required maxlength="600"></textarea>')}
       <div><button class="btn">Salvar curso</button></div></form>`);
@@ -109,7 +110,7 @@ function banparaLearning(view, page, {card, escape, read, save, normalize}) {
       }
       if (data.courses.some(course=>normalize(course.title)===normalize(title))) {announce('Já existe um curso com esse título.');return;}
       data.courses.push({id:Math.max(...data.courses.map(course=>course.id))+1,title,summary,lessons,
-        category:values.get('category'),instructor:Number(values.get('instructor'))});
+        category:values.get('category'),level:values.get('level'),instructor:Number(values.get('instructor'))});
       if (!save(storage,data)) {data.courses.pop();return;}
       form.reset();
       announce('Curso criado. Ele já aparece no catálogo.');

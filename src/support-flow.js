@@ -1,3 +1,5 @@
+let supportContactFocus;
+
 function banparaSupport(view, page, {card, escape, read, save, normalize, download, csvField, sampleRecords, statuses}) {
   const storage='records-chamados';
   const rows=read(storage,sampleRecords.map(row=>({...row})));
@@ -25,6 +27,7 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
     const item=event.target.closest('[data-support-pick]');
     if (!item) return;
     focus[item.dataset.supportPick]=Number(item.dataset.id);
+    if(item.dataset.supportPick==='ticket')focus.queue='chamados-cards';
     if (!save('support-focus',focus)) {event.preventDefault();announce('Não foi possível abrir o registro.');}
   });
   const areas=()=>`<option value="">Todas</option>${contacts.map(contact=>`<option>${contact.area}</option>`).join('')}`;
@@ -69,7 +72,7 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
         ${contacts.map(person=>`<option value="${person.id}" ${person.id===contact?.id?'selected':''}>${person.name}</option>`).join('')}</select></label>
         <div><button class="btn">Salvar situação</button></div></form>
         <h3>Histórico de atendimento</h3><ol id="support-history"></ol>
-        <p>${link('Voltar aos cards','chamados-cards')}</p>`);
+        <p>${focus.queue==='chamados'?link('Voltar à tabela de chamados','chamados'):link('Voltar aos cards','chamados-cards')}</p>`);
       function drawHistory(entries) {
         const formatter=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'});
         $('#support-history').innerHTML=entries.length?[...entries].reverse().map(entry=>
@@ -108,19 +111,26 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
       };
       $('#support-contact-query').oninput=draw;
       draw();
+      if(supportContactFocus){
+        const anchor=$(`[data-support-pick="contact"][data-id="${supportContactFocus}"]`);
+        supportContactFocus=undefined;
+        queueMicrotask(()=>(anchor || $('#support-contact-query')).focus());
+      }
     },
     'contato-suporte'() {
       const contact=contacts.find(person=>person.id===focus.contact) || contacts[0];
       const assigned=rows.filter(row=>owner(row)?.id===contact.id);
-      body.innerHTML=card(contact.name,`<p>${contact.description}</p><h3>Chamados atribuídos</h3>
-        ${assigned.length?`<ul>${assigned.map(row=>`<li>${ticketLink(row)} · ${escape(row.status)}</li>`).join('')}</ul>`:'<p>Nenhum chamado atribuído.</p>'}`);
+      body.innerHTML=card(contact.name,`<p>${contact.description}</p><p>Área: ${contact.area}</p><h3>Chamados atribuídos</h3>
+        ${assigned.length?`<ul>${assigned.map(row=>`<li>${ticketLink(row)} · ${escape(row.status)}</li>`).join('')}</ul>`:'<p>Nenhum chamado atribuído.</p>'}
+        <p><a href="#/contatos-suporte" id="support-contact-back">Voltar aos contatos</a></p>`);
+      $('#support-contact-back').onclick=()=>{supportContactFocus=contact.id;};
     },
     'atalhos-suporte'() {
-      body.innerHTML=card('Acessos frequentes',`<ul class="support-shortcuts">
+      body.innerHTML=card('Acessos frequentes',`<h3>Atendimento</h3><ul class="support-shortcuts">
         <li>${link('Registrar ou editar chamado','chamados')}<p>Use a tabela para cadastrar e editar registros.</p></li>
         <li>${link('Localizar uma equipe','contatos-suporte')}<p>Consulte os chamados de cada área.</p></li>
         <li>${link('Acompanhar a fila','chamados-cards')}<p>Filtre por situação e encaminhe atualizações.</p></li>
-        <li>${link('Exportar indicadores','relatorios-suporte')}<p>Consulte as contagens por situação e área.</p></li></ul>`);
+        </ul><h3>Indicadores</h3><ul class="support-shortcuts"><li>${link('Exportar indicadores','relatorios-suporte')}<p>Consulte as contagens por situação e área.</p></li></ul>`);
     },
     'relatorios-suporte'() {
       body.innerHTML=card('Chamados por situação',`<div class="library-row"><label>Área <select id="support-report-area">${areas()}</select></label>
@@ -133,8 +143,9 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
       };
       const draw=()=>{
         const values=report();
-        $('#support-report-rows').innerHTML=values.map(([label,count])=>`<tr><th scope="row">${label}</th><td>${count}</td></tr>`).join('');
-        announce(values.reduce((sum,[,count])=>sum+count,0)+' chamado(s) no relatório.');
+        const total=values.reduce((sum,[,count])=>sum+count,0);
+        $('#support-report-rows').innerHTML=values.map(([label,count])=>`<tr><th scope="row">${label}</th><td>${count} <meter min="0" max="${Math.max(1,total)}" value="${count}" aria-hidden="true"></meter></td></tr>`).join('');
+        announce(total+' chamado(s) no relatório.');
       };
       $('#support-report-area').onchange=draw;
       $('#support-export').onclick=()=>download('relatorio-suporte.csv','\ufeff'+
