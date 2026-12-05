@@ -462,7 +462,7 @@
     const [title, items, href, action] = dashboardContent[id];
     const link = `<p><a class="btn secondary" href="${href}">${action}</a></p>`;
     if (['operacoes','gestao','suporte'].includes(id)) {
-      return card(title,`<div class="library-table"><table><thead><tr><th scope="col">Categoria</th><th scope="col">Pendentes</th><th scope="col">Fechados</th></tr></thead><tbody>
+      return card(title,`<div class="library-table" role="region" aria-label="${escape(title)}" tabindex="0"><table><thead><tr><th scope="col">Categoria</th><th scope="col">Pendentes</th><th scope="col">Fechados</th></tr></thead><tbody>
       ${items.map((item,index)=>`<tr><td>${item}</td><td>${7+index*4}</td><td>${20-index*3}</td></tr>`).join('')}</tbody></table></div>`+link);
     }
     if (['analytics','saas'].includes(id)) {
@@ -551,6 +551,8 @@
       '\ufeff'+[headings,...rows].map(row=>row.map(csvField).join(';')).join('\n'),'text/csv;charset=utf-8');
     one('#series-period').onchange=draw;
     draw();
+    if (page.id==='saas') banparaRevenueWidget(view,{card});
+    if (Object.hasOwn(indicators,page.id) && page.id!=='operacoes') banparaWidgetExamples(view,{card,escape},page.id);
   }
 
   function form(page) {

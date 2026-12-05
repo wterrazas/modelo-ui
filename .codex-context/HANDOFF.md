@@ -127,3 +127,5 @@ A frente 2 está em execução por decisão do usuário, com os sete critérios 
 Em Widgets, a rodada verificou 29 critérios e elevou o total a 30/34. Para retomar, consulte os quatro critérios pendentes no painel. Rode `npm run build` e `python scripts/verify-widgets.py` para repetir os fluxos já verificados. [Evidências](../reports/frente2-widgets.md)
 
 A frente 2 fechou os 34 critérios mapeados. A frente 3 começou com 7/7 páginas mapeadas e 1/43 critérios verificados. Para retomar, abra `#/analytics` e alterne o período com o teclado para conferir série, tabela e canais. Consulte as 42 pendências no painel. O script `scripts/verify-widgets.py` inclui os cenários finais de Widgets e o primeiro de Analytics. [Evidências](../reports/frente3-dashboards.md)
+
+Dashboards está em 40/43. Para retomar, consulte os três critérios pendentes de CRM, Comércio eletrônico e Gestão de projetos na seção da frente 3 do painel. Preserve a classificação parcial de equivalência integral. Para repetir os fluxos desta rodada, execute `npm run build` e `python scripts/verify-dashboards.py`. [Evidências](../reports/frente3-dashboards.md)

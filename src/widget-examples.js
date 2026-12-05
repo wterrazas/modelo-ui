@@ -1,4 +1,4 @@
-function banparaWidgetExamples(view, {card, escape}) {
+function banparaWidgetExamples(view, {card, escape}, dashboard) {
   const currency = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
   const number = new Intl.NumberFormat('pt-BR');
   const path = (label, route) => `<a href="#/${route}">${escape(label)}</a>`;
@@ -155,7 +155,7 @@ function banparaWidgetExamples(view, {card, escape}) {
         <li><time datetime="2026-12-04">4 de dezembro</time> · ${path('Reunião registrada','eventos')}</li>
         <li><time datetime="2026-12-03">3 de dezembro</time> · ${path('Pedido conferido','pedidos')}</li></ol>`],
       ['sugestoes','Sugestões analíticas',`<ul>
-        <li>Conteúdo · ${path('Comparar páginas mais consultadas','analytics')}</li>
+        <li>Conteúdo · ${path('Comparar páginas mais consultadas',dashboard==='analytics'?'grafico-barras':'analytics')}</li>
         <li>Técnica · ${path('Investigar a tendência das sessões','grafico-serie-temporal')}</li>
         <li>Geografia · ${path('Identificar a região de atendimento','mapa-regional')}</li></ul>`],
       ['suporte','Projetos em andamento e suporte',measure([['Portal interno',70,100,'%'],['Catálogo',55,100,'%']])+
@@ -224,15 +224,19 @@ function banparaWidgetExamples(view, {card, escape}) {
     ]]
   ];
 
-  const toc = sections.map(([heading],index)=>`<button class="btn secondary" type="button" data-widget-jump="${index}">${heading}</button>`).join('');
-  view.insertAdjacentHTML('beforeend', card('Exemplos por grupo', `<nav class="library-row" aria-label="Grupos de widgets">${toc}</nav>`)+
-    sections.map(([heading,list],index)=>`<section class="widget-collection" aria-labelledby="widget-section-${index}">
+  const dashboardWidgets = dashboard && banparaDashboardWidgets(dashboard, {path, select, period, table, metrics, measure, series, scale, currency, status});
+  const collection = dashboard ? [[dashboardWidgets.title, [
+    ...sections.flatMap(([,list])=>list).filter(([id])=>dashboardWidgets.reuse.includes(id)), ...dashboardWidgets.examples
+  ]]] : sections;
+  const toc = collection.map(([heading],index)=>`<button class="btn secondary" type="button" data-widget-jump="${index}">${heading}</button>`).join('');
+  view.insertAdjacentHTML('beforeend', (dashboard ? '' : card('Exemplos por grupo', `<nav class="library-row" aria-label="Grupos de widgets">${toc}</nav>`))+
+    collection.map(([heading,list],index)=>`<section class="widget-collection" aria-labelledby="widget-section-${index}">
       <h2 id="widget-section-${index}" tabindex="-1">${heading}</h2><div class="widget-collection-grid">
       ${list.map(([id,title,body])=>card(title,`<div class="widget-example" data-widget-example="${id}">${body}</div>`)).join('')}</div></section>`).join(''));
   for (const control of view.querySelectorAll('[data-widget-jump]')) {
     control.onclick = () => view.querySelector('#widget-section-'+control.dataset.widgetJump).focus();
   }
-  for (const [,list] of sections) {
+  for (const [,list] of collection) {
     for (const [id,, , render] of list) {
       if (!render) continue;
       const widget = view.querySelector(`[data-widget-example="${id}"]`);
@@ -242,91 +246,95 @@ function banparaWidgetExamples(view, {card, escape}) {
       draw();
     }
   }
-  const workflowGroups = view.querySelector('[aria-labelledby=widget-section-2]');
-  workflowGroups.addEventListener('input', event => {
-    if (['password','repeat'].includes(event.target.name)) event.target.form.elements.namedItem('repeat')?.setCustomValidity('');
-  });
-  workflowGroups.addEventListener('submit', event => {
-    const form = event.target;
-    const flow = form.dataset.widgetForm;
-    if (!flow) return;
-    event.preventDefault();
-    const feedback = form.querySelector('[role=status]');
-    const account = flow.startsWith('account-') ? flow.slice(8) : null;
-    if (account) {
-      const {repeat,password} = form.elements;
-      if (repeat && repeat.value!==password.value) {
-        repeat.setCustomValidity('As senhas de exemplo devem ser iguais.');
-        repeat.reportValidity();
+  if (!dashboard) bindWorkflows();
+
+  function bindWorkflows() {
+    const workflowGroups = view.querySelector('[aria-labelledby=widget-section-2]');
+    workflowGroups.addEventListener('input', event => {
+      if (['password','repeat'].includes(event.target.name)) event.target.form.elements.namedItem('repeat')?.setCustomValidity('');
+    });
+    workflowGroups.addEventListener('submit', event => {
+      const form = event.target;
+      const flow = form.dataset.widgetForm;
+      if (!flow) return;
+      event.preventDefault();
+      const feedback = form.querySelector('[role=status]');
+      const account = flow.startsWith('account-') ? flow.slice(8) : null;
+      if (account) {
+        const {repeat,password} = form.elements;
+        if (repeat && repeat.value!==password.value) {
+          repeat.setCustomValidity('As senhas de exemplo devem ser iguais.');
+          repeat.reportValidity();
+          return;
+        }
+        for (const field of form.querySelectorAll('input[type=password]')) field.value = '';
+        feedback.textContent = accountConfirmation[account];
         return;
       }
-      for (const field of form.querySelectorAll('input[type=password]')) field.value = '';
-      feedback.textContent = accountConfirmation[account];
-      return;
-    }
-    const attachments = form.elements.namedItem('attachments');
-    if (attachments) {
-      const list = form.querySelector('[data-widget-attachments]');
-      const files = [...attachments.files];
-      const formats = flow==='photo'?['image/png','image/jpeg']:['image/png','image/jpeg','application/pdf'];
-      list.replaceChildren();
-      if (files.length>5 || files.some(file=>!formats.includes(file.type) || file.size>5*1024*1024)) {
-        feedback.textContent = 'Selecione até cinco arquivos aceitos de até 5 MiB por arquivo.';
-        attachments.focus();
+      const attachments = form.elements.namedItem('attachments');
+      if (attachments) {
+        const list = form.querySelector('[data-widget-attachments]');
+        const files = [...attachments.files];
+        const formats = flow==='photo'?['image/png','image/jpeg']:['image/png','image/jpeg','application/pdf'];
+        list.replaceChildren();
+        if (files.length>5 || files.some(file=>!formats.includes(file.type) || file.size>5*1024*1024)) {
+          feedback.textContent = 'Selecione até cinco arquivos aceitos de até 5 MiB por arquivo.';
+          attachments.focus();
+          return;
+        }
+        list.replaceChildren(...files.map(file => {
+          const item = document.createElement('li');
+          item.textContent = file.name;
+          return item;
+        }));
+        feedback.textContent = files.length===1?'Envio de um arquivo simulado.':`Envio de ${files.length} arquivos simulado.`;
         return;
       }
-      list.replaceChildren(...files.map(file => {
-        const item = document.createElement('li');
-        item.textContent = file.name;
-        return item;
-      }));
-      feedback.textContent = files.length===1?'Envio de um arquivo simulado.':`Envio de ${files.length} arquivos simulado.`;
-      return;
-    }
-    const content = form.elements.namedItem('content');
-    if (!content.value.trim()) {
-      feedback.textContent = 'Escreva o conteúdo da demonstração.';
-      content.focus();
-      return;
-    }
-    form.querySelector('[data-widget-content]').textContent = content.value.trim();
-    feedback.textContent = flow==='post'?'Postagem fictícia publicada.':'Mensagem fictícia confirmada.';
-  });
-  const onboarding = view.querySelector('[data-widget-example="integracao"]');
-  const progress = onboarding.querySelector('progress');
-  const dialog = onboarding.querySelector('dialog');
-  const onboardingStatus = onboarding.querySelector('[role=status]');
-  let riskTrigger;
-  onboarding.onchange = () => { progress.value = onboarding.querySelectorAll('[data-widget-step]:checked').length; };
-  onboarding.onclick = event => {
-    const dismiss = event.target.closest('[data-widget-dismiss]');
-    if (dismiss) {
-      dismiss.closest('[data-widget-welcome]').hidden = true;
-      onboarding.querySelector('[data-widget-step]').focus();
-      onboardingStatus.textContent = 'Aviso dispensado.';
-    }
-    const trigger = event.target.closest('[data-widget-risk]');
-    if (!trigger) return;
-    riskTrigger = trigger;
-    dialog.querySelector('h3').textContent = riskTrigger.textContent;
-    dialog.returnValue = '';
-    dialog.showModal();
-  };
-  dialog.onclose = () => {
-    riskTrigger?.focus();
-    if (dialog.returnValue!=='confirm') {
-      onboardingStatus.textContent = 'Operação cancelada.';
-      return;
-    }
-    const owner = onboarding.querySelector('[data-widget-owner]');
-    owner.textContent = riskTrigger.dataset.widgetRisk==='transfer'
-      ? 'Titular fictício: Equipe de Operações.'
-      : 'Conta fictícia excluída da demonstração.';
-    onboardingStatus.textContent = 'Alteração fictícia confirmada.';
-  };
+      const content = form.elements.namedItem('content');
+      if (!content.value.trim()) {
+        feedback.textContent = 'Escreva o conteúdo da demonstração.';
+        content.focus();
+        return;
+      }
+      form.querySelector('[data-widget-content]').textContent = content.value.trim();
+      feedback.textContent = flow==='post'?'Postagem fictícia publicada.':'Mensagem fictícia confirmada.';
+    });
+    const onboarding = view.querySelector('[data-widget-example="integracao"]');
+    const progress = onboarding.querySelector('progress');
+    const dialog = onboarding.querySelector('dialog');
+    const onboardingStatus = onboarding.querySelector('[role=status]');
+    let riskTrigger;
+    onboarding.onchange = () => { progress.value = onboarding.querySelectorAll('[data-widget-step]:checked').length; };
+    onboarding.onclick = event => {
+      const dismiss = event.target.closest('[data-widget-dismiss]');
+      if (dismiss) {
+        dismiss.closest('[data-widget-welcome]').hidden = true;
+        onboarding.querySelector('[data-widget-step]').focus();
+        onboardingStatus.textContent = 'Aviso dispensado.';
+      }
+      const trigger = event.target.closest('[data-widget-risk]');
+      if (!trigger) return;
+      riskTrigger = trigger;
+      dialog.querySelector('h3').textContent = riskTrigger.textContent;
+      dialog.returnValue = '';
+      dialog.showModal();
+    };
+    dialog.onclose = () => {
+      riskTrigger?.focus();
+      if (dialog.returnValue!=='confirm') {
+        onboardingStatus.textContent = 'Operação cancelada.';
+        return;
+      }
+      const owner = onboarding.querySelector('[data-widget-owner]');
+      owner.textContent = riskTrigger.dataset.widgetRisk==='transfer'
+        ? 'Titular fictício: Equipe de Operações.'
+        : 'Conta fictícia excluída da demonstração.';
+      onboardingStatus.textContent = 'Alteração fictícia confirmada.';
+    };
+  }
 
   const task = view.querySelector('[data-widget-task]');
-  task.onchange = () => {
+  if (task) task.onchange = () => {
     task.closest('.widget-example').querySelector('[role=status]').textContent = task.checked?'Tarefa concluída.':'Tarefa pendente.';
   };
   let follow = false;
@@ -334,42 +342,52 @@ function banparaWidgetExamples(view, {card, escape}) {
   function syncFollow() {
     people.querySelector('[data-widget-follow]').setAttribute('aria-pressed',String(follow));
   }
-  people.addEventListener('change',syncFollow);
-  people.onclick = event => {
+  people?.addEventListener('change',syncFollow);
+  if (people) people.onclick = event => {
     if (!event.target.closest('[data-widget-follow]')) return;
     follow = !follow;
     syncFollow();
   };
 
   const files = view.querySelector('[data-widget-files]');
-  const documents = [['Relatório de atividades','PDF','240 KB'], ['Indicadores mensais','CSV','48 KB'], ['Revisão de atendimento','TXT','5 KB']];
-  files.innerHTML = table('Metadados dos arquivos',['Arquivo','Formato','Tamanho','Ação'], documents.map(([name,type,size],index) =>
-    [name,type,size,`<button class="btn secondary" type="button" data-widget-file="${index}">Ver detalhes<span class="util-sr-only"> de ${name}</span></button>`]))+status;
-  files.onclick = event => {
-    const control = event.target.closest('[data-widget-file]');
-    if (control) files.querySelector('[role=status]').textContent = documents[Number(control.dataset.widgetFile)].join(' · ') + ' · arquivo fictício.';
-  };
+  if (files) bindFiles(files);
+
+  function bindFiles(files) {
+    const documents = [['Relatório de atividades','PDF','240 KB'], ['Indicadores mensais','CSV','48 KB'], ['Revisão de atendimento','TXT','5 KB']];
+    files.innerHTML = table('Metadados dos arquivos',['Arquivo','Formato','Tamanho','Ação'], documents.map(([name,type,size],index) =>
+      [name,type,size,`<button class="btn secondary" type="button" data-widget-file="${index}">Ver detalhes<span class="util-sr-only"> de ${name}</span></button>`]))+status;
+    files.onclick = event => {
+      const control = event.target.closest('[data-widget-file]');
+      if (control) files.querySelector('[role=status]').textContent = documents[Number(control.dataset.widgetFile)].join(' · ') + ' · arquivo fictício.';
+    };
+
+  }
 
   const support = view.querySelector('[data-widget-support]');
-  const tickets = ['Revisar indicador','Validar cadastro','Conferir prazo'];
-  const agents = [['','Selecionar'],['ana','Ana (fictícia)'],['rui','Rui (fictício)']];
-  support.innerHTML = table('Atribuir chamados',['Chamado','Selecionar','Responsável'],tickets.map((title,index) =>
-    [title,`<label><input type="checkbox" data-widget-ticket="${index}"><span class="util-sr-only">Selecionar ${title}</span></label>`,
-      select('Responsável por '+title,agents,`data-widget-agent="${index}"`)]))+status;
-  support.onchange = event => {
-    const widgetStatus = support.querySelector('[role=status]');
-    if (event.target.matches('[data-widget-agent]')) {
-      const {selectedOptions,dataset} = event.target;
-      widgetStatus.textContent = tickets[dataset.widgetAgent]+' · '+(event.target.value?selectedOptions[0].textContent:'Sem responsável')+'.';
-    } else {
-      widgetStatus.textContent = support.querySelectorAll('input:checked').length+' chamado(s) selecionado(s).';
-    }
-  };
+  if (support) bindSupport(support);
+
+  function bindSupport(support) {
+    const tickets = ['Revisar indicador','Validar cadastro','Conferir prazo'];
+    const agents = [['','Selecionar'],['ana','Ana (fictícia)'],['rui','Rui (fictício)']];
+    support.innerHTML = table('Atribuir chamados',['Chamado','Selecionar','Responsável'],tickets.map((title,index) =>
+      [title,`<label><input type="checkbox" data-widget-ticket="${index}"><span class="util-sr-only">Selecionar ${title}</span></label>`,
+        select('Responsável por '+title,agents,`data-widget-agent="${index}"`)]))+status;
+    support.onchange = event => {
+      const widgetStatus = support.querySelector('[role=status]');
+      if (event.target.matches('[data-widget-agent]')) {
+        const {selectedOptions,dataset} = event.target;
+        widgetStatus.textContent = tickets[dataset.widgetAgent]+' · '+(event.target.value?selectedOptions[0].textContent:'Sem responsável')+'.';
+      } else {
+        widgetStatus.textContent = support.querySelectorAll('input:checked').length+' chamado(s) selecionado(s).';
+      }
+    };
+
+  }
 
   const purchases = view.querySelector('[data-widget-purchases]');
   const customers = view.querySelector('[data-widget-customers]');
   const recordsKind = view.querySelector('[data-widget-record-kind]');
-  recordsKind.onchange = () => {
+  if (recordsKind) recordsKind.onchange = () => {
     purchases.hidden = recordsKind.value === 'customers';
     customers.hidden = !purchases.hidden;
   };
@@ -378,6 +396,7 @@ function banparaWidgetExamples(view, {card, escape}) {
   bindRecords(view.querySelector('[data-widget-transactions]'), 'transactions');
 
   function bindRecords(container, kind) {
+    if (!container) return;
     const bulk = kind!=='transactions';
     const person = kind==='customers';
     const rows = person ? [

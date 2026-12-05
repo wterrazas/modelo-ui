@@ -156,49 +156,55 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
         }catch {announce('Não foi possível levar o widget ao Page Builder.');}
       };
       draw();
-      const revenueSeries = [
-        ['Janeiro', [920,1180,1060,1320]], ['Fevereiro', [1020,980,1310,1240]],
-        ['Março', [1290,1150,1450,1340]], ['Abril', [1210,1330,1480,1430]],
-        ['Maio', [1350,1490,1420,1550]], ['Junho', [1460,1510,1590,1630]]
-      ];
-      const currency = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
-      show('Receita bruta fictícia', `<div class="lab widget-revenue">
-        <label class="lab-field"><span>Mês da receita</span><select id="widget-revenue-month">
-          ${revenueSeries.map(([month],index)=>`<option value="${index}">${month}</option>`).join('')}
-        </select></label>
-        <p class="library-stat" id="widget-revenue-total" role="status"></p>
-        <fieldset class="library-row"><legend>Séries da receita</legend>
-          <label><input type="checkbox" data-revenue-series="current" checked> Mês selecionado</label>
-          <label><input type="checkbox" data-revenue-series="previous" checked> Mês anterior</label>
-        </fieldset>
-        <div class="library-table" role="region" aria-label="Comparação semanal da receita" tabindex="0"><table><caption>Receita por semana</caption><thead>
-          <tr><th scope="col">Semana</th><th scope="col" data-revenue-column="current">Mês selecionado</th><th scope="col" data-revenue-column="previous">Mês anterior</th></tr></thead>
-          <tbody id="widget-revenue-rows"></tbody></table></div>
-      </div>`);
-      const revenueMonth = $('#widget-revenue-month');
-      function drawRevenue() {
-        const index = revenueMonth.selectedIndex;
-        const [month, weeks] = revenueSeries[index];
-        const previousWeeks = revenueSeries[index-1]?.[1] ?? [850,990,1080,1140];
-        $('#widget-revenue-total').textContent = month + ' · ' + currency.format(weeks.reduce((sum,value)=>sum+value,0));
-        $('#widget-revenue-rows').innerHTML = weeks.map((value,index)=>`<tr><th scope="row">Semana ${index+1}</th>
-          <td data-revenue-column="current"><span class="widget-revenue-bar" aria-hidden="true" style="--revenue-share:${value/1630*100}%"></span>
-          <span>${currency.format(value)}</span></td><td data-revenue-column="previous">
-          <span class="widget-revenue-bar widget-revenue-bar-previous" aria-hidden="true" style="--revenue-share:${previousWeeks[index]/1630*100}%"></span>
-          <span>${currency.format(previousWeeks[index])}</span></td></tr>`).join('');
-      }
-      const toggles = [...view.querySelectorAll('[data-revenue-series]')];
-      function syncRevenueSeries() {
-        for (const toggle of toggles) {
-          for (const cell of view.querySelectorAll(`[data-revenue-column="${toggle.dataset.revenueSeries}"]`)) cell.hidden = !toggle.checked;
-          toggle.disabled = toggle.checked && toggles.every(other=>other===toggle || !other.checked);
-        }
-      }
-      for (const toggle of toggles) toggle.onchange = syncRevenueSeries;
-      revenueMonth.onchange = () => { drawRevenue(); syncRevenueSeries(); };
-      drawRevenue();
+      banparaRevenueWidget(view,{card});
       banparaWidgetExamples(view,{card,escape});
     }
   };
   render[page.id]();
+}
+
+function banparaRevenueWidget(view,{card}) {
+  const $ = selector => view.querySelector(selector);
+  const show = (title,body) => view.insertAdjacentHTML('beforeend',card(title,body));
+  const revenueSeries = [
+    ['Janeiro', [920,1180,1060,1320]], ['Fevereiro', [1020,980,1310,1240]],
+    ['Março', [1290,1150,1450,1340]], ['Abril', [1210,1330,1480,1430]],
+    ['Maio', [1350,1490,1420,1550]], ['Junho', [1460,1510,1590,1630]]
+  ];
+  const currency = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+  show('Receita bruta fictícia', `<div class="lab widget-revenue">
+    <label class="lab-field"><span>Mês da receita</span><select id="widget-revenue-month">
+      ${revenueSeries.map(([month],index)=>`<option value="${index}">${month}</option>`).join('')}
+    </select></label>
+    <p class="library-stat" id="widget-revenue-total" role="status"></p>
+    <fieldset class="library-row"><legend>Séries da receita</legend>
+      <label><input type="checkbox" data-revenue-series="current" checked> Mês selecionado</label>
+      <label><input type="checkbox" data-revenue-series="previous" checked> Mês anterior</label>
+    </fieldset>
+    <div class="library-table" role="region" aria-label="Comparação semanal da receita" tabindex="0"><table><caption>Receita por semana</caption><thead>
+      <tr><th scope="col">Semana</th><th scope="col" data-revenue-column="current">Mês selecionado</th><th scope="col" data-revenue-column="previous">Mês anterior</th></tr></thead>
+      <tbody id="widget-revenue-rows"></tbody></table></div>
+  </div>`);
+  const revenueMonth = $('#widget-revenue-month');
+  function drawRevenue() {
+    const index = revenueMonth.selectedIndex;
+    const [month, weeks] = revenueSeries[index];
+    const previousWeeks = revenueSeries[index-1]?.[1] ?? [850,990,1080,1140];
+    $('#widget-revenue-total').textContent = month + ' · ' + currency.format(weeks.reduce((sum,value)=>sum+value,0));
+    $('#widget-revenue-rows').innerHTML = weeks.map((value,index)=>`<tr><th scope="row">Semana ${index+1}</th>
+      <td data-revenue-column="current"><span class="widget-revenue-bar" aria-hidden="true" style="--revenue-share:${value/1630*100}%"></span>
+      <span>${currency.format(value)}</span></td><td data-revenue-column="previous">
+      <span class="widget-revenue-bar widget-revenue-bar-previous" aria-hidden="true" style="--revenue-share:${previousWeeks[index]/1630*100}%"></span>
+      <span>${currency.format(previousWeeks[index])}</span></td></tr>`).join('');
+  }
+  const toggles = [...view.querySelectorAll('[data-revenue-series]')];
+  function syncRevenueSeries() {
+    for (const toggle of toggles) {
+      for (const cell of view.querySelectorAll(`[data-revenue-column="${toggle.dataset.revenueSeries}"]`)) cell.hidden = !toggle.checked;
+      toggle.disabled = toggle.checked && toggles.every(other=>other===toggle || !other.checked);
+    }
+  }
+  for (const toggle of toggles) toggle.onchange = syncRevenueSeries;
+  revenueMonth.onchange = () => { drawRevenue(); syncRevenueSeries(); };
+  drawRevenue();
 }

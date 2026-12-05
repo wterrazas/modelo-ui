@@ -139,3 +139,5 @@ O usuário adiou sete pendências da frente 1 e iniciou a frente 2. A página Wi
 O lote de Widgets implementou exemplos de métricas, séries e tabelas, reutilizou rotas de comércio e colaboração, e verificou 29 critérios em quatro combinações de tela e tema.
 
 Os quatro critérios finais de Widgets passaram. Foram mapeadas as sete páginas de Dashboards e verificada a atualização sincronizada do filtro em Analytics.
+
+Foram montados blocos específicos para os sete Dashboards, com reutilização dos widgets de receita, séries, tabelas e atribuição de chamados. A rodada acrescentou 39 verificações e levou a frente 3 a 40/43.

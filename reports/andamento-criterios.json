@@ -1781,9 +1781,7 @@
   },
   "dashboard/analytics": {
     "verified": [
-      "Trocar o período por teclado e conferir a atualização das séries mensais, da tabela e da distribuição por canal."
-    ],
-    "pending": [
+      "Trocar o período por teclado e conferir a atualização das séries mensais, da tabela e da distribuição por canal.",
       "Conferir usuários, sessões, taxa de rejeição e duração média, com variação e período de referência.",
       "Conferir usuários on-line e a distribuição por navegador, país e dispositivo.",
       "Conferir metas concluídas, valor e taxa de conversão.",
@@ -1791,35 +1789,37 @@
       "Comparar as páginas mais visitadas e as tendências de usuários por horário.",
       "Acionar sugestões analíticas de conteúdo, desempenho técnico e geografia e conferir o destino."
     ],
+    "pending": [],
     "evidence": "reports/frente3-dashboards.md"
   },
   "dashboard/crm": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Alterar a janela do painel e conferir novos contatos, usuários e leads.",
       "Comparar fontes de leads, valores e percentuais por e-mail, rede, ligação e demais canais.",
       "Navegar pelo funil e conferir volumes e conversão por etapa.",
-      "Conferir previsão, oportunidades fechadas, metas e comparativo por responsável.",
       "Conferir regiões, duração de chamadas e conversão dos leads.",
       "Concluir uma tarefa e abrir um contato recente, verificando o retorno à lista."
+    ],
+    "pending": [
+      "Conferir previsão, oportunidades fechadas, metas e comparativo por responsável."
     ],
     "evidence": "reports/frente3-dashboards.md"
   },
   "dashboard/e-commerce": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir totais, vendas semanais, fatias de produto e de mercado e variações.",
       "Conferir pedidos, itens, reembolsos, receita, expedição e processamento.",
       "Comparar as etapas e taxas do funil de carrinho.",
       "Conferir produtos em destaque e selecionar compras recentes para ação simulada.",
-      "Alternar período e conferir vendas, retorno de clientes e receita por ponto de venda.",
+      "Alternar período e conferir vendas, retorno de clientes e receita por ponto de venda."
+    ],
+    "pending": [
       "Abrir os detalhes de um produto ou pedido e retornar ao painel."
     ],
     "evidence": "reports/frente3-dashboards.md"
   },
   "dashboard/lms": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir totais de alunos, instrutores, cursos e reembolsos.",
       "Mudar período e conferir metas de receita, visitantes e objetivos semanais.",
       "Conferir taxa média e gráfico de matrículas.",
@@ -1827,23 +1827,24 @@
       "Conferir palavras-chave, distribuição de usuários e despesas de marketing.",
       "Abrir os dados de um curso e retornar ao painel por teclado."
     ],
+    "pending": [],
     "evidence": "reports/frente3-dashboards.md"
   },
   "dashboard/project-management": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir atalhos iniciais, detalhes da equipe e criação de reunião.",
       "Conferir progresso de equipe e projetos e comparar as séries semanais.",
       "Conferir localizações do projeto e trocar o recorte temporal.",
       "Conferir estatísticas, projetos e equipes na tabela.",
-      "Conferir atividade recente, membros e projetos em andamento.",
+      "Conferir atividade recente, membros e projetos em andamento."
+    ],
+    "pending": [
       "Abrir e navegar pela agenda e exercitar a lista de tarefas."
     ],
     "evidence": "reports/frente3-dashboards.md"
   },
   "dashboard/saas": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir receita diária, usuários ativos, conversão, pedidos e variações.",
       "Mudar mês de receita bruta e conferir comparação das séries e totais.",
       "Conferir velas, previsão de horas, horas trabalhadas e renda.",
@@ -1851,11 +1852,11 @@
       "Conferir a oferta de plano e navegação para seus detalhes.",
       "Aplicar ação simulada em transações e conferir a atualização dos totais."
     ],
+    "pending": [],
     "evidence": "reports/frente3-dashboards.md"
   },
   "dashboard/support-desk": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Conferir os totais de chamados em espera, abertos, com prazo e sem atribuição.",
       "Conferir prioridade dos não resolvidos e tendências do período.",
       "Conferir respostas positivas e negativas da pesquisa de satisfação.",
@@ -1863,6 +1864,7 @@
       "Selecionar registros e atribuir responsável, em desktop e celular.",
       "Abrir um chamado e retornar à fila com a situação exibida."
     ],
+    "pending": [],
     "evidence": "reports/frente3-dashboards.md"
   }
 }
