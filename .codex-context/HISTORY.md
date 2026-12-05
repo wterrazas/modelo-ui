@@ -127,3 +127,5 @@ As coleções de botões e cartões ganharam as variantes mapeadas. Foram acresc
 Foram acrescentados estado parcial em caixas de seleção, interruptor, opções de tamanho dos seletores, rótulos flutuantes em texto longo e seleção e validação acessível da unidade principal. A revisão verificou 15 critérios.
 
 A rota `#/campos` recebeu exemplos de tamanhos, leitura, arquivo e sugestões. Cinco critérios passaram em Chromium nos dois tamanhos e temas. [Evidências](../reports/formularios-controles.md)
+
+Uma revisão de 23 páginas ampliou as variantes de Componentes e Formulários e verificou 102 critérios da frente 1 em duas larguras e dois temas. O painel chegou a 95,1%. [Evidências por rota](../reports/frente1-variantes.md).

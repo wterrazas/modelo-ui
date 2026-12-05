@@ -3,6 +3,19 @@ function banparaComponentLab(view, page, {card, copy}) {
   const status = '<p role="status" id="demo-status"></p>';
   const units = ['Atendimento','Operações','Tecnologia'];
   const groups = ['Solicitação recebida','Dados conferidos','Parecer publicado','Entrega confirmada'];
+  const menuChoices = [
+    ['example','Menu padrão'], ['link','Gatilho como link'], ['variant','Botão secundário'],
+    ['split','Botão dividido'], ['size','Botão compacto'], ['direction','Direções'],
+    ['items','Itens do menu'], ['active','Link ativo'], ['disabled','Link desabilitado'],
+    ['align','Alinhamento ao fim'], ['header','Cabeçalho'], ['divider','Divisor'], ['form','Formulário']
+  ];
+  const menuExamples = () => `<fieldset class="lab-menu-examples"><legend>Variantes de menu</legend>
+    <label class="lab-field">Variante<select id="demo-menu-variant">${menuChoices.map(([value,title]) =>
+      `<option value="${value}">${title}</option>`).join('')}</select></label>
+    <label class="lab-field" id="demo-menu-direction-control" hidden>Direção
+      <select id="demo-menu-direction"><option value="down">Abaixo</option><option value="up">Acima</option>
+      <option value="start">Início</option><option value="end">Fim</option></select>
+    </label><div class="lab-menu-stage" id="demo-menu-stage"></div></fieldset>`;
   const demos = {
     alertas: () => `<div class="alert info lab-notice" id="demo-notice"><p><span aria-hidden="true" class="lab-alert-symbol">ℹ</span> O catálogo de demonstrações foi atualizado.</p>${button('Dispensar','id="demo-dismiss"')}</div>
       ${button('Mostrar aviso','id="demo-restore" hidden')}${status}
@@ -34,7 +47,7 @@ function banparaComponentLab(view, page, {card, copy}) {
       ${status}`,
     menus: () => `<details id="demo-dropdown"><summary>Ações da solicitação</summary><div class="lab-menu">
       ${button('Copiar protocolo','data-action="copy"')}${button('Marcar para revisão','data-action="review"')}
-      <a href="#/consulta">Abrir consulta</a></div></details>${status}`,
+      <a href="#/consulta">Abrir consulta</a></div></details>${menuExamples()}${status}`,
     abas: () => `<label class="lab-field">Estilo das abas <select id="demo-tab-style"><option value="basic">Básicas</option><option value="pills">Cápsulas</option></select></label>
       <div class="library-row lab-tabs" role="tablist" aria-label="Dados da solicitação">
       ${['Resumo','Histórico','Orientações'].map((item,index)=>`<button type="button" class="btn secondary" role="tab" id="demo-tab-${index}"
@@ -73,12 +86,15 @@ function banparaComponentLab(view, page, {card, copy}) {
         <button type="button" class="btn" id="demo-load"><span class="lab-spinner lab-spinner-button" hidden aria-hidden="true"></span><span>Simular carregamento</span></button>
         ${button('Cancelar','id="demo-stop" disabled')}
       </div><div id="demo-loading" aria-hidden="true" hidden class="lab-spinner"></div>${status}`,
-    'linha-tempo': () => `<label class="lab-field">Filtrar <select id="demo-timeline-filter"><option value="all">Todas as etapas</option>
+     'linha-tempo': () => `<label><input type="checkbox" id="demo-timeline-media"> Mostrar imagem da conferência</label><label class="lab-field">Filtrar <select id="demo-timeline-filter"><option value="all">Todas as etapas</option>
       <option value="done">Concluídas</option><option value="pending">Pendentes</option></select></label>
       <ol class="lab-timeline">${groups.map((item,index)=>`<li data-state="${index<2?'done':'pending'}"><strong>${item}</strong>
-      <p>${index<2?'Concluída em <time datetime="2026-12-02">2 de dezembro de 2026</time>':'Pendente'}</p></li>`).join('')}</ol>${status}`,
-    arvore: () => `<div class="library-row">${button('Expandir tudo','id="demo-expand"')}${button('Recolher tudo','id="demo-contract"')}</div>
-      <ul class="lab-tree"><li><details><summary>Biblioteca</summary><ul><li><details><summary>Formulários</summary><ul>
+      <p>${index<2?'Concluída em <time datetime="2026-12-02">2 de dezembro de 2026</time>': 'Pendente'}</p>${index===1?'<figure id="demo-timeline-image" class="ui-figure" hidden><img src="media/formularios.png" alt="Resumo do formulário de conferência"><figcaption>Dados da solicitação revisados.</figcaption></figure>':''}</li>`).join('')}</ol>${status}`,
+    arvore: () => `<label class="lab-field">Variante da árvore <select id="demo-tree-mode">
+      <option value="basic">Básica</option><option value="stripe">Listrada</option>
+      <option value="select">Com seleção</option><option value="combined">Listrada com seleção</option>
+      </select></label><div class="library-row">${button('Expandir tudo','id="demo-expand"')}${button('Recolher tudo','id="demo-contract"')}</div>
+      <ul class="lab-tree" data-mode="basic"><li><details><summary>Biblioteca</summary><ul><li><details><summary>Formulários</summary><ul>
       <li><a href="#/campos">Controles de formulário</a></li><li><a href="#/wizard">Formulário em etapas</a></li>
       </ul></details></li><li><a href="#/tabelas">Data Grid</a></li></ul></details></li>
       <li><details><summary>Aplicações</summary><ul><li><a href="#/kanban">Kanban</a></li><li><a href="#/calendario">Calendário</a></li></ul></details></li></ul>`
@@ -140,6 +156,51 @@ function banparaComponentLab(view, page, {card, copy}) {
         else announce('Solicitação marcada para revisão.');
         close();
       };
+      const variant = $('#demo-menu-variant');
+      const direction = $('#demo-menu-direction');
+      const stage = $('#demo-menu-stage');
+      function draw() {
+        const kind = variant.value;
+        $('#demo-menu-direction-control').hidden = kind !== 'direction';
+        const title = kind==='split'?'Abrir opções':'Ações de exemplo';
+        const trigger = kind==='link'
+          ? `<a href="#demo-menu-preview" aria-controls="demo-menu-preview" aria-expanded="false">${title}</a>`
+          : button(title, `aria-controls="demo-menu-preview" aria-expanded="false"`);
+        stage.dataset.variant = kind;
+        stage.dataset.direction = kind==='direction'?direction.value:'down';
+        stage.innerHTML = `<div class="lab-menu-trigger">${kind==='split'?button('Revisar agora','data-menu-primary'):''}${trigger}</div>
+          <div id="demo-menu-preview" class="lab-menu-preview" hidden>
+            ${kind==='header'?'<strong>Solicitação fictícia</strong>':''}
+            <a href="#/consulta"${kind==='active'?' aria-current="true"':''}>Abrir consulta</a>
+            ${kind==='divider'?'<hr>':''}
+            ${kind==='disabled'?'<a role="link" aria-disabled="true">Exportação indisponível</a>':''}
+            ${button('Marcar para revisão','data-menu-review')}
+            ${kind==='form'?'<form><label class="lab-field">Código fictício<input required></label><button class="btn">Aplicar código</button></form>':''}
+          </div>`;
+        const control = stage.querySelector('[aria-controls]');
+        const panel = $('#demo-menu-preview');
+        function set(open) {
+          panel.hidden = !open;
+          control.setAttribute('aria-expanded', String(open));
+          if (!open) control.focus();
+        }
+        control.onclick = event => { event.preventDefault(); set(panel.hidden); };
+        stage.onkeydown = event => {
+          if (event.key==='Escape' && !panel.hidden) { event.preventDefault(); set(false); }
+        };
+        const review = () => { announce('Solicitação marcada para revisão.'); set(false); };
+        stage.querySelector('[data-menu-review]').onclick = review;
+        const primary = stage.querySelector('[data-menu-primary]');
+        if (primary) primary.onclick = () => announce('Solicitação marcada para revisão.');
+        const form = stage.querySelector('form');
+        if (form) form.onsubmit = event => {
+          event.preventDefault();
+          announce('Código fictício aplicado.');
+          set(false);
+        };
+      }
+      variant.onchange = direction.onchange = draw;
+      draw();
     },
     abas() {
       const tabs=all('[role=tab]');
@@ -264,12 +325,25 @@ function banparaComponentLab(view, page, {card, copy}) {
     },
     'linha-tempo'() {
       const filter=$('#demo-timeline-filter'), items=all('[data-state]');
+      $('#demo-timeline-media').onchange = event => { $('#demo-timeline-image').hidden = !event.target.checked; };
       filter.onchange=()=>{
         for (const item of items) item.hidden=filter.value!=='all' && item.dataset.state!==filter.value;
         announce(items.filter(item=>!item.hidden).length+' etapa(s) exibida(s).');
       };
     },
     arvore() {
+      const tree = $('.lab-tree');
+      const mode = $('#demo-tree-mode');
+      for (const link of all('.lab-tree a')) {
+        const choice = document.createElement('label');
+        choice.className = 'lab-tree-choice';
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        choice.append(check, ' Selecionar ' + link.textContent);
+        link.after(choice);
+      }
+      mode.onchange = () => { tree.dataset.mode = mode.value; };
+
       for (const [selector,open] of [['#demo-expand',true],['#demo-contract',false]]) $(selector).onclick=()=>{
         for (const branch of all('details')) branch.open=open;
       };

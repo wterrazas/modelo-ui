@@ -183,6 +183,47 @@ function banparaFormLab(view, page, {copy,card}) {
     <output for="${id}" aria-live="off">Prioridade ${initial} de 5.</output>
   </div>`;
 
+  const examples = (items) => `<div class="lab-form lab-field-examples">${items.map(([title, content]) =>
+    `<fieldset><legend>${title}</legend>${content}</fieldset>`).join('')}</div>`;
+  const addon = (content) => `<span class="lab-addon">${content}</span>`;
+  const group = (title, content, variant = '') =>
+    `<div role="group" aria-label="${title}" class="lab-addon-group ${variant}">${content}</div>`;
+  const groupField = (title, type = 'text') =>
+    `<input class="lab-addon-field" type="${type}" aria-label="${title}">`;
+  const groupExamples = () => examples([
+    ['Prefixo e sufixo', group('Endereço do portal', addon('https://') + groupField('Nome do portal') + addon('.example.test'))],
+    ['Quebra de linha', group('Grupo com quebra', addon('Identificador da unidade de atendimento') + groupField('Código da unidade'), 'lab-addon-wrap') +
+      group('Grupo sem quebra', addon('@') + groupField('Identificador compacto'))],
+    ['Tamanhos de grupo', ['Compacto', 'Padrão', 'Amplo'].map((size, index) =>
+      group(size, addon(size) + groupField('Código ' + size.toLowerCase()), ['lab-addon-small', '', 'lab-addon-large'][index])).join('')],
+    ['Caixa de seleção e opção', group('Aviso', addon('<input type="checkbox" aria-label="Ativar aviso">') + groupField('Mensagem do aviso')) +
+      group('Canal', addon('<input type="radio" name="lab-addon-channel" aria-label="Selecionar portal">') + groupField('Nome do canal'))],
+    ['Vários campos', group('Nome completo', addon('Contato') + groupField('Nome do contato') + groupField('Sobrenome'))],
+    ['Vários complementos', group('Vários complementos', addon('R$') + addon('0,00') + groupField('Valor previsto em reais', 'number'))]
+  ]);
+  const layoutExamples = () => {
+    const unit = () => text('Unidade fictícia');
+    const city = () => text('Cidade fictícia');
+    const zip = () => text('CEP fictício', 'inputmode="numeric"');
+    const row = (variant, fields) => `<div class="lab-layout-row ${variant}">${fields}</div>`;
+    return examples([
+      ['Formulário básico', text('E-mail de contato', 'type="email"') + text('Senha fictícia', 'type="password" autocomplete="off"') +
+        '<label><input type="checkbox"> Lembrar dados do exemplo</label>'],
+      ['Formulário horizontal', row('lab-layout-horizontal', unit() + city())],
+      ['Tamanhos no formulário horizontal', row('lab-layout-horizontal',
+        text('Campo compacto', 'data-field-size="compact"') + text('Campo padrão') + text('Campo amplo', 'data-field-size="large"'))],
+      ['Grade de formulário', row('lab-layout-pair', unit() + city())],
+      ['Endereço em grade', row('lab-layout-address', text('Logradouro fictício') + city() +
+        select('Estado', ['Pará', 'Amapá']) + zip())],
+      ['Larguras de coluna', row('lab-layout-weighted', city() + unit() + zip())],
+      ['Colunas automáticas', row('lab-layout-auto', unit() + select('Prioridade', ['Normal', 'Alta']))],
+      ['Espaçamento entre colunas', row('lab-layout-pair lab-layout-gutters', unit() + city())],
+      ['Formulário em linha', row('lab-layout-inline', unit() +
+        select('Canal', ['Portal', 'E-mail']) + '<label><input type="checkbox"> Ativar aviso</label>')],
+      ['Utilitários de espaçamento', row('lab-layout-spaced', unit() + city())]
+    ]);
+  };
+
   const sections = {
     campos: () => form(contact()+text('Quantidade','name="quantidade" type="number" min="1" max="100" required')+
       label('Observações','<textarea name="observacoes" rows="3" maxlength="250"></textarea>'))+
@@ -220,10 +261,10 @@ function banparaFormLab(view, page, {copy,card}) {
       <input name="valor" type="number" min="0" step="0.01" required></span></label>
       <label class="lab-field"><span>Identificador do portal</span><span class="lab-input-group"><span aria-hidden="true">@</span>
       <input name="identificador" required pattern="[a-zA-Z0-9_]+" aria-describedby="lab-hint"></span></label>
-      <small id="lab-hint">Use letras, números e sublinhados.</small>`),
+      <small id="lab-hint">Use letras, números e sublinhados.</small>`)+groupExamples(),
     'layout-formulario': () => form(`<fieldset><legend>Dados do contato fictício</legend><div class="lab-columns">${contact()}</div></fieldset>
       <fieldset><legend>Encaminhamento</legend><div class="lab-columns">${select('Área',['Atendimento','Operações','Tecnologia'],'name="area"')}
-      ${text('Assunto','name="assunto" required maxlength="80"')}</div></fieldset>`),
+      ${text('Assunto','name="assunto" required maxlength="80"')}</div></fieldset>`)+layoutExamples(),
     faixa: () => `<div class="lab-form">
       ${priorityRange('lab-range','Nível de prioridade','primary',3)}
       <fieldset><legend>Variantes de cor</legend>
@@ -243,10 +284,13 @@ function banparaFormLab(view, page, {copy,card}) {
       <div class="lab-floating"><select id="lab-float-area" name="area"><option value="">Selecione</option>
       <option>Atendimento</option><option>Operações</option></select><label for="lab-float-area">Área</label></div>`),
     wizard: () => `<div class="wizard-progress">
+      ${select('Apresentação das etapas',['Lista','Barra de progresso','Abas de revisão'],'id="lab-wizard-display"')}
+      <progress id="lab-wizard-meter" aria-label="Etapa atual da solicitação" max="3" value="1" hidden></progress>
       <p id="lab-step" class="muted" role="status"></p>
       <ol aria-label="Etapas da solicitação">${['Contato','Solicitação','Revisão'].map((title,index)=>
         `<li data-wizard-stage="${index}"><span class="wizard-number" aria-hidden="true">${index+1}</span>
-          <span>${title}<span class="util-sr-only" data-stage-status></span></span></li>`).join('')}</ol>
+          <span>${title}<span class="util-sr-only" data-stage-status></span></span>
+          <button type="button" class="btn secondary wizard-stage-edit" data-stage-return="${index}" hidden>Voltar a ${title.toLowerCase()}</button></li>`).join('')}</ol>
       </div>
       <form class="lab-form wizard-form">
         <fieldset data-step="0"><legend>Contato</legend>${contact()}</fieldset>
@@ -289,6 +333,10 @@ function banparaFormLab(view, page, {copy,card}) {
       </div></details>`,
     arquivos: () => filePicker('lab-file',false)+filePicker('lab-file-single',true),
     'faixa-dupla': () => `<fieldset class="lab-dual-range"><legend>Intervalo de 0 a 100</legend>
+      <label class="lab-field">Variante da faixa <select id="lab-dual-style">
+        <option value="default">Padrão</option><option value="connected">Intervalo preenchido</option>
+        <option value="pips">Com marcas</option><option value="colored">Colorida</option><option value="styled">Cursores amplos</option>
+      </select></label>
       <div class="lab-range-scale">
         <div class="lab-range-track" aria-hidden="true">
           <span class="lab-range-thumb" data-range-thumb="min"></span>
@@ -1098,6 +1146,9 @@ function banparaFormLab(view, page, {copy,card}) {
     const track = $('.lab-range-track');
     const scale = $('.lab-range-scale');
     const reset = $('[data-range-reset]');
+    const style = $('#lab-dual-style');
+    const panel = $('.lab-dual-range');
+    style.onchange = () => { panel.dataset.variant = style.value; };
     const updateInterval = () => {
       track.style.setProperty('--range-start', min.value+'%');
       track.style.setProperty('--range-end', max.value+'%');
@@ -1280,13 +1331,23 @@ function banparaFormLab(view, page, {copy,card}) {
     const back=$('#lab-back');
     const receipt=$('.wizard-receipt');
     const progress=$('.wizard-progress');
+    const display = $('#lab-wizard-display'), meter = $('#lab-wizard-meter');
+    display.onchange = () => draw();
+    for (const control of all('[data-stage-return]')) control.onclick = () => {
+      reviewing = step === 2;
+      step = Number(control.dataset.stageReturn);
+      draw(true);
+    };
     const fields = [[['Nome','nome'],['E-mail','email']],[['Área','area'],['Assunto','assunto']]];
     function draw(focus=false) {
+      meter.hidden = display.value !== 'Barra de progresso';
+      meter.value = step + 1;
       for(const [index,panel] of panels.entries()){
         panel.hidden=index!==step;
         panel.disabled=index!==step;
         const stage=stages[index];
         stage.toggleAttribute('data-complete',index<step);
+        stage.querySelector('[data-stage-return]').hidden = display.value !== 'Abas de revisão' || index >= step;
         if(index===step)stage.setAttribute('aria-current','step');
         else stage.removeAttribute('aria-current');
         stage.querySelector('[data-stage-status]').textContent=index<step?', concluída':'';

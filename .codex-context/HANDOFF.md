@@ -111,3 +111,7 @@ A rodada de ações e diálogos fechou os critérios mapeados de quatro páginas
 As quatro rotas do [relatório de seleção](../reports/formularios-selecoes.md) fecharam seus critérios mapeados. Para retomar, consulte as pendências de Componentes (88), Formulários (40) e Mapas (2). Testes que dependem de leitor de tela ou dispositivo físico continuam pendentes. As 99 páginas das frentes 2 a 9 aguardam o fechamento da frente 1 para mapeamento.
 
 Controles de formulário fechou 5/6 critérios. Valide a escolha no menu nativo de sugestões em uma sessão gráfica e retome os grupos de entrada e os layouts. Permanecem 88 critérios em Componentes, 35 em Formulários e 2 em Mapas. A frente 1 está em 342/467. As frentes 2 a 9 aguardam a conclusão da frente 1. [Evidências](../reports/formularios-controles.md)
+
+A frente 1 está em 444/467 critérios verificados (95,1%). Restam 23 critérios e o indicador de equivalência integral segue a auditoria de cada página. Consulte as entradas pendentes no painel e priorize as quatro variantes que ficaram abertas nesta rodada. Os seletores nativos em aparelho físico e os fluxos com leitor de tela ainda exigem testes manuais. Após concluir os 23 critérios, mapeie as 99 páginas das frentes 2 a 9. [Evidências por rota](../reports/frente1-variantes.md).
+
+Destinos de publicação desta rodada no Sites da sessão ativa. [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [Painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/#criterios-frente-1).

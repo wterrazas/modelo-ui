@@ -18,6 +18,13 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
   const image=item=>`<img src="media/${item.file}" alt="${item.alt}" decoding="async">`;
   const figure=item=>`<figure class="ui-figure">${image(item)}<figcaption>${item.name} · ${link('Abrir demonstração',item.route)}</figcaption></figure>`;
   const badges=teams.map(([initials,name])=>`<span class="ui-avatar" aria-hidden="true">${initials}</span><span>${name}</span>`);
+  const variants = (title, entries) => field(title, `<select data-ui-variant>${entries.map(([value, label]) =>
+    `<option value="${value}">${label}</option>`).join('')}</select>`);
+  const avatarSamples = [
+    ['circular','Circular','AT'], ['square','Quadrado','OP'], ['soft','Suave','TE'],
+    ['content','Foto',''], ['name','Iniciais do nome','MG'], ['emoji','Emoji','🙂'],
+    ['status','Status online','OP']
+  ];
   const outlineContent=()=>sections.map(([title,desc,route],i)=>`<section id="ui-section-${i}" tabindex="-1">
     <h3>${title}</h3><p>${desc}</p>${link('Abrir '+title.toLowerCase(),route)}</section>`).join('');
   const outlineLinks=()=>sections.map(([title],i)=>button(title,`data-ui-scroll="${i}"`)).join('');
@@ -25,19 +32,29 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     <source src="media/catalogo.webm" type="video/webm"><track src="media/catalogo.vtt" kind="captions" srclang="pt-BR" label="Português" default>`
     +'<a href="media/catalogo.webm">Baixar vídeo de demonstração</a></video>';
   const status='<p id="ui-status" role="status"></p>';
-  const carousel=(touch)=>`<section class="ui-carousel" aria-label="Demonstrações em destaque" aria-roledescription="carrossel" data-touch="${touch}">
+  const carousel=(touch)=>`${variants('Variante do carrossel', touch
+    ? [['thumb','Com miniaturas'],['default','Sem miniaturas'],['dots','Sem setas'],['swipe','Somente gestos e teclado']]
+    : [['default','Básico'],['styled','Com indicadores'],['caption','Com legendas'],['fade','Com transição gradual']])}
+    <section class="ui-carousel" aria-label="Demonstrações em destaque" aria-roledescription="carrossel" data-touch="${touch}">
     <div class="library-row">${button('Anterior','id="ui-carousel-prev"')}${button('Próximo','id="ui-carousel-next"')}</div>
-    <div id="ui-slide"></div>${status}</section>`;
+    ${touch?button('Iniciar rotação','id="ui-carousel-rotate" hidden'):''}
+    <div id="ui-slide" tabindex="0" role="group" aria-label="Slide atual"></div>
+    <div id="ui-carousel-positions" class="library-row" role="group" aria-label="Ir para um slide" hidden></div>${status}</section>`;
   const screens={
-    ancoras:()=>`<div class="library-row">${outlineLinks()}</div><div class="ui-outline">${outlineContent()}</div>`,
+    ancoras:()=>`<div class="library-row">${sections.map(([title],i)=>
+      `<a href="#ui-section-${i}" data-ui-scroll="${i}">${title}</a>`).join('')}</div><div class="ui-outline">${outlineContent()}</div>`,
     'indice-rolagem':()=>`<div class="library-row" role="group" aria-label="Seções da prévia">${outlineLinks()}</div>
       <div class="ui-outline ui-scrollspy" tabindex="0" role="region" aria-label="Conteúdo com rolagem">${outlineContent()}</div>`,
-    'icones-animados':()=>`<div class="library-row"><span class="ui-animation" id="ui-animation" aria-hidden="true">↻</span>
+    'icones-animados':()=>`${variants('Animação do ícone',[['standard','Rotação'],['loading','Carregamento'],['featured','Destaque']])}<div class="library-row"><span class="ui-animation" id="ui-animation" data-ui-variant-target="standard" aria-hidden="true">↻</span>
       ${button('Animar ícone','id="ui-animate"')}${button('Parar animação','id="ui-stop" disabled')}</div>${status}`,
-    'fundos-componentes':()=>`${field('Fundo','<select id="ui-surface"><option value="plain">Superfície padrão</option><option value="soft">Tonalidade suave</option><option value="gradient">Gradiente</option></select>')}
-      <div class="ui-surface" id="ui-surface-preview"><h3>Canal de atendimento</h3><p>Revise o conteúdo da seção antes de publicá-la.</p>${link('Abrir central de suporte','chamados-cards')}</div>`,
-    'barra-inferior':()=>`<div class="ui-preview-shell"><section><h3>Atalhos no rodapé</h3><p>Use a barra para navegar entre as áreas da demonstração.</p></section>
-      <nav class="library-row ui-bottom" aria-label="Atalhos inferiores">${link('Início','catalogo')}${link('Atividade','atividade-social')}${link('Conta','perfil')}</nav></div>`,
+    'fundos-componentes':()=>`${field('Fundo','<select id="ui-surface"><option value="plain">Superfície padrão</option><option value="soft">Tonalidade suave</option><option value="gradient">Gradiente</option><option value="image">Imagem</option><option value="video">Vídeo</option></select>')}
+      <div class="ui-surface" id="ui-surface-preview"><h3>Canal de atendimento</h3><p>Revise o conteúdo da seção antes de publicá-la.</p>
+      <video id="ui-background-video" src="media/catalogo.webm" muted playsinline loop preload="none" hidden aria-hidden="true"></video>
+      ${button('Reproduzir vídeo de fundo','id="ui-background-play" hidden')}${link('Abrir central de suporte','chamados-cards')}</div>`,
+     'barra-inferior':()=>`${variants('Exibição da barra',[['basic','Sempre disponível'],['triggered','Acionada por botão']])}
+      <div class="library-row">${button('Mostrar atalhos','id="ui-bottom-toggle" aria-expanded="false" aria-controls="ui-bottom-bar" hidden')}
+      <label><input type="checkbox" id="ui-bottom-compact"> Somente em tela estreita</label></div><div class="ui-preview-shell"><section><h3>Atalhos no rodapé</h3><p>Use a barra para navegar entre as áreas da demonstração.</p></section>
+      <nav id="ui-bottom-bar" class="library-row ui-bottom" aria-label="Atalhos inferiores">${link('Início','catalogo')}${link('Atividade','atividade-social')}${link('Conta','perfil')}</nav></div>`,
     trilha:()=>`${field('Nível da navegação','<select id="ui-crumb-level"><option>Visão geral</option><option>Relatórios</option><option>Exportação</option></select>')}
       ${field('Separador da trilha','<select id="ui-crumb-divider"><option value="slash">Barra</option><option value="chevron">Divisor textual</option><option value="svg">Divisor SVG</option></select>')}
       <nav aria-label="Trilha demonstrativa" id="ui-crumbs"></nav>`,
@@ -52,23 +69,44 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     'contador-animado':()=>`<div class="ui-surface"><h3>Valor demonstrativo</h3><output class="library-stat" id="ui-count" aria-hidden="true">0</output></div>
       <label for="ui-count-format">Formato</label> <select id="ui-count-format"><option value="integer">Número inteiro</option><option value="decimal">Decimal</option><option value="currency">Valor em reais</option></select>
       ${button('Iniciar contagem','id="ui-count-start"')}${status}`,
-    'plugins-legados':()=>`<p>A referência reúne componentes inicializados por plugins. Use este exemplo com controles nativos do navegador.</p>
-      <div class="library-row">${button('Inicializar demonstração','id="ui-init"')}${button('Desativar demonstração','id="ui-disable" disabled')}</div>
-      <details id="ui-legacy-target" hidden><summary>Conteúdo inicializado</summary><p>O painel pode ser aberto pelo teclado.</p></details>${status}`,
-    'lista-grupo':()=>`<div class="ui-group-list">${sections.map(([title],i)=>button(title,`data-ui-item="${i}" aria-pressed="${i===0}"`)).join('')}</div>
+    'plugins-legados':()=>`<div class="library-row">${button('Inicializar demonstração','id="ui-init"')}${button('Desativar demonstração','id="ui-disable" disabled')}</div>
+      <details id="ui-legacy-target" hidden><summary>Conteúdo inicializado</summary><p>O painel pode ser aberto pelo teclado.</p></details>
+      ${variants('Variante da tabela',[
+        ['default','Padrão'],['simple','Paginação simples'],['number','Páginas numeradas'],['scroll','Rolagem vertical'],['fixed','Coluna fixa']])}
+      <div class="ui-legacy-scroll library-table" tabindex="0" role="region" aria-label="Tabela de solicitações" data-ui-variant-target="default">
+        <table><caption>Solicitações fictícias</caption><thead><tr><th scope="col">Protocolo</th><th scope="col">Área</th>
+        <th scope="col">Responsável</th><th scope="col">Situação</th></tr></thead><tbody id="ui-legacy-rows"></tbody></table></div>
+      <div class="library-row" id="ui-legacy-pages" hidden>
+        ${button('Página anterior','id="ui-legacy-prev"')}${button('Próxima página','id="ui-legacy-next"')}
+        ${field('Número da página','<select id="ui-legacy-page"><option>1</option><option>2</option><option>3</option></select>')}
+      </div>${status}
+      ${field('Área principal',`<select id="ui-legacy-single">${teams.map(([,name])=>`<option>${name}</option>`).join('')}</select>`)}
+      ${field('Áreas participantes',`<select id="ui-legacy-multiple" multiple size="3">${teams.map(([,name])=>`<option>${name}</option>`).join('')}</select>`)}
+      <p id="ui-legacy-selection" role="status"></p>`,
+    'lista-grupo':()=>`${variants('Variante da lista', [['basic','Básica'],['flush','Sem bordas externas'],['badge','Com contadores'],['background','Com fundo'],['links','Com links']])}
+      <ul class="ui-list-variants" data-ui-variant-target="basic"></ul><div class="ui-group-list">${sections.map(([title],i)=>button(title,`data-ui-item="${i}" aria-pressed="${i===0}"`)).join('')}</div>
       <div class="ui-surface" id="ui-group-content"></div>`,
     avatar:()=>`${field('Tamanho','<select id="ui-avatar-size"><option value="small">Pequeno</option><option value="medium" selected>Médio</option><option value="large">Grande</option></select>')}
-      <ul class="ui-avatar-group" id="ui-avatar-group" data-size="medium">${badges.map(badge=>`<li>${badge}</li>`).join('')}</ul>`,
-    figuras:()=>figure(media[0]),
-    'imagem-revelacao':()=>`<div class="ui-reveal">${image(media[0])}
+      ${variants('Espaçamento dos avatares', [['regular','Regular'],['dense','Compacto']])}
+      <ul class="ui-avatar-group" id="ui-avatar-group" data-ui-variant-target="regular" data-size="medium">${badges.map(badge=>`<li>${badge}</li>`).join('')}</ul>
+      <ul class="ui-avatar-group" aria-label="Formatos de avatar">${avatarSamples.map(([variant,title,mark])=>
+        `<li><span class="ui-avatar" data-avatar="${variant}" aria-hidden="true">${variant==='content'?image(media[0]):mark}</span><span>${title}</span></li>`).join('')}</ul>`,
+    figuras:()=>`${variants('Alinhamento da legenda',[['start','Início'],['center','Centro'],['end','Fim']])}
+      <div class="ui-caption-variant" data-ui-variant-target="start">${figure(media[0])}</div>`,
+    'imagem-revelacao':()=>`${variants('Imagem da prévia',[['0',media[0].name],['1',media[1].name]])}<div class="ui-reveal">${image(media[0])}
       ${button('Mostrar informações','id="ui-reveal-toggle" aria-expanded="false" aria-controls="ui-reveal-panel"')}
       <div class="ui-reveal-panel" id="ui-reveal-panel" hidden><strong>${media[0].name}</strong><p>${media[0].alt}</p>${link('Abrir gráfico',media[0].route)}</div></div>`,
     imagens:()=>`${field('Encaixe','<select id="ui-image-fit"><option value="contain">Imagem inteira</option><option value="cover">Preencher área</option></select>')}
-      <div class="ui-responsive-photo" id="ui-image-preview">${image(media[2])}</div>`,
+      ${variants('Apresentação da imagem',[['responsive','Responsiva'],['thumbnail','Miniatura'],['start','À esquerda'],['center','Centralizada'],['end','À direita']])}
+      <div class="ui-responsive-photo" id="ui-image-preview" data-ui-variant-target="responsive">${image(media[2])}</div>`,
     'galeria-modal':()=>`<div class="library-row">${media.map((item,i)=>button('Ampliar '+item.name,`data-ui-gallery="${i}"`)).join('')}</div>
+      ${button(image(media[0]), 'data-ui-gallery="0" aria-label="Ampliar imagem individual" data-ui-gallery-single')}
       <dialog id="ui-gallery" aria-labelledby="ui-gallery-title"><h3 id="ui-gallery-title">Imagem ampliada</h3>
       <div id="ui-gallery-pane"></div><form method="dialog"><button class="btn secondary">Fechar galeria</button></form></dialog>`,
-    esqueleto:()=>`${button('Simular carregamento','id="ui-skeleton-start"')}<div class="ui-surface" id="ui-skeleton-area">Nenhuma consulta iniciada.</div>${status}`,
+    esqueleto:()=>`${variants('Largura',[['100','Larga'],['75','Média'],['50','Estreita']])}
+      ${field('Cor','<select id="ui-skeleton-color"><option value="neutral">Neutra</option><option value="accent">Destaque</option></select>')}
+      ${field('Tamanho','<select id="ui-skeleton-size"><option value="regular">Padrão</option><option value="small">Pequeno</option><option value="large">Grande</option></select>')}
+      <label><input id="ui-skeleton-motion" type="checkbox"> Animar durante a consulta</label>${button('Simular carregamento','id="ui-skeleton-start"')}<div class="ui-surface" id="ui-skeleton-area" data-ui-variant-target="100">Nenhuma consulta iniciada.</div>${status}`,
     popover:()=>`${button('Ver contexto do registro','popovertarget="ui-popover"')}<div popover id="ui-popover" class="ui-popover">
       <h3>Registro demonstrativo</h3><p>Este registro pertence à fila de atendimento.</p>
       ${button('Fechar contexto','popovertarget="ui-popover" popovertargetaction="hide"')}</div>`,
@@ -88,6 +126,11 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
   const root=view.querySelector('.ui-interface');
   const $=selector=>root.querySelector(selector);
   const all=selector=>[...root.querySelectorAll(selector)];
+  const variant = $('[data-ui-variant]');
+  if (variant) variant.onchange = () => {
+    const target = $('[data-ui-variant-target]');
+    if (target) target.dataset.uiVariantTarget = variant.value;
+  };
   const announce=message=>{$('#ui-status').textContent=message;};
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const motions={
@@ -95,6 +138,10 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     'indice-rolagem':sectionNavigation,
     'icones-animados'() {
       const icon=$('#ui-animation'), start=$('#ui-animate'), stop=$('#ui-stop');
+      variant.onchange = () => {
+        icon.dataset.uiVariantTarget = variant.value;
+        icon.textContent = {standard:'↻',loading:'◌',featured:'✦'}[variant.value];
+      };
       start.onclick=()=>{
         if(reduced()) {announce('A preferência por movimento reduzido está ativa.');return;}
         icon.classList.add('ui-spinning');
@@ -104,7 +151,39 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       stop.onclick=()=>{icon.classList.remove('ui-spinning');start.focus();stop.disabled=true;announce('Animação parada.');};
     },
     'fundos-componentes'() {
-      $('#ui-surface').onchange=event=>{$('#ui-surface-preview').dataset.surface=event.target.value;};
+      const surface = $('#ui-surface-preview');
+      const control = $('#ui-background-play');
+      const video = $('#ui-background-video');
+      $('#ui-surface').onchange = event => {
+        const mode = event.target.value;
+        surface.dataset.surface = mode;
+        control.hidden = video.hidden = mode !== 'video';
+        video.pause();
+      };
+      control.onclick = async () => {
+        if (!video.paused) { video.pause(); return; }
+        try { await video.play(); }
+        catch { control.textContent = 'Tentar reproduzir vídeo de fundo'; }
+      };
+      video.onplay = () => { control.textContent = 'Pausar vídeo de fundo'; };
+      video.onpause = () => { control.textContent = 'Reproduzir vídeo de fundo'; };
+    },
+    'barra-inferior'() {
+      const toggle = $('#ui-bottom-toggle');
+      const nav = $('#ui-bottom-bar');
+      const compact = $('#ui-bottom-compact');
+      let open = false;
+      const render = () => {
+        const basic = variant.value === 'basic';
+        toggle.hidden = basic;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open?'Ocultar atalhos':'Mostrar atalhos';
+        nav.hidden = !basic && !open;
+        nav.classList.toggle('ui-bottom-compact', compact.checked);
+      };
+      variant.onchange = () => { open = false; render(); };
+      compact.onchange = render;
+      toggle.onclick = () => { open = !open; render(); };
     },
     trilha() {
       const select=$('#ui-crumb-level'), divider=$('#ui-crumb-divider');
@@ -197,17 +276,48 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       };
     },
     'plugins-legados'() {
-      const target=$('#ui-legacy-target'), init=$('#ui-init'), stop=$('#ui-disable');
-      function set(enabled) {
-        target.hidden=!enabled;
-        target.open=false;
-        init.disabled=enabled;
-        stop.disabled=!enabled;
-        (enabled?stop:init).focus();
-        announce(enabled?'Demonstração inicializada.':'Demonstração desativada.');
+      const initialized = $('#ui-legacy-target'), init = $('#ui-init'), stop = $('#ui-disable');
+      function setInitialized(enabled) {
+        initialized.hidden = !enabled;
+        initialized.open = false;
+        init.disabled = enabled;
+        stop.disabled = !enabled;
+        (enabled ? stop : init).focus();
+        announce(enabled ? 'Demonstração inicializada.' : 'Demonstração desativada.');
       }
-      init.onclick=()=>set(true);
-      stop.onclick=()=>set(false);
+      init.onclick = () => setInitialized(true);
+      stop.onclick = () => setInitialized(false);
+      const target = $('.ui-legacy-scroll');
+      const pager = $('#ui-legacy-pages');
+      const prev = $('#ui-legacy-prev'), next = $('#ui-legacy-next'), numbered = $('#ui-legacy-page');
+      let current = 0;
+      const render = () => {
+        const mode = variant.value;
+        const paginated = ['simple','number'].includes(mode);
+        const start = paginated ? current * 4 : 0;
+        target.dataset.uiVariantTarget = mode;
+        pager.hidden = !paginated;
+        numbered.closest('label').hidden = mode !== 'number';
+        numbered.selectedIndex = current;
+        prev.disabled = current === 0;
+        next.disabled = current === 2;
+        $('#ui-legacy-rows').innerHTML = Array.from({length:paginated?4:12}, (_, i) => {
+          const index = i + start;
+          return `<tr><th scope="row">DEMO-${100+index}</th><td>${teams[index%teams.length][1]}</td>
+            <td>Contato fictício ${index+1}</td><td>${index%2?'Concluída':'Em análise'}</td></tr>`;
+        }).join('');
+        announce(paginated?`Página ${current+1} de 3.`:'12 solicitações.');
+      };
+      variant.onchange = () => { current = 0; render(); };
+      prev.onclick = () => { current--; render(); if (prev.disabled) next.focus(); };
+      next.onclick = () => { current++; render(); if (next.disabled) prev.focus(); };
+      numbered.onchange = () => { current = numbered.selectedIndex; render(); };
+      const single = $('#ui-legacy-single'), multiple = $('#ui-legacy-multiple');
+      single.onchange = multiple.onchange = () => {
+        const selected = [...multiple.selectedOptions].map(item=>item.value);
+        $('#ui-legacy-selection').textContent = `Principal: ${single.value}. Participantes: ${selected.join(', ') || 'nenhum'}.`;
+      };
+      render();
     },
     'lista-grupo'() {
       function draw(index) {
@@ -217,10 +327,23 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       }
       for(const item of all('[data-ui-item]')) item.onclick=()=>draw(Number(item.dataset.uiItem));
       draw(0);
+      const list = $('.ui-list-variants');
+      const update = () => {
+        list.dataset.uiVariantTarget = variant.value;
+        list.innerHTML = sections.map(([title,,route], index) =>
+          `<li>${variant.value==='links'?link(title,route):title}${variant.value==='badge'? ` <span class="badge">${index+1}</span>` : ''}</li>`).join('');
+      };
+      variant.onchange = update;
+      update();
     },
     avatar() {$('#ui-avatar-size').onchange=event=>{$('#ui-avatar-group').dataset.size=event.target.value;};},
     'imagem-revelacao'() {
       const toggle=$('#ui-reveal-toggle'), panel=$('#ui-reveal-panel');
+      variant.onchange = () => {
+        const item = media[Number(variant.value)];
+        $('.ui-reveal img').outerHTML = image(item);
+        panel.innerHTML = `<strong>${item.name}</strong><p>${item.alt}</p>${link('Abrir demonstração',item.route)}`;
+      };
       toggle.onclick=()=>{
         panel.hidden=!panel.hidden;
         toggle.setAttribute('aria-expanded',String(!panel.hidden));
@@ -230,16 +353,36 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     imagens() {$('#ui-image-fit').onchange=event=>{$('#ui-image-preview img').style.objectFit=event.target.value;};},
     'galeria-modal'() {
       const dialog=$('#ui-gallery');
-      let trigger;
+      let trigger, index;
+      const draw = () => {
+        const single = trigger.hasAttribute('data-ui-gallery-single');
+        $('#ui-gallery-pane').innerHTML = figure(media[index]) + (single ? '' :
+          `<div class="library-row">${button('Imagem anterior','data-gallery-step="-1"')}${button('Próxima imagem','data-gallery-step="1"')}</div>`);
+        for (const control of all('[data-gallery-step]')) control.onclick = () => {
+          const step = control.dataset.galleryStep;
+          index = (index + Number(step) + media.length) % media.length;
+          draw();
+          $(`[data-gallery-step="${step}"]`).focus();
+        };
+      };
       for(const control of all('[data-ui-gallery]')) control.onclick=()=>{
         trigger=control;
-        $('#ui-gallery-pane').innerHTML=figure(media[Number(control.dataset.uiGallery)]);
+        index=Number(control.dataset.uiGallery);
+        draw();
         dialog.showModal();
       };
       dialog.onclose=()=>{if(trigger?.isConnected)trigger.focus();};
       $('#ui-gallery-pane').onclick=event=>{if(event.target.closest('a'))dialog.close();};
     },
     esqueleto() {
+      const preview = $('#ui-skeleton-area');
+      const update = () => {
+        preview.dataset.color = $('#ui-skeleton-color').value;
+        preview.dataset.size = $('#ui-skeleton-size').value;
+        preview.dataset.motion = String($('#ui-skeleton-motion').checked);
+      };
+      for (const control of all('#ui-skeleton-color, #ui-skeleton-size, #ui-skeleton-motion')) control.onchange = update;
+      update();
       $('#ui-skeleton-start').onclick=event=>{
         const control=event.currentTarget, area=$('#ui-skeleton-area');
         control.disabled=true;
@@ -359,10 +502,45 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
   function carouselControls() {
     let index=0, pointer=null;
     const container=$('.ui-carousel');
+    const slide = $('#ui-slide');
+    const positions = $('#ui-carousel-positions');
+    const rotate = $('#ui-carousel-rotate');
+    let interval;
+    function stopRotation() {
+      clearInterval(interval);
+      interval = undefined;
+      if (rotate) rotate.textContent = 'Iniciar rotação';
+    }
+    if (rotate) rotate.onclick = () => {
+      if (interval) { stopRotation(); return; }
+      rotate.textContent = 'Parar rotação';
+      interval = setInterval(() => {
+        if (!root.isConnected || document.hidden) { stopRotation(); return; }
+        move(1);
+      }, 3000);
+    };
+    container.addEventListener('focusin', event => {
+      if (event.target !== rotate) stopRotation();
+    });
     function draw(){
-      $('#ui-slide').innerHTML=figure(media[index]);
+      const mode = variant.value;
+      container.dataset.mode = mode;
+      slide.innerHTML = mode==='caption' ? figure(media[index]) : image(media[index]) + link('Abrir demonstração', media[index].route);
+      if (rotate) rotate.hidden = mode==='thumb';
+      $('#ui-carousel-prev').parentElement.hidden = ['dots','swipe'].includes(mode);
+      positions.hidden = !['thumb','styled','dots'].includes(mode);
+      const previousFocus = document.activeElement?.dataset.slideIndex;
+      positions.innerHTML = positions.hidden ? '' : media.map((item, i) => button(
+        mode==='thumb'?image(item):String(i+1), `data-slide-index="${i}" aria-pressed="${index===i}" aria-label="Slide ${i+1}"`
+      )).join('');
+      for (const control of all('[data-slide-index]')) control.onclick = () => {
+        index = Number(control.dataset.slideIndex);
+        draw();
+      };
+      if (previousFocus!==undefined) $(`[data-slide-index="${previousFocus}"]`)?.focus();
       announce('Slide '+(index+1)+' de '+media.length+' · '+media[index].name);
     }
+    variant.onchange = () => { stopRotation(); draw(); };
     function move(step){index=(index+step+media.length)%media.length;draw();}
     $('#ui-carousel-prev').onclick=()=>move(-1);
     $('#ui-carousel-next').onclick=()=>move(1);
@@ -372,7 +550,7 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     if(container.dataset.touch==='true'){
       $('#ui-slide').onpointerdown=event=>{if(event.pointerType==='touch')pointer=event.clientX;};
       $('#ui-slide').onpointerup=event=>{
-        if(pointer!==null && Math.abs(event.clientX-pointer)>42)move(event.clientX>pointer?-1:1);
+        if(pointer!==null && Math.abs(event.clientX-pointer)>42) { stopRotation(); move(event.clientX>pointer?-1:1); }
         pointer=null;
       };
       $('#ui-slide').onpointercancel=()=>{pointer=null;};
@@ -386,7 +564,8 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     const visited=index=>indexButtons.forEach((button,i)=>button.setAttribute('aria-current',i===index?'location':'false'));
     const confined=panel.classList.contains('ui-scrollspy');
     const startOf=block=>block.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-panel.clientTop;
-    for(const [index,control] of indexButtons.entries())control.onclick=()=>{
+    for(const [index,control] of indexButtons.entries())control.onclick=event=>{
+      event.preventDefault();
       visited(index);
       blocks[index].focus({preventScroll:true});
       if(confined)panel.scrollTop=startOf(blocks[index]);

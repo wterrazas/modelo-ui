@@ -154,3 +154,5 @@ Componentes está em 120/208 após a verificação de 32 critérios em botões, 
 Formulários está em 49/89 após a verificação de 15 critérios de marcação, seletores e rótulos flutuantes. A frente 1 está em 337/467, com 130 pendências. [Evidências](../reports/formularios-selecoes.md).
 
 Controles de formulário está em 5/6. Formulários chegou a 54/89 e a frente 1 a 342/467, com 125 pendências. [Evidências](../reports/formularios-controles.md)
+
+A frente 1 alcançou 444/467 (95,1%). A rodada verificou 77 critérios de Componentes e 25 de Formulários em 23 páginas. Restam 11 em Componentes, 10 em Formulários e 2 em Mapas. [Evidências por rota](../reports/frente1-variantes.md).

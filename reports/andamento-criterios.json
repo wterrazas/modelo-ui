@@ -247,39 +247,42 @@
     "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/anchor": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Basic Anchor Tag» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Basic Anchor Tag"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/animated-icons": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Loading Animation Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Featured Animation Example» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Loading Animation Example",
       "Featured Animation Example"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/background": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Image Background» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Video Background» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Image Background",
       "Video Background"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/badges": {
     "verified": [
@@ -292,15 +295,16 @@
     "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/bottom-bar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Structure» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Options» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Structure",
       "Options"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/breadcrumbs": {
     "verified": [
@@ -398,28 +402,28 @@
   },
   "modules/components/carousel/bootstrap": {
     "verified": [
-      "Avançar slides por botão e por tecla de seta."
-    ],
-    "pending": [
+      "Avançar slides por botão e por tecla de seta.",
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Styled Carousel» com a rota local e verificar seus estados.",
       "Comparar o exemplo «With Captions» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Fade Example» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Styled Carousel",
       "With Captions",
       "Fade Example"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/carousel/swiper": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Swiper with thumbnail» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Swiper without thumbnail» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Swiper without navigation» com a rota local e verificar seus estados.",
+      "Comparar o exemplo «Swiper without navigation» com a rota local e verificar seus estados."
+    ],
+    "pending": [
       "Comparar o exemplo «Swiper without navigation example» com a rota local e verificar seus estados."
     ],
     "examples": [
@@ -427,7 +431,8 @@
       "Swiper without thumbnail",
       "Swiper without navigation",
       "Swiper without navigation example"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/collapse": {
     "verified": [
@@ -464,8 +469,7 @@
     "evidence": "reports/movimento-reduzido.md"
   },
   "modules/components/dropdowns": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Dropdown Link» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Button Variant» com a rota local e verificar seus estados.",
@@ -480,6 +484,7 @@
       "Comparar o exemplo «Dividers» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Forms» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Dropdown Link",
@@ -494,11 +499,11 @@
       "Headers",
       "Dividers",
       "Forms"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/jquery-components": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Default Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Simple Pagination» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Number Pagination» com a rota local e verificar seus estados.",
@@ -507,6 +512,7 @@
       "Comparar o exemplo «Single Select» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Multiple Select» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Default Example",
       "Simple Pagination",
@@ -515,11 +521,11 @@
       "Fixed Columns",
       "Single Select",
       "Multiple Select"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/list-group": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Active Item» com a rota local e verificar seus estados.",
       "Comparar o exemplo «List group flush» com a rota local e verificar seus estados.",
@@ -527,6 +533,7 @@
       "Comparar o exemplo «List group background» com a rota local e verificar seus estados.",
       "Comparar o exemplo «List group with Link» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Active Item",
@@ -534,7 +541,8 @@
       "List group with badge",
       "List group background",
       "List group with Link"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/modals": {
     "verified": [
@@ -699,8 +707,7 @@
     "evidence": "reports/componentes-navegacao.md"
   },
   "modules/components/pictures/avatar": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Circular» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Square» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Soft» com a rota local e verificar seus estados.",
@@ -709,7 +716,9 @@
       "Comparar o exemplo «Emoji» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Status» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizes» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Avatar Group» com a rota local e verificar seus estados.",
+      "Comparar o exemplo «Avatar Group» com a rota local e verificar seus estados."
+    ],
+    "pending": [
       "Comparar o exemplo «Avatar Group Dense» com a rota local e verificar seus estados."
     ],
     "examples": [
@@ -723,70 +732,71 @@
       "Sizes",
       "Avatar Group",
       "Avatar Group Dense"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/pictures/figures": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Caption Alignment» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Caption Alignment"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/pictures/hoverbox": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Change Image» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Change Image"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/pictures/images": {
     "verified": [
-      "Alterar o encaixe da imagem e conferir a aplicação de cover."
-    ],
-    "pending": [
+      "Alterar o encaixe da imagem e conferir a aplicação de cover.",
       "Comparar o exemplo «Responsive images» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Image thumbnails» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Aligning images» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Responsive images",
       "Image thumbnails",
       "Aligning images"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/pictures/lightbox": {
     "verified": [
-      "Ampliar uma imagem, fechar com Escape e devolver o foco ao acionador."
-    ],
-    "pending": [
+      "Ampliar uma imagem, fechar com Escape e devolver o foco ao acionador.",
       "Comparar o exemplo «Gallery» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Simple Image» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Gallery",
       "Simple Image"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/placeholder": {
     "verified": [
-      "Mostrar carregamento e trocar o esqueleto pela confirmação."
-    ],
-    "pending": [
-      "Comparar o exemplo «Examples» com a rota local e verificar seus estados.",
+      "Mostrar carregamento e trocar o esqueleto pela confirmação.",
       "Comparar o exemplo «Width» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Color» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizing» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Animation» com a rota local e verificar seus estados."
+    ],
+    "pending": [
+      "Comparar o exemplo «Examples» com a rota local e verificar seus estados."
     ],
     "examples": [
       "Examples",
@@ -795,7 +805,7 @@
       "Sizing",
       "Animation"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/popovers": {
     "verified": [
@@ -887,19 +897,19 @@
     "evidence": "reports/componentes-feedback.md"
   },
   "modules/components/timeline": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Timeline with media» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Timeline with media"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/toasts": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Stacking» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Live Toast» com a rota local e verificar seus estados.",
@@ -907,6 +917,7 @@
       "Comparar o exemplo «Color schemes» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Custom Content» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Stacking",
@@ -914,7 +925,8 @@
       "Translucent",
       "Color schemes",
       "Custom Content"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/tooltips": {
     "verified": [
@@ -929,21 +941,22 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/components/treeview": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Stripe Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Select Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Stripe with select Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Structure» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic Example",
       "Stripe Example",
       "Select Example",
       "Stripe with select Example",
       "Structure"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/components/typed-text": {
     "verified": [
@@ -1049,13 +1062,12 @@
     "verified": [
       "Selecionar ou substituir um arquivo e preservar o anterior quando o novo é recusado.",
       "Selecionar múltiplos arquivos, arrastar, mostrar prévias e recusar tipos ou tamanhos inválidos.",
-      "Exercitar progresso, falha, nova tentativa e cancelamento no envio simulado local."
-    ],
-    "pending": [
+      "Exercitar progresso, falha, nova tentativa e cancelamento no envio simulado local.",
       "Comparar o exemplo «Single File Upload» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Multiple File Upload» com a rota local e verificar seus estados."
     ],
-    "evidence": "reports/formularios-estados.md#seleção-única-de-arquivos",
+    "pending": [],
+    "evidence": "reports/frente1-variantes.md",
     "examples": [
       "Single File Upload",
       "Multiple File Upload"
@@ -1080,16 +1092,15 @@
   "modules/forms/advance/range-slider": {
     "verified": [
       "Ajustar limites da faixa dupla e restaurar os valores iniciais.",
-      "Ajustar por teclado a faixa simples e conferir seus três exemplos de cor."
-    ],
-    "pending": [
+      "Ajustar por teclado a faixa simples e conferir seus três exemplos de cor.",
       "Comparar o exemplo «Default» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Range Connect» com a rota local e verificar seus estados.",
       "Comparar o exemplo «With Pips» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Colored Sliders» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Styling» com a rota local e verificar seus estados."
     ],
-    "evidence": "reports/formularios-estados.md#faixa-dupla-e-resumos-simultâneos",
+    "pending": [],
+    "evidence": "reports/frente1-variantes.md",
     "examples": [
       "Default",
       "Range Connect",
@@ -1153,8 +1164,7 @@
     "evidence": "reports/formularios-controles.md"
   },
   "modules/forms/basic/input-group": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Basic example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Wrapping» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Sizing» com a rota local e verificar seus estados.",
@@ -1162,6 +1172,7 @@
       "Comparar o exemplo «Multiple inputs» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Multiple Addons» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Basic example",
       "Wrapping",
@@ -1169,12 +1180,11 @@
       "Checkboxes and Radios",
       "Multiple inputs",
       "Multiple Addons"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/forms/basic/layout": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Basic form» com a rota local e verificar seus estados.",
+    "verified": [
       "Comparar o exemplo «Horizontal form» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Horizontal form label sizing» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Form grid» com a rota local e verificar seus estados.",
@@ -1184,6 +1194,9 @@
       "Comparar o exemplo «Gutters» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Inline forms» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Utilities» com a rota local e verificar seus estados."
+    ],
+    "pending": [
+      "Comparar o exemplo «Basic form» com a rota local e verificar seus estados."
     ],
     "examples": [
       "Basic form",
@@ -1196,7 +1209,8 @@
       "Gutters",
       "Inline forms",
       "Utilities"
-    ]
+    ],
+    "evidence": "reports/frente1-variantes.md"
   },
   "modules/forms/basic/range": {
     "verified": [
@@ -1261,14 +1275,13 @@
   },
   "modules/forms/wizard": {
     "verified": [
-      "Avançar após validação, revisar os dados, voltar para editar e confirmar o formulário fictício."
-    ],
-    "pending": [
+      "Avançar após validação, revisar os dados, voltar para editar e confirmar o formulário fictício.",
       "Wizard com validação",
       "Wizard com barra de progresso",
       "Wizard com navegação em abas"
     ],
-    "evidence": "reports/wizard-v022.json",
+    "pending": [],
+    "evidence": "reports/frente1-variantes.md",
     "examples": []
   },
   "modules/icons/bootstrap-icons": {

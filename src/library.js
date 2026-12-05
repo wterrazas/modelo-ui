@@ -750,6 +750,41 @@
     }
     queries('[data-demo]').forEach(control=>{control.onclick=()=>toast(control.dataset.demo);});
     if (page.kind==='feedback') {
+      view.insertAdjacentHTML('beforeend', card('Notificações', `<div class="lab">
+        <label class="lab-field">Variante da notificação <select id="demo-toast-mode">
+          <option value="basic">Básica</option><option value="stack">Empilhadas</option><option value="live">Ao vivo</option>
+          <option value="glass">Translúcida</option><option value="color">Com cor</option><option value="custom">Conteúdo personalizado</option>
+        </select></label>
+        ${button('Exibir notificação','id="demo-toast-add"')}
+        <p role="status" id="demo-toast-status"></p>
+        <div id="demo-toast-stack" class="library-stack"></div>
+      </div>`));
+      const mode = one('#demo-toast-mode');
+      const add = one('#demo-toast-add');
+      const stack = one('#demo-toast-stack');
+      const message = one('#demo-toast-status');
+      let sequence = 0;
+      mode.onchange = () => { stack.replaceChildren(); message.textContent = ''; };
+      add.onclick = () => {
+        const variant = mode.value;
+        const number = ++sequence;
+        if (variant !== 'stack') stack.replaceChildren();
+        const notice = document.createElement('article');
+        notice.className = 'lab-toast-notice';
+        notice.dataset.variant = variant;
+        notice.setAttribute('aria-label', 'Notificação ' + number);
+        const body = variant==='live'?'Uma solicitação acaba de chegar.':'Solicitação fictícia disponível.';
+        notice.innerHTML = `<strong>Atendimento</strong><p>${body}</p>
+          ${variant==='custom'?'<a href="#/consulta">Conferir solicitação</a>':''}
+          ${button('Dispensar','aria-label="Dispensar notificação '+number+'"')}`;
+        stack.prepend(notice);
+        notice.querySelector('button').onclick = () => {
+          notice.remove();
+          message.textContent = 'Notificação ' + number + ' dispensada.';
+          (stack.querySelector('button') || add).focus();
+        };
+        message.textContent = 'Notificação ' + number + '. ' + body;
+      };
       const dialog=one('#lib-dialog');
       one('#demo-dialog').onclick=()=>{dialog.returnValue='';dialog.showModal();};
       dialog.onclose=()=>{if(dialog.returnValue==='ok')toast('Operação confirmada');};
