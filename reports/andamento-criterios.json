@@ -1,19 +1,18 @@
 {
   "modules/charts/chartjs": {
     "verified": [
-      "Mudar o período exibido e selecionar o tipo rosca na visualização local."
+      "Mudar o período exibido e selecionar o tipo rosca na visualização local.",
+      "Exemplo «Bar Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Line Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Doughnut Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Pie Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Polar Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Radar Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Bubble Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Scatter Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Combo Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
-    "pending": [
-      "Comparar o exemplo «Bar Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Line Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Doughnut Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Pie Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Polar Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Radar Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Bubble Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Scatter Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Combo Chart» com a rota local e verificar seus estados."
-    ],
+    "pending": [],
     "examples": [
       "Bar Chart",
       "Line Chart",
@@ -25,36 +24,35 @@
       "Scatter Chart",
       "Combo Chart"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/d3js": {
     "verified": [
-      "Mudar o período e conferir as linhas correspondentes na tabela."
+      "Mudar o período e conferir as linhas correspondentes na tabela.",
+      "Exemplo «Packed Bubble Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
-    "pending": [
-      "Comparar o exemplo «Packed Bubble Chart» com a rota local e verificar seus estados."
-    ],
+    "pending": [],
     "examples": [
       "Packed Bubble Chart"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/bar-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Basic bar chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Horizontal bar chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Bar chart with negative value» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Series bar chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Stacked chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Stacked horizontal bar chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Bar race chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Gradient bar chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Mixed chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Water fall chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Bar timeline Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Stacked vertical chart» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Basic bar chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Horizontal bar chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Bar chart with negative value»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Series bar chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Stacked chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Stacked horizontal bar chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Bar race chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Gradient bar chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Mixed chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Water fall chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Bar timeline Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Stacked vertical chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Basic bar chart",
       "Horizontal bar chart",
@@ -68,29 +66,31 @@
       "Water fall chart",
       "Bar timeline Chart",
       "Stacked vertical chart"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/candlestick-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Basic candlestick chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Candlestick mixed chart» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Basic candlestick chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Candlestick mixed chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Basic candlestick chart",
       "Candlestick mixed chart"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/gauge-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Basic gauge chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Gauge progress chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Gauge ring chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Gauge multi ring chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Gauge multi title chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Gauge grade chart» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Basic gauge chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Gauge progress chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Gauge ring chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Gauge multi ring chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Gauge multi title chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Gauge grade chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Basic gauge chart",
       "Gauge progress chart",
@@ -98,60 +98,60 @@
       "Gauge multi ring chart",
       "Gauge multi title chart",
       "Gauge grade chart"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/geo-map": {
     "verified": [
-      "Selecionar uma localização e conferir a atualização dos indicadores e da tabela."
+      "Selecionar uma localização e conferir a atualização dos indicadores e da tabela.",
+      "Exemplo «World map»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Usa map»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
-    "pending": [
-      "Comparar o exemplo «World map» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Usa map» com a rota local e verificar seus estados."
-    ],
+    "pending": [],
     "examples": [
       "World map",
       "Usa map"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/heatmap-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Heatmap Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Heatmap Single Series Chart» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Heatmap Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Heatmap Single Series Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Heatmap Chart",
       "Heatmap Single Series Chart"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/how-to-use": {
     "verified": [
-      "Mudar o período e conferir a atualização dos dados na tabela."
+      "Mudar o período e conferir a atualização dos dados na tabela.",
+      "Exemplo «Echart inside a Tab»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
-    "pending": [
-      "Comparar o exemplo «Echart inside a Tab» com a rota local e verificar seus estados."
-    ],
+    "pending": [],
     "examples": [
       "Echart inside a Tab"
     ],
-    "evidence": "reports/e2e.json"
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/line-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Basic line chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Basic area line chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Stacked line chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Stacked area chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Line marker chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Area pieces chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Step line chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Line gradient chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Dynamic line chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Line log chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Share dataset» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Basic line chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Basic area line chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Stacked line chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Stacked area chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Line marker chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Area pieces chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Step line chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Line gradient chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Dynamic line chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Line log chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Share dataset»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Basic line chart",
       "Basic area line chart",
@@ -164,19 +164,20 @@
       "Dynamic line chart",
       "Line log chart",
       "Share dataset"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/pie-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Pie Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Doughnut Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Doughnut Rounded Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Pie Multiple Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Pie Label Align» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Pie Edge Align» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Nested Pies» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Pie Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Doughnut Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Doughnut Rounded Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Pie Multiple Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Pie Label Align»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Pie Edge Align»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Nested Pies»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Pie Chart",
       "Doughnut Chart",
@@ -185,35 +186,38 @@
       "Pie Label Align",
       "Pie Edge Align",
       "Nested Pies"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/radar-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Radar Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Radar Customized Chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Radar Multiple Chart» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Radar Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Radar Customized Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Radar Multiple Chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Radar Chart",
       "Radar Customized Chart",
       "Radar Multiple Chart"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/charts/echarts/scatter-charts": {
-    "verified": [],
-    "pending": [
-      "Comparar o exemplo «Basic scatter chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Bubble chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Quartet scatter chart» com a rota local e verificar seus estados.",
-      "Comparar o exemplo «Single axis scatter chart» com a rota local e verificar seus estados."
+    "verified": [
+      "Exemplo «Basic scatter chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Bubble chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Quartet scatter chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas.",
+      "Exemplo «Single axis scatter chart»: variante comparada com a referência, renderizada e exercitada com teclado, tabela e configuração nos dois tamanhos e temas."
     ],
+    "pending": [],
     "examples": [
       "Basic scatter chart",
       "Bubble chart",
       "Quartet scatter chart",
       "Single axis scatter chart"
-    ]
+    ],
+    "evidence": "reports/graficos-exemplos.md"
   },
   "modules/components/accordion": {
     "verified": [],

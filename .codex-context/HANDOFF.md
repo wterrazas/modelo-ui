@@ -81,3 +81,7 @@ O painel calcula a verificação parcial a partir de `reports/andamento-criterio
 ### Mapa completo da frente 1
 
 As 109 páginas de `modules` têm registro em `reports/andamento-criterios.json`. O mapa foi montado do inventário e dos títulos de exemplos do HTML do Falcon 3.26.0 consultado para as 109 referências. Para páginas com títulos genéricos ou sem marcação de âncora, os critérios descrevem o comportamento do exemplo. `examples` guarda os títulos observados. `evidence` é obrigatória ao registrar um critério verificado. Preserve a classificação parcial e complete os critérios em aberto conforme revisar a referência. O build do painel acusa páginas da frente sem registro.
+
+### Gráficos da frente 1
+
+As 12 rotas de gráficos têm **Exemplos do gráfico**, com 60 variantes inventariadas. A configuração fica em `src/chart-examples.js`. Os 64 critérios mapeados do grupo estão verificados, quatro na suíte geral e 60 na [matriz de exemplos](../reports/chart-examples.json). Para repetir, use `npm run build` e `python scripts/verify-chart-examples.py`. A [revisão dos exemplos](../reports/graficos-exemplos.md) registra referências, resultados e o limite da verificação. A classificação integral segue sujeita à auditoria de equivalência da página.

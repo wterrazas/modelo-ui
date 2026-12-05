@@ -10,3 +10,5 @@
 O build copia os arquivos necessários de Chart.js (MIT), D3 (ISC), Apache ECharts (Apache-2.0), TopoJSON Client (ISC), World Atlas (ISC), Bootstrap Icons (MIT), Feather (MIT), Material Icons (Apache-2.0) e Font Awesome Free. A fonte do Font Awesome é distribuída sob SIL OFL 1.1, conforme o arquivo de licença da distribuição. Os avisos de licença e o NOTICE do ECharts são preservados em `dist/vendor/licenses/`. Os dados geográficos do World Atlas derivam de Natural Earth, em domínio público.
 
 As imagens usadas no carrossel e o vídeo curto são derivados de capturas do próprio Modelo Banpará UI. O vídeo é distribuído localmente em WebM com legendas WebVTT.
+
+- US Atlas 3.0.1, TopoJSON de estados usado no exemplo de mapa dos EUA. Dados do U.S. Census Bureau. [Licença ISC](media/us-atlas-LICENSE.txt) · [Projeto](https://github.com/topojson/us-atlas/tree/v3.0.1).

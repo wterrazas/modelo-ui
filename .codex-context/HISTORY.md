@@ -103,3 +103,5 @@ O editor ganhou comandos de lista numerada e citação, com prévia semântica e
 O painel passou a detalhar critérios verificados e pendentes por página, com links para as evidências. A visão de cada frente mostra o total de critérios conhecidos e quantas páginas entraram no cálculo.
 
 O painel recebeu o mapa das 109 referências da frente 1, organizado por família. Cada página tem critérios, acesso à referência e à rota local, além de evidência quando há verificações registradas. A visão geral usa o novo escopo de 467 critérios.
+
+As 12 páginas de gráficos receberam coleções de exemplos com Chart.js, D3 e ECharts. Os 60 exemplos novos e os quatro critérios anteriores fecharam o mapa da família em 64 de 64. O painel mostra o total verificado junto ao nome de cada família.

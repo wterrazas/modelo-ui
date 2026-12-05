@@ -955,3 +955,9 @@ body.dark #library-view {
   --validation-error: #ae1720;
 }
 body.dark
+.chart-examples{display:grid;gap:1rem;min-width:0}
+.chart-examples .library-row{align-items:end}
+.chart-example-stage{position:relative;width:100%;height:clamp(18rem,48vw,25rem);margin-block:.6rem}
+.chart-example-stage svg{display:block;width:100%;height:100%}
+.chart-example-code{max-height:21rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.chart-examples [role="tab"][aria-selected="true"]{outline:1px solid currentColor}

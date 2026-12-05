@@ -900,7 +900,10 @@
     document.title=title+' | Modelo Banpará';
     view.innerHTML=`<div class="pageheading"><div class="breadcrumbs" role="navigation" aria-label="Localização"><a href="#inicio">Início</a> / <a href="#/catalogo">Catálogo</a>${page?' / '+escape(page.group):''}</div>
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;
-    if (page) (renderers[page.kind] || simple)(page);
+    if (page) {
+      (renderers[page.kind] || simple)(page);
+      banparaRenderChartExamples(view,page,{card,escape,copy});
+    }
     else view.insertAdjacentHTML('beforeend','<p><a class="btn" href="#/catalogo">Voltar ao catálogo</a></p>');
     if (focusHeading) one('h1').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});

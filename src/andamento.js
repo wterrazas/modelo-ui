@@ -58,20 +58,22 @@
     if (!front.mapped) append(group, 'p', 'Sem base de critérios nesta frente.');
     const families = new Map();
     for (const page of front.pages.filter(page => criteria[page.id])) {
+      const record = criteria[page.id];
+      const count = record.verified.length;
+      const total = count + record.pending.length;
       let parent = group;
       if (page.family) {
         if (!families.has(page.family)) {
           const family = append(group, 'details', '');
-          families.set(page.family, { element: family, summary: append(family, 'summary', ''), count: 0 });
+          families.set(page.family, { element: family, summary: append(family, 'summary', ''), pages: 0, checked: 0, total: 0 });
         }
         const family = families.get(page.family);
-        family.count += 1;
-        family.summary.textContent = `${page.family} · ${family.count} páginas`;
+        family.pages += 1;
+        family.checked += count;
+        family.total += total;
+        family.summary.textContent = `${page.family} · ${family.pages} páginas · ${family.checked}/${family.total} verificados (${percent(family.checked, family.total)})`;
         parent = family.element;
       }
-      const record = criteria[page.id];
-      const count = record.verified.length;
-      const total = count + record.pending.length;
       const detail = append(parent, 'details', '');
       append(detail, 'summary', `${page.localTitle ?? page.title} · ${count}/${total} verificados · ${percent(count, total)}`);
       const links = append(detail, 'ul', '');
