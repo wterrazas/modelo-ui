@@ -36,7 +36,10 @@ function banparaUtilityLab(view, page, {card, copy}) {
     clearfix: ['Contenção', '<span class="util-float-chip">Equipe</span>'+note, [
       ['Sem contenção','display:block'],['Conter flutuação','display:flow-root']]],
     'colored-links': ['Tom',link,[
-      ['Primário','--sample-link:var(--primary)'],['Texto','--sample-link:var(--text)']]],
+      ['Primário','--sample-link:var(--primary)'],
+      ['Cinza do tema','--sample-link:color-mix(in srgb,var(--text) 65%,var(--muted))'],
+      ['Cor do texto','--sample-link:var(--text)'],
+      ['Sublinhado deslocado','--sample-link:var(--primary);--sample-link-offset:.28em;--sample-link-thickness:.15em']]],
     colors: ['Tom e opacidade','<p>Mensagem sobre o protocolo de exemplo.</p>',[
       ['Padrão','color:var(--text)'],['Secundário','color:var(--muted)'],['Primário','color:var(--primary)'],['Texto a 85%','color:color-mix(in srgb,var(--text) 85%,transparent)']]],
     display: ['Exibição','<span class="util-reveal">Conteúdo complementar</span><span>Próximo conteúdo</span><p class="util-print-only">Visível apenas na impressão</p>',[
@@ -76,7 +79,9 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Compacta','height:7rem;overflow:auto'],['Ampliada','height:13rem;overflow:auto']]],
     position: ['Posição','<span class="util-marker">Novo</span><p>Painel de atendimento</p>',[
       ['Canto superior','position:relative;--sample-top:.4rem;--sample-bottom:auto'],
-      ['Canto inferior','position:relative;--sample-top:auto;--sample-bottom:.4rem']]],
+      ['Canto inferior','position:relative;--sample-top:auto;--sample-bottom:.4rem'],
+      ['No fluxo','position:relative;--sample-marker-position:static'],
+      ['Centro do painel','position:relative;min-height:8rem;--sample-top:50%;--sample-marker-left:50%;--sample-marker-right:auto;--sample-marker-transform:translate(-50%,-50%)']]],
     ratio: ['Proporção','<div class="util-ratio">Área de prévia</div>',[
       ['1:1','--sample-ratio:1'],['4:3','--sample-ratio:4/3'],['16:9','--sample-ratio:16/9'],['21:9','--sample-ratio:21/9']]],
     sizing: ['Dimensão','<div class="util-size">Bloco dimensionado</div>',[
@@ -88,14 +93,30 @@ function banparaUtilityLab(view, page, {card, copy}) {
       ['Compacto','display:flex;flex-wrap:wrap;gap:.25rem;padding:.35rem'],['Regular','display:flex;flex-wrap:wrap;gap:.65rem;padding:1rem'],
       ['Amplo','display:flex;flex-wrap:wrap;gap:1rem;padding:1.5rem'],
       ['Margem entre itens','display:flex;flex-wrap:wrap;--sample-item-margin:.75rem']]],
-    'stretched-link': ['Área do link',`<p>Consulta de registros</p>${link}`,[
-      ['Somente texto','--sample-stretch:none'],['Todo o cartão','--sample-stretch:block']]],
+    'stretched-link': ['Área do link',`<div class="util-link-surface"><p>Consulta de registros</p>${link}</div>`,[
+      ['Somente texto','--sample-stretch:none'],
+      ['Todo o cartão','position:relative;--sample-stretch:block'],
+      ['Somente a região interna','position:relative;--sample-link-position:relative;--sample-stretch:block']]],
     'text-truncation': ['Comportamento',`<p class="util-long">${long}</p>`,[
       ['Quebrar linhas','--sample-wrap:normal;--sample-overflow:visible'],['Linha única','--sample-wrap:nowrap;--sample-overflow:hidden']]],
-    typography: ['Tamanho','<p>Atendimento regional</p>',[
-      ['Pequeno','font-size:.875rem'],['Corpo','font-size:1rem'],['Título','font-size:1.4rem;font-weight:700']]],
-    'vertical-align': ['Alinhamento','Linha de texto <span class="util-inline-block">Ícone</span> com elemento em linha.',[
-      ['Linha de base','--sample-align:baseline'],['Centro','--sample-align:middle'],['Topo','--sample-align:top']]],
+    typography: ['Recurso tipográfico', '<h3 class="util-type-heading">Atendimento regional</h3><p class="util-type-text">Consulte os registros da sua unidade.</p>',[
+      ['Família sem serifa','font-family:system-ui,sans-serif'],
+      ['Família monoespaçada','font-family:monospace'],
+      ['Título semântico','--sample-heading-size:1.5rem'],
+      ['Aparência de título no parágrafo','--sample-type-size:1.35rem;--sample-type-weight:700'],
+      ['Título personalizado','--sample-heading-color:var(--primary);--sample-heading-size:1.8rem'],
+      ['Peso do texto','--sample-type-weight:700'],
+      ['Título de destaque','--sample-heading-size:2.25rem;--sample-heading-weight:400'],
+      ['Cores do texto','--sample-type-color:var(--primary)'],
+      ['Tamanho responsivo','--sample-type-size:clamp(1rem,2vw,1.5rem)'],
+      ['Transformação em maiúsculas','--sample-type-case:uppercase'],
+      ['Parágrafo introdutório','--sample-type-size:1.25rem;--sample-type-weight:400'],
+      ['Letra capitular','--sample-cap-size:2.4em;--sample-cap-float:left']]],
+    'vertical-align': ['Alinhamento','Linha de texto <span class="util-inline-block">Ícone</span> com elemento em linha.<table class="util-align-table"><caption>Exemplo em célula</caption><tbody><tr><td>Registro demonstrativo</td></tr></tbody></table>',[
+      ['Linha de base','--sample-align:baseline;--sample-cell-align:top'],
+      ['Centro','--sample-align:middle;--sample-cell-align:middle'],
+      ['Topo','--sample-align:top;--sample-cell-align:top'],
+      ['Base da célula','--sample-align:bottom;--sample-cell-align:bottom']]],
     'vertical-rule': ['Divisor','<span>Em fila</span><span aria-hidden="true" class="util-rule"></span><span>Concluídas</span>',[
       ['Sem divisor','display:flex;align-items:center;--sample-rule:transparent'],['Com divisor','display:flex;align-items:center;--sample-rule:var(--primary)']]],
     visibility: ['Visibilidade','<span class="util-visibility">Espaço reservado</span><span>Próximo conteúdo</span>',[

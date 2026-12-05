@@ -1440,17 +1440,18 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/colored-links": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Grays» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Link utilities» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Grays",
       "Link utilities"
-    ]
+    ],
+    "evidence": "reports/utilitarios-revisao-final.md"
   },
   "modules/utilities/colors": {
     "verified": [
@@ -1569,17 +1570,18 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/position": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Common values» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Arrange Elements» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Center Elements» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Common values",
       "Arrange Elements",
       "Center Elements"
-    ]
+    ],
+    "evidence": "reports/utilitarios-revisao-final.md"
   },
   "modules/utilities/ratio": {
     "verified": [
@@ -1618,15 +1620,16 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/stretched-link": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Identifying the containing block» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Identifying the containing block"
-    ]
+    ],
+    "evidence": "reports/utilitarios-revisao-final.md"
   },
   "modules/utilities/text-truncation": {
     "verified": [
@@ -1639,8 +1642,7 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/typography": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Font Family» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Headings» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Headings with classes» com a rota local e verificar seus estados.",
@@ -1653,6 +1655,7 @@
       "Comparar o exemplo «Lead» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Dropcap» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Font Family",
       "Headings",
@@ -1665,18 +1668,20 @@
       "Text Transformation",
       "Lead",
       "Dropcap"
-    ]
+    ],
+    "evidence": "reports/utilitarios-revisao-final.md"
   },
   "modules/utilities/vertical-align": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Example» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Vertical Alignment With Table Cells» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Example",
       "Vertical Alignment With Table Cells"
-    ]
+    ],
+    "evidence": "reports/utilitarios-revisao-final.md"
   },
   "modules/utilities/vertical-rule": {
     "verified": [

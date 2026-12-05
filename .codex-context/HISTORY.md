@@ -115,3 +115,5 @@ Os exemplos de Utilitários CSS receberam opacidade de texto, exibição por lar
 As demonstrações de bordas e fundos foram ampliadas e os 13 critérios mapeados das duas páginas foram verificados em Chromium.
 
 A demonstração de Flexbox ganhou 20 variantes, cobrindo os 13 critérios mapeados da página. Os fluxos foram verificados por teclado nos dois temas e larguras.
+
+A revisão de links, posicionamento, tipografia e alinhamento vertical concluiu os 21 critérios restantes de Utilitários CSS.

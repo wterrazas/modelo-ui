@@ -311,7 +311,7 @@ body.dark .lab :is(input,textarea,select){color-scheme:dark}
 .util-float-chip{float:var(--sample-float,right);margin:.2rem .5rem;padding:1rem .55rem}
 .util-focus:focus-visible{outline:var(--sample-ring) solid var(--primary);outline-offset:4px}
 .util-icon-link{display:inline-flex;flex-direction:var(--sample-flow);align-items:center;gap:.35rem}
-.util-marker{position:absolute;right:.4rem;top:var(--sample-top);bottom:var(--sample-bottom)}
+.util-marker{position:var(--sample-marker-position,absolute);right:var(--sample-marker-right,.4rem);left:var(--sample-marker-left,auto);top:var(--sample-top);bottom:var(--sample-bottom);transform:var(--sample-marker-transform,none)}
 .util-position{min-height:7rem;padding-right:4.2rem}
 .util-ratio>div{aspect-ratio:var(--sample-ratio);max-width:17rem;background:var(--soft);display:grid;place-items:center;padding:.5rem}
 .util-size{width:var(--sample-size,auto);height:var(--sample-height,auto);max-width:100%;padding:.45rem;background:var(--soft);overflow-wrap:anywhere}
@@ -997,3 +997,11 @@ body.dark
 .utility-sample.util-flex>span{flex:var(--demo-item-flex,0 1 auto);min-width:0}
 .utility-sample.util-flex>span:first-child{flex:var(--demo-first-flex,var(--demo-item-flex,0 1 auto));align-self:var(--demo-first-align,auto);order:var(--demo-first-order,0)}
 .utility-sample.util-flex>span:last-child{margin-inline-start:var(--demo-last-margin,0)}
+
+.util-colored-links a{text-underline-offset:var(--sample-link-offset,auto);text-decoration-thickness:var(--sample-link-thickness,auto)}
+.util-link-surface{position:var(--sample-link-position,static);max-width:19rem;padding:.75rem;background:var(--soft)}
+.util-typography .util-type-heading{color:var(--sample-heading-color,var(--text));font-size:var(--sample-heading-size,1.25rem);font-weight:var(--sample-heading-weight,600)}
+#library-view .util-typography .util-type-text{font-size:var(--sample-type-size,1rem);font-weight:var(--sample-type-weight,400);color:var(--sample-type-color,var(--text));text-transform:var(--sample-type-case,none);line-height:1.5}
+.util-type-text::first-letter{font-size:var(--sample-cap-size,inherit);float:var(--sample-cap-float,none);line-height:1}
+.util-align-table{margin-block-start:.75rem;white-space:normal}
+.util-align-table td{height:4.5rem;vertical-align:var(--sample-cell-align,top);background:var(--soft)}

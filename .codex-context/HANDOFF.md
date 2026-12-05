@@ -99,3 +99,5 @@ Em Utilitários CSS, as rotas de cor, exibição e dimensões concluíram seus n
 Bordas e fundos fecharam seus 13 critérios mapeados. Nas duas rotas, o seletor alterna os exemplos e a seção de propriedades mostra a configuração atual. A frente 1 ainda tem 274 critérios pendentes. Para retomar, consulte o [relatório](../reports/utilitarios-bordas-fundos.md) e o painel.
 
 Flexbox concluiu os 13 critérios mapeados. Em `#/flex`, o seletor percorre as 20 variantes e as propriedades mostram a configuração atual. Consulte o [relatório](../reports/utilitarios-flex.md). A frente 1 permanece com 261 critérios pendentes, e as frentes 2 a 9 aguardam o fechamento para iniciar o mapeamento.
+
+Os 72 critérios de Utilitários CSS estão verificados. As cinco últimas páginas foram links coloridos, posicionamento, link estendido, tipografia e alinhamento vertical. A frente 1 ainda tem 240 critérios pendentes em Componentes, Formulários e Mapas. A auditoria de equivalência integral segue separada. Após o fechamento da frente 1, mapeie as 99 páginas restantes sem iniciar a verificação delas. [Relatório](../reports/utilitarios-revisao-final.md).
