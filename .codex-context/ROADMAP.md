@@ -18,3 +18,7 @@ Em `#/mascara`, o telefone brasileiro aceita colagem integral com `+55` e manté
 Em `#/data`, já estão disponíveis a correção da ordem do período, o atalho para um dia, a limpeza, a duração inclusiva e a navegação até o limite final de agendamento. A próxima revisão pode voltar à equivalência de feedback em `#/validacao`.
 
 Em `#/validacao`, a limpeza por formulário já reinicia a validação e devolve o foco ao primeiro campo. A próxima revisão compara o feedback visual dos grupos de campos, incluindo o prefixo do identificador e a seleção com aceite.
+
+O feedback visual do identificador e do aceite em `#/validacao` foi revisado. O próximo recorte é `#/faixa-dupla`, com foco na edição por teclado e no encontro dos limites.
+
+Na próxima rodada de acessibilidade de `#/validacao`, diferencie os nomes das regiões de resumo quando dois formulários exibirem o mesmo número de erros. Reproduza enviando os cards de seleção e de tooltips em branco, sem limpar o primeiro, e verifique a regra `landmark-unique` do axe-core.

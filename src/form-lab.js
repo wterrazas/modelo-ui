@@ -168,7 +168,7 @@ function banparaFormLab(view, page, {copy,card}) {
     idPrefix:'lab-tooltip',
     tooltips:true,
     fields:[
-      {name:'identificador',title:'Identificador fictício',attributes:'required pattern="[A-Za-z0-9_]+"',
+      {name:'identificador',title:'Identificador fictício',prefix:'@',attributes:'required pattern="[A-Za-z0-9_]+"',
         hint:'Use letras, números ou sublinhado.',missing:'Informe um identificador fictício.',
         invalid:'O identificador deve conter apenas letras, números ou sublinhado.',success:'Identificador válido.'},
       {name:'cidade',title:'Cidade de exemplo',attributes:'required maxlength="80"',trim:true,
@@ -424,12 +424,13 @@ function banparaFormLab(view, page, {copy,card}) {
         <div class="library-row"><button type="button" class="btn secondary" data-apply-date-time>Aplicar data e hora</button></div>`:''}
       </details>`:''}
       ${fields.map(({name,id=`${idPrefix}-${name}`,title,attributes,hint,prefix,options,checkbox})=>{
-        const controlAttributes=`id="${id}" name="${name}" ${attributes}${hint?` aria-describedby="${id}-hint"`:''}`;
+        const controlAttributes=`id="${id}" name="${name}" ${attributes}${prefix?` aria-labelledby="${id}-label"`:''}${hint?` aria-describedby="${id}-hint"`:''}`;
         const input=options?`<select ${controlAttributes}><option value="">Selecione uma área</option>
           ${options.map(option=>`<option>${option}</option>`).join('')}</select>`:
           `<input ${checkbox?'type="checkbox" ':''}${controlAttributes}>`;
         const control=checkbox?`<label class="lab-validation-check">${input}<span>${title}</span></label>`:
-          label(title,prefix?`<span class="lab-input-group"><span aria-hidden="true">${prefix}</span>${input}</span>`:input);
+          prefix?`<label class="lab-field"><span id="${id}-label">${title}</span>
+            <span class="lab-input-group"><span aria-hidden="true">${prefix}</span>${input}</span></label>`:label(title,input);
         return `<div class="lab-validation-field">
           ${control}
           <p id="${idPrefix}-feedback-${name}"${tooltips?' class="lab-validation-tooltip"':''} hidden></p>

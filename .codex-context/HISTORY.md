@@ -81,3 +81,5 @@
 Os marcos até a transferência registram o desenvolvimento no workspace pessoal. O snapshot da transferência é o primeiro commit do repositório Git de desenvolvimento.
 
 - Ao retomar a `main` no Cloud, foi adicionada a limpeza independente dos três exemplos em `#/validacao`, com retorno de foco e reinício da validação.
+
+- O prefixo do identificador passou a compartilhar a borda de validação do campo. O aceite recebeu cores de feedback nos dois temas e manteve o destaque de foco.

@@ -120,6 +120,43 @@ body.dark #library-view .lab-validation-field:not([data-valid]) .lab-validation-
 .lab-input-group{display:flex;align-items:center}
 .lab-input-group > span{padding:.6rem;background:var(--soft);border-radius:5px 0 0 5px}
 .lab-validation-field .lab-input-group > span{flex:none;white-space:nowrap}
+#library-view .lab-validation-field {
+  --validation-error: #ff8f96;
+}
+#library-view .lab-validation-field .lab-input-group {
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+#library-view .lab-validation-field .lab-input-group > span {
+  display: grid;
+  place-items: center;
+  border-inline-end: 1px solid var(--line);
+  border-radius: 4px 0 0 4px;
+}
+#library-view .lab-validation-field .lab-input-group > input {
+  border: 0;
+  border-radius: 0 4px 4px 0;
+}
+#library-view .lab-validation-field .lab-input-group:has(input[aria-invalid=true]),
+#library-view .lab-validation-field .lab-input-group:has(input[aria-invalid=true]) > span {
+  border-color: var(--validation-error);
+  color: var(--validation-error);
+}
+#library-view .lab-validation-field[data-valid] :is(.lab-input-group, .lab-input-group > span) {
+  border-color: var(--validation-positive);
+  color: var(--validation-positive);
+}
+#library-view .lab-validation-field .lab-validation-check input[aria-invalid=true]:not(:focus-visible) {
+  outline-color: var(--validation-error);
+}
+#library-view .lab-validation-field[data-valid] .lab-validation-check input {
+  accent-color: var(--validation-positive);
+}
+#library-view .lab-validation-field .lab-input-group:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 .lab-preview{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:.75rem;margin-bottom:.75rem}
 .lab-floating{position:relative}
 .lab .lab-floating input{padding:1.35rem .7rem .35rem}
@@ -803,3 +840,8 @@ body.dark #library-view {
 #lab-booking-calendar [aria-disabled=true]{color:var(--muted);cursor:not-allowed}
 
 [data-clear-native-temporal]{margin-top:.5rem}
+
+#library-view .lab-validation-field {
+  --validation-error: #ae1720;
+}
+body.dark

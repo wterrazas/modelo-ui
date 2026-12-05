@@ -96,3 +96,7 @@ Os controles de período foram exercitados com inversão, redução a um dia, li
 Em `#/validacao`, os três exemplos podem ser reiniciados separadamente. A limpeza por teclado foi exercitada em 390 × 844 e 1440 × 900, nos temas claro e escuro, com retorno de foco e sem rolagem horizontal. [Revisão dos formulários](../reports/formularios-estados.md#limpeza-dos-exemplos-de-validação).
 
 O comando `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações de acessibilidade amostrais, sem violações detectadas pelo axe-core.
+
+O prefixo `@` do identificador passou a compartilhar a borda do campo, e o aceite passou a usar as cores de erro e confirmação. Foram verificados os estados inicial, inválido, válido e limpo em 390 × 844 e 1440 × 900, nos temas claro e escuro. [Revisão dos formulários](../reports/formularios-estados.md#feedback-visual-nos-grupos-de-campos).
+
+Nesta revisão, `npm test` passou com 332 verificações de ponta a ponta, 10 comparações visuais e 104 verificações amostrais de acessibilidade sem violações na seleção de regras WCAG da suíte. A checagem adicional com todos os critérios confirmou a ocorrência preexistente de `landmark-unique` com dois resumos abertos.

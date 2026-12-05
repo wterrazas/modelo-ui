@@ -44,10 +44,10 @@ Use o [protótipo aprovado](../reference/modelo-banpara-hero-original.html) como
 
 O repositório GitHub contém o código de desenvolvimento. Quando uma entrega mudar o site, publique a `main` no GitHub e atualize a distribuição estática no mesmo [Modelo Banpará UI no Sites](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site). O [guia de publicação](ENVIRONMENT.md#publicação-no-sites) descreve a retomada.
 
-O acesso ao projeto existente do Sites foi restabelecido. Use o mesmo projeto configurado em `.openai/hosting.json` e associe cada distribuição ao commit correspondente da `main`.
+Use o mesmo projeto configurado em `.openai/hosting.json` e associe cada distribuição ao commit correspondente da `main` quando o conector confirmar acesso.
 
 ## Retomada da validação de formulários
 
-Em `#/validacao`, os três formulários têm **Limpar formulário**. Para reproduzir, envie um exemplo inválido, acione a limpeza por teclado e confira os campos vazios, o foco no primeiro campo e o desaparecimento do resumo. As instruções permanentes continuam disponíveis e os outros formulários conservam seus dados. A próxima revisão deve cobrir o feedback visual dos grupos de campos da referência, incluindo o prefixo do identificador e a seleção com aceite, nos dois temas.
+Em `#/validacao`, os três formulários têm **Limpar formulário**. Para reproduzir, envie um exemplo inválido, acione a limpeza por teclado e confira os campos vazios, o foco no primeiro campo e o desaparecimento do resumo. As instruções permanentes continuam disponíveis e os outros formulários conservam seus dados.
 
-Nesta sessão, o conector do Sites devolveu `Sites project not found` para o projeto configurado. A distribuição permanece pendente de acesso pelo workspace Business.
+A revisão visual de `#/validacao` alinhou o prefixo do identificador à borda do campo e aplicou os estados de erro e confirmação ao aceite. Para reproduzir, envie os cards de tooltips e de seleção em branco, corrija pelo resumo e confira a transição de cores. Limpe o formulário para verificar o retorno ao estado inicial. O próximo recorte é comparar `#/faixa-dupla` com o Range Slider da referência, exercitando teclado, encontro dos limites e atualização dos valores. Nesta retomada, o Sites retornou os metadados do projeto, mas a emissão de credencial de escrita respondeu `Sites project not found`. A publicação permanece pendente.

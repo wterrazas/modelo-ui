@@ -204,3 +204,11 @@ A revisão visual e o axe-core cobriram ordem incorreta, período corrigido e fo
 ### Limpeza dos exemplos de validação
 
 A ação **Limpar formulário** reinicia somente o exemplo em uso. Remove erros, confirmações e associações a mensagens transitórias. O foco volta para o primeiro campo, as instruções permanentes são preservadas e o próximo envio volta a iniciar a validação.
+
+### Feedback visual nos grupos de campos
+
+Em `#/validacao`, o prefixo do identificador compartilha a borda do campo nos estados inicial, inválido e válido. O foco de teclado envolve o grupo e continua visível quando há erro. O aceite usa outline de erro e cor de confirmação quando marcado após a validação. O resumo e as mensagens dos campos continuam disponíveis durante a correção.
+
+Em uma checagem adicional do axe-core com todos os critérios ativos, dois resumos abertos com o mesmo número de erros acionaram a regra de boas práticas `landmark-unique`. Os títulos dos resumos são gerados pela contagem de erros. Cada região precisa de um nome que também identifique seu formulário.
+
+A mesma ocorrência de `landmark-unique` foi reproduzida com o formulário do commit anterior.
