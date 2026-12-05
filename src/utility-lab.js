@@ -5,10 +5,34 @@ function banparaUtilityLab(view, page, {card, copy}) {
   const link='<a href="#/consulta">Abrir consulta</a>';
   const scenarios = {
     background: ['Superfície', '<p>Conteúdo de exemplo</p>', [
-      ['Padrão','background:var(--card)'],['Destaque','background:var(--soft)'],['Página','background:var(--bg)']]],
-    borders: ['Estilo', '<p>Caixa de exemplo</p>', [
-      ['Contínua','border:2px solid var(--primary);border-radius:0'],['Tracejada','border:2px dashed var(--primary);border-radius:0'],
-      ['Arredondada','border:2px solid var(--primary);border-radius:1rem']]],
+      ['Padrão','background:var(--card)'],
+      ['Destaque sutil','background:var(--soft)'],
+      ['Página','background:var(--bg)'],
+      ['Cinza claro','background:#eef1f5;color:#172842'],
+      ['Cinza escuro','background:#344054;color:#fff'],
+      ['Gradiente','background:linear-gradient(120deg,var(--card),var(--soft));color:var(--text)'],
+      ['Cor e texto combinados','background:var(--text);color:var(--card)']]],
+    borders: ['Estilo da borda', '<p>Caixa de exemplo</p>', [
+      ['Contínua','border:2px solid var(--primary);border-radius:0'],
+      ['Tracejada','border:2px dashed var(--primary);border-radius:0'],
+      ['Arredondada','border:2px solid var(--primary);border-radius:1rem'],
+      ['Somente borda superior','border:0;border-top:2px solid var(--primary)'],
+      ['Somente borda direita','border:0;border-right:2px solid var(--primary)'],
+      ['Somente borda inferior','border:0;border-bottom:2px solid var(--primary)'],
+      ['Somente borda esquerda','border:0;border-left:2px solid var(--primary)'],
+      ['Sem borda superior','border:2px solid var(--primary);border-top-width:0'],
+      ['Sem borda direita','border:2px solid var(--primary);border-right-width:0'],
+      ['Sem borda inferior','border:2px solid var(--primary);border-bottom-width:0'],
+      ['Sem borda esquerda','border:2px solid var(--primary);border-left-width:0'],
+      ['Sem borda','border:0'],
+      ['Cantos superiores arredondados','border:2px solid var(--primary);border-radius:1rem 1rem 0 0'],
+      ['Cápsula','border:2px solid var(--primary);border-radius:999px'],
+      ['Largura de 1 px','border:1px solid var(--primary)'],
+      ['Largura de 3 px','border:3px solid var(--primary)'],
+      ['Largura de 5 px','border:5px solid var(--primary)'],
+      ['Pontilhada','border:3px dotted var(--primary)'],
+      ['Dupla','border:4px double var(--primary)'],
+      ['Cor neutra','border:2px solid var(--text)']]],
     clearfix: ['Contenção', '<span class="util-float-chip">Equipe</span>'+note, [
       ['Sem contenção','display:block'],['Conter flutuação','display:flow-root']]],
     'colored-links': ['Tom',link,[

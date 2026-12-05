@@ -1388,25 +1388,25 @@
     "evidence": "reports/catalogos-mapas-tabelas.md"
   },
   "modules/utilities/background": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Theme colors» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Gray shades» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Background Gradient» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Subtle colors» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Color and background» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Theme colors",
       "Gray shades",
       "Background Gradient",
       "Subtle colors",
       "Color and background"
-    ]
+    ],
+    "evidence": "reports/utilitarios-bordas-fundos.md"
   },
   "modules/utilities/borders": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Border» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Additive» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Subtractive» com a rota local e verificar seus estados.",
@@ -1416,6 +1416,7 @@
       "Comparar o exemplo «Border Width» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Border Color» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Border",
       "Additive",
@@ -1425,7 +1426,8 @@
       "Border Style",
       "Border Width",
       "Border Color"
-    ]
+    ],
+    "evidence": "reports/utilitarios-bordas-fundos.md"
   },
   "modules/utilities/clearfix": {
     "verified": [

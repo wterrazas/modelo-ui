@@ -111,3 +111,5 @@ A frente 1 ampliou os catálogos de ícones e acrescentou exemplos de indicadore
 O contador recebeu formatos inteiro, decimal e monetário. Os fluxos de contador e texto animado foram verificados com e sem preferência por movimento reduzido. O roteiro passou a registrar que o mapeamento das 99 páginas das frentes seguintes vem após a conclusão da frente 1.
 
 Os exemplos de Utilitários CSS receberam opacidade de texto, exibição por largura de tela e na impressão, altura relativa ao painel e medidas relativas à janela. Os nove critérios das três páginas foram registrados após os testes.
+
+As demonstrações de bordas e fundos foram ampliadas e os 13 critérios mapeados das duas páginas foram verificados em Chromium.

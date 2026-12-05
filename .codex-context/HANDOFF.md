@@ -95,3 +95,5 @@ Use `npm ci`, `npm run build` e `python scripts/verify-catalogs-maps-tables.py`.
 A próxima sessão deve continuar a verificação da frente 1. Após os 100% dos critérios mapeados dessa frente, cadastre critérios das 99 páginas das frentes 2 a 9. A verificação das frentes seguintes será conduzida conforme solicitação do usuário. Consulte o [roteiro](ROADMAP.md#ordem-de-mapeamento-e-verificação).
 
 Em Utilitários CSS, as rotas de cor, exibição e dimensões concluíram seus nove critérios mapeados. Consulte o [relatório](../reports/utilitarios-exibicao.md). A frente 1 ainda tem 287 critérios pendentes. Entre eles estão seletores nativos e teclado virtual em aparelho físico, além de validação manual com leitores de tela. A publicação da base das frentes 2 a 9 aguarda o fechamento da frente 1.
+
+Bordas e fundos fecharam seus 13 critérios mapeados. Nas duas rotas, o seletor alterna os exemplos e a seção de propriedades mostra a configuração atual. A frente 1 ainda tem 274 critérios pendentes. Para retomar, consulte o [relatório](../reports/utilitarios-bordas-fundos.md) e o painel.

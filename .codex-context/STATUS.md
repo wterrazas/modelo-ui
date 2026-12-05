@@ -136,3 +136,5 @@ Nesta rodada, as seis famílias solicitadas passaram de 46 para 103 critérios v
 Os critérios conhecidos do contador e do texto animado foram exercitados com teclado, nos dois temas e nas duas larguras, com e sem movimento reduzido. Componentes está em 25/208. A frente 1 está em 171/467. As 99 páginas das frentes 2 a 9 aguardam o fechamento da frente 1 para o mapeamento, conforme a ordem solicitada. [Evidências](../reports/movimento-reduzido.md).
 
 Utilitários CSS passou a 25/72 com nove critérios de cor, exibição e dimensões testados por teclado e com impressão emulada. A frente 1 está em 180/467. [Relatório](../reports/utilitarios-exibicao.md).
+
+Utilitários CSS está em 38/72 após a verificação de 13 critérios de bordas e fundos. A frente 1 está em 193/467. [Evidências](../reports/utilitarios-bordas-fundos.md).
