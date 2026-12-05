@@ -1,4 +1,4 @@
-"""Audit the simulated recovery, confirmation, reset, lock and sign-out pages."""
+"""Audit the simulated sign-in, registration, recovery, confirmation, reset, lock and sign-out pages."""
 import json
 from collections import defaultdict
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -77,7 +77,83 @@ def audit_case(page, base, flow, variant):
           rule => [rule.id, rule.nodes.map(node => node.target)])""")
         assert not violations, violations
 
-    if flow == 'confirm-mail':
+    if flow == 'login':
+        go('login')
+        invalid(email, 'valueMissing', 'Simular acesso')
+        email.fill('invalido')
+        invalid(email, 'typeMismatch', 'Simular acesso')
+        email.fill(AUTH_EMAIL)
+        invalid(password, 'valueMissing', 'Simular acesso')
+        reveal.press('Space')
+        expect(password).to_have_attribute('type', 'text')
+        reveal.press('Space')
+        expect(password).to_have_attribute('type', 'password')
+        for provider in ('Google', 'Facebook'):
+            press('Simular com ' + provider)
+            expect(result).to_contain_text('Opção ' + provider + ' simulada localmente.')
+        follow('Recuperar acesso', 'recuperacao')
+        follow('Cadastro fictício', 'registro')
+        follow('Acesso', 'login')
+        opener = auth.get_by_role('button', name='Abrir acesso em diálogo')
+        opener.press('Enter')
+        expect(auth.get_by_role('dialog', name='Acesso fictício')).to_be_visible()
+        expect(email).to_be_focused()
+        page.keyboard.press('Escape')
+        expect(opener).to_be_focused()
+        email.fill(AUTH_EMAIL)
+        password.fill(AUTH_PASSWORD)
+        remember = auth.get_by_role('checkbox', name='Lembrar e-mail fictício neste navegador')
+        remember.check()
+        accessibility()
+        press('Simular acesso')
+        expect(page).to_have_url(url('sessao'))
+        expect(auth).to_contain_text('Sessão ativa')
+        follow('Abrir acesso', 'login')
+        expect(email).to_have_value(AUTH_EMAIL)
+        expect(password).to_have_value('')
+        expect(remember).to_be_checked()
+        remember.uncheck()
+        page.reload()
+        expect(email).to_have_value('')
+    elif flow == 'register':
+        go('registro')
+        name = auth.get_by_label('Nome fictício', exact=True)
+        invalid(name, 'valueMissing', 'Simular cadastro')
+        name.fill('Pessoa Exemplo')
+        invalid(email, 'valueMissing', 'Simular cadastro')
+        email.fill(AUTH_EMAIL)
+        invalid(password, 'valueMissing', 'Simular cadastro')
+        password.fill(AUTH_PASSWORD)
+        repeat.fill('Diferente123!')
+        invalid(repeat, 'customError', 'Simular cadastro')
+        repeat.fill(AUTH_PASSWORD)
+        terms = auth.get_by_role('checkbox', name='Aceito os termos da demonstração')
+        invalid(terms, 'valueMissing', 'Simular cadastro')
+        terms_link = auth.get_by_role('link', name='Ler termos da demonstração')
+        terms_link.press('Enter')
+        expect(auth.get_by_role('dialog', name='Termos da demonstração')).to_be_visible()
+        auth.get_by_role('button', name='Fechar termos').press('Enter')
+        expect(terms_link).to_be_focused()
+        reveal.press('Space')
+        expect(repeat).to_have_attribute('type', 'text')
+        expect(auth.locator('#auth-strength')).to_contain_text('alta')
+        for provider in ('Google', 'Facebook'):
+            press('Simular com ' + provider)
+            expect(result).to_contain_text('Opção ' + provider + ' simulada localmente.')
+        terms.check()
+        press('Simular cadastro')
+        expect(result).to_have_text('Cadastro fictício validado.')
+        expect(result).to_be_focused()
+        expect(password).to_have_value('')
+        expect(repeat).to_have_value('')
+        expect(password).to_have_attribute('type', 'password')
+        expect(terms).not_to_be_checked()
+        accessibility()
+        follow('Abrir confirmação de e-mail', 'confirmacao-email')
+        expect(auth.locator('#auth-recipient')).to_have_text(AUTH_EMAIL)
+        follow('Voltar ao acesso', 'login')
+        expect(email).to_have_value('')
+    elif flow == 'confirm-mail':
         go('confirmacao-email')
         expect(auth.locator('#auth-recipient')).to_have_text('pessoa@example.test')
         expect(auth).to_contain_text('Nenhum e-mail será enviado.')
@@ -168,12 +244,14 @@ def audit_case(page, base, flow, variant):
 
     assert page.evaluate("""value => [localStorage, sessionStorage].every(
       storage => Object.values(storage).every(entry => !entry.includes(value)))""", AUTH_PASSWORD)
-    if flow == 'forgot-password':
+    if flow in ('forgot-password', 'register'):
         assert page.evaluate("""value => [localStorage, sessionStorage].every(
           storage => Object.values(storage).every(entry => !entry.includes(value)))""", AUTH_EMAIL)
 
 
 SLUGS = {
+    'login': 'login',
+    'register': 'registro',
     'confirm-mail': 'confirmacao-email',
     'forgot-password': 'recuperacao',
     'reset-password': 'redefinicao',
@@ -183,7 +261,7 @@ SLUGS = {
 CASES = {
     f'pages/authentication/{variant}/{flow}': (flow, variant)
     for variant in ('simple', 'card', 'split')
-    for flow in SLUGS if flow != 'logout' or variant == 'simple'
+    for flow in SLUGS
 }
 
 

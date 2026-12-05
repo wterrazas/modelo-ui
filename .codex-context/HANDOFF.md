@@ -177,3 +177,5 @@ A quarta rodada confirmou mais 15 páginas de componentes, formulários e coleç
 A quinta rodada confirmou mais 17 páginas, entre guias, páginas de erro, histórico e seis componentes. O inventário está em 65/208. Os procedimentos e casos exercitados estão no [relatório da rodada](../reports/equivalencia-integral-rodada-5.md).
 
 A sexta rodada confirmou mais 13 páginas de autenticação. O inventário está em 78/208. O novo roteiro cobre confirmação, recuperação, redefinição e bloqueio nas três apresentações e encerramento na variante simples. [Relatório](../reports/equivalencia-integral-rodada-6.md)
+
+A sétima rodada acrescenta oito páginas de autenticação, dez de utilitários CSS e duas de FAQ. Para reproduzir, execute os três roteiros do relatório antes de regenerar a cobertura. Retome pelas 110 páginas ainda parciais e confira as variantes do fluxo antes de confirmar cada referência. [Relatório](../reports/equivalencia-integral-rodada-7.md)

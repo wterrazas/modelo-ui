@@ -174,6 +174,56 @@
       }
     ]
   },
+  "pages/faq/faq-basic": {
+    "route": "#/faq-simples",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "pages/faq/faq-accordion": {
+    "route": "#/faq-acordeao",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
   "documentation/gulp": {
     "route": "#/guia-build",
     "scenarios": [

@@ -1,4 +1,54 @@
 {
+  "pages/authentication/simple/login": {
+    "route": "#/login",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "pages/authentication/simple/register": {
+    "route": "#/registro",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
   "pages/authentication/simple/confirm-mail": {
     "route": "#/confirmacao-email",
     "scenarios": [
@@ -124,6 +174,56 @@
       }
     ]
   },
+  "pages/authentication/card/login": {
+    "route": "#/login-card",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "pages/authentication/card/register": {
+    "route": "#/registro-card",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
   "pages/authentication/card/confirm-mail": {
     "route": "#/confirmacao-email-card",
     "scenarios": [
@@ -224,6 +324,81 @@
       }
     ]
   },
+  "pages/authentication/card/logout": {
+    "route": "#/sessao-card",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "pages/authentication/split/login": {
+    "route": "#/login-split",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "pages/authentication/split/register": {
+    "route": "#/registro-split",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
   "pages/authentication/split/confirm-mail": {
     "route": "#/confirmacao-email-split",
     "scenarios": [
@@ -301,6 +476,31 @@
   },
   "pages/authentication/split/lock-screen": {
     "route": "#/bloqueio-split",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "pages/authentication/split/logout": {
+    "route": "#/sessao-split",
     "scenarios": [
       {
         "width": 390,

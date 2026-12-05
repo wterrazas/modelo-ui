@@ -90,6 +90,16 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
     const byCategory=page.id==='faq-categorias', accordion=['faq','faq-acordeao'].includes(page.id);
     show('Perguntas e respostas',`<div class="library-prose">${byCategory?'<label>Categoria <select id="supporting-faq-category"><option>Todas</option><option>Navegação</option><option>Dados</option><option>Aparência</option></select></label>':''}
       <div id="supporting-faq" ${byCategory?'class="library-grid"':''}></div></div>`);
+    if (page.id==='faq-simples') {
+      show('A resposta foi útil?',`<div class="library-row" role="group" aria-label="A resposta foi útil?">
+        ${['Sim','Não'].map(label=>button(label,'data-faq-vote aria-pressed="false"')).join('')}
+        </div>${status}`);
+      const votes=[...view.querySelectorAll('[data-faq-vote]')];
+      for (const vote of votes) vote.onclick=()=>{
+        for (const other of votes) other.setAttribute('aria-pressed',String(other===vote));
+        announce('Resposta registrada nesta página: '+vote.textContent+'.');
+      };
+    }
     function draw(category='Todas') {
       const entries=faq.filter(([group])=>category==='Todas' || group===category);
       $('#supporting-faq').innerHTML=entries.map(([group,question,answer])=>accordion?

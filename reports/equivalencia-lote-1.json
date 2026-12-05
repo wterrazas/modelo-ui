@@ -3239,7 +3239,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/borders",
@@ -3279,7 +3279,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/clearfix",
@@ -3359,7 +3359,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/colors",
@@ -3399,7 +3399,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/display",
@@ -3479,7 +3479,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/float",
@@ -3599,7 +3599,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/icon-link",
@@ -3679,7 +3679,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/position",
@@ -3799,7 +3799,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/spacing",
@@ -3839,7 +3839,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/stretched-link",
@@ -3959,7 +3959,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/utilities/vertical-align",

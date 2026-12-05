@@ -129,6 +129,48 @@ def faq(page, base):
     follow(page, base, integrate.get_by_role('link', name='Abrir o Playground'), 'playground')
 
 
+def faq_basic(page, base):
+    questions = page.locator('#supporting-faq section')
+    expect(questions).to_have_count(8)
+    for question in questions.all():
+        expect(question.get_by_role('heading', level=3)).to_be_visible()
+        expect(question.locator('p')).not_to_be_empty()
+    follow(page, base, questions.first.get_by_role('link', name='o catálogo'), 'catalogo')
+    feedback = page.get_by_role('group', name='A resposta foi útil?')
+    yes = feedback.get_by_role('button', name='Sim')
+    no = feedback.get_by_role('button', name='Não')
+    status = page.locator('#supporting-status')
+    yes.press('Enter')
+    expect(yes).to_have_attribute('aria-pressed', 'true')
+    expect(status).to_contain_text('Sim')
+    page.keyboard.press('Tab')
+    expect(no).to_be_focused()
+    no.press('Space')
+    expect(no).to_have_attribute('aria-pressed', 'true')
+    expect(yes).to_have_attribute('aria-pressed', 'false')
+    expect(status).to_contain_text('Não')
+    page.reload()
+    expect(yes).to_have_attribute('aria-pressed', 'false')
+    expect(no).to_have_attribute('aria-pressed', 'false')
+
+
+def faq_accordion(page, base):
+    questions = page.locator('#supporting-faq details')
+    expect(questions).to_have_count(8)
+    expect(page.locator('#supporting-faq details[open]')).to_have_count(0)
+    for question in questions.all():
+        summary = question.locator('summary')
+        summary.press('Enter')
+        expect(summary).to_be_focused()
+        expect(page.locator('#supporting-faq details[open]')).to_have_count(1)
+        expect(question.locator('p')).to_be_visible()
+    questions.last.locator('summary').press('Space')
+    expect(page.locator('#supporting-faq details[open]')).to_have_count(0)
+    questions.first.locator('summary').press('Enter')
+    follow(page, base, questions.first.get_by_role('link', name='o catálogo'), 'catalogo')
+    questions.first.locator('summary').press('Enter')
+
+
 def build_guide(page, base):
     copy_guide(page, 'npm run build:andamento')
     expect(page.locator('#library-view dl')).to_contain_text('npm run dev')
@@ -327,6 +369,8 @@ CASES = {
     'documentation/customization/styling': ('#/guia-estilos', styling),
     'documentation/design-file': ('#/guia-design', design),
     'documentation/faq': ('#/faq', faq),
+    'pages/faq/faq-basic': ('#/faq-simples', faq_basic),
+    'pages/faq/faq-accordion': ('#/faq-acordeao', faq_accordion),
     'documentation/gulp': ('#/guia-build', build_guide),
     'changelog': ('#/historico-versoes', history),
     'pages/errors/404': ('#/erro-404', missing_page),

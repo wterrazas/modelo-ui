@@ -666,7 +666,7 @@
       ${pass?'<p><label><input type="checkbox" id="auth-reveal"> Mostrar senha fictícia</label></p>':''}
       ${flow==='login'?'<p><label><input type="checkbox" id="auth-remember"> Lembrar e-mail fictício neste navegador</label></p>':''}
       ${registration?`<p><label><input type="checkbox" id="auth-terms" required> Aceito os termos da demonstração</label> ·
-      <a href="#/privacidade" id="auth-terms-link">Ler termos da demonstração</a></p>`:''}
+      <a href="#/privacidade" id="auth-terms-link" aria-haspopup="dialog" aria-controls="auth-terms-dialog">Ler termos da demonstração</a></p>`:''}
       ${registration||reset?'<p id="auth-strength" role="status">Use ao menos oito caracteres.</p>':''}
       <button class="btn">${recovery?'Simular recuperação':reset?'Simular redefinição':registration?'Simular cadastro':'Simular acesso'}</button>
       <p id="auth-result" role="status"></p>
@@ -752,7 +752,7 @@
         const result=one('#auth-result');
         result.textContent=messages[flow];
         if (recovery) one('#auth-recovery-notice').hidden=false;
-        if (recovery || reset) {
+        if (recovery || reset || registration) {
           result.tabIndex=-1;
           result.focus();
         }

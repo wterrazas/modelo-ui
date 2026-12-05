@@ -181,3 +181,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A quinta rodada confirmou mais 17 páginas. Foram revistos guias de configuração e build, controles de tema, recuperação de erros, histórico, paginação, grupos, avatares, carregamento, carrossel e hierarquia.
 
 - A sexta rodada confirmou mais 13 páginas de autenticação. A recuperação passou a abrir o aviso com o destinatário da demonstração e a manter a variante até a redefinição.
+
+- A sétima rodada acrescenta os fluxos de acesso e cadastro nas três apresentações, o encerramento em card e tela dividida, as variantes de dez utilitários e o feedback de utilidade no FAQ em lista. [Relatório](../reports/equivalencia-integral-rodada-7.md)

@@ -214,6 +214,190 @@ def verify(page, reference):
         page.keyboard.press('Tab')
         expect(group.get_by_role('link')).to_be_focused()
         assert group.bounding_box()['width'] > 1
+    else:
+        verify_extended(page, reference, choice, sample)
+
+
+def verify_extended(page, reference, choice, sample):
+    def select(label):
+        choice.select_option(label=label)
+
+    def css(target, prop):
+        return target.evaluate('(element, prop) => getComputedStyle(element).getPropertyValue(prop)', prop)
+
+    def options(prefix):
+        return [label for label in choice.locator('option').all_text_contents() if label.startswith(prefix)]
+
+    def distinct(labels, target, prop):
+        results = set()
+        for label in labels:
+            select(label)
+            results.add(css(target, prop))
+        assert len(results) == len(labels), (labels, results)
+
+    def verify_breakpoint(label, width, target, measurement):
+        original = page.viewport_size
+        select(label)
+        try:
+            page.set_viewport_size({**original, 'width': width-1})
+            smaller = measurement(target)
+            page.set_viewport_size({**original, 'width': width})
+            assert measurement(target) > smaller, label
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        finally:
+            page.set_viewport_size(original)
+
+    palette = ['Primário','Secundário','Sucesso','Perigo','Aviso','Informação','Claro','Escuro']
+    if reference == 'background':
+        distinct(palette + options('Cinza'), sample, 'background-color')
+        distinct([label+' sutil' for label in palette], sample, 'background-color')
+        distinct([label+' em gradiente' for label in palette], sample, 'background-image')
+        for label in palette:
+            select(label+' com texto de contraste')
+            expect(sample.locator('p')).to_have_css('background-color', 'rgba(0, 0, 0, 0)')
+            assert css(sample, 'background-color') != 'rgba(0, 0, 0, 0)'
+    elif reference == 'borders':
+        for side, label in zip(['top','right','bottom','left'], ['superior','direita','inferior','esquerda'], strict=True):
+            for prefix, width in [('Somente borda ', '2px'), ('Sem borda ', '0px')]:
+                select(prefix+label)
+                for other in ('top','right','bottom','left'):
+                    expected = width if other == side else ('0px' if width == '2px' else '2px')
+                    expect(sample).to_have_css(f'border-{other}-width', expected)
+        for size in range(1,6):
+            select(f'Largura de {size} px')
+            expect(sample).to_have_css('border-top-width',f'{size}px')
+        for label, style in [('Contínua','solid'),('Tracejada','dashed'),('Pontilhada','dotted'),('Dupla','double')]:
+            select(label)
+            expect(sample).to_have_css('border-top-style',style)
+        distinct(palette + options('Cinza') + ['Preto','Branco'], sample, 'border-top-color')
+        distinct([label+' sutil' for label in palette], sample, 'border-top-color')
+        distinct(options('Raio ')+['Circular','Cápsula'], sample, 'border-radius')
+    elif reference == 'colored-links':
+        link = sample.get_by_role('link',name='Abrir consulta')
+        distinct(palette + options('Cinza'), link, 'color')
+        select('Sublinhado deslocado e opacidade ao apontar ou focar')
+        assert float(css(link,'text-underline-offset').removesuffix('px')) == float(css(link,'font-size').removesuffix('px'))*.25
+        old = css(link,'text-decoration-color')
+        link.focus()
+        assert css(link,'text-decoration-color') != old
+        expect(link).to_have_css('text-decoration-color',css(link,'color'))
+        link.press('Enter')
+        expect(page).to_have_url(page.url.split('#')[0]+'#/consulta')
+    elif reference == 'colors':
+        text = sample.locator('p')
+        distinct(palette + options('Cinza'), text, 'color')
+        distinct([label+' em destaque' for label in palette], text, 'color')
+        distinct(options('Opacidade')+['Preto a 50%','Branco a 50%'], text, 'color')
+        assert css(text,'color').endswith('0.5)')
+    elif reference == 'flex':
+        first = sample.locator('span').first
+        for label, prop, value in [
+            ('Em bloco','display','flex'),('Em linha','display','inline-flex'),
+            ('Linha','flex-direction','row'),('Linha invertida','flex-direction','row-reverse'),
+            ('Coluna','flex-direction','column'),('Coluna invertida','flex-direction','column-reverse'),
+            ('Quebrar em linhas','flex-wrap','wrap'),('Manter em uma linha','flex-wrap','nowrap'),
+            ('Quebrar linhas em ordem inversa','flex-wrap','wrap-reverse'),
+        ]:
+            select(label)
+            expect(sample).to_have_css(prop,value)
+        distinct(options('Justificar:'), sample, 'justify-content')
+        distinct(options('Alinhar itens:'), sample, 'align-items')
+        distinct(options('Alinhar o primeiro item:'), first, 'align-self')
+        distinct(options('Alinhar linhas:')+['Alinhar as linhas no centro','Distribuir espaço entre as linhas'], sample, 'align-content')
+        for label, prop in [('Preencher o espaço com todos os itens','flex-grow'),
+                            ('Expandir só o primeiro item','flex-grow'),('Encolher só o primeiro item','flex-shrink')]:
+            select(label)
+            expect(first).to_have_css(prop,'1')
+        for position in range(1,4):
+            select(f'Mover item {position} para o início')
+            expect(sample.locator('span').nth(position-1)).to_have_css('order','-1')
+        select('Empurrar o primeiro item com margem automática')
+        assert float(css(first,'margin-inline-end').removesuffix('px')) > 0
+        select('Empurrar o último item com margem automática')
+        assert float(css(sample.locator('span').last,'margin-inline-start').removesuffix('px')) > 0
+        select('Empurrar o primeiro item ao topo')
+        assert float(css(first,'margin-block-end').removesuffix('px')) > 0
+    elif reference == 'grid':
+        def columns(element):
+            return len(css(element,'grid-template-columns').split())
+        expect(page.get_by_role('region',name='Faixas da grade').get_by_role('row')).to_have_count(7)
+        for label, count in [('Uma',1),('Duas',2),('Doze colunas com itens de quatro unidades',12),('Larguras diferentes',3)]:
+            select(label)
+            assert columns(sample)==count
+        for width in [576,768,992,1200,1400]:
+            verify_breakpoint(f'Três colunas a partir de {width} px',width,sample,columns)
+        select('Grade aninhada')
+        assert columns(sample.locator('.util-grid-nested')) == 2
+        select('Inverter a ordem das colunas')
+        expect(sample.get_by_text('Suporte',exact=True)).to_have_css('order','-1')
+    elif reference == 'overlayscrollbar':
+        region = page.get_by_role('region', name='Registros com rolagem')
+        for label in ('Compacta','Ampliada'):
+            select(label)
+            expect(region).to_have_css('scrollbar-width','thin')
+            assert region.evaluate('el => el.scrollHeight > el.clientHeight')
+            region.focus()
+            region.press('End')
+            handle = region.element_handle()
+            page.wait_for_function('(el) => el.scrollTop >= el.scrollHeight - el.clientHeight - 1', arg=handle)
+            expect(region.get_by_text('Registro demonstrativo 12', exact=True)).to_be_in_viewport()
+            region.press('Home')
+            page.wait_for_function('(el) => el.scrollTop === 0', arg=handle)
+            expect(region).to_be_focused()
+    elif reference == 'sizing':
+        box = sample.locator('.util-size')
+        def measure(element, property):
+            return float(css(element,property).removesuffix('px'))
+        for size in (25,50,75,100):
+            select(f'Largura {size}%')
+            available = sample.evaluate("el => el.clientWidth - 2*parseFloat(getComputedStyle(el).paddingLeft)")
+            assert abs(measure(box,'width') - available*size/100) < 2
+            select(f'Altura {size}%')
+            available = sample.evaluate("el => el.clientHeight - 2*parseFloat(getComputedStyle(el).paddingTop)")
+            assert abs(measure(box,'height') - available*size/100) < 2
+            for label, prop in [('Altura','height'),('Altura mínima','min-height'),('Altura máxima','max-height')]:
+                select(f'{label} de {size}% da janela')
+                assert abs(measure(box,prop) - page.viewport_size['height']*size/100) < 2
+        select('Limitar largura ao painel')
+        assert box.bounding_box()['width'] < sample.bounding_box()['width']
+        for label in ('Largura da janela','Largura mínima da janela'):
+            select(label)
+            assert abs(measure(box,'width') - page.viewport_size['width']) < 2
+        for width in (576,768,992,1200):
+            verify_breakpoint(f'Altura de 75% da janela a partir de {width} px',width,box,lambda el: measure(el,'height'))
+    elif reference == 'spacing':
+        assert len(options('Lacuna')) == 12
+        distinct(options('Lacuna'), sample, 'gap')
+        expect(sample).to_have_css('display','grid')
+        for label, prefix in [('Margem','margin'),('Preenchimento','padding')]:
+            for side, suffix in [('topo','-block-start'),('base','-block-end'),('início','-inline-start'),('fim','-inline-end')]:
+                distinct(options(f'{label}: {side} '), sample, prefix+suffix)
+        select('Centralizar por margem automática')
+        assert css(sample,'margin-inline-start') == css(sample,'margin-inline-end')
+        assert css(sample,'margin-inline-start') != '0px'
+        breakpoint = page.get_by_label('Aplicar a partir de')
+        for width in (576,768,992,1200,1400):
+            breakpoint.select_option(str(width))
+            verify_breakpoint('Lacuna 11',width,sample,lambda el:float(css(el,'column-gap').removesuffix('px')))
+            expect(page.locator('#utility-code')).to_contain_text(f'@media (min-width: {width}px)')
+        breakpoint.select_option('0')
+    elif reference == 'typography':
+        text = sample.locator('.util-type-text')
+        heading = sample.locator('.util-type-heading')
+        distinct(options('Família'), text, 'font-family')
+        distinct(options('Aparência de título '), text, 'font-size')
+        distinct([label for label in options('Peso ') if label.rsplit(' ', 1)[-1].isdigit()], text, 'font-weight')
+        distinct(options('Título de destaque '), heading, 'font-size')
+        distinct([label for label in options('Tamanho ') if label.rsplit(' ', 1)[-1].isdigit()], text, 'font-size')
+        distinct(options('Cor '), text, 'color')
+        distinct(options('Ênfase '), text, 'color')
+        for width in (576,768,992,1200):
+            verify_breakpoint(f'Texto ampliado a partir de {width} px',width,text,lambda el:float(css(el,'font-size').removesuffix('px')))
+        for label, value in [('Transformação em maiúsculas','uppercase'),('Transformação em minúsculas','lowercase'),('Inicial maiúscula em cada palavra','capitalize')]:
+            select(label)
+            expect(text).to_have_css('text-transform',value)
+        select('Letra capitular')
+        assert text.evaluate("el => getComputedStyle(el,'::first-letter').float") == 'left'
 
 
 routes = {
@@ -224,6 +408,10 @@ routes = {
     'position': '#/posicionamento',
     'text-truncation': '#/truncamento', 'vertical-rule': '#/divisor-vertical',
     'visibility': '#/visibilidade', 'visually-hidden': '#/oculto-visual',
+    'background': '#/fundo', 'borders': '#/bordas', 'colored-links': '#/links-coloridos',
+    'colors': '#/cores-utilitarias', 'flex': '#/flex', 'grid': '#/grade',
+    'overlayscrollbar': '#/rolagem', 'sizing': '#/dimensoes', 'spacing': '#/espacamento',
+    'typography': '#/tipografia',
 }
 verified = defaultdict(list)
 with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright() as playwright:
