@@ -138,3 +138,5 @@ Os critérios conhecidos do contador e do texto animado foram exercitados com te
 Utilitários CSS passou a 25/72 com nove critérios de cor, exibição e dimensões testados por teclado e com impressão emulada. A frente 1 está em 180/467. [Relatório](../reports/utilitarios-exibicao.md).
 
 Utilitários CSS está em 38/72 após a verificação de 13 critérios de bordas e fundos. A frente 1 está em 193/467. [Evidências](../reports/utilitarios-bordas-fundos.md).
+
+Flexbox fechou 13/13 critérios mapeados. Utilitários CSS está em 51/72, e a frente 1 está em 206/467. Foram exercitadas 20 variantes, em desktop e celular emulado, nos temas claro e escuro. [Evidências](../reports/utilitarios-flex.md).

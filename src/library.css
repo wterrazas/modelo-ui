@@ -993,3 +993,7 @@ body.dark
 .util-print-only{display:none}
 @media (max-width:600px){.util-reveal{display:var(--sample-narrow-display,var(--sample-display))}}
 @media print{.utility-sample .util-print-only{display:block}}
+.utility-sample.util-flex{gap:.4rem}
+.utility-sample.util-flex>span{flex:var(--demo-item-flex,0 1 auto);min-width:0}
+.utility-sample.util-flex>span:first-child{flex:var(--demo-first-flex,var(--demo-item-flex,0 1 auto));align-self:var(--demo-first-align,auto);order:var(--demo-first-order,0)}
+.utility-sample.util-flex>span:last-child{margin-inline-start:var(--demo-last-margin,0)}

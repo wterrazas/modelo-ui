@@ -113,3 +113,5 @@ O contador recebeu formatos inteiro, decimal e monetário. Os fluxos de contador
 Os exemplos de Utilitários CSS receberam opacidade de texto, exibição por largura de tela e na impressão, altura relativa ao painel e medidas relativas à janela. Os nove critérios das três páginas foram registrados após os testes.
 
 As demonstrações de bordas e fundos foram ampliadas e os 13 critérios mapeados das duas páginas foram verificados em Chromium.
+
+A demonstração de Flexbox ganhou 20 variantes, cobrindo os 13 critérios mapeados da página. Os fluxos foram verificados por teclado nos dois temas e larguras.

@@ -1481,8 +1481,7 @@
     "evidence": "reports/utilitarios-exibicao.md"
   },
   "modules/utilities/flex": {
-    "verified": [],
-    "pending": [
+    "verified": [
       "Comparar o exemplo «Flex Behaviors» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Direction Row» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Direction Column» com a rota local e verificar seus estados.",
@@ -1497,6 +1496,7 @@
       "Comparar o exemplo «Order» com a rota local e verificar seus estados.",
       "Comparar o exemplo «Aligh content» com a rota local e verificar seus estados."
     ],
+    "pending": [],
     "examples": [
       "Flex Behaviors",
       "Direction Row",
@@ -1511,7 +1511,8 @@
       "Wrap",
       "Order",
       "Aligh content"
-    ]
+    ],
+    "evidence": "reports/utilitarios-flex.md"
   },
   "modules/utilities/float": {
     "verified": [

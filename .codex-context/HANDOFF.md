@@ -97,3 +97,5 @@ A próxima sessão deve continuar a verificação da frente 1. Após os 100% dos
 Em Utilitários CSS, as rotas de cor, exibição e dimensões concluíram seus nove critérios mapeados. Consulte o [relatório](../reports/utilitarios-exibicao.md). A frente 1 ainda tem 287 critérios pendentes. Entre eles estão seletores nativos e teclado virtual em aparelho físico, além de validação manual com leitores de tela. A publicação da base das frentes 2 a 9 aguarda o fechamento da frente 1.
 
 Bordas e fundos fecharam seus 13 critérios mapeados. Nas duas rotas, o seletor alterna os exemplos e a seção de propriedades mostra a configuração atual. A frente 1 ainda tem 274 critérios pendentes. Para retomar, consulte o [relatório](../reports/utilitarios-bordas-fundos.md) e o painel.
+
+Flexbox concluiu os 13 critérios mapeados. Em `#/flex`, o seletor percorre as 20 variantes e as propriedades mostram a configuração atual. Consulte o [relatório](../reports/utilitarios-flex.md). A frente 1 permanece com 261 critérios pendentes, e as frentes 2 a 9 aguardam o fechamento para iniciar o mapeamento.
