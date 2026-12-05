@@ -572,6 +572,13 @@
       <div class="library-row"><button class="btn">Salvar localmente</button><button type="reset" class="btn secondary">Limpar campos</button></div>
       <p id="form-result" role="status"></p></form>`));
     const element = one('#library-form');
+    if (page.id==='perfil') {
+      const profile=read(key,{});
+      view.insertAdjacentHTML('beforeend',card('Resumo do perfil',`
+        <dl><dt>Nome</dt><dd id="profile-name">${escape(profile.name || 'Pessoa de demonstração')}</dd>
+        <dt>Área</dt><dd id="profile-area">${escape(profile.area || 'Área não informada')}</dd></dl>
+        <p><a href="#/preferencias">Abrir preferências</a></p>`));
+    }
     for (const [name,value] of Object.entries(read(key, {}))) {
       const control = element.elements.namedItem(name);
       if (control) control.value = value;
@@ -581,6 +588,10 @@
       event.preventDefault();
       if (save(key, Object.fromEntries(new FormData(element)))) {
         one('#form-result').textContent = 'Registro salvo neste navegador.';
+        if (page.id==='perfil') {
+          one('#profile-name').textContent=element.elements.name.value;
+          one('#profile-area').textContent=element.elements.area.value;
+        }
       }
     };
   }
@@ -589,6 +600,7 @@
     const {flow,variant} = page;
     const family = pages.filter(candidate=>candidate.kind==='auth' && candidate.variant===variant);
     const item = action => family.find(candidate=>candidate.flow===action);
+    const rememberKey = 'auth-remember-'+variant;
     const sessionKey = variant==='simple'?'mb-demo-session':'mb-demo-session-'+variant;
     const session = () => sessionStorage.getItem(sessionKey) === 'active';
     const lock = flow==='lock-screen';
@@ -638,13 +650,40 @@
       ${pass?field('Senha fictícia','auth-password','password','required minlength="8" autocomplete="new-password"'):''}
       ${confirmation?field('Repita a senha fictícia','auth-confirm-password','password','required minlength="8" autocomplete="new-password"'):''}
       ${pass?'<p><label><input type="checkbox" id="auth-reveal"> Mostrar senha fictícia</label></p>':''}
+      ${flow==='login'?'<p><label><input type="checkbox" id="auth-remember"> Lembrar e-mail fictício neste navegador</label></p>':''}
+      ${registration?`<p><label><input type="checkbox" id="auth-terms" required> Aceito os termos da demonstração</label> ·
+      <a href="#/privacidade" id="auth-terms-link">Ler termos da demonstração</a></p>`:''}
       ${registration||reset?'<p id="auth-strength" role="status">Use ao menos oito caracteres.</p>':''}
       <button class="btn">${recovery?'Simular recuperação':reset?'Simular redefinição':registration?'Simular cadastro':'Simular acesso'}</button>
       <p id="auth-result" role="status"></p>
       ${navigation([authLink('login','Acesso'),authLink('register','Cadastro fictício'),authLink('forgot-password','Recuperar acesso'),
         ...(recovery?[authLink('reset-password','Abrir redefinição de senha')]:[]),
         ...(registration?[authLink('confirm-mail','Abrir confirmação de e-mail')]:[])])}
-      </form>`);
+      </form>
+      ${flow==='login'||registration?`<div class="library-row" aria-label="Opções de conta fictícia" role="group">
+        ${['Google','Facebook'].map(provider=>button('Simular com '+provider,`data-auth-provider="${provider}"`)).join('')}
+      </div>`:''}
+      ${registration?`<dialog id="auth-terms-dialog" aria-labelledby="auth-terms-title">
+        <div class="head"><h2 id="auth-terms-title">Termos da demonstração</h2></div>
+        <div class="pad"><p>Use dados fictícios. Cadastro e acesso são simulados neste navegador.</p>
+        <form method="dialog"><button class="btn">Fechar termos</button></form></div>
+      </dialog>`:''}`);
+    const remembered=one('#auth-remember');
+    const email=one('#lib-auth-email');
+    if (remembered) {
+      email.value=read(rememberKey,'');
+      remembered.checked=Boolean(email.value);
+      remembered.onchange=()=>{if(!remembered.checked)save(rememberKey,'');};
+    }
+    if (registration) one('#auth-terms-link').onclick=event=>{
+      event.preventDefault();
+      one('#auth-terms-dialog').showModal();
+    };
+    queries('[data-auth-provider]').forEach(control=>{
+      control.onclick=()=>{
+        one('#auth-result').textContent=`Opção ${control.dataset.authProvider} simulada localmente.`;
+      };
+    });
     const password=one('#lib-auth-password');
     const repeated=one('#lib-auth-confirm-password');
     if (pass) one('#auth-reveal').onchange=event=>{
@@ -686,6 +725,7 @@
     }
     form.onsubmit=event=>{
       event.preventDefault();
+      if (remembered) save(rememberKey,remembered.checked?email.value:'');
       event.currentTarget.reset();
       if (pass) password.type='password';
       if (repeated) {repeated.type='password';repeated.setCustomValidity('');}
@@ -719,7 +759,9 @@
       'erro-404':['404','O endereço solicitado não está disponível nesta demonstração.'],
       'erro-500':['500','O serviço simulado retornou uma falha.']
     }[page.id];
-    view.insertAdjacentHTML('beforeend',card('Estado '+code,`<p>${detail}</p><a class="btn" href="#/catalogo">Voltar ao catálogo</a>`));
+    view.insertAdjacentHTML('beforeend',card('Estado '+code,`<p>${detail}</p>
+      ${code==='500'?'<p>Abra o catálogo para continuar a navegar enquanto a falha é simulada.</p>':''}
+      <a class="btn" href="#/catalogo">Voltar ao catálogo</a>`));
   }
 
   function pricing() {
@@ -830,6 +872,18 @@
       select.value = themeMode();
       select.onchange = () => setTheme(select.value);
       one('#lib-theme').onclick = () => themeControl.click();
+      view.insertAdjacentHTML('beforeend',card('Conta fictícia',`<form class="lab-form" id="account-preferences">
+        <p><a href="#/perfil">Editar perfil</a></p>
+        <label><input type="checkbox" name="notices"> Receber avisos fictícios</label>
+        <div><button class="btn">Salvar preferências</button></div>
+        <p id="account-status" role="status"></p>
+      </form>`));
+      const form=one('#account-preferences');
+      form.elements.notices.checked=read('account-preferences',false);
+      form.onsubmit=event=>{
+        event.preventDefault();
+        if(save('account-preferences',form.elements.notices.checked))one('#account-status').textContent='Preferências salvas neste navegador.';
+      };
     }
     if (page.kind==='icons') {
       const icons=[['Dashboard','◈'],['Menu','☰'],['Busca','⌕'],['Tema claro','☀'],['Tema escuro','☾'],['Componentes','▦'],['Tabelas','▥'],['Documentação','▱']];
@@ -991,7 +1045,7 @@
           </div>`));
       }
     }
-    else view.insertAdjacentHTML('beforeend','<p><a class="btn" href="#/catalogo">Voltar ao catálogo</a></p>');
+    else errorPage({id:'erro-404'});
     if (focusHeading) one('h1').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   }

@@ -32,3 +32,5 @@ Use o inventário e os exemplos da referência Falcon 3.26.0 para cadastrar crit
 Aplicações concluiu os critérios mapeados. Em Páginas, continue o mapeamento pelas variantes de autenticação e depois pelos demais modelos da frente no inventário. A confirmação de e-mail em card já tem três verificações. [Evidências](../reports/frente5-paginas.md)
 
 Com o mapeamento da frente 5 concluído, a etapa seguinte é verificar os critérios por família. Comece pelas variantes de autenticação e siga pelos grupos listados no painel. [Frente 5](../reports/frente5-paginas.md)
+
+Páginas concluiu a verificação dos critérios mapeados. A próxima frente em ordem é Demonstrações. [Frente 5](../reports/frente5-paginas.md#fechamento-dos-75-critérios)

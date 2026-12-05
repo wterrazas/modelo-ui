@@ -1376,3 +1376,5 @@ body.dark #library-view #lab-float-error,body.dark #library-view #lab-unit-error
 
 .widget-example [data-widget-welcome] { padding: .75rem; margin-block: .75rem; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--card); }
 .widget-example [data-widget-welcome][hidden] { display: none; }
+
+.pricing-comparison { min-width: 34rem; }

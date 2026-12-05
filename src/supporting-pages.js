@@ -31,12 +31,12 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
   if (page.id.startsWith('faq-')) {
     const byCategory=page.id==='faq-categorias', accordion=page.id==='faq-acordeao';
     show('Perguntas e respostas',`<div class="library-prose">${byCategory?'<label>Categoria <select id="supporting-faq-category"><option>Todas</option><option>Navegação</option><option>Dados</option><option>Aparência</option></select></label>':''}
-      <div id="supporting-faq"></div></div>`);
+      <div id="supporting-faq" ${byCategory?'class="library-grid"':''}></div></div>`);
     function draw(category='Todas') {
       const entries=faq.filter(([group])=>category==='Todas' || group===category);
-      $('#supporting-faq').innerHTML=entries.map(([,question,answer])=>accordion?
+      $('#supporting-faq').innerHTML=entries.map(([group,question,answer])=>accordion?
         `<details name="supporting-questions"><summary>${question}</summary><p>${answer}</p></details>`:
-        `<section><h3>${question}</h3><p>${answer}</p></section>`).join('');
+        `<section>${byCategory?`<p class="muted">${group}</p>`:''}<h3>${question}</h3><p>${answer}</p></section>`).join('');
     }
     if (byCategory) $('#supporting-faq-category').onchange=event=>draw(event.target.value);
     draw();
@@ -57,21 +57,32 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
         ${link('Consultar estilos','guia-estilos')}</div>`);
     },
     privacidade() {
+      const sections=[
+        ['Armazenamento local',`Tema, seleções e registros de demonstração são mantidos no navegador. A preferência opcional pode ser alterada em ${link('Preferência de armazenamento','aviso-cookies')}.`],
+        ['Exportação','Os arquivos gerados pela biblioteca são baixados no navegador. Use dados fictícios ao compartilhar exemplos.'],
+        ['Serviços externos','Pedidos, inscrições e convites da demonstração são locais.']
+      ];
       show('Dados usados no protótipo',`<div class="library-prose"><p>As demonstrações usam dados fictícios para mostrar a interface.</p>
-        <h3>Armazenamento local</h3><p>Tema, seleções e registros de demonstração são mantidos no navegador. A preferência opcional pode ser alterada em ${link('Preferência de armazenamento','aviso-cookies')}.</p>
-        <h3>Exportação</h3><p>Os arquivos gerados pela biblioteca são baixados no navegador. Use dados fictícios ao compartilhar exemplos.</p>
-        <h3>Serviços externos</h3><p>Pedidos, inscrições e convites da demonstração são locais.</p></div>`);
+        <nav aria-label="Nesta página" class="library-row">${sections.map(([title],index)=>button(title,`data-privacy-section="${index}"`)).join('')}</nav>
+        ${sections.map(([title,body],index)=>`<h3 tabindex="-1" id="privacy-section-${index}">${title}</h3><p>${body}</p>`).join('')}</div>`);
+      view.querySelectorAll('[data-privacy-section]').forEach(control=>{
+        control.onclick=()=>$('#privacy-section-'+control.dataset.privacySection).focus();
+      });
     },
     'planos-comparacao'() {
       const tiers=[['Essencial',15,'Catálogo e tokens'],['Equipe',32,'Catálogo, tokens e templates'],['Laboratório',54,'Catálogo, templates e Page Builder']];
       show('Planos fictícios',`<label>Período <select id="supporting-pricing"><option value="month">Mensal</option><option value="year">Anual</option></select></label>
-        <div class="library-table"><table><thead><tr><th scope="col">Plano</th><th scope="col">Recursos</th><th scope="col">Preço fictício</th></tr></thead>
-        <tbody id="supporting-pricing-rows"></tbody></table></div>`);
+        <div class="library-table" tabindex="0" role="region" aria-label="Comparação de planos"><table class="pricing-comparison"><thead><tr><th scope="col">Plano</th><th scope="col">Recursos</th><th scope="col">Preço fictício</th><th scope="col">Ações</th></tr></thead>
+        <tbody id="supporting-pricing-rows"></tbody></table></div>${status}`);
       const format=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
       const draw=()=>{
         const yearly=$('#supporting-pricing').value==='year';
-        $('#supporting-pricing-rows').innerHTML=tiers.map(([name,price,features])=>`<tr><th scope="row">${name}</th><td>${features}</td>
-          <td>${format.format(yearly?price*10:price)} / ${yearly?'ano':'mês'}</td></tr>`).join('');
+        $('#supporting-pricing-rows').innerHTML=tiers.map(([name,price,features],index)=>`<tr><th scope="row">${name}</th><td>${features}</td>
+          <td>${format.format(yearly?price*10:price)} / ${yearly?'ano':'mês'}</td><td>${button('Selecionar '+name,`data-tier="${index}"`)}</td></tr>`).join('');
+      };
+      $('#supporting-pricing-rows').onclick=event=>{
+        const choice=event.target.closest('[data-tier]');
+        if(choice)announce('Plano demonstrativo selecionado: '+tiers[choice.dataset.tier][0]+'.');
       };
       $('#supporting-pricing').onchange=draw;
       draw();
@@ -95,11 +106,18 @@ function banparaSupportingPages(view,page,{card,escape,read,save,copy}) {
       ${[0,1,2].map(id=>`<option value="${id}">${personLabel(id)}</option>`).join('')}</select></div>
       <div class="lab-field"><label for="supporting-team">Equipe</label><select id="supporting-team">
       ${initialTeams.map((team,index)=>`<option value="${index}">${team}</option>`).join('')}</select></div>
-      <button class="btn">Registrar convite local</button></form>${status}<ul id="supporting-invites"></ul>`);
+      <button class="btn">Registrar convite local</button></form>${status}<ul id="supporting-invites"></ul>
+      <div class="library-row">
+        ${button('Copiar texto do convite','id="supporting-invite-copy"')}
+        ${button('Simular compartilhamento','id="supporting-invite-share"')}
+      </div>`);
       const draw=()=>{
         $('#supporting-invites').innerHTML=invites.map(({person,team})=>`<li>${personLabel(person)} · ${initialTeams[team]}</li>`).join('') ||
           '<li>Nenhum convite registrado.</li>';
       };
+      const preview=()=>`Convite fictício: ${personLabel(Number($('#supporting-person').value))} · Equipe de ${initialTeams[Number($('#supporting-team').value)]}.`;
+      $('#supporting-invite-copy').onclick=()=>copy(preview());
+      $('#supporting-invite-share').onclick=()=>announce(preview()+' Compartilhamento simulado neste navegador.');
       $('#supporting-invite').onsubmit=event=>{
         event.preventDefault();
         const person=Number($('#supporting-person').value),team=Number($('#supporting-team').value);

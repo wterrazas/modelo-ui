@@ -50,4 +50,20 @@ A frente chegou a 100 de 175 critérios verificados em 36 páginas mapeadas. For
 
 O roteiro `scripts/verify-pages.py` executou os fluxos em Chromium em 1440 × 900 e 390 × 844, nos temas claro e escuro. Ele conferiu foco, controles, composição centralizada das variantes card e simples e empilhamento da tela dividida em celular. O teste inspecionou os dados locais para confirmar que a senha fictícia usada no roteiro não foi armazenada. O bloqueio passou a exibir o estado e a identificação fictícia.
 
-Os 14 critérios pendentes de autenticação incluem Lembrar acesso, opções alternativas, termos de cadastro e redefinição em tela dividida. Outros 61 critérios estão pendentes nas demais famílias. A equivalência integral permanece parcial nas 36 páginas.
+Naquele ponto, os 14 critérios pendentes de autenticação incluíam Lembrar acesso, opções alternativas, termos de cadastro e redefinição em tela dividida. Outros 61 critérios aguardavam verificação nas demais famílias. A equivalência integral permanece parcial nas 36 páginas.
+
+## Fechamento dos 75 critérios
+
+| Família | Novas verificações | Fluxos exercitados |
+| --- | ---: | --- |
+| Autenticação em card, simples e tela dividida | 14 | Retenção e remoção do e-mail fictício, duas opções de entrada e cadastro simuladas em cada variante, consulta e aceitação dos termos, retorno ao acesso e redefinição em tela dividida. |
+| Formulário em etapas | 6 | Modos lista, progresso e abas, validação com foco, retorno com preenchimento preservado, edição na revisão, recibo e reinício sem dados anteriores. |
+| Páginas de erro | 6 | Código e orientação em 404 e 500, rota inexistente, saída por teclado e retorno à tela de erro pelo histórico. |
+| Perguntas frequentes | 11 | Ordem e leitura das respostas, abre e fecha no acordeão, exclusividade, filtro por assunto, retorno ao conjunto completo e links de resposta com retorno. |
+| Apresentação e página inicial de modelo | 8 | Hierarquia do conteúdo, menu móvel, ordem de foco, atalhos para catálogo, documentação, exemplos, Page Builder e guia de estilos, com retorno. |
+| Associações, convites e privacidade | 12 | Alteração e persistência das equipes, convite fictício, bloqueio de duplicata, recarga, cópia e simulação do compartilhamento, índice com foco e link de preferência de armazenamento. |
+| Planos e preços | 8 | Recursos por plano, alternância de período, valor e unidade, seleção demonstrativa, sequência de foco e rolagem horizontal acessível na comparação em celular. |
+| Perfil e preferências | 10 | Identificação e campos de perfil, correção, salvamento e recarga, navegação entre perfil e preferências, atualização dos temas, modo automático e preferências de conta persistentes. |
+| **Total** | **75** | **175 de 175 critérios verificados nas 36 páginas.** |
+
+O roteiro complementar executa em Chromium, em 1440 × 900 e 390 × 844, nos temas claro e escuro. As ações de autenticação e compartilhamento são simulações locais. A opção de lembrar acesso guarda apenas o e-mail fictício, a pedido da pessoa que está testando. A auditoria de equivalência integral continua parcial.
