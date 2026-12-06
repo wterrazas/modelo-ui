@@ -1,5 +1,14 @@
 [
   {
+    "commit": "ef897224419751684ecb4206c5261de21550247c",
+    "label": "Aceite dos itens 1 e 2",
+    "summary": "Os itens 1 e 2 foram concluídos por aceite do usuário. Foram dispensadas as verificações remanescentes de sete critérios e cinco páginas.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "ea80b0225a880a153cf8c05da43d7ba4c050ffb1",
     "label": "Conclusão da homologação transversal",
     "summary": "O item 3 chegou a 100% (8 de 8 critérios). Foram revisados 88 cenários visuais, 15 etapas com Orca e a aplicação da marca escura. O painel mostra quanto falta nos quatro itens.",
