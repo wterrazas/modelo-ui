@@ -1,5 +1,14 @@
 [
   {
+    "commit": "e7e2c861620c01376ffcb19b2330e9735aab0023",
+    "label": "Décima primeira rodada de equivalência integral",
+    "summary": "Foram confirmadas mais 16 páginas de comércio, eventos e agenda, totalizando 164.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 164,
+    "partial": 44
+  },
+  {
     "commit": "31b2d83acebf0003592c3e34b84ae52cc2a24604",
     "label": "Décima rodada de equivalência integral",
     "summary": "Foram confirmadas mais 28 páginas, totalizando 148.",
