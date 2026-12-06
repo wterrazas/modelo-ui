@@ -142,7 +142,7 @@
       "captures/falcon/app/chat/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -1262,7 +1262,7 @@
       "captures/falcon/app/e-learning/course/course-details/390x844-dark.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -1362,7 +1362,7 @@
       "captures/falcon/app/e-learning/course/course-grid/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -1450,7 +1450,7 @@
       "captures/falcon/app/e-learning/course/course-list/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -1542,7 +1542,7 @@
       "captures/falcon/app/e-learning/course/create-a-course/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -1629,7 +1629,7 @@
       "captures/falcon/app/e-learning/student-overview/390x844-dark.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -1716,7 +1716,7 @@
       "captures/falcon/app/e-learning/trainer-profile/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2319,7 +2319,7 @@
       "captures/falcon/app/kanban/390x844-dark.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2403,7 +2403,7 @@
       "captures/falcon/app/social/activity-log/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2491,7 +2491,7 @@
       "captures/falcon/app/social/feed/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2575,7 +2575,7 @@
       "captures/falcon/app/social/followers/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2659,7 +2659,7 @@
       "captures/falcon/app/social/notifications/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2744,7 +2744,7 @@
       "captures/falcon/app/support-desk/card-view/390x844-dark.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2828,7 +2828,7 @@
       "captures/falcon/app/support-desk/contact-details/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2913,7 +2913,7 @@
       "captures/falcon/app/support-desk/contacts/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -2998,7 +2998,7 @@
       "captures/falcon/app/support-desk/quick-links/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -3087,7 +3087,7 @@
       "captures/falcon/app/support-desk/reports/390x844-dark.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -3173,7 +3173,7 @@
       "captures/falcon/app/support-desk/table-view/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",
@@ -3258,7 +3258,7 @@
       "captures/falcon/app/support-desk/tickets-preview/768x1024-light.png"
     ],
     "analysis": "html-analyzed",
-    "implementation": "partial",
+    "implementation": "complete",
     "tests": "local-route-smoke-passed",
     "visual": {
       "status": "reviewed-sample",

@@ -79,7 +79,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/e-commerce/billing",
@@ -599,7 +599,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/e-learning/course/course-grid",
@@ -639,7 +639,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/e-learning/course/course-list",
@@ -679,7 +679,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/e-learning/course/create-a-course",
@@ -719,7 +719,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/e-learning/student-overview",
@@ -759,7 +759,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/e-learning/trainer-profile",
@@ -799,7 +799,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/email/compose",
@@ -1079,7 +1079,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/social/activity-log",
@@ -1119,7 +1119,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/social/feed",
@@ -1159,7 +1159,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/social/followers",
@@ -1199,7 +1199,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/social/notifications",
@@ -1239,7 +1239,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/support-desk/card-view",
@@ -1279,7 +1279,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/support-desk/contact-details",
@@ -1319,7 +1319,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/support-desk/contacts",
@@ -1359,7 +1359,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/support-desk/quick-links",
@@ -1399,7 +1399,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/support-desk/reports",
@@ -1439,7 +1439,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/support-desk/table-view",
@@ -1479,7 +1479,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "app/support-desk/tickets-preview",
@@ -1519,7 +1519,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "dashboard/analytics",

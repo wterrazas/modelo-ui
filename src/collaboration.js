@@ -103,14 +103,26 @@ function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) 
     },
     'atividade-social'() {
       const posts=read('messages-social',socialSeed);
-      view.insertAdjacentHTML('beforeend',card('Publicações recentes',`<ol>${[...posts].reverse().map(item=>
-        `<li><a href="#/social" data-activity-post="${escape(item.id || 'publicacao-'+posts.indexOf(item))}">${escape(item.subject)}</a>
-        <p class="message-detail-text">${escape(item.content)}</p>
-        <p>Mural da equipe · ${item.reacted?'1 reação':'0 reações'} · ${item.comments?.length || 0} comentário(s)</p></li>`).join('')}</ol>
+      view.insertAdjacentHTML('beforeend',card('Publicações recentes',`
+        ${field('Buscar na atividade','<input type="search" id="social-activity-query">')}
+        <ol id="social-activity-list"></ol><p id="social-activity-empty" role="status" hidden>Nenhuma publicação encontrada.</p>
         <p>${link('Voltar ao mural','social')}</p>`));
-      view.querySelectorAll('[data-activity-post]').forEach(anchor=>{
-        anchor.onclick=()=>{activityPostToOpen=anchor.dataset.activityPost;};
-      });
+      const list=$('#social-activity-list');
+      const draw=()=>{
+        const query=normalize($('#social-activity-query').value);
+        list.innerHTML=posts.map((item,index)=>({item,id:item.id || 'publicacao-'+index})).reverse()
+          .filter(({item})=>normalize(item.subject+' '+item.content).includes(query)).map(({item,id})=>
+            `<li><a href="#/social" data-activity-post="${escape(id)}">${escape(item.subject)}</a>
+            <p class="message-detail-text">${escape(item.content)}</p>
+            <p>Mural da equipe · ${item.reacted?'1 reação':'0 reações'} · ${item.comments?.length || 0} comentário(s)</p></li>`).join('');
+        $('#social-activity-empty').hidden=Boolean(list.children.length);
+      };
+      $('#social-activity-query').oninput=draw;
+      list.onclick=event=>{
+        const anchor=event.target.closest('[data-activity-post]');
+        if (anchor) activityPostToOpen=anchor.dataset.activityPost;
+      };
+      draw();
     },
     seguidores() {
       const following=read('social-following',[]);

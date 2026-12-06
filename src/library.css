@@ -340,6 +340,7 @@ body.dark .lab :is(input,textarea,select){color-scheme:dark}
 #library-view .chart-inspector p{margin:0;color:var(--text)}
 #library-view .commerce-nav{padding:.65rem .85rem;background:var(--card);border:1px solid var(--line);border-radius:6px}
 #library-view .commerce-nav a{padding:.25rem .35rem;text-decoration:underline}
+#library-view .learning-body :is(p,li) a,#library-view .support-body :is(p,li) a,#library-view #social-activity-list a{text-decoration:underline;text-underline-offset:.15em}
 .commerce-count{margin:.65rem 0}
 #commerce-status:empty,#learning-status:empty{margin:0}
 .commerce-segment,.commerce-body > section + section,.learning-body > section + section{margin-top:1rem}

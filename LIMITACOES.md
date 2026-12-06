@@ -14,11 +14,11 @@
 - Os gráficos são implementações próprias em Canvas. Há exemplos próprios com Chart.js, D3 e a API do ECharts, além de demonstrações geográficas locais. As coleções de exemplos originais de cada biblioteca ainda têm cobertura parcial. Os gráficos compatíveis permitem ajustar e deslocar a janela por meses. O zoom contínuo segue pendente. A edição de séries está disponível nos gráficos de barras e linhas, com valores inteiros de 0 a 100 nos meses da janela exibida. A edição vale até sair da demonstração ou recarregar a página.
 - As tabelas avançadas usam três larguras por coluna e movimentação por botões. A edição na linha e no diálogo usa apenas dados locais. Os agrupamentos são por área ou situação e os totalizadores seguem o filtro.
 
-- O fluxo de loja usa clientes fictícios predefinidos. Os valores de entrega são fixos por modalidade, o cupom é demonstrativo e a seleção de pagamento é local. O fluxo não processa pagamentos nem emite documentos fiscais. A aprendizagem registra inscrição e progresso de um aluno local, sem gerenciamento de turma ou avaliação. Eventos, mensagens e notificações sociais são locais. Nenhum convite, e-mail ou aviso é enviado.
+- O fluxo de loja usa clientes fictícios predefinidos. Os valores de entrega são fixos por modalidade, o cupom é demonstrativo e a seleção de pagamento é local. O fluxo não processa pagamentos nem emite documentos fiscais. A aprendizagem registra inscrição e progresso de um aluno local, sem gerenciamento de turma ou avaliação. O preço do curso é demonstrativo e a prévia exibe o título da primeira aula. As notas e respostas simuladas em chamados ficam no navegador. Eventos, mensagens e notificações sociais são locais. Nenhum convite, e-mail ou aviso é enviado.
 
 - O mapa regional usa projeção e dados vetoriais locais, com seleção, zoom e navegação no Leaflet. A incorporação do Street View requer a chave de navegador da Maps Embed API. Pesquisa de endereços e camadas de ruas seguem pendentes.
 - O catálogo mostra dez ícones de cada coleção. Carrossel, componentes legados e vídeo usam APIs nativas e mídias locais. As variantes de navegação são prévias interativas dentro do layout padrão.
-- O inventário vincula cada página descoberta a uma demonstração. O status continua parcial porque os estados, interações e casos das referências não foram verificados integralmente, página por página.
+- O inventário vincula cada página descoberta a uma demonstração. A matriz de validação identifica as referências confirmadas e as que seguem com equivalência parcial.
 
 - O e-mail opera com equipes fictícias, sem servidor, envio externo, anexos ou sincronização entre dispositivos. A lixeira é reversível. O mural representa uma única pessoa neste navegador e guarda uma reação por publicação.
 

@@ -72,6 +72,12 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
         ${contacts.map(person=>`<option value="${person.id}" ${person.id===contact?.id?'selected':''}>${person.name}</option>`).join('')}</select></label>
         <div><button class="btn">Salvar situação</button></div></form>
         <h3>Histórico de atendimento</h3><ol id="support-history"></ol>
+        <h3>Conversas do chamado</h3><ol id="support-messages"></ol>
+        <form class="lab-form" id="support-message">
+          <label class="lab-field"><span>Tipo de registro</span><select name="kind"><option>Nota interna</option><option>Resposta simulada</option></select></label>
+          <label class="lab-field"><span>Mensagem do chamado</span><textarea name="message" required maxlength="600"></textarea></label>
+          <div><button class="btn secondary">Registrar mensagem</button></div>
+        </form>
         <p>${focus.queue==='chamados'?link('Voltar à tabela de chamados','chamados'):link('Voltar aos cards','chamados-cards')}</p>`);
       function drawHistory(entries) {
         const formatter=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'});
@@ -81,6 +87,27 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
           '<li>Nenhuma atualização registrada.</li>';
       }
       drawHistory(row.history || []);
+      const drawMessages=messages=>{
+        $('#support-messages').innerHTML=messages.map(entry=>`<li><strong>${escape(entry.kind)}</strong> · ${escape(entry.message)}</li>`).join('')
+          || '<li>Nenhuma mensagem registrada.</li>';
+      };
+      drawMessages(row.messages || []);
+      $('#support-message').onsubmit=event=>{
+        event.preventDefault();
+        const form=event.currentTarget;
+        const values=new FormData(form);
+        const message=values.get('message').trim();
+        if (!message) {announce('Informe a mensagem do chamado.');return;}
+        const latest=read(storage,rows);
+        const before=latest.find(ticket=>ticket.id===row.id);
+        if (!before) {announce('O chamado foi removido. Volte à lista.');return;}
+        const messages=[...(before.messages || []),{kind:values.get('kind'),message}];
+        if (save(storage,latest.map(ticket=>ticket.id===row.id?{...ticket,messages}:ticket))) {
+          drawMessages(messages);
+          form.reset();
+          announce('Mensagem registrada neste navegador.');
+        }
+      };
       $('#support-update').onsubmit=event=>{
         event.preventDefault();
         const latest=read(storage,rows);
@@ -102,14 +129,16 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
     },
     'contatos-suporte'() {
       body.innerHTML=card('Equipes fictícias',`<label>Buscar contato <input type="search" id="support-contact-query"></label>
-        <ul id="support-contacts"></ul>`);
+        <label>Área de contato <select id="support-contact-area">${areas()}</select></label><ul id="support-contacts"></ul>`);
       const draw=()=>{
         const term=normalize($('#support-contact-query').value);
-        const results=contacts.filter(contact=>normalize(contact.name).includes(term));
+        const area=$('#support-contact-area').value;
+        const results=contacts.filter(contact=>normalize(contact.name).includes(term) && (!area || contact.area===area));
         $('#support-contacts').innerHTML=results.map(contact=>`<li>${contactLink(contact)} · ${contact.area}</li>`).join('') ||
           '<li>Nenhum contato encontrado.</li>';
       };
       $('#support-contact-query').oninput=draw;
+      $('#support-contact-area').onchange=draw;
       draw();
       if(supportContactFocus){
         const anchor=$(`[data-support-pick="contact"][data-id="${supportContactFocus}"]`);
@@ -133,23 +162,28 @@ function banparaSupport(view, page, {card, escape, read, save, normalize, downlo
         </ul><h3>Indicadores</h3><ul class="support-shortcuts"><li>${link('Exportar indicadores','relatorios-suporte')}<p>Consulte as contagens por situação e área.</p></li></ul>`);
     },
     'relatorios-suporte'() {
-      body.innerHTML=card('Chamados por situação',`<div class="library-row"><label>Área <select id="support-report-area">${areas()}</select></label>
+      body.innerHTML=card('Indicadores de chamados',`<div class="library-row"><label>Área <select id="support-report-area">${areas()}</select></label>
+        <label>Agrupar por <select id="support-report-group"><option>Situação</option><option>Prioridade</option></select></label>
         <button class="btn secondary" type="button" id="support-export">Exportar CSV</button></div>
-        <div class="library-table"><table><thead><tr><th scope="col">Situação</th><th scope="col">Quantidade</th></tr></thead>
+        <div class="library-table"><table><thead><tr><th scope="col" id="support-report-heading">Situação</th><th scope="col">Quantidade</th></tr></thead>
         <tbody id="support-report-rows"></tbody></table></div>`);
       const report=()=>{
         const area=$('#support-report-area').value;
-        return statuses.map(status=>[status,rows.filter(row=>row.status===status && (!area || row.area===area)).length]);
+        const byPriority=$('#support-report-group').value==='Prioridade';
+        return (byPriority?priorities:statuses).map(label=>[label,rows.filter(row=>
+          (byPriority?priority(row):row.status)===label && (!area || row.area===area)).length]);
       };
       const draw=()=>{
+        $('#support-report-heading').textContent=$('#support-report-group').value;
         const values=report();
         const total=values.reduce((sum,[,count])=>sum+count,0);
         $('#support-report-rows').innerHTML=values.map(([label,count])=>`<tr><th scope="row">${label}</th><td>${count} <meter min="0" max="${Math.max(1,total)}" value="${count}" aria-hidden="true"></meter></td></tr>`).join('');
         announce(total+' chamado(s) no relatório.');
       };
       $('#support-report-area').onchange=draw;
+      $('#support-report-group').onchange=draw;
       $('#support-export').onclick=()=>download('relatorio-suporte.csv','\ufeff'+
-        [['Situação','Quantidade'],...report()].map(row=>row.map(csvField).join(';')).join('\n'),'text/csv;charset=utf-8');
+        [[$('#support-report-group').value,'Quantidade'],...report()].map(row=>row.map(csvField).join(';')).join('\n'),'text/csv;charset=utf-8');
       draw();
     }
   };

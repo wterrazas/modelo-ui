@@ -187,3 +187,7 @@ A nona rodada confirmou doze componentes e levou a equivalência integral a 120/
 A décima rodada confirmou 28 páginas de demonstrações, formulários, tabelas, apoio e vídeo. Para reproduzir a rodada, use o roteiro e as três matrizes de lote referenciadas no relatório. Restam 60 referências com equivalência parcial. [Relatório](../reports/equivalencia-integral-rodada-10.md)
 
 A décima primeira rodada acrescentou 16 páginas de comércio, eventos e agenda. O inventário está em 164/208. Reproduza a auditoria da rodada e atualize o lote 2. Restam 44 referências parciais. [Relatório](../reports/equivalencia-integral-rodada-11.md)
+
+A décima segunda rodada confirmou mais 19 páginas de aprendizagem, suporte, mural, chat e Kanban. O inventário está em 183/208. Reproduza os 76 cenários e a auditoria do lote 2. Retome pelas 25 referências parciais da matriz de validação. [Relatório](../reports/equivalencia-integral-rodada-12.md)
+
+Destinos de publicação da décima segunda rodada no Sites. [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site).

@@ -191,3 +191,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A décima rodada confirmou 28 páginas. Acrescentou variações de faixa e formulário em etapas, diálogos de perguntas e convites e a montagem sob demanda do vídeo incorporado. [Relatório](../reports/equivalencia-integral-rodada-10.md)
 
 - A décima primeira rodada confirmou 16 aplicações. Acrescentou filtros e exportação nas listas de pedidos e clientes, especificações e avaliações de produtos, impressão de fatura e dados locais de modalidade e ingresso de eventos. [Relatório](../reports/equivalencia-integral-rodada-11.md)
+
+A décima segunda rodada implementou prévia e preço de cursos, mensagens locais em chamados, agrupamento por prioridade nos relatórios e busca na atividade social. As 19 confirmações levaram o inventário a 183/208. [Relatório](../reports/equivalencia-integral-rodada-12.md)
