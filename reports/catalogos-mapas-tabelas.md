@@ -12,3 +12,5 @@
 A [verificação focada](../scripts/verify-catalogs-maps-tables.py) cobre 1440 × 900 e 390 × 844, nos temas claro e escuro. Inclui axe-core nos catálogos, no mapa, na tabela básica e no exemplo de rótulos ocultos visualmente. O [relatório](catalogos-mapas-tabelas.json) registra os quatro cenários. Os fluxos anteriores de tabelas e as rotas seguem cobertos pela [suíte geral](e2e.json). Consulte o [inventário](../coverage-pages.json) para as referências do Falcon das rotas.
 
 As páginas permanecem com correspondência parcial no inventário até a conclusão da auditoria de equivalência integral.
+
+As três páginas de tabelas passaram à equivalência integral após a décima rodada. [Relatório da rodada](equivalencia-integral-rodada-10.md)

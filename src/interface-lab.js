@@ -39,6 +39,9 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
     youtube: {label:'YouTube', embed:'https://www.youtube-nocookie.com/embed/bTqVqk7FSmY', watch:'https://www.youtube.com/watch?v=bTqVqk7FSmY'},
     vimeo: {label:'Vimeo', embed:'https://player.vimeo.com/video/76979871?dnt=1', watch:'https://vimeo.com/76979871'}
   };
+  const providerControls=ids=>`<fieldset><legend>Players externos</legend>
+    <div class="library-row">${ids.map(id=>button('Carregar '+providers[id].label,`data-ui-video-provider="${id}" aria-controls="ui-provider-frame"`)).join('')}</div>
+    <div id="ui-provider-frame" hidden></div></fieldset>`;
   const status='<p id="ui-status" role="status"></p>';
   const carousel=(touch)=>`${variants('Variante do carrossel', touch
     ? [['thumb','Com miniaturas'],['default','Sem miniaturas'],['dots','Sem setas'],['swipe','Somente gestos e teclado'],['continuous','Sequência sem controles de posição']]
@@ -167,15 +170,11 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       ${button(label,`aria-describedby="ui-tip-${id}" style="anchor-name:--ui-tip-${id}"`)}<span style="position-anchor:--ui-tip-${id}" class="ui-tooltip" id="ui-tip-${id}" role="tooltip">${tip}</span></div>`).join('')}</div>`,
     'texto-animado':()=>`<div class="ui-surface"><p id="ui-typed"></p></div>
       <div class="library-row">${button('Mostrar próxima frase','id="ui-typed-next"')}${button('Parar animação','id="ui-typed-stop"')}${button('Iniciar rotação','id="ui-typed-play" hidden')}</div>${status}`,
-    'video-incorporado':()=>`<div class="ui-video-frame">${video}</div><details><summary>Descrição das cenas</summary><ol>${media.map(item=>`<li>${item.alt}</li>`).join('')}</ol></details>`,
+    'video-incorporado':()=>`<div class="ui-video-frame">${video}</div><details><summary>Descrição das cenas</summary><ol>${media.map(item=>`<li>${item.alt}</li>`).join('')}</ol></details>
+      ${providerControls(['youtube'])}${status}`,
     'video-controles':()=>`${video}<div class="library-row">${button('Reproduzir','id="ui-video-play"')}${button('Voltar ao início','id="ui-video-restart"')}
       ${field('Velocidade','<select id="ui-video-speed"><option value="1">Normal</option><option value="0.75">0,75×</option><option value="1.5">1,5×</option></select>')}</div>
-      <fieldset><legend>Players externos</legend>
-        <div class="library-row">${Object.entries(providers).map(([id,provider]) =>
-          button('Carregar ' + provider.label, `data-ui-video-provider="${id}" aria-controls="ui-provider-frame"`)
-        ).join('')}</div>
-        <div id="ui-provider-frame" hidden></div>
-      </fieldset>${status}`
+      ${providerControls(Object.keys(providers))}${status}`
   };
   view.insertAdjacentHTML('beforeend',card('Demonstração',`<div class="lab ui-interface">${screens[page.id]()}</div>`));
   const root=view.querySelector('.ui-interface');
@@ -782,28 +781,34 @@ function banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}) 
       video.onplay=video.onpause=video.onended=sync;
       $('#ui-video-restart').onclick=()=>{video.currentTime=0;announce('Vídeo no início.');};
       $('#ui-video-speed').onchange=event=>{video.playbackRate=Number(event.target.value);};
-      const frame = $('#ui-provider-frame');
-      function closeProvider() {
-        frame.replaceChildren();
-        frame.hidden = true;
-      }
-      for (const trigger of all('[data-ui-video-provider]')) trigger.onclick = () => {
-        const provider = providers[trigger.dataset.uiVideoProvider];
-        video.pause();
-        frame.innerHTML = `<iframe class="ui-provider-video" title="Player do ${provider.label}"
-          src="${provider.embed}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          <div class="library-row"><a href="${provider.watch}" target="_blank" rel="noopener noreferrer">Abrir no ${provider.label}</a>
-          ${button('Fechar vídeo externo','data-ui-video-close')}</div>`;
-        frame.hidden = false;
-        frame.querySelector('[data-ui-video-close]').onclick = () => {
-          closeProvider();
-          trigger.focus();
-          announce('Vídeo externo fechado.');
-        };
-        announce('Player do ' + provider.label + ' solicitado.');
-      };
+      bindVideoProviders(video);
+    },
+    'video-incorporado'() {
+      bindVideoProviders($('video'));
     }
   };
+  function bindVideoProviders(video) {
+    const frame = $('#ui-provider-frame');
+    function closeProvider() {
+      frame.replaceChildren();
+      frame.hidden = true;
+    }
+    for (const trigger of all('[data-ui-video-provider]')) trigger.onclick = () => {
+      const provider = providers[trigger.dataset.uiVideoProvider];
+      video.pause();
+      frame.innerHTML = `<iframe class="ui-provider-video" title="Player do ${provider.label}"
+        src="${provider.embed}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <div class="library-row"><a href="${provider.watch}" target="_blank" rel="noopener noreferrer">Abrir no ${provider.label}</a>
+        ${button('Fechar vídeo externo','data-ui-video-close')}</div>`;
+      frame.hidden = false;
+      frame.querySelector('[data-ui-video-close]').onclick = () => {
+        closeProvider();
+        trigger.focus();
+        announce('Vídeo externo fechado.');
+      };
+      announce('Player do ' + provider.label + ' solicitado.');
+    };
+  }
   function carouselControls() {
     let index=0, pointer=null;
     const container=$('.ui-carousel');

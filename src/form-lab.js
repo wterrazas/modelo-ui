@@ -312,7 +312,7 @@ function banparaFormLab(view, page, {copy,card}) {
       <div class="lab-floating"><select id="lab-float-area" name="area"><option value="">Selecione</option>
       <option>Atendimento</option><option>Operações</option></select><label for="lab-float-area">Área</label></div>`),
     wizard: () => `<div class="wizard-progress">
-      ${select('Apresentação das etapas',['Lista','Barra de progresso','Abas de revisão'],'id="lab-wizard-display"')}
+      ${select('Apresentação das etapas',['Lista','Barra de progresso','Abas de revisão','Abas em cápsula'],'id="lab-wizard-display"')}
       <progress id="lab-wizard-meter" aria-label="Etapa atual da solicitação" max="3" value="1" hidden></progress>
       <p id="lab-step" class="muted" role="status"></p>
       <ol aria-label="Etapas da solicitação">${['Contato','Solicitação','Revisão'].map((title,index)=>
@@ -374,7 +374,11 @@ function banparaFormLab(view, page, {copy,card}) {
         <option value="default">Padrão</option><option value="connected">Intervalo preenchido</option>
         <option value="pips">Com marcas</option><option value="colored">Colorida</option><option value="styled">Cursores amplos</option>
       </select></label>
-      <div class="lab-range-scale">
+      <div class="library-row" id="lab-dual-options" hidden>
+        <label id="lab-dual-tone-field">Cor <select id="lab-dual-tone"><option value="green">Verde</option><option value="blue">Azul</option><option value="amber">Âmbar</option></select></label>
+        <label id="lab-dual-thumb-field">Cursor <select id="lab-dual-thumb"><option value="round">Circular</option><option value="square">Quadrado</option></select></label>
+        <label id="lab-dual-height-field">Altura <select id="lab-dual-height"><option value="regular">Regular</option><option value="wide">Reforçada</option></select></label>
+      </div><div class="lab-range-scale">
         <div class="lab-range-track" aria-hidden="true">
           <span class="lab-range-thumb" data-range-thumb="min"></span>
           <span class="lab-range-thumb" data-range-thumb="max"></span>
@@ -1197,7 +1201,19 @@ function banparaFormLab(view, page, {copy,card}) {
     const reset = $('[data-range-reset]');
     const style = $('#lab-dual-style');
     const panel = $('.lab-dual-range');
-    style.onchange = () => { panel.dataset.variant = style.value; };
+    const tone=$('#lab-dual-tone'), shape=$('#lab-dual-thumb'), height=$('#lab-dual-height');
+    const updateStyle=()=>{
+      const colored=style.value==='colored', styled=style.value==='styled';
+      panel.dataset.variant=style.value;
+      panel.dataset.tone=tone.value;
+      panel.dataset.thumb=shape.value;
+      panel.dataset.height=height.value;
+      $('#lab-dual-options').hidden=!colored && !styled;
+      $('#lab-dual-tone-field').hidden=!colored;
+      $('#lab-dual-thumb-field').hidden=$('#lab-dual-height-field').hidden=!styled;
+    };
+    style.onchange=tone.onchange=shape.onchange=height.onchange=updateStyle;
+    updateStyle();
     const updateInterval = () => {
       track.style.setProperty('--range-start', min.value+'%');
       track.style.setProperty('--range-end', max.value+'%');
@@ -1389,6 +1405,8 @@ function banparaFormLab(view, page, {copy,card}) {
     };
     const fields = [[['Nome','nome'],['E-mail','email']],[['Área','area'],['Assunto','assunto']]];
     function draw(focus=false) {
+      const tabMode=['Abas de revisão','Abas em cápsula'].includes(display.value);
+      progress.classList.toggle('wizard-pills',display.value==='Abas em cápsula');
       meter.hidden = display.value !== 'Barra de progresso';
       meter.value = step + 1;
       for(const [index,panel] of panels.entries()){
@@ -1396,7 +1414,7 @@ function banparaFormLab(view, page, {copy,card}) {
         panel.disabled=index!==step;
         const stage=stages[index];
         stage.toggleAttribute('data-complete',index<step);
-        stage.querySelector('[data-stage-return]').hidden = display.value !== 'Abas de revisão' || index >= step;
+        stage.querySelector('[data-stage-return]').hidden = !tabMode || index >= step;
         if(index===step)stage.setAttribute('aria-current','step');
         else stage.removeAttribute('aria-current');
         stage.querySelector('[data-stage-status]').textContent=index<step?', concluída':'';

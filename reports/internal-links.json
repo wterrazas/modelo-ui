@@ -526,7 +526,8 @@
   {
     "route": "precos",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/faq-categorias"
     ],
     "unknown": []
   },
@@ -2158,14 +2159,16 @@
     "route": "privacidade",
     "links": [
       "#/aviso-cookies",
-      "#/catalogo"
+      "#/catalogo",
+      "#/suporte"
     ],
     "unknown": []
   },
   {
     "route": "planos-comparacao",
     "links": [
-      "#/catalogo"
+      "#/catalogo",
+      "#/faq-categorias"
     ],
     "unknown": []
   },

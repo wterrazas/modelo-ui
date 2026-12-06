@@ -34,3 +34,5 @@ Os outros 21 critérios, detalhados no painel, abrangiam subgrupos, menus recolh
 O roteiro complementar exercitou Enter, Espaço, Tab e Escape em Chromium a 1440 × 900 e 390 × 844, nos temas claro e escuro. Em telas estreitas, o menu da prévia começa recolhido e o painel continua disponível. O painel reutiliza o widget de receita fictícia da biblioteca, com seleção de mês, séries do gráfico e acesso a Operações. A referência Falcon inclui painéis mais extensos. A equivalência integral permanece parcial.
 
 Na segunda rodada do item 2, a barra superior dupla passou a restaurar a seção, a busca e o destino ativo após o retorno pelo histórico. O teste de regressão abre Formulários a partir de uma busca na segunda barra, volta pelo histórico e confere o estado, inclusive após reabrir a barra no celular. [Lote 2](equivalencia-lote-2.md)
+
+As sete demonstrações passaram à equivalência integral após a décima rodada. [Relatório da rodada](equivalencia-integral-rodada-10.md)

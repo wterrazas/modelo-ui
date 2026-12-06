@@ -809,6 +809,16 @@
     }
     one('#price-annual').onchange=draw;
     draw();
+    banparaPricingQuestions(view,card);
+    view.insertAdjacentHTML('beforeend',card('A comparação foi útil?',`
+      <div class="library-row" role="group" aria-label="A comparação foi útil?">
+      ${['Sim','Não'].map(label=>button(label,'data-price-answer aria-pressed="false"')).join('')}</div>
+      <p id="pricing-feedback" role="status"></p>`));
+    const answers=queries('[data-price-answer]');
+    for (const answer of answers) answer.onclick=()=>{
+      for (const control of answers) control.setAttribute('aria-pressed',String(control===answer));
+      one('#pricing-feedback').textContent='Resposta registrada nesta página: '+answer.textContent+'.';
+    };
   }
 
 

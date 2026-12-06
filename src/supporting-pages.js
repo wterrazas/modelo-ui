@@ -90,6 +90,7 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
     const byCategory=page.id==='faq-categorias', accordion=['faq','faq-acordeao'].includes(page.id);
     show('Perguntas e respostas',`<div class="library-prose">${byCategory?'<label>Categoria <select id="supporting-faq-category"><option>Todas</option><option>Navegação</option><option>Dados</option><option>Aparência</option></select></label>':''}
       <div id="supporting-faq" ${byCategory?'class="library-grid"':''}></div></div>`);
+    if (byCategory) banparaQuestionDialog(view,card);
     if (page.id==='faq-simples') {
       show('A resposta foi útil?',`<div class="library-row" role="group" aria-label="A resposta foi útil?">
         ${['Sim','Não'].map(label=>button(label,'data-faq-vote aria-pressed="false"')).join('')}
@@ -139,6 +140,11 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
       show('Dados usados no protótipo',`<div class="library-prose"><p>As demonstrações usam dados fictícios para mostrar a interface.</p>
         <nav aria-label="Nesta página" class="library-row">${sections.map(([title],index)=>button(title,`data-privacy-section="${index}"`)).join('')}</nav>
         ${sections.map(([title,body],index)=>`<h3 tabindex="-1" id="privacy-section-${index}">${title}</h3><p>${body}</p>`).join('')}</div>`);
+      show('Conta, uso e suporte',`<div class="library-prose">
+        <details><summary>Conta e encerramento</summary><p>As contas usadas nas demonstrações são fictícias. Use a opção de encerramento na tela de acesso para sair da sessão de teste.</p></details>
+        <details><summary>Planos, pagamentos e reembolsos</summary><p>Os preços ilustram controles de planos. A demonstração não processa pagamentos nem mantém assinaturas.</p></details>
+        <details><summary>Uso dos exemplos e serviços de terceiros</summary><p>As mídias externas dependem dos respectivos provedores. A documentação indica as licenças e condições de integração dos exemplos.</p></details>
+        <details><summary>Relatar um problema</summary><p>Use o ${link('painel de suporte','suporte')} para experimentar o registro de um chamado fictício.</p></details></div>`);
       view.querySelectorAll('[data-privacy-section]').forEach(control=>{
         control.onclick=()=>$('#privacy-section-'+control.dataset.privacySection).focus();
       });
@@ -160,6 +166,8 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
       };
       $('#supporting-pricing').onchange=draw;
       draw();
+      banparaPricingQuestions(view,card);
+      banparaQuestionDialog(view,card);
     },
     associacoes() {
       const selected=read('supporting-associations',[0]);
@@ -184,7 +192,16 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
       <div class="library-row">
         ${button('Copiar texto do convite','id="supporting-invite-copy"')}
         ${button('Simular compartilhamento','id="supporting-invite-share"')}
-      </div>`);
+        ${button('Ver link de convite','id="supporting-invite-referral" aria-haspopup="dialog"')}
+      </div>
+      <dialog id="supporting-referral-dialog" aria-labelledby="supporting-referral-title">
+        <h2 id="supporting-referral-title">Link fictício de convite</h2>
+        <label for="supporting-referral-link">Endereço</label>
+        <input readonly id="supporting-referral-link" type="url">
+        <div class="library-row">${button('Copiar link','id="supporting-referral-copy"')}
+          <form method="dialog"><button class="btn secondary">Fechar</button></form>
+        </div>
+      </dialog>`);
       const draw=()=>{
         $('#supporting-invites').innerHTML=invites.map(({person,team})=>`<li>${personLabel(person)} · ${initialTeams[team]}</li>`).join('') ||
           '<li>Nenhum convite registrado.</li>';
@@ -192,6 +209,14 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
       const preview=()=>`Convite fictício: ${personLabel(Number($('#supporting-person').value))} · Equipe de ${initialTeams[Number($('#supporting-team').value)]}.`;
       $('#supporting-invite-copy').onclick=()=>copy(preview());
       $('#supporting-invite-share').onclick=()=>announce(preview()+' Compartilhamento simulado neste navegador.');
+      const referral=$('#supporting-referral-dialog'), referralLink=$('#supporting-referral-link');
+      $('#supporting-invite-referral').onclick=()=>{
+        const person=$('#supporting-person').value, team=$('#supporting-team').value;
+        referralLink.value=`https://example.test/convites?perfil=${person}&equipe=${team}`;
+        referral.showModal();
+        referralLink.select();
+      };
+      $('#supporting-referral-copy').onclick=()=>copy(referralLink.value);
       $('#supporting-invite').onsubmit=event=>{
         event.preventDefault();
         const person=Number($('#supporting-person').value),team=Number($('#supporting-team').value);
@@ -300,4 +325,36 @@ function banparaRevenueWidget(view,{card}) {
   for (const toggle of toggles) toggle.onchange = syncRevenueSeries;
   revenueMonth.onchange = () => { drawRevenue(); syncRevenueSeries(); };
   drawRevenue();
+}
+
+function banparaPricingQuestions(view,card) {
+  view.insertAdjacentHTML('beforeend',card('Perguntas sobre os planos',`<div class="library-prose">
+    <details><summary>Os valores são cobrados?</summary><p>Os valores servem para demonstrar a comparação de planos. Nenhuma cobrança é realizada.</p></details>
+    <details><summary>Como alterno a periodicidade?</summary><p>Use o controle acima para comparar os valores mensais e anuais antes de selecionar um plano fictício.</p></details>
+    <details><summary>Como consulto os recursos da biblioteca?</summary><p><a href="#/catalogo">Explorar os componentes</a> e consulte <a href="#/faq-categorias">as outras perguntas frequentes</a>.</p></details>
+    </div>`));
+}
+
+function banparaQuestionDialog(view,card) {
+  view.insertAdjacentHTML('beforeend',card('Mais perguntas',`
+    <button class="btn" type="button" id="supporting-question-open" aria-haspopup="dialog">Fazer uma pergunta</button>
+    <dialog id="supporting-question-dialog" aria-labelledby="supporting-question-title">
+      <h2 id="supporting-question-title">Pergunta demonstrativa</h2>
+      <form id="supporting-question-form" class="lab-form">
+        <label class="lab-field">Sua pergunta <textarea required maxlength="300"></textarea></label>
+        <button class="btn">Registrar pergunta local</button><p role="status"></p>
+      </form>
+      <form method="dialog"><button class="btn secondary">Fechar</button></form>
+    </dialog>`));
+  const dialog=view.querySelector('#supporting-question-dialog');
+  const form=dialog.querySelector('#supporting-question-form');
+  view.querySelector('#supporting-question-open').onclick=()=>{
+    form.querySelector('[role="status"]').textContent='';
+    dialog.showModal();
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    form.reset();
+    form.querySelector('[role="status"]').textContent='Pergunta registrada nesta demonstração.';
+  };
 }

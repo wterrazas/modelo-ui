@@ -187,3 +187,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A oitava rodada confirmou dez componentes, incluindo a barra inferior acionada por rolagem, o aviso temporário com expiração e as variantes de cards, indicadores e links de navegação. [Relatório](../reports/equivalencia-integral-rodada-8.md)
 
 - A nona rodada confirmou doze componentes, incluindo posicionamento de notificações, modos de gaveta, seletor responsivo da navegação e escurecimento das barras ao rolar. [Relatório](../reports/equivalencia-integral-rodada-9.md)
+
+- A décima rodada confirmou 28 páginas. Acrescentou variações de faixa e formulário em etapas, diálogos de perguntas e convites e a montagem sob demanda do vídeo incorporado. [Relatório](../reports/equivalencia-integral-rodada-10.md)

@@ -222,3 +222,5 @@ A sétima rodada eleva a equivalência integral a 98/208 (47,12%). As 20 página
 A oitava rodada elevou a equivalência integral a 108/208 (51,92%). Foram exercitados 40 cenários adicionais entre telas e temas. [Relatório](../reports/equivalencia-integral-rodada-8.md)
 
 A nona rodada elevou a equivalência integral a 120/208 (57,69%). Foram exercitados 48 cenários adicionais entre telas e temas. [Relatório](../reports/equivalencia-integral-rodada-9.md)
+
+A décima rodada elevou a equivalência integral a 148/208 (71,15%). Foram acrescentados 112 cenários em quatro combinações de tela e tema. [Relatório](../reports/equivalencia-integral-rodada-10.md)

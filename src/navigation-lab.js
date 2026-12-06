@@ -20,10 +20,10 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
   const state=history.state?.navigationDemo;
   let selected=state?.page===page.id ? state : null;
   const destinationLinks=rows=>rows.map(([label,target])=>`<a href="#/${target}">${label}</a>`).join('');
-  const subgroups=()=>demo ? `<div class="lab-demo-groups">${links.map((group,index)=>`
+  const subgroups=(position)=>demo ? `<div class="lab-demo-groups">${links.map((group,index)=>`
     <details ${selected?.group===index?'open':''} data-demo-group="${index}">
       <summary>Atalhos de ${group}</summary>
-      <nav aria-label="Atalhos de ${group}">${destinationLinks(groups[group])}</nav>
+      <nav aria-label="Atalhos de ${group} ${position}">${destinationLinks(groups[group])}</nav>
     </details>`).join('')}</div>` : '';
   const searchField='<label>Filtrar destinos <input id="lab-nav-search" type="search"></label>';
   const choices=(name)=>`<div class="lab-nav-choices" role="group" aria-label="${name}">${links.map((label,index)=>
@@ -47,11 +47,11 @@ function banparaNavigationLab(view,page,{card},horizontalLinks) {
         ${horizontalLinks ? `<nav class="library-row" aria-label="Exemplo de navegação horizontal">${destinationLinks(horizontalLinks)}</nav>` : choices('Escolher seção superior')}
         ${demo && supportsSearch?searchField:''}
         ${type==='horizontal'?'<details id="lab-nav-extra"><summary>Mais destinos</summary><nav aria-label="Mais destinos"><a href="#/catalogo">Explorar catálogo</a><a href="#/documentacao">Ler documentação</a></nav></details>':''}
-        ${type!=='double'?subgroups():''}
+        ${type!=='double'?subgroups('na barra superior'):''}
       </header>`:''}
       ${type==='double'?'<div class="lab-nav-sub" id="lab-nav-sub"></div>':''}
       <div class="lab-nav-body ${sidebar?'lab-nav-has-sidebar':''}">
-        ${sidebar?`<div class="lab-nav-aside"><strong>Áreas</strong>${choices('Escolher seção lateral')}${subgroups()}</div>`:''}
+        ${sidebar?`<div class="lab-nav-aside"><strong>Áreas</strong>${choices('Escolher seção lateral')}${subgroups('na barra lateral')}</div>`:''}
         <section class="lab-nav-content"><h3 id="lab-nav-section"></h3><div id="lab-nav-links"></div></section>
       </div>
       ${scrollShade?'<div id="lab-nav-scroll-body" hidden><h3>Área de atendimento</h3><p>Percorra esta área para ver a cor da barra mudar.</p></div>':''}

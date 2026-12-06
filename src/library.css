@@ -1568,3 +1568,10 @@ html:has(#demo-drawer:modal[data-backdrop="modal"]) { overflow: hidden; }
 #ui-calendar-month-event[hidden] { display: none; }
 #demo-toast-stack[data-placement="middle-center"] { align-self: center; }
 .lab-nav-choices[hidden] { display: none; }
+
+#lab-dual-options[hidden],#lab-dual-options label[hidden] { display: none; }
+.lab-dual-range[data-variant="colored"][data-tone="blue"] .lab-range-track { --primary: #2563a6; }
+.lab-dual-range[data-variant="colored"][data-tone="amber"] .lab-range-track { --primary: #a95d10; }
+.lab-dual-range[data-variant="styled"][data-thumb="square"] .lab-range-thumb { border-radius: .2rem; }
+.lab-dual-range[data-variant="styled"][data-height="wide"] .lab-range-track { height: .85rem; }
+.wizard-pills [data-wizard-stage] { border-radius: 999px; }
