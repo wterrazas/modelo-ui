@@ -1,5 +1,14 @@
 [
   {
+    "commit": "3b6653ed49c06634f71adcb0688d5bff5bdb1c5f",
+    "label": "Homologação transversal com indicador de progresso",
+    "summary": "O item 3 atingiu 62,5% (5 de 8 critérios). Foram conferidas 470 combinações com axe-core e 24 cenários de diálogos.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "f39798bf6dc9cc7afe05e23bfef6794ae16ee202",
     "label": "Décima terceira rodada de equivalência integral",
     "summary": "Foram revisadas as 25 referências restantes. Vinte foram confirmadas, totalizando 203, e cinco ficaram parciais.",
