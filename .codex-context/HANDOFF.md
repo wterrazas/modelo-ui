@@ -191,3 +191,7 @@ A décima primeira rodada acrescentou 16 páginas de comércio, eventos e agenda
 A décima segunda rodada confirmou mais 19 páginas de aprendizagem, suporte, mural, chat e Kanban. O inventário está em 183/208. Reproduza os 76 cenários e a auditoria do lote 2. Retome pelas 25 referências parciais da matriz de validação. [Relatório](../reports/equivalencia-integral-rodada-12.md)
 
 Destinos de publicação da décima segunda rodada no Sites. [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site).
+
+A décima terceira rodada revisou todas as 25 páginas que restavam e confirmou 20. O indicador está em 203/208. Retome datas e máscaras em aparelho físico, valide os fluxos com leitor de tela, compare as opções de edição de imagem, tabela e mídia do editor e execute o Street View real com chave Maps Embed API válida. [Relatório](../reports/equivalencia-integral-rodada-13.md)
+
+Destinos do Sites para esta rodada. [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site).

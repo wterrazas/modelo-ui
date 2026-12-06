@@ -399,7 +399,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "pages/authentication/card/confirm-mail",
@@ -1279,7 +1279,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "pages/errors/404",
@@ -1519,7 +1519,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "pages/miscellaneous/associations",
@@ -1799,7 +1799,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "pages/user/settings",
@@ -1839,7 +1839,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     }
   ]
 }

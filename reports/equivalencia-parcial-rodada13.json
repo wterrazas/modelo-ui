@@ -1,0 +1,127 @@
+{
+  "modules/forms/advance/date-picker": {
+    "route": "#/data",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/forms/advance/editor": {
+    "route": "#/editor",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/forms/advance/input-mask": {
+    "route": "#/mascara",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/forms/validation": {
+    "route": "#/validacao",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  },
+  "modules/maps/google-map": {
+    "route": "#/mapa-regional",
+    "scenarios": [
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      }
+    ]
+  }
+}

@@ -77,3 +77,5 @@ A décima rodada ultrapassou a meta intermediária de 125 páginas e chegou a 14
 A décima primeira rodada chegou a 164 confirmações. Faltam 44 páginas para fechar o inventário. [Relatório](../reports/equivalencia-integral-rodada-11.md)
 
 Após a décima segunda rodada, restam 25 páginas com equivalência parcial. Priorize as referências pendentes na matriz e registre testes de interação antes de atualizar o indicador. [Relatório](../reports/equivalencia-integral-rodada-12.md)
+
+Restam cinco referências para fechar a equivalência integral. A confirmação depende de testar os seletores nativos e as máscaras em aparelho físico, a navegação com leitor de tela, as opções de edição de imagem, tabela e mídia do editor e o panorama real no Street View. [Relatório](../reports/equivalencia-integral-rodada-13.md)

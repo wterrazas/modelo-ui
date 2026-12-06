@@ -239,7 +239,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/charts/echarts/heatmap-charts",
@@ -319,7 +319,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/charts/echarts/line-charts",
@@ -1199,7 +1199,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/components/list-group",
@@ -3079,7 +3079,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     },
     {
       "reference": "modules/tables/advance-tables",
@@ -4159,7 +4159,7 @@
           "horizontalOverflow": 0
         }
       ],
-      "fullEquivalence": false
+      "fullEquivalence": true
     }
   ]
 }

@@ -228,3 +228,5 @@ A décima rodada elevou a equivalência integral a 148/208 (71,15%). Foram acres
 A décima primeira rodada registrou 164/208 páginas integralmente confirmadas (78,85%), com 64 cenários adicionais entre telas e temas. [Relatório](../reports/equivalencia-integral-rodada-11.md)
 
 A décima segunda rodada elevou a equivalência integral confirmada a 183/208 páginas (87,98%). O roteiro exercita 76 cenários em aprendizagem, suporte, mural, chat e Kanban. [Relatório](../reports/equivalencia-integral-rodada-12.md)
+
+A décima terceira rodada levou o item 2 a 203/208 páginas confirmadas (97,60%). Foram escritos 80 cenários de confirmação e 20 cenários para as cinco páginas que continuam parciais. [Relatório](../reports/equivalencia-integral-rodada-13.md)

@@ -351,7 +351,12 @@ function banparaFormLab(view, page, {copy,card}) {
       <button type="button" class="btn secondary" data-editor-block="# ">Título</button>
       <button type="button" class="btn secondary" data-editor-block="- ">Lista</button>
       <button type="button" class="btn secondary" data-editor-block="1. ">Lista numerada</button>
-      <button type="button" class="btn secondary" data-editor-block="> ">Citação</button></div>
+      <button type="button" class="btn secondary" data-editor-block="> ">Citação</button>
+      <button type="button" class="btn secondary" data-editor-insert="image">Inserir imagem de exemplo</button>
+      <button type="button" class="btn secondary" data-editor-insert="table">Inserir tabela de exemplo</button>
+      <button type="button" class="btn secondary" data-editor-insert="video">Inserir vídeo de exemplo</button>
+      <button type="button" class="btn secondary" id="lab-editor-undo" disabled>Desfazer edição</button>
+      <button type="button" class="btn secondary" id="lab-editor-redo" disabled>Refazer edição</button></div>
       ${label('Texto em Markdown','<textarea id="lab-editor" maxlength="2000">Selecione este texto para formatar.</textarea>')}
       ${select('Alinhamento da prévia',['Início','Centro','Fim','Justificado'],'id="lab-editor-alignment"')}
       <form class="lab-form" id="lab-editor-link">
@@ -1551,6 +1556,37 @@ function banparaFormLab(view, page, {copy,card}) {
   }
   if (page.id === 'editor') {
     const editor=$('#lab-editor'), preview=$('#lab-preview');
+    const undo=$('#lab-editor-undo'), redo=$('#lab-editor-redo');
+    const snapshot=()=>({value:editor.value,start:editor.selectionStart,end:editor.selectionEnd});
+    let last=snapshot();
+    const past=[], future=[];
+    const syncHistory=()=>{
+      undo.disabled=!past.length;
+      redo.disabled=!future.length;
+    };
+    function record(before){
+      if (editor.value!==before.value) {
+        past.push(before);
+        if (past.length>100) past.shift();
+        future.length=0;
+      }
+      last=snapshot();
+      syncHistory();
+    }
+    function restore(from,to){
+      if (!from.length) return;
+      to.push(snapshot());
+      const {value,start,end}=from.pop();
+      editor.value=value;
+      editor.focus();
+      editor.setSelectionRange(start,end);
+      last=snapshot();
+      announce('');
+      draw();
+      syncHistory();
+    }
+    undo.onclick=()=>restore(past,future);
+    redo.onclick=()=>restore(future,past);
     function appendInline(container,text){
       const segments=text.split(/(\[[^\]\n]+\]\(https?:\/\/[^\s()]+\)|\*\*[^*\n]+\*\*|_[^_\n]+_)/);
       for(const [index,segment] of segments.entries()){
@@ -1574,10 +1610,80 @@ function banparaFormLab(view, page, {copy,card}) {
       }
     }
     const blockMarker = /^(?:# |> |- |\d{1,4}\. )/;
+    const snippets={
+      image:'![Resumo do formulário em etapas](media/formularios.png)',
+      table:'| Categoria | Total |\n| --- | --- |\n| Solicitações | 12 |',
+      video:'[Vídeo de demonstração](media/catalogo.webm)'
+    };
+    function cells(line){
+      const row=line?.trim();
+      return row && row.startsWith('|') && row.endsWith('|')?row.slice(1,-1).split('|').map(cell=>cell.trim()):[];
+    }
+    function tableFrom(lines,index){
+      const headers=cells(lines[index]), separator=cells(lines[index+1]);
+      if (!headers.length || headers.some(cell=>!cell) || separator.length!==headers.length ||
+          !separator.every(cell=>/^:?-{3,}:?$/.test(cell))) return 0;
+      const wrapper=document.createElement('div');
+      wrapper.className='library-table';
+      wrapper.tabIndex=0;
+      wrapper.setAttribute('role','region');
+      wrapper.setAttribute('aria-label','Tabela da prévia');
+      const table=document.createElement('table');
+      const headerRow=table.createTHead().insertRow();
+      headers.forEach(label=>{
+        const header=document.createElement('th');
+        header.scope='col';
+        appendInline(header,label);
+        headerRow.append(header);
+      });
+      const body=table.createTBody();
+      let next=index+2;
+      for (let row; (row=cells(lines[next])).length===headers.length; next++) {
+        const entry=body.insertRow();
+        row.forEach(value=>appendInline(entry.insertCell(),value));
+      }
+      wrapper.append(table);
+      preview.append(wrapper);
+      return next-index;
+    }
     function draw(){
       preview.replaceChildren();
+      const lines=editor.value.split('\n');
       let list;
-      for(const line of editor.value.split('\n')){
+      for(let index=0;index<lines.length;index++){
+        const line=lines[index];
+        const media=Object.keys(snippets).find(kind=>kind!=='table'&&line===snippets[kind]);
+        if (media) {
+          list=null;
+          if (media==='image') {
+            const image=document.createElement('img');
+            image.src='media/formularios.png';
+            image.alt='Resumo do formulário em etapas';
+            preview.append(image);
+          } else {
+            const video=document.createElement('video');
+            video.src='media/catalogo.webm';
+            video.controls=true;
+            video.playsInline=true;
+            video.preload='none';
+            video.setAttribute('aria-label','Vídeo de demonstração');
+            const track=document.createElement('track');
+            track.kind='captions';
+            track.src='media/catalogo.vtt';
+            track.srclang='pt-BR';
+            track.label='Português';
+            track.default=true;
+            video.append(track);
+            preview.append(video);
+          }
+          continue;
+        }
+        const consumed=tableFrom(lines,index);
+        if (consumed) {
+          list=null;
+          index+=consumed-1;
+          continue;
+        }
         const marker = line.match(blockMarker)?.[0] || '';
         const content = line.slice(marker.length);
         const listType = marker === '- ' ? 'ul' : /^\d/.test(marker) ? 'ol' : '';
@@ -1604,9 +1710,11 @@ function banparaFormLab(view, page, {copy,card}) {
         announce('A formatação ultrapassaria o limite de 2.000 caracteres.');
         return;
       }
+      const before=snapshot();
       editor.setRangeText(value,start,end);
       editor.focus();
       editor.setSelectionRange(selectionStart,selectionEnd);
+      record(before);
       announce('');
       draw();
     }
@@ -1639,9 +1747,25 @@ function banparaFormLab(view, page, {copy,card}) {
       }).join('\n');
       replaceText(updated,start,end,start,start+updated.length);
     };
+    for (const control of all('[data-editor-insert]')) control.onclick=()=>{
+      const {value,selectionStart:start,selectionEnd:end}=editor;
+      const prefix=start && value[start-1]!=='\n'?'\n':'';
+      const suffix=end<value.length && value[end]!=='\n'?'\n':'';
+      const insertion=prefix+snippets[control.dataset.editorInsert]+suffix;
+      const caret=start+insertion.length;
+      replaceText(insertion,start,end,caret,caret);
+    };
     editor.onkeydown=event=>{
-      if((!event.ctrlKey && !event.metaKey) || event.altKey || event.shiftKey || event.isComposing)return;
-      const marker={b:'**',i:'_'}[event.key.toLowerCase()];
+      if((!event.ctrlKey && !event.metaKey) || event.altKey || event.isComposing)return;
+      const key=event.key.toLowerCase();
+      if (key==='z' || (key==='y' && !event.shiftKey)) {
+        event.preventDefault();
+        if (event.shiftKey || key==='y') restore(future,past);
+        else restore(past,future);
+        return;
+      }
+      if (event.shiftKey) return;
+      const marker={b:'**',i:'_'}[key];
       if(!marker)return;
       event.preventDefault();
       formatInline(marker);
@@ -1664,7 +1788,17 @@ function banparaFormLab(view, page, {copy,card}) {
       const markup = `[${caption}](${url.value})`;
       replaceText(markup,start,end,start,start+markup.length);
     };
-    editor.oninput=()=>{announce('');draw();};
+    editor.onbeforeinput=event=>{
+      if (event.inputType==='historyUndo' || event.inputType==='historyRedo') {
+        if (!event.cancelable) return;
+        event.preventDefault();
+        if (event.inputType==='historyUndo') restore(past,future);
+        else restore(future,past);
+        return;
+      }
+      last=snapshot();
+    };
+    editor.oninput=()=>{record(last);announce('');draw();};
     $('#lab-copy').onclick=()=>copy(editor.value);
     draw();
   }

@@ -193,3 +193,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A décima primeira rodada confirmou 16 aplicações. Acrescentou filtros e exportação nas listas de pedidos e clientes, especificações e avaliações de produtos, impressão de fatura e dados locais de modalidade e ingresso de eventos. [Relatório](../reports/equivalencia-integral-rodada-11.md)
 
 A décima segunda rodada implementou prévia e preço de cursos, mensagens locais em chamados, agrupamento por prioridade nos relatórios e busca na atividade social. As 19 confirmações levaram o inventário a 183/208. [Relatório](../reports/equivalencia-integral-rodada-12.md)
+
+A décima terceira rodada revisou as 25 referências remanescentes. A verificação consolidou 20 confirmações e registrou as pendências de aparelho físico, leitor de tela, ferramentas do editor e Street View. O editor recebeu desfazer, refazer e inserção de imagem, tabela e vídeo de exemplo. [Relatório](../reports/equivalencia-integral-rodada-13.md)
