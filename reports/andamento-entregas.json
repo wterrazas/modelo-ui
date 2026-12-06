@@ -1,5 +1,14 @@
 [
   {
+    "commit": "9b353f91fd8e1aa4d2d35b0296cbd732731b6619",
+    "label": "Décima segunda rodada de equivalência integral",
+    "summary": "Foram confirmadas mais 19 páginas de aprendizagem, suporte, mural, chat e Kanban, totalizando 183.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 183,
+    "partial": 25
+  },
+  {
     "commit": "e7e2c861620c01376ffcb19b2330e9735aab0023",
     "label": "Décima primeira rodada de equivalência integral",
     "summary": "Foram confirmadas mais 16 páginas de comércio, eventos e agenda, totalizando 164.",
