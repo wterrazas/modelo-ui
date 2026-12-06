@@ -1,0 +1,31 @@
+{
+  "reason": "Encerramento dos itens 1 e 2 por decisão do usuário diante da indisponibilidade de dispositivos físicos.",
+  "criteria": {
+    "modules/components/videos/plyr": [
+      "Comparar o exemplo «Youtube Player» com a rota local e verificar seus estados.",
+      "Comparar o exemplo «Vimeo Player» com a rota local e verificar seus estados."
+    ],
+    "modules/forms/advance/date-picker": [
+      "Exercitar os seletores nativos em dispositivos físicos."
+    ],
+    "modules/forms/advance/editor": [
+      "Comparar as opções de edição de imagem, tabela e mídia com a referência e testar com leitor de tela."
+    ],
+    "modules/forms/advance/input-mask": [
+      "Verificar teclado virtual em aparelhos físicos e testar com leitor de tela."
+    ],
+    "modules/forms/validation": [
+      "Conferir os fluxos com leitor de tela."
+    ],
+    "modules/maps/google-map": [
+      "Comparar o exemplo «Example of street view» com a rota local e verificar seus estados."
+    ]
+  },
+  "pages": [
+    "modules/forms/advance/date-picker",
+    "modules/forms/advance/editor",
+    "modules/forms/advance/input-mask",
+    "modules/forms/validation",
+    "modules/maps/google-map"
+  ]
+}

@@ -234,3 +234,5 @@ A décima terceira rodada levou o item 2 a 203/208 páginas confirmadas (97,60%)
 A homologação transversal do item 3 está em 5/8 critérios (62,5%), com peso igual por critério. Foram conferidas 470 combinações de rota e tema com axe-core, 24 cenários de diálogos e a visualização do indicador em desktop e celular nos dois temas. [Relatório](../reports/homologacao-transversal.md)
 
 O item 3 foi concluído no escopo transversal do roteiro, com 8/8 critérios. A última rodada acrescentou 88 cenários interativos, 15 etapas com Orca 48.1 e a marca oficial para tema escuro. O painel mostra o percentual faltante de cada item. [Relatório](../reports/homologacao-transversal.md)
+
+Itens 1 e 2 concluídos por decisão do usuário. O aceite abrange os sete critérios e as cinco páginas que ainda estavam em aberto. As classificações técnicas e as evidências anteriores permanecem distintas do aceite. [Registro do aceite](../reports/aceite-itens-1-2.json)

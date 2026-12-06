@@ -115,7 +115,24 @@ const distribution = [
   { label: 'Deploy e verificação das URLs nesses destinos', complete: false },
   { label: 'Lighthouse nas rotas representativas publicadas', complete: false }
 ];
-await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution }));
+const acceptance = JSON.parse(await readFile('reports/aceite-itens-1-2.json', 'utf8'));
+const moduleIds = new Set(perCategory.get('modules').map(page => page.id));
+const waivedCriteria = Object.entries(acceptance.criteria).reduce((count, [id, entries]) => {
+  if (!moduleIds.has(id) || new Set(entries).size !== entries.length ||
+      entries.some(entry => !criteria[id].pending.includes(entry) && !criteria[id].verified.includes(entry))) {
+    throw new Error('Aceite de critério incompatível com o inventário: ' + id);
+  }
+  return count + entries.filter(entry => criteria[id].pending.includes(entry)).length;
+}, 0);
+if (new Set(acceptance.pages).size !== acceptance.pages.length || acceptance.pages.some(id => !referenceIds.has(id))) {
+  throw new Error('Aceite de página incompatível com o inventário');
+}
+const acceptedPages = new Set(acceptance.pages);
+const closure = {
+  waivedCriteria,
+  waivedPages: referencePages.filter(page => page.implementation === 'partial' && acceptedPages.has(page.id)).length
+};
+await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution, closure }));
 await cp('src/andamento.html', output + '/index.html');
 for (const filename of ['andamento.css', 'andamento.js']) {
   await cp('src/' + filename, output + '/' + filename);

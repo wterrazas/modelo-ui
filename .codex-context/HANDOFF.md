@@ -201,3 +201,5 @@ O item 3 tem indicador próprio no painel, em `#homologacao`. O registro atual �
 Destinos do Sites. [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel de homologação](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site/#homologacao).
 
 A medição do item 3 está em 8/8 critérios (100%) no painel. A rodada ampliou a inspeção para 88 cenários visuais, registrou 15 etapas anunciadas pelo Orca e aplicou a marca institucional para tema escuro. Use a seção Quanto falta nos quatro itens para acompanhar os denominadores. No item 4, retome os três marcos de homologação Business e Lighthouse. [Relatório](../reports/homologacao-transversal.md)
+
+Os itens 1 e 2 foram encerrados por aceite do usuário diante da indisponibilidade de aparelhos físicos. O painel mostra 0% restante nos dois itens. O inventário técnico conserva 462 critérios verificados e 203 páginas integralmente verificadas. Retome pelo item 4. [Registro do aceite](../reports/aceite-itens-1-2.json)

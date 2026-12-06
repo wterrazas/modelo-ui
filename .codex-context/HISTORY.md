@@ -199,3 +199,5 @@ A décima terceira rodada revisou as 25 referências remanescentes. A verificaç
 A homologação transversal ganhou medição no painel. A revisão corrigiu o retorno de foco nas extremidades dos diálogos e a aparência de campos nativos de data e hora no tema escuro. O manual de 2019 e o escopo de localização foram registrados. [Relatório](../reports/homologacao-transversal.md)
 
 O item 3 fechou em 100% após ampliar a revisão visual, conferir anúncios reais do Orca e aplicar a versão da marca publicada pelo Banpará em fundo escuro. O painel recebeu a medição restante dos quatro itens. [Relatório](../reports/homologacao-transversal.md)
+
+O usuário autorizou encerrar os itens 1 e 2 com as verificações restantes dispensadas. O painel passou a contabilizar esse aceite no percentual de tarefas restantes. [Registro do aceite](../reports/aceite-itens-1-2.json)

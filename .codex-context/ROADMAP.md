@@ -83,3 +83,5 @@ Restam cinco referências para fechar a equivalência integral. A confirmação 
 No item 3, a seção de homologação do painel mostra 62,5% (5/8). Para fechar, amplie a revisão visual dos estados interativos, execute a navegação com leitor de tela e valide a aplicação de uma variante oficial da marca em tema escuro. [Relatório](../reports/homologacao-transversal.md)
 
 O item 3 está fechado no escopo transversal. Os percentuais restantes dos quatro itens estão no painel. No item 4, a publicação separada já foi concluída. Faltam acesso de escrita nos destinos Business previstos, deploy e validação nesses destinos e Lighthouse em produção. [Relatório](../reports/homologacao-transversal.md)
+
+Os itens 1 e 2 estão encerrados por aceite. O item 3 foi homologado e o item 4 concentra as pendências operacionais do projeto. [Registro do aceite](../reports/aceite-itens-1-2.json)
