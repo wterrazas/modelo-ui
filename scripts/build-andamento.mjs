@@ -109,7 +109,13 @@ if (!Array.isArray(homologation) || !homologation.length ||
     homologation.some(item => !item.id || !item.label || !item.detail || typeof item.complete !== 'boolean')) {
   throw new Error('Critérios de homologação inválidos');
 }
-await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit, homologation }));
+const distribution = [
+  { label: 'Publicação separada da biblioteca e do painel', complete: true },
+  { label: 'Acesso de escrita aos destinos Business previstos', complete: false },
+  { label: 'Deploy e verificação das URLs nesses destinos', complete: false },
+  { label: 'Lighthouse nas rotas representativas publicadas', complete: false }
+];
+await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution }));
 await cp('src/andamento.html', output + '/index.html');
 for (const filename of ['andamento.css', 'andamento.js']) {
   await cp('src/' + filename, output + '/' + filename);

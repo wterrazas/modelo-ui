@@ -1,0 +1,129 @@
+{
+  "screenReader": "Orca 48.1",
+  "browser": "Chromium 156",
+  "platform": "Linux X11, AT-SPI2 2.56.2",
+  "speech": "Speech Dispatcher 0.12 com eSpeak NG; conferência da saída do Orca e do início da síntese no log",
+  "flows": [
+    {
+      "route": "#/validacao",
+      "steps": [
+        {
+          "action": "Foco no e-mail",
+          "announced": [
+            "E-mail fictício entry pessoa@example.test required."
+          ]
+        },
+        {
+          "action": "Envio inválido por teclado",
+          "announced": [
+            "Corrija 3 campos heading 3 clickable."
+          ]
+        },
+        {
+          "action": "Primeira ação do resumo com Tab",
+          "announced": [
+            "Nome: Informe um nome fictício. button."
+          ]
+        },
+        {
+          "action": "Volta ao campo com Enter",
+          "announced": [
+            "Nome entry required."
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/abas",
+      "steps": [
+        {
+          "action": "Foco na aba Resumo",
+          "announced": [
+            "Resumo page tab."
+          ]
+        },
+        {
+          "action": "Seta direita para Histórico",
+          "announced": [
+            "Histórico page tab."
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/feedback",
+      "steps": [
+        {
+          "action": "Foco na abertura",
+          "announced": [
+            "Abrir confirmação button."
+          ]
+        },
+        {
+          "action": "Abrir diálogo",
+          "announced": [
+            "Confirmar operação Esta ação é uma demonstração."
+          ]
+        },
+        {
+          "action": "Fechar com Escape",
+          "announced": [
+            "Abrir confirmação button."
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/mascara",
+      "steps": [
+        {
+          "action": "Envio vazio",
+          "announced": [
+            "Corrija 2 campos heading 3 clickable."
+          ]
+        },
+        {
+          "action": "Foco no CEP",
+          "announced": [
+            "CEP fictício entry 00000-000 required."
+          ]
+        },
+        {
+          "action": "Foco no telefone",
+          "announced": [
+            "Telefone fictício com DDD entry (00) 00000-0000 required."
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/editor",
+      "steps": [
+        {
+          "action": "Foco no editor",
+          "announced": [
+            "Texto em Markdown entry Selecione este texto para formatar."
+          ]
+        },
+        {
+          "action": "Foco na formatação",
+          "announced": [
+            "Negrito button."
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/esqueleto",
+      "steps": [
+        {
+          "action": "Carregamento por teclado",
+          "announced": [
+            "Carregando registros.",
+            "Registros carregados."
+          ]
+        }
+      ]
+    }
+  ]
+}

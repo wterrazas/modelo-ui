@@ -199,3 +199,5 @@ Destinos do Sites para esta rodada. [Biblioteca](https://modelo-banpara-ui-cloud
 O item 3 tem indicador próprio no painel, em `#homologacao`. O registro atual é 5/8 critérios (62,5%). A amostra de 24 cenários exercita seis diálogos e cobre retorno de foco e tema dos controles nativos. O Manual de Identidade Visual foi localizado no portal oficial. Retome a revisão de estados além da amostra, os testes com leitor de tela e a obtenção da variante institucional para tema escuro. [Relatório](../reports/homologacao-transversal.md)
 
 Destinos do Sites. [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel de homologação](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site/#homologacao).
+
+A medição do item 3 está em 8/8 critérios (100%) no painel. A rodada ampliou a inspeção para 88 cenários visuais, registrou 15 etapas anunciadas pelo Orca e aplicou a marca institucional para tema escuro. Use a seção Quanto falta nos quatro itens para acompanhar os denominadores. No item 4, retome os três marcos de homologação Business e Lighthouse. [Relatório](../reports/homologacao-transversal.md)

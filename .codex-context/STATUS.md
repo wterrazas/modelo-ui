@@ -232,3 +232,5 @@ A décima segunda rodada elevou a equivalência integral confirmada a 183/208 p�
 A décima terceira rodada levou o item 2 a 203/208 páginas confirmadas (97,60%). Foram escritos 80 cenários de confirmação e 20 cenários para as cinco páginas que continuam parciais. [Relatório](../reports/equivalencia-integral-rodada-13.md)
 
 A homologação transversal do item 3 está em 5/8 critérios (62,5%), com peso igual por critério. Foram conferidas 470 combinações de rota e tema com axe-core, 24 cenários de diálogos e a visualização do indicador em desktop e celular nos dois temas. [Relatório](../reports/homologacao-transversal.md)
+
+O item 3 foi concluído no escopo transversal do roteiro, com 8/8 critérios. A última rodada acrescentou 88 cenários interativos, 15 etapas com Orca 48.1 e a marca oficial para tema escuro. O painel mostra o percentual faltante de cada item. [Relatório](../reports/homologacao-transversal.md)

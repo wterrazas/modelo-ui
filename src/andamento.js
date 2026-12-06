@@ -32,6 +32,24 @@
     append(card, 'span', detail);
   }
 
+  function renderWorkItems(coverage, modules, homologation, distribution) {
+    const items = [
+      { label: '1. Critérios dos módulos', remaining: modules.pending, total: modules.verified + modules.pending, unit: 'critérios' },
+      { label: '2. Equivalência integral', remaining: coverage.reference - coverage.complete, total: coverage.reference, unit: 'páginas' },
+      { label: '3. Homologação transversal', remaining: homologation.filter(item => !item.complete).length, total: homologation.length, unit: 'critérios' },
+      { label: '4. Distribuição no Business', remaining: distribution.filter(item => !item.complete).length, total: distribution.length, unit: 'marcos operacionais' }
+    ];
+    const pending = new Intl.NumberFormat('pt-BR', {style: 'percent', maximumFractionDigits: 2});
+    for (const item of items) {
+      const row = append(find('work-items'), 'li', '');
+      const figure = item.total ? pending.format(item.remaining / item.total) : 'Sem base';
+      append(row, 'strong', `${item.label} · faltam ${figure}`);
+      append(row, 'span', ` (${item.remaining} de ${item.total} ${item.unit}).`);
+    }
+    append(find('work-items').parentElement, 'p', `Item 4 com peso igual por marco. ${distribution.map(item =>
+      `${item.label} (${item.complete ? 'concluído' : 'pendente'})`).join(' · ')}.`);
+  }
+
   function renderHomologation(criteria) {
     const complete = criteria.filter(criterion => criterion.complete).length;
     const total = criteria.length;
@@ -124,13 +142,14 @@
   async function render() {
     const response = await fetch('andamento.json');
     if (!response.ok) throw new Error('Inventário indisponível');
-    const { coverage, fronts, deliveries, criteria, equivalenceAudit, homologation } = await response.json();
+    const { coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution } = await response.json();
     metric('Referências analisadas', percent(coverage.analyzed, coverage.reference), `${coverage.analyzed} de ${coverage.reference} páginas`);
     metric('Correspondência parcial', percent(coverage.partial, coverage.reference), `${coverage.partial} de ${coverage.reference} páginas`);
     metric('Páginas auditadas no item 2', percent(equivalenceAudit.reviewed, equivalenceAudit.total),
       `${equivalenceAudit.reviewed} de ${equivalenceAudit.total} páginas com evidência no lote funcional`);
     metric('Equivalência integral', percent(coverage.complete, coverage.reference), `${coverage.complete} de ${coverage.reference} páginas`);
     renderHomologation(homologation);
+    renderWorkItems(coverage, fronts.find(front => front.label === 'Módulos da biblioteca'), homologation, distribution);
     find('status').textContent = `${coverage.localRoutes} rotas no catálogo · ${coverage.mobileReviewed} páginas com revisão estrutural em celular · ${coverage.accessibilityAudited} referências com auditoria automatizada registrada.`;
 
     const table = append(find('fronts'), 'table', '');

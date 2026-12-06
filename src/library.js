@@ -44,10 +44,14 @@
   let pages, tokens, components, coverageData;
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const themeControl = document.querySelector('#theme');
+  const brand = document.querySelector('#sidebar .logo');
+  const lightBrand = brand.getAttribute('src');
   const themeMode = () => read('theme-mode', load('mb-theme') === 'dark' ? 'dark' : 'light');
   function applyTheme(mode) {
     theme(mode === 'dark' || (mode === 'automatic' && systemDark.matches));
     const dark = document.body.classList.contains('dark');
+    const brandSource = dark ? 'media/marca-banpara-escura.png' : lightBrand;
+    if (brand.getAttribute('src') !== brandSource) brand.setAttribute('src', brandSource);
     themeControl.setAttribute('aria-pressed', String(dark));
     document.dispatchEvent(new CustomEvent('banpara:themechange',{detail:{mode,dark}}));
   }

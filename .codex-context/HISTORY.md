@@ -197,3 +197,5 @@ A décima segunda rodada implementou prévia e preço de cursos, mensagens locai
 A décima terceira rodada revisou as 25 referências remanescentes. A verificação consolidou 20 confirmações e registrou as pendências de aparelho físico, leitor de tela, ferramentas do editor e Street View. O editor recebeu desfazer, refazer e inserção de imagem, tabela e vídeo de exemplo. [Relatório](../reports/equivalencia-integral-rodada-13.md)
 
 A homologação transversal ganhou medição no painel. A revisão corrigiu o retorno de foco nas extremidades dos diálogos e a aparência de campos nativos de data e hora no tema escuro. O manual de 2019 e o escopo de localização foram registrados. [Relatório](../reports/homologacao-transversal.md)
+
+O item 3 fechou em 100% após ampliar a revisão visual, conferir anúncios reais do Orca e aplicar a versão da marca publicada pelo Banpará em fundo escuro. O painel recebeu a medição restante dos quatro itens. [Relatório](../reports/homologacao-transversal.md)

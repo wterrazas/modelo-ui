@@ -81,3 +81,5 @@ Após a décima segunda rodada, restam 25 páginas com equivalência parcial. Pr
 Restam cinco referências para fechar a equivalência integral. A confirmação depende de testar os seletores nativos e as máscaras em aparelho físico, a navegação com leitor de tela, as opções de edição de imagem, tabela e mídia do editor e o panorama real no Street View. [Relatório](../reports/equivalencia-integral-rodada-13.md)
 
 No item 3, a seção de homologação do painel mostra 62,5% (5/8). Para fechar, amplie a revisão visual dos estados interativos, execute a navegação com leitor de tela e valide a aplicação de uma variante oficial da marca em tema escuro. [Relatório](../reports/homologacao-transversal.md)
+
+O item 3 está fechado no escopo transversal. Os percentuais restantes dos quatro itens estão no painel. No item 4, a publicação separada já foi concluída. Faltam acesso de escrita nos destinos Business previstos, deploy e validação nesses destinos e Lighthouse em produção. [Relatório](../reports/homologacao-transversal.md)

@@ -1,0 +1,706 @@
+[
+  {
+    "route": "documentacao",
+    "state": "Documentação",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "documentacao-390-light.png"
+  },
+  {
+    "route": "exibicao",
+    "state": "Utilitários CSS",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "exibicao-390-light.png"
+  },
+  {
+    "route": "validacao",
+    "state": "Validação de formulário",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "validacao-390-light.png"
+  },
+  {
+    "route": "mascara",
+    "state": "Máscaras e erro de formato",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "mascara-390-light.png"
+  },
+  {
+    "route": "editor",
+    "state": "Editor e prévia de tabela",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "editor-390-light.png"
+  },
+  {
+    "route": "abas",
+    "state": "Navegação em abas",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "abas-390-light.png"
+  },
+  {
+    "route": "menus",
+    "state": "Menu de ações aberto",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "menus-390-light.png"
+  },
+  {
+    "route": "alertas",
+    "state": "Aviso dispensado",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "alertas-390-light.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento em curso",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "esqueleto-em-curso-390-light.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento concluído",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "esqueleto-390-light.png"
+  },
+  {
+    "route": "galeria-modal",
+    "state": "Mídia ampliada",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "galeria-modal-390-light.png"
+  },
+  {
+    "route": "lista-ordenavel",
+    "state": "Lista reordenada",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "lista-ordenavel-390-light.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "state": "Tabela filtrada",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "tabela-avancada-390-light.png"
+  },
+  {
+    "route": "grafico-linhas",
+    "state": "Gráfico com série editável",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "grafico-linhas-390-light.png"
+  },
+  {
+    "route": "mapas",
+    "state": "Mapa com ponto selecionado",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "mapas-390-light.png"
+  },
+  {
+    "route": "analytics",
+    "state": "Painel com período reduzido",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "analytics-390-light.png"
+  },
+  {
+    "route": "painel-widgets",
+    "state": "Painel de widgets filtrado",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "painel-widgets-390-light.png"
+  },
+  {
+    "route": "cursos",
+    "state": "Catálogo de cursos sem resultado",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "cursos-390-light.png"
+  },
+  {
+    "route": "chamados-cards",
+    "state": "Fila de suporte filtrada",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "chamados-cards-390-light.png"
+  },
+  {
+    "route": "email",
+    "state": "Caixa postal com busca vazia",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "email-390-light.png"
+  },
+  {
+    "route": "wizard",
+    "state": "Assistente com validação",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "wizard-390-light.png"
+  },
+  {
+    "route": "builder",
+    "state": "Construtor com modelo aplicado",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "capture": "builder-390-light.png"
+  },
+  {
+    "route": "documentacao",
+    "state": "Documentação",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "documentacao-390-dark.png"
+  },
+  {
+    "route": "exibicao",
+    "state": "Utilitários CSS",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "exibicao-390-dark.png"
+  },
+  {
+    "route": "validacao",
+    "state": "Validação de formulário",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "validacao-390-dark.png"
+  },
+  {
+    "route": "mascara",
+    "state": "Máscaras e erro de formato",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "mascara-390-dark.png"
+  },
+  {
+    "route": "editor",
+    "state": "Editor e prévia de tabela",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "editor-390-dark.png"
+  },
+  {
+    "route": "abas",
+    "state": "Navegação em abas",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "abas-390-dark.png"
+  },
+  {
+    "route": "menus",
+    "state": "Menu de ações aberto",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "menus-390-dark.png"
+  },
+  {
+    "route": "alertas",
+    "state": "Aviso dispensado",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "alertas-390-dark.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento em curso",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "esqueleto-em-curso-390-dark.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento concluído",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "esqueleto-390-dark.png"
+  },
+  {
+    "route": "galeria-modal",
+    "state": "Mídia ampliada",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "galeria-modal-390-dark.png"
+  },
+  {
+    "route": "lista-ordenavel",
+    "state": "Lista reordenada",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "lista-ordenavel-390-dark.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "state": "Tabela filtrada",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "tabela-avancada-390-dark.png"
+  },
+  {
+    "route": "grafico-linhas",
+    "state": "Gráfico com série editável",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "grafico-linhas-390-dark.png"
+  },
+  {
+    "route": "mapas",
+    "state": "Mapa com ponto selecionado",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "mapas-390-dark.png"
+  },
+  {
+    "route": "analytics",
+    "state": "Painel com período reduzido",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "analytics-390-dark.png"
+  },
+  {
+    "route": "painel-widgets",
+    "state": "Painel de widgets filtrado",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "painel-widgets-390-dark.png"
+  },
+  {
+    "route": "cursos",
+    "state": "Catálogo de cursos sem resultado",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "cursos-390-dark.png"
+  },
+  {
+    "route": "chamados-cards",
+    "state": "Fila de suporte filtrada",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "chamados-cards-390-dark.png"
+  },
+  {
+    "route": "email",
+    "state": "Caixa postal com busca vazia",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "email-390-dark.png"
+  },
+  {
+    "route": "wizard",
+    "state": "Assistente com validação",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "wizard-390-dark.png"
+  },
+  {
+    "route": "builder",
+    "state": "Construtor com modelo aplicado",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "capture": "builder-390-dark.png"
+  },
+  {
+    "route": "documentacao",
+    "state": "Documentação",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "documentacao-1440-light.png"
+  },
+  {
+    "route": "exibicao",
+    "state": "Utilitários CSS",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "exibicao-1440-light.png"
+  },
+  {
+    "route": "validacao",
+    "state": "Validação de formulário",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "validacao-1440-light.png"
+  },
+  {
+    "route": "mascara",
+    "state": "Máscaras e erro de formato",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "mascara-1440-light.png"
+  },
+  {
+    "route": "editor",
+    "state": "Editor e prévia de tabela",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "editor-1440-light.png"
+  },
+  {
+    "route": "abas",
+    "state": "Navegação em abas",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "abas-1440-light.png"
+  },
+  {
+    "route": "menus",
+    "state": "Menu de ações aberto",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "menus-1440-light.png"
+  },
+  {
+    "route": "alertas",
+    "state": "Aviso dispensado",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "alertas-1440-light.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento em curso",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "esqueleto-em-curso-1440-light.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento concluído",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "esqueleto-1440-light.png"
+  },
+  {
+    "route": "galeria-modal",
+    "state": "Mídia ampliada",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "galeria-modal-1440-light.png"
+  },
+  {
+    "route": "lista-ordenavel",
+    "state": "Lista reordenada",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "lista-ordenavel-1440-light.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "state": "Tabela filtrada",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "tabela-avancada-1440-light.png"
+  },
+  {
+    "route": "grafico-linhas",
+    "state": "Gráfico com série editável",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "grafico-linhas-1440-light.png"
+  },
+  {
+    "route": "mapas",
+    "state": "Mapa com ponto selecionado",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "mapas-1440-light.png"
+  },
+  {
+    "route": "analytics",
+    "state": "Painel com período reduzido",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "analytics-1440-light.png"
+  },
+  {
+    "route": "painel-widgets",
+    "state": "Painel de widgets filtrado",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "painel-widgets-1440-light.png"
+  },
+  {
+    "route": "cursos",
+    "state": "Catálogo de cursos sem resultado",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "cursos-1440-light.png"
+  },
+  {
+    "route": "chamados-cards",
+    "state": "Fila de suporte filtrada",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "chamados-cards-1440-light.png"
+  },
+  {
+    "route": "email",
+    "state": "Caixa postal com busca vazia",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "email-1440-light.png"
+  },
+  {
+    "route": "wizard",
+    "state": "Assistente com validação",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "wizard-1440-light.png"
+  },
+  {
+    "route": "builder",
+    "state": "Construtor com modelo aplicado",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "capture": "builder-1440-light.png"
+  },
+  {
+    "route": "documentacao",
+    "state": "Documentação",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "documentacao-1440-dark.png"
+  },
+  {
+    "route": "exibicao",
+    "state": "Utilitários CSS",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "exibicao-1440-dark.png"
+  },
+  {
+    "route": "validacao",
+    "state": "Validação de formulário",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "validacao-1440-dark.png"
+  },
+  {
+    "route": "mascara",
+    "state": "Máscaras e erro de formato",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "mascara-1440-dark.png"
+  },
+  {
+    "route": "editor",
+    "state": "Editor e prévia de tabela",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "editor-1440-dark.png"
+  },
+  {
+    "route": "abas",
+    "state": "Navegação em abas",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "abas-1440-dark.png"
+  },
+  {
+    "route": "menus",
+    "state": "Menu de ações aberto",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "menus-1440-dark.png"
+  },
+  {
+    "route": "alertas",
+    "state": "Aviso dispensado",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "alertas-1440-dark.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento em curso",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "esqueleto-em-curso-1440-dark.png"
+  },
+  {
+    "route": "esqueleto",
+    "state": "Carregamento concluído",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "esqueleto-1440-dark.png"
+  },
+  {
+    "route": "galeria-modal",
+    "state": "Mídia ampliada",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "galeria-modal-1440-dark.png"
+  },
+  {
+    "route": "lista-ordenavel",
+    "state": "Lista reordenada",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "lista-ordenavel-1440-dark.png"
+  },
+  {
+    "route": "tabela-avancada",
+    "state": "Tabela filtrada",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "tabela-avancada-1440-dark.png"
+  },
+  {
+    "route": "grafico-linhas",
+    "state": "Gráfico com série editável",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "grafico-linhas-1440-dark.png"
+  },
+  {
+    "route": "mapas",
+    "state": "Mapa com ponto selecionado",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "mapas-1440-dark.png"
+  },
+  {
+    "route": "analytics",
+    "state": "Painel com período reduzido",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "analytics-1440-dark.png"
+  },
+  {
+    "route": "painel-widgets",
+    "state": "Painel de widgets filtrado",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "painel-widgets-1440-dark.png"
+  },
+  {
+    "route": "cursos",
+    "state": "Catálogo de cursos sem resultado",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "cursos-1440-dark.png"
+  },
+  {
+    "route": "chamados-cards",
+    "state": "Fila de suporte filtrada",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "chamados-cards-1440-dark.png"
+  },
+  {
+    "route": "email",
+    "state": "Caixa postal com busca vazia",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "email-1440-dark.png"
+  },
+  {
+    "route": "wizard",
+    "state": "Assistente com validação",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "wizard-1440-dark.png"
+  },
+  {
+    "route": "builder",
+    "state": "Construtor com modelo aplicado",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "capture": "builder-1440-dark.png"
+  }
+]
