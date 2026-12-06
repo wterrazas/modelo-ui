@@ -1,16 +1,131 @@
 {
   "milestones": [
-    {"id":"publicacao-separada","label":"Publicação separada da biblioteca e do painel","complete":true},
-    {"id":"acesso-business","label":"Acesso de escrita aos destinos Business previstos","complete":false},
-    {"id":"implantacao-business","label":"Deploy e verificação das URLs nesses destinos","complete":false},
-    {"id":"lighthouse","label":"Lighthouse nos Sites ativos","complete":false}
+    {
+      "id": "publicacao-separada",
+      "label": "Publicação separada da biblioteca e do painel",
+      "complete": true
+    },
+    {
+      "id": "acesso-business",
+      "label": "Acesso de escrita aos destinos Business previstos",
+      "complete": false
+    },
+    {
+      "id": "implantacao-business",
+      "label": "Deploy e verificação das URLs nesses destinos",
+      "complete": false
+    },
+    {
+      "id": "lighthouse",
+      "label": "Lighthouse nos Sites ativos",
+      "complete": true
+    }
   ],
   "originalTargets": [
-    {"name":"Biblioteca","projectId":"appgprj_6b12cb6f9dbc8191ade3782daf5d9a14","result":"NOT_FOUND"},
-    {"name":"Painel","projectId":"appgprj_6b138561840c81918ad97a7607030223","result":"NOT_FOUND"}
+    {
+      "name": "Biblioteca",
+      "projectId": "appgprj_6b12cb6f9dbc8191ade3782daf5d9a14",
+      "result": "NOT_FOUND"
+    },
+    {
+      "name": "Painel",
+      "projectId": "appgprj_6b138561840c81918ad97a7607030223",
+      "result": "NOT_FOUND"
+    }
   ],
   "activeTargets": [
-    {"name":"Biblioteca","url":"https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site"},
-    {"name":"Painel","url":"https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site"}
-  ]
+    {
+      "name": "Biblioteca",
+      "url": "https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site"
+    },
+    {
+      "name": "Painel",
+      "url": "https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site"
+    }
+  ],
+  "lighthouse": {
+    "date": "2026-12-06",
+    "profile": "mobile",
+    "target": 90,
+    "panelBaseline": {
+      "label": "Painel de andamento",
+      "url": "https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site/",
+      "scores": {
+        "performance": 80,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 90
+      },
+      "lcpMs": 825,
+      "cls": 0.4452807040309547,
+      "lighthouseVersion": "12.8.2"
+    },
+    "cases": [
+      {
+        "label": "Início",
+        "url": "https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 90
+        },
+        "lcpMs": 1924,
+        "cls": 0,
+        "lighthouseVersion": "12.8.2"
+      },
+      {
+        "label": "Catálogo de demonstrações",
+        "url": "https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site/#/catalogo",
+        "scores": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 90
+        },
+        "lcpMs": 1960,
+        "cls": 0,
+        "lighthouseVersion": "12.8.2"
+      },
+      {
+        "label": "Analytics",
+        "url": "https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site/#/analytics",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 90
+        },
+        "lcpMs": 1637,
+        "cls": 0,
+        "lighthouseVersion": "12.8.2"
+      },
+      {
+        "label": "Tabela avançada",
+        "url": "https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site/#/tabela-avancada",
+        "scores": {
+          "performance": 100,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 90
+        },
+        "lcpMs": 1623,
+        "cls": 0,
+        "lighthouseVersion": "12.8.2"
+      },
+      {
+        "label": "Painel de andamento",
+        "url": "https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site/",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 90
+        },
+        "lcpMs": 1137,
+        "cls": 0,
+        "lighthouseVersion": "12.8.2"
+      }
+    ]
+  }
 }

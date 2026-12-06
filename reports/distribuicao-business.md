@@ -1,9 +1,21 @@
 # Item 4 · Distribuição no Business
 
-Os dois Sites privados ativos têm publicação separada. O conector retornou `NOT_FOUND` tanto na consulta quanto na solicitação de credencial de escrita dos dois projetos Business previstos nos manifestos. A listagem de projetos próprios e editáveis na conta ativa encontrou apenas os dois Sites com sufixo `-cloud`. O acesso e o deploy nos destinos Business originais permanecem em aberto.
+**Dois de quatro marcos concluídos (50%).** A biblioteca e o painel têm publicações separadas nos Sites privados ativos e passaram pela verificação autenticada em produção. O conector retornou `NOT_FOUND` na consulta e na solicitação de credencial de escrita dos dois projetos Business previstos nos manifestos. A listagem da sessão ativa encontrou os dois projetos com sufixo `-cloud`. O acesso de escrita e a publicação com verificação nos destinos Business originais continuam em aberto.
 
-A verificação autenticada em produção conferiu o conteúdo da página inicial, do catálogo, de Analytics, da tabela avançada e do painel. O Lighthouse 12.8.2 usou a navegação móvel padrão em Chromium. As primeiras quatro rotas atingiram a meta de 90 nas quatro categorias.
+## Lighthouse em produção
 
-O painel publicado antes da correção marcou 80 em desempenho, com CLS de 0,445. O carregamento assíncrono do inventário reposicionava o conteúdo depois da pintura inicial. O build agora incorpora os dados na página do painel e a renderização inicial usa esses dados diretamente. O endpoint `andamento.json` continua disponível. A prévia local otimizada marcou 97 em desempenho. A medição de produção do painel otimizado está em andamento.
+Medições de navegação móvel padrão do Lighthouse 12.8.2 em Chromium, em 6 de dezembro de 2026. A verificação conferiu o conteúdo esperado dos Sites em sessão autenticada e preservou a audiência privada. A meta de 90 foi atingida nas quatro categorias nas cinco rotas medidas.
 
-[Site da biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Site do painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site/#pendencias-projeto)
+| Rota | Desempenho | Acessibilidade | Boas práticas | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| Início | 100 | 100 | 100 | 90 |
+| Catálogo de demonstrações | 98 | 100 | 100 | 90 |
+| Analytics | 100 | 100 | 100 | 90 |
+| Tabela avançada | 100 | 96 | 100 | 90 |
+| Painel de andamento | 100 | 100 | 100 | 90 |
+
+O painel começou com desempenho 80 e CLS de 0,445. O carregamento assíncrono do inventário movia o conteúdo após a pintura inicial. O build passou a incorporar os dados e a preparar o painel antes da primeira pintura. Na repetição em produção, o desempenho chegou a 100 e o CLS ficou em 0. O endpoint `andamento.json` permanece disponível. O link de documentação do painel aponta para a biblioteca publicada na sessão ativa.
+
+[Dados e métricas de cada rota](distribuicao-business.json) · [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site/#pendencias-projeto)
+
+A retomada dos dois marcos restantes depende de acesso de edição aos dois IDs Business originais no conector. Com esse acesso, publique os dois builds nesses projetos e confira seus URLs autenticados.

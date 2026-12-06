@@ -201,3 +201,5 @@ A homologação transversal ganhou medição no painel. A revisão corrigiu o re
 O item 3 fechou em 100% após ampliar a revisão visual, conferir anúncios reais do Orca e aplicar a versão da marca publicada pelo Banpará em fundo escuro. O painel recebeu a medição restante dos quatro itens. [Relatório](../reports/homologacao-transversal.md)
 
 O usuário autorizou encerrar os itens 1 e 2 com as verificações restantes dispensadas. O painel passou a contabilizar esse aceite no percentual de tarefas restantes. [Registro do aceite](../reports/aceite-itens-1-2.json)
+
+O item 4 recebeu a auditoria Lighthouse em produção nos dois Sites ativos. A incorporação do inventário no HTML eliminou o deslocamento observado no painel. O status de publicação original continua condicionado às permissões do conector. [Relatório](../reports/distribuicao-business.md)

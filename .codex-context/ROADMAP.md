@@ -85,3 +85,5 @@ No item 3, a seção de homologação do painel mostra 62,5% (5/8). Para fechar,
 O item 3 está fechado no escopo transversal. Os percentuais restantes dos quatro itens estão no painel. No item 4, a publicação separada já foi concluída. Faltam acesso de escrita nos destinos Business previstos, deploy e validação nesses destinos e Lighthouse em produção. [Relatório](../reports/homologacao-transversal.md)
 
 Os itens 1 e 2 estão encerrados por aceite. O item 3 foi homologado e o item 4 concentra as pendências operacionais do projeto. [Registro do aceite](../reports/aceite-itens-1-2.json)
+
+O item 4 está em 50%. Faltam acesso de escrita aos dois projetos Business originais e publicação com validação nos respectivos URLs. [Relatório](../reports/distribuicao-business.md)
