@@ -140,10 +140,9 @@
     }
   }
 
-  async function render() {
-    const response = await fetch('andamento.json');
-    if (!response.ok) throw new Error('Inventário indisponível');
-    const { coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution, closure } = await response.json();
+  function render() {
+    const data = JSON.parse(find('data').textContent);
+    const { coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution, closure } = data;
     metric('Referências analisadas', percent(coverage.analyzed, coverage.reference), `${coverage.analyzed} de ${coverage.reference} páginas`);
     metric('Correspondência parcial', percent(coverage.partial, coverage.reference), `${coverage.partial} de ${coverage.reference} páginas`);
     metric('Páginas auditadas no item 2', percent(equivalenceAudit.reviewed, equivalenceAudit.total),
@@ -193,7 +192,9 @@
     openLinkedFront();
   }
 
-  render().catch(() => {
+  try {
+    render();
+  } catch {
     find('status').textContent = 'O inventário está indisponível. Atualize a página para tentar novamente.';
-  });
+  }
 })();

@@ -1,0 +1,16 @@
+{
+  "milestones": [
+    {"id":"publicacao-separada","label":"Publicação separada da biblioteca e do painel","complete":true},
+    {"id":"acesso-business","label":"Acesso de escrita aos destinos Business previstos","complete":false},
+    {"id":"implantacao-business","label":"Deploy e verificação das URLs nesses destinos","complete":false},
+    {"id":"lighthouse","label":"Lighthouse nos Sites ativos","complete":false}
+  ],
+  "originalTargets": [
+    {"name":"Biblioteca","projectId":"appgprj_6b12cb6f9dbc8191ade3782daf5d9a14","result":"NOT_FOUND"},
+    {"name":"Painel","projectId":"appgprj_6b138561840c81918ad97a7607030223","result":"NOT_FOUND"}
+  ],
+  "activeTargets": [
+    {"name":"Biblioteca","url":"https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site"},
+    {"name":"Painel","url":"https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site"}
+  ]
+}

@@ -109,12 +109,12 @@ if (!Array.isArray(homologation) || !homologation.length ||
     homologation.some(item => !item.id || !item.label || !item.detail || typeof item.complete !== 'boolean')) {
   throw new Error('Critérios de homologação inválidos');
 }
-const distribution = [
-  { label: 'Publicação separada da biblioteca e do painel', complete: true },
-  { label: 'Acesso de escrita aos destinos Business previstos', complete: false },
-  { label: 'Deploy e verificação das URLs nesses destinos', complete: false },
-  { label: 'Lighthouse nas rotas representativas publicadas', complete: false }
-];
+const { milestones: distribution } = JSON.parse(await readFile('reports/distribuicao-business.json', 'utf8'));
+if (!Array.isArray(distribution) || distribution.length !== 4 ||
+    new Set(distribution.map(item => item.id)).size !== distribution.length ||
+    distribution.some(item => !item.id || !item.label || typeof item.complete !== 'boolean')) {
+  throw new Error('Marcos de distribuição inválidos');
+}
 const acceptance = JSON.parse(await readFile('reports/aceite-itens-1-2.json', 'utf8'));
 const moduleIds = new Set(perCategory.get('modules').map(page => page.id));
 const waivedCriteria = Object.entries(acceptance.criteria).reduce((count, [id, entries]) => {
@@ -132,8 +132,11 @@ const closure = {
   waivedCriteria,
   waivedPages: referencePages.filter(page => page.implementation === 'partial' && acceptedPages.has(page.id)).length
 };
-await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution, closure }));
-await cp('src/andamento.html', output + '/index.html');
+const payload = JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit, homologation, distribution, closure });
+await writeFile(output + '/andamento.json', payload);
+const template = await readFile('src/andamento.html', 'utf8');
+const inlineData = payload.replaceAll('<', '\\u003c');
+await writeFile(output + '/index.html', template.replace('<!-- ANDAMENTO_DATA -->', () => inlineData));
 for (const filename of ['andamento.css', 'andamento.js']) {
   await cp('src/' + filename, output + '/' + filename);
 }
