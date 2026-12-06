@@ -31,6 +31,10 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
   }
   const orderTotal=entry=>entry.checkout?.amounts.total ?? total(entry.items);
   const lines=amounts=>[['Subtotal',amounts.subtotal],['Entrega',amounts.shipping],['Desconto',amounts.discount?-amounts.discount:0],['Total',amounts.total]];
+  const textCsv=rows=>rows.map(row=>row.map(value=>{
+    const text=String(value);
+    return '"'+(/^[=+@-]/.test(text)?"'":"")+text.replaceAll('"','""')+'"';
+  }).join(';')).join('\n');
   const summary=amounts=>`<dl class="checkout-totals">${lines(amounts).map(([label,value])=>
     `<div><dt>${label}</dt><dd>${money(value)}</dd></div>`).join('')}</dl>`;
   const routeLink=(title,id)=>`<a href="#/${id}">${title}</a>`;
@@ -66,11 +70,11 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
     return true;
   };
   function showCount() {$('#commerce-count').textContent='Carrinho: '+count()+' item(ns).';}
-  function add(id) {
+  function add(id,amount=1) {
     const item=data.products.find(item=>item.id===id);
     const quantity=data.cart[id] || 0;
-    if (!item || quantity>=item.stock) {announce('O limite de estoque deste produto foi atingido.');return;}
-    data.cart[id]=quantity+1;
+    if (!item || !Number.isInteger(amount) || amount<1 || quantity+amount>item.stock) {announce('O limite de estoque deste produto foi atingido.');return;}
+    data.cart[id]=quantity+amount;
     if (!commit()) {
       if (quantity) data.cart[id]=quantity;
       else delete data.cart[id];
@@ -87,7 +91,7 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
       return;
     }
     const action=event.target.closest('[data-add]');
-    if (action) add(Number(action.dataset.add));
+    if (action) add(Number(action.dataset.add), Number($('#commerce-detail-quantity')?.value ?? 1));
   });
   const addButton=item=>button('Adicionar ao carrinho',`data-add="${item.id}" aria-label="Adicionar ao carrinho: ${escape(item.name)}" ${item.stock?'':'disabled'}`);
 
@@ -96,12 +100,17 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
     body.innerHTML=card('Encontrar produtos',`<div class="library-row">
       ${field('Buscar produto','<input id="commerce-search" type="search">')}
       ${field('Categoria','<select id="commerce-category"><option value="">Todas</option><option>Papelaria</option><option>Acessórios</option></select>')}
+      ${field('Ordenar produtos','<select id="commerce-sort"><option value="default">Ordem do catálogo</option><option value="price">Menor preço</option><option value="name">Nome</option></select>')}
       ${routeLink(grid?'Exibir lista':'Exibir cards',grid?'produtos':'loja')} ${routeLink('Cadastrar produto','produto-novo')}
-    </div>`)+ '<div id="commerce-products" class="commerce-segment"></div>';
+    </div>`)+ '<p id="commerce-result-count" role="status"></p><div id="commerce-products" class="commerce-segment"></div>';
     function draw() {
       const term=normalize($('#commerce-search').value);
       const category=$('#commerce-category').value;
       const products=data.products.filter(item=>normalize(item.name).includes(term) && (!category || item.category===category));
+      const sort=$('#commerce-sort').value;
+      if(sort==='price')products.sort((a,b)=>a.price-b.price);
+      if(sort==='name')products.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+      $('#commerce-result-count').textContent=products.length+' produto(s) encontrado(s).';
       const link=item=>choose(escape(item.name),'product',item.id,'produto');
       $('#commerce-products').innerHTML=products.length?(grid?
         `<div class="library-grid">${products.map(item=>card(item.category,`<h3>${link(item)}</h3><p class="library-stat">${money(item.price)}</p>
@@ -110,7 +119,7 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
           link(item),item.category,money(item.price),item.stock,addButton(item)])))):'<p role="status">Nenhum produto encontrado.</p>';
     }
     $('#commerce-search').oninput=draw;
-    $('#commerce-category').onchange=draw;
+    $('#commerce-category').onchange=$('#commerce-sort').onchange=draw;
     draw();
   }
   function createProduct() {
@@ -119,7 +128,12 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
       ${field('Categoria','<select name="category"><option>Papelaria</option><option>Acessórios</option></select>')}
       ${field('Preço em reais','<input name="price" type="number" required min="0.01" max="9999" step="0.01">')}
       ${field('Estoque','<input name="stock" type="number" required min="0" max="1000" step="1">')}
-      <div><button class="btn">Salvar produto</button></div></form>`);
+      <details><summary>Descrição e especificações</summary>
+        ${field('Código do produto','<input name="sku" maxlength="24">')}
+        ${field('Descrição do produto','<textarea name="description" maxlength="400"></textarea>')}
+        ${field('Garantia demonstrativa','<input name="warranty" maxlength="60">')}
+      </details>
+      <div class="library-row"><button class="btn">Salvar produto</button><button class="btn secondary" type="reset">Limpar cadastro</button></div></form>`);
     const form=$('#commerce-form');
     form.onsubmit=event=>{
       event.preventDefault();
@@ -131,7 +145,8 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
         return;
       }
       data.products.push({id:Math.max(...data.products.map(item=>item.id))+1,name,category:values.get('category'),
-        price:Math.round(Number(values.get('price'))*100),stock:Number(values.get('stock'))});
+        price:Math.round(Number(values.get('price'))*100),stock:Number(values.get('stock')),
+        sku:values.get('sku').trim(),description:values.get('description').trim(),warranty:values.get('warranty').trim()});
       if (!commit()) {data.products.pop();return;}
       form.reset();
       announce('Produto cadastrado. Consulte o catálogo para encontrá-lo.');
@@ -141,7 +156,9 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
     const items=cart();
     body.innerHTML=card('Itens selecionados',items.length?table(['Produto','Quantidade','Subtotal','Ação'],items.map(item=>[
       choose(escape(item.name),'product',item.id,'produto'),
-      `<input class="commerce-quantity" type="number" min="1" max="${item.stock}" step="1" value="${item.quantity}" data-quantity="${item.id}" aria-label="Quantidade de ${escape(item.name)}">`,
+      `<div class="commerce-quantity-controls">${button('−',`data-step="-1" data-product="${item.id}" aria-label="Reduzir unidades de ${escape(item.name)}"`)}
+       <input class="commerce-quantity" type="number" min="1" max="${item.stock}" step="1" value="${item.quantity}" data-quantity="${item.id}" aria-label="Quantidade de ${escape(item.name)}">
+       ${button('+',`data-step="1" data-product="${item.id}" aria-label="Aumentar unidades de ${escape(item.name)}"`)}</div>`,
       `<span data-subtotal="${item.id}">${money(item.price*item.quantity)}</span>`,
       button('Remover',`data-remove="${item.id}" aria-label="Remover ${escape(item.name)}"`)
     ]))+`<p class="library-stat">Total <span id="commerce-total">${money(total(items))}</span></p>`+routeLink('Finalizar pedido','finalizar-pedido'):
@@ -158,6 +175,16 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
         $('#commerce-total').textContent=money(total(cart()));
       };
     });
+    for(const control of body.querySelectorAll('[data-step]')) control.onclick=()=>{
+      const input=$(`[data-quantity="${control.dataset.product}"]`);
+      const next=Number(input.value)+Number(control.dataset.step);
+      if(next<Number(input.min) || next>Number(input.max)){
+        announce('A quantidade está no limite permitido.');
+        return;
+      }
+      input.value=String(next);
+      input.dispatchEvent(new Event('change'));
+    };
     body.querySelectorAll('[data-remove]').forEach(control=>{
       control.onclick=()=>{
         const id=Number(control.dataset.remove), prior=data.cart[id];
@@ -252,10 +279,13 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
     body.innerHTML=entry?card((invoice?'Fatura simulada · ':'Pedido · ')+orderCode(entry),`
       <p>Cliente: ${customer(entry.customer).name}</p><p>Situação: Confirmado na demonstração</p>${listItems(entry.items)}
       ${entry.checkout?`<p>${escape(entry.checkout.delivery)} · ${escape(entry.checkout.destination)} · ${escape(entry.checkout.estimate)}</p>
-      <p>Pagamento: ${escape(entry.checkout.payment)}</p>${summary(entry.checkout.amounts)}`:`<p class="library-stat">Total ${money(orderTotal(entry))}</p>`}
-      ${invoice?button('Baixar demonstrativo','id="commerce-invoice-download"'):`${choose('Ver fatura','order',entry.id,'fatura-loja')}`}
+      <p>Pagamento: ${escape(entry.checkout.payment)}</p>
+      <p>Faturamento: ${customer(entry.customer).city}</p>${summary(entry.checkout.amounts)}`:`<p class="library-stat">Total ${money(orderTotal(entry))}</p>`}
+      ${invoice?button('Baixar demonstrativo','id="commerce-invoice-download"')+button('Imprimir demonstrativo','id="commerce-invoice-print"'):`${choose('Ver fatura','order',entry.id,'fatura-loja')}`}
       ${routeLink('Ver pedidos','pedidos')} · ${routeLink('Voltar ao painel de comércio','comercio')}`):
       card('Sem pedidos','<p>Finalize um pedido fictício para consultar os detalhes.</p>'+routeLink('Ver produtos','loja')+' · '+routeLink('Voltar ao painel de comércio','comercio'));
+    const print=$('#commerce-invoice-print');
+    if(print)print.onclick=()=>window.print();
     const control=$('#commerce-invoice-download');
     if (control) control.onclick=()=>{
       const content=['Fatura demonstrativa '+orderCode(entry),'Cliente: '+customer(entry.customer).name,
@@ -273,23 +303,92 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
     pedido:orderPage,'fatura-loja':orderPage,
     produto() {
       const item=product();
-      body.innerHTML=card(item.name,`<p>${item.category} · Estoque: ${item.stock}</p>
-        <p class="library-stat">${money(item.price)}</p>${addButton(item)} ${routeLink('Ver carrinho','carrinho')} · ${routeLink('Voltar ao painel de comércio','comercio')}`);
+      body.innerHTML=card(item.name,`<p>${escape(item.category)} · Estoque: ${item.stock}</p>
+        <p class="library-stat">${money(item.price)}</p>
+        ${item.stock?field('Unidades para adicionar',`<input id="commerce-detail-quantity" type="number" min="1" max="${item.stock}" step="1" value="1">`):''}
+        ${addButton(item)} ${routeLink('Ver carrinho','carrinho')} · ${routeLink('Voltar ao painel de comércio','comercio')}`)+
+        card('Descrição e especificações',`<p>${escape(item.description||'Produto fictício da loja demonstrativa.')}</p>
+          <dl><dt>Código</dt><dd>${escape(item.sku||'DEMO-'+item.id)}</dd><dt>Garantia</dt><dd>${escape(item.warranty||'Sem garantia nesta demonstração.')}</dd></dl>`)+
+        card('Avaliação demonstrativa',`<form class="lab-form" id="commerce-review-form">
+          ${field('Avaliação','<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>')}
+          ${field('Comentário da avaliação','<textarea name="review" required maxlength="250"></textarea>')}
+          <button class="btn">Registrar avaliação local</button></form><ul id="commerce-reviews"></ul>`);
+      function reviews(){
+        $('#commerce-reviews').innerHTML=(item.reviews||[]).map(review=>`<li>${review.rating} de 5 · ${escape(review.text)}</li>`).join('');
+      }
+      $('#commerce-review-form').onsubmit=event=>{
+        event.preventDefault();
+        const form=event.currentTarget;
+        const text=form.elements.review.value.trim();
+        if(!text){announce('Escreva um comentário fictício.');form.elements.review.focus();return;}
+        const previous=item.reviews;
+        item.reviews=[...(previous||[]),{rating:Number(form.elements.rating.value),text}];
+        if(!commit()){item.reviews=previous;return;}
+        form.reset();
+        reviews();
+        announce('Avaliação registrada nesta demonstração.');
+      };
+      reviews();
     },
-    pedidos() {body.innerHTML=card('Pedidos simulados',orderList([...data.orders].reverse()));},
+    pedidos() {
+      body.innerHTML=card('Pedidos simulados',`<div class="library-row">
+        ${field('Buscar pedido','<input id="commerce-order-search" type="search">')}
+        ${field('Cliente do pedido',`<select id="commerce-order-customer"><option value="">Todos</option>${customers.map(item=>`<option value="${item.id}">${item.name}</option>`).join('')}</select>`)}
+        ${button('Exportar pedidos','id="commerce-order-export"')}</div>
+        <div id="commerce-order-results"></div>`);
+      const matches=()=>{
+        const query=normalize($('#commerce-order-search').value);
+        const id=$('#commerce-order-customer').value;
+        return [...data.orders].reverse().filter(entry=>
+          (!id || entry.customer===Number(id)) && normalize(orderCode(entry)+' '+customer(entry.customer).name).includes(query));
+      };
+      const draw=()=>{$('#commerce-order-results').innerHTML=orderList(matches());};
+      $('#commerce-order-search').oninput=$('#commerce-order-customer').onchange=draw;
+      $('#commerce-order-export').onclick=()=>download('pedidos-demonstrativos.csv',textCsv([['Pedido','Cliente','Total'],
+        ...matches().map(entry=>[orderCode(entry),customer(entry.customer).name,money(orderTotal(entry))])]),'text/csv;charset=utf-8');
+      draw();
+    },
     'clientes-loja'() {
-      body.innerHTML=card('Perfis fictícios',table(['Cliente','Unidade','Pedidos'],customers.map(item=>[
-        choose(item.name,'customer',item.id,'cliente-loja'),item.city,data.orders.filter(entry=>entry.customer===item.id).length])));
+      body.innerHTML=card('Perfis fictícios',`<div class="library-row">
+        ${field('Buscar cliente','<input id="commerce-client-search" type="search">')}
+        ${button('Exportar clientes','id="commerce-client-export"')}</div><div id="commerce-client-results"></div>`);
+      const countOrders=item=>data.orders.filter(entry=>entry.customer===item.id).length;
+      const matches=()=>customers.filter(item=>normalize(item.name+' '+item.city).includes(normalize($('#commerce-client-search').value)));
+      const draw=()=>{
+        const filtered=matches();
+        $('#commerce-client-results').innerHTML=filtered.length?table(['Cliente','Unidade','Pedidos'],filtered.map(item=>[
+          choose(item.name,'customer',item.id,'cliente-loja'),item.city,countOrders(item)])):'<p role="status">Nenhum cliente encontrado.</p>';
+      };
+      $('#commerce-client-search').oninput=draw;
+      $('#commerce-client-export').onclick=()=>download('clientes-demonstrativos.csv',textCsv([['Cliente','Unidade','Pedidos'],
+        ...matches().map(item=>[item.name,item.city,countOrders(item)])]),'text/csv;charset=utf-8');
+      draw();
     },
     'cliente-loja'() {
       const item=customer(current.customer);
-      body.innerHTML=card(item.name,`<p>Unidade fictícia: ${item.city}</p>`+orderList(data.orders.filter(entry=>entry.customer===item.id))+`<p>${routeLink('Voltar aos clientes','clientes-loja')}</p>`);
+      body.innerHTML=card(item.name,`<p>Unidade fictícia: ${item.city}</p>
+        <details><summary>Conta e faturamento</summary><p>Perfil demonstrativo ${item.id} · ${data.billing===item.id?'Perfil padrão':'Perfil alternativo'}</p>
+        <p>${routeLink('Abrir faturamento','faturamento-loja')}</p></details>`)+
+        card('Histórico de pedidos',orderList(data.orders.filter(entry=>entry.customer===item.id))+`<p>${routeLink('Voltar aos clientes','clientes-loja')}</p>`);
     },
     'faturamento-loja'() {
       body.innerHTML=card('Perfil padrão de faturamento',`<p>O perfil será preenchido no próximo pedido fictício.</p>
         ${field('Perfil fictício',`<select id="commerce-billing">${customers.map(item=>`<option value="${item.id}" ${data.billing===item.id?'selected':''}>${item.name}</option>`).join('')}</select>`)}
-        ${button('Salvar perfil padrão','id="commerce-billing-save"')}`)+
+        ${button('Salvar perfil padrão','id="commerce-billing-save"')} <p>${routeLink('Comparar planos fictícios','planos-comparacao')}</p>`)+
+        card('Avaliação demonstrativa',`<p>O período de avaliação é simulado. Nenhuma cobrança é executada.</p>
+          ${field('Plano de avaliação','<select id="commerce-trial-plan"><option>Essencial</option><option>Equipe</option><option>Gestão</option></select>')}
+          ${button('Simular início da avaliação','id="commerce-trial-start"')}<p id="commerce-trial-status" role="status"></p>`)+
         card('Faturas simuladas',data.orders.length?`<ul>${data.orders.map(entry=>`<li>${choose(orderCode(entry),'order',entry.id,'fatura-loja')}</li>`).join('')}</ul>`:'<p>Nenhuma fatura emitida.</p>');
+      const showTrial=()=>{
+        $('#commerce-trial-status').textContent=data.trial?`Avaliação fictícia registrada: ${data.trial.plan} · ${customer(data.trial.customer).name}.`:'';
+      };
+      $('#commerce-trial-start').onclick=()=>{
+        const prior=data.trial;
+        data.trial={plan:$('#commerce-trial-plan').value,customer:data.billing};
+        if(commit())showTrial();
+        else data.trial=prior;
+      };
+      showTrial();
       $('#commerce-billing-save').onclick=()=>{
         const prior=data.billing;
         data.billing=Number($('#commerce-billing').value);

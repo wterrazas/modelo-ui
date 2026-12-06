@@ -1472,7 +1472,8 @@
       "#/clientes-loja",
       "#/faturamento-loja",
       "#/loja",
-      "#/pedidos"
+      "#/pedidos",
+      "#/planos-comparacao"
     ],
     "unknown": []
   },

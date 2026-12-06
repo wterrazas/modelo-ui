@@ -189,3 +189,5 @@ Demonstrações concluiu os 21 critérios restantes e chegou a 42/42. Documenta�
 - A nona rodada confirmou doze componentes, incluindo posicionamento de notificações, modos de gaveta, seletor responsivo da navegação e escurecimento das barras ao rolar. [Relatório](../reports/equivalencia-integral-rodada-9.md)
 
 - A décima rodada confirmou 28 páginas. Acrescentou variações de faixa e formulário em etapas, diálogos de perguntas e convites e a montagem sob demanda do vídeo incorporado. [Relatório](../reports/equivalencia-integral-rodada-10.md)
+
+- A décima primeira rodada confirmou 16 aplicações. Acrescentou filtros e exportação nas listas de pedidos e clientes, especificações e avaliações de produtos, impressão de fatura e dados locais de modalidade e ingresso de eventos. [Relatório](../reports/equivalencia-integral-rodada-11.md)

@@ -1575,3 +1575,11 @@ html:has(#demo-drawer:modal[data-backdrop="modal"]) { overflow: hidden; }
 .lab-dual-range[data-variant="styled"][data-thumb="square"] .lab-range-thumb { border-radius: .2rem; }
 .lab-dual-range[data-variant="styled"][data-height="wide"] .lab-range-track { height: .85rem; }
 .wizard-pills [data-wizard-stage] { border-radius: 999px; }
+
+.commerce-quantity-controls { display: flex; align-items: center; gap: .35rem; }
+.commerce-quantity-controls .btn { min-width: 2rem; padding-inline: .4rem; }
+@media print {
+  html:has(#commerce-invoice-print) :is(#sidebar,#library-view > h1,.commerce-nav,.commerce-count,
+    #commerce-status,#commerce-invoice-print,#commerce-invoice-download,.commerce-body a) { display: none !important; }
+  html:has(#commerce-invoice-print) .commerce-body { color: #18212e; }
+}

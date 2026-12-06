@@ -185,3 +185,5 @@ A oitava rodada acrescentou dez componentes e levou a equivalência integral a 1
 A nona rodada confirmou doze componentes e levou a equivalência integral a 120/208. As matrizes estão no relatório. Restam 88 referências parciais e cinco confirmações para atingir a meta intermediária de 125. [Relatório](../reports/equivalencia-integral-rodada-9.md)
 
 A décima rodada confirmou 28 páginas de demonstrações, formulários, tabelas, apoio e vídeo. Para reproduzir a rodada, use o roteiro e as três matrizes de lote referenciadas no relatório. Restam 60 referências com equivalência parcial. [Relatório](../reports/equivalencia-integral-rodada-10.md)
+
+A décima primeira rodada acrescentou 16 páginas de comércio, eventos e agenda. O inventário está em 164/208. Reproduza a auditoria da rodada e atualize o lote 2. Restam 44 referências parciais. [Relatório](../reports/equivalencia-integral-rodada-11.md)

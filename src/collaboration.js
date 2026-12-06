@@ -18,8 +18,21 @@ function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) 
         ${field('Término do evento','<input name="end" type="time">')}
         ${field('Categoria','<select name="category"><option value="">Sem categoria</option><option>Reunião</option><option>Atendimento</option><option>Prazo</option></select>')}
         ${field('Descrição','<textarea name="description" maxlength="400"></textarea>')}
-        <div><button class="btn">Salvar evento</button></div></form>${status}<p>${link('Voltar à agenda','eventos')}</p>`));
-      $('#event-detail-form').onsubmit=event=>{
+        <fieldset><legend>Local e ingresso</legend>
+          ${field('Modalidade do evento','<select name="venueType"><option value="onsite">Presencial</option><option value="online">On-line</option></select>')}
+          ${field('Local ou sala fictícia','<input name="venue" maxlength="90">')}
+          ${field('Organização','<input name="organizer" maxlength="80">')}
+          ${field('Ingresso','<select name="ticket"><option value="free">Gratuito</option><option value="paid">Pago fictício</option><option value="donation">Doação fictícia</option></select>')}
+          <div id="event-ticket-amount" hidden>${field('Valor fictício do ingresso','<input name="price" type="number" min="0.01" max="9999" step="0.01" disabled>')}</div>
+        </fieldset><div><button class="btn">Salvar evento</button></div></form>${status}<p>${link('Voltar à agenda','eventos')}</p>`));
+      const editor=$('#event-detail-form');
+      editor.elements.ticket.onchange=()=>{
+        const amounts=editor.elements.ticket.value!=='free';
+        $('#event-ticket-amount').hidden=!amounts;
+        editor.elements.price.disabled=!amounts;
+        editor.elements.price.required=amounts;
+      };
+      editor.onsubmit=event=>{
         event.preventDefault();
         const form=event.currentTarget;
         const fields=Object.fromEntries(new FormData(form));
@@ -29,7 +42,9 @@ function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) 
         const date=fields.date.split('-').map(Number).join('-');
         const events=read(eventKey,{});
         const group=events[date] || [];
-        const record={id:crypto.randomUUID(),title,time:fields.time,end:fields.end,category:fields.category,description:fields.description.trim()};
+        const record={id:crypto.randomUUID(),title,time:fields.time,end:fields.end,category:fields.category,
+          description:fields.description.trim(),venueType:fields.venueType,venue:fields.venue.trim(),organizer:fields.organizer.trim(),
+          ticket:fields.ticket,price:Math.round(Number(fields.price||0)*100)};
         if (!save(eventKey,{...events,[date]:[...group,record]})) return;
         save('event-focus',{date,index:group.length,id:record.id});
         location.hash='#/evento';
@@ -52,9 +67,14 @@ function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) 
       const [year,month,day]=date.split('-').map(Number);
       const dateLabel=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(Date.UTC(year,month-1,day)));
       const range=item.time?item.time+(item.end?'–'+item.end:''):'';
+      const ticketLabels={free:'Gratuito',paid:'Pago fictício',donation:'Doação fictícia'};
+      const price=item.price?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(item.price/100):'';
       view.insertAdjacentHTML('beforeend',card(item.title,`<p>Data: ${dateLabel}${range?' · '+escape(range):''}</p>
         ${item.category?`<p>Categoria: ${escape(item.category)}</p>`:''}
         ${item.description?`<p>${escape(item.description)}</p>`:''}
+        ${item.venueType?`<p>Modalidade: ${item.venueType==='online'?'On-line':'Presencial'}${item.venue?' · '+escape(item.venue):''}</p>`:''}
+        ${item.organizer?`<p>Organização: ${escape(item.organizer)}</p>`:''}
+        ${Object.hasOwn(ticketLabels,item.ticket)?`<p>Ingresso: ${ticketLabels[item.ticket]}${price?' · '+price:''}</p>`:''}
         <div class="library-row"><button type="button" class="btn" id="event-rsvp"></button>
         <button type="button" class="btn secondary" id="event-share">Copiar resumo</button></div>
         <h3>Participantes da demonstração</h3><ul id="event-participants"></ul>${status}
@@ -78,7 +98,7 @@ function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) 
         drawParticipants();
         announce(item.attending?'Inscrição fictícia confirmada.':'Inscrição fictícia cancelada.');
       };
-      $('#event-share').onclick=()=>copy([item.title,dateLabel,item.time,item.description].filter(Boolean).join(' · '));
+      $('#event-share').onclick=()=>copy([item.title,dateLabel,range,item.venue,item.description].filter(Boolean).join(' · '));
       drawParticipants();
     },
     'atividade-social'() {
