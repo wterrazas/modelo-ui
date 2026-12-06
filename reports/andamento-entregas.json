@@ -1,5 +1,14 @@
 [
   {
+    "commit": "ea80b0225a880a153cf8c05da43d7ba4c050ffb1",
+    "label": "Conclusão da homologação transversal",
+    "summary": "O item 3 chegou a 100% (8 de 8 critérios). Foram revisados 88 cenários visuais, 15 etapas com Orca e a aplicação da marca escura. O painel mostra quanto falta nos quatro itens.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "3b6653ed49c06634f71adcb0688d5bff5bdb1c5f",
     "label": "Homologação transversal com indicador de progresso",
     "summary": "O item 3 atingiu 62,5% (5 de 8 critérios). Foram conferidas 470 combinações com axe-core e 24 cenários de diálogos.",
