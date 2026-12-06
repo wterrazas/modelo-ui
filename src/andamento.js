@@ -32,6 +32,22 @@
     append(card, 'span', detail);
   }
 
+  function renderHomologation(criteria) {
+    const complete = criteria.filter(criterion => criterion.complete).length;
+    const total = criteria.length;
+    find('homologacao-texto').textContent = `${percent(complete, total)} atingidos · ${complete} de ${total} critérios concluídos, com peso igual.`;
+    const progress = find('homologacao-barra');
+    progress.max = total;
+    progress.value = complete;
+    progress.hidden = false;
+    const list = find('homologacao-criterios');
+    for (const criterion of criteria) {
+      const row = append(list, 'li', '');
+      append(row, 'strong', criterion.label);
+      append(row, 'span', ` · ${criterion.complete ? 'Concluído' : 'Pendente'}. ${criterion.detail}`);
+    }
+  }
+
   function renderComparison(deliveries, index) {
     const current = deliveries[index];
     const previous = deliveries[index + 1];
@@ -108,12 +124,13 @@
   async function render() {
     const response = await fetch('andamento.json');
     if (!response.ok) throw new Error('Inventário indisponível');
-    const { coverage, fronts, deliveries, criteria, equivalenceAudit } = await response.json();
+    const { coverage, fronts, deliveries, criteria, equivalenceAudit, homologation } = await response.json();
     metric('Referências analisadas', percent(coverage.analyzed, coverage.reference), `${coverage.analyzed} de ${coverage.reference} páginas`);
     metric('Correspondência parcial', percent(coverage.partial, coverage.reference), `${coverage.partial} de ${coverage.reference} páginas`);
     metric('Páginas auditadas no item 2', percent(equivalenceAudit.reviewed, equivalenceAudit.total),
       `${equivalenceAudit.reviewed} de ${equivalenceAudit.total} páginas com evidência no lote funcional`);
     metric('Equivalência integral', percent(coverage.complete, coverage.reference), `${coverage.complete} de ${coverage.reference} páginas`);
+    renderHomologation(homologation);
     find('status').textContent = `${coverage.localRoutes} rotas no catálogo · ${coverage.mobileReviewed} páginas com revisão estrutural em celular · ${coverage.accessibilityAudited} referências com auditoria automatizada registrada.`;
 
     const table = append(find('fronts'), 'table', '');

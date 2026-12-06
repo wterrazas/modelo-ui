@@ -1181,7 +1181,23 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     };
     mobile.addEventListener('change',()=>setMenu(false,sidebar.contains(document.activeElement)));
     document.addEventListener('keydown',event=>{
-      if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {
+      const active = document.activeElement;
+      const modal = active?.closest('dialog:modal');
+      if (event.key==='Tab' && modal && !event.defaultPrevented) {
+        // Native modal inertness protects page controls. Wrap at the ends so
+        // sequential focus also stays out of the browser chrome.
+        const candidates = [...modal.querySelectorAll(
+          'button,input,select,textarea,a[href],summary,[tabindex],[contenteditable="true"]'
+        )].filter(node=>node.tabIndex>=0 && !node.matches(':disabled') && node.getClientRects().length
+          && getComputedStyle(node).visibility==='visible' && !node.closest('[inert]'));
+        const boundary = event.shiftKey ? candidates[0] : candidates.at(-1);
+        const destination = event.shiftKey ? candidates.at(-1) : candidates[0];
+        if (active===boundary && destination) {
+          event.preventDefault();
+          destination.focus();
+        }
+      }
+      if(event.key==='Escape' && !modal && menu.getAttribute('aria-expanded')==='true') {
         event.preventDefault();
         setMenu(false,true);
       }

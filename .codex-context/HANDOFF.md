@@ -195,3 +195,7 @@ Destinos de publicação da décima segunda rodada no Sites. [Biblioteca](https:
 A décima terceira rodada revisou todas as 25 páginas que restavam e confirmou 20. O indicador está em 203/208. Retome datas e máscaras em aparelho físico, valide os fluxos com leitor de tela, compare as opções de edição de imagem, tabela e mídia do editor e execute o Street View real com chave Maps Embed API válida. [Relatório](../reports/equivalencia-integral-rodada-13.md)
 
 Destinos do Sites para esta rodada. [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site).
+
+O item 3 tem indicador próprio no painel, em `#homologacao`. O registro atual é 5/8 critérios (62,5%). A amostra de 24 cenários exercita seis diálogos e cobre retorno de foco e tema dos controles nativos. O Manual de Identidade Visual foi localizado no portal oficial. Retome a revisão de estados além da amostra, os testes com leitor de tela e a obtenção da variante institucional para tema escuro. [Relatório](../reports/homologacao-transversal.md)
+
+Destinos do Sites. [Biblioteca](https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site) · [Painel de homologação](https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site/#homologacao).

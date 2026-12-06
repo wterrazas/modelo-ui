@@ -5,3 +5,5 @@ A identidade parte do protótipo fornecido. Use a cor primária `#2F368E`, o fun
 Uma página interna usa a mesma barra superior, menu lateral e tema da página inicial. Estruture o conteúdo com localização, título e cards. Para tabelas, associe ordenação aos cabeçalhos, anuncie a contagem e disponibilize paginação e estados vazios. Para confirmação, use um diálogo nativo e devolva o foco ao controle de origem. Para fluxos com arrastar e soltar, ofereça um seletor de destino.
 
 O ponto de entrada de registro é `scripts/registry.mjs`. `src/library.js` resolve as rotas e executa montadores por tipo. Antes de mapear uma URL original no inventário, compare o fluxo com a demonstração local. Marque correspondências incompletas como parciais.
+
+O Manual de Identidade Visual de 2019, páginas 9 e 14, documenta a versão plena horizontal e a paleta da marca. A versão para tema escuro deve ser homologada com arquivo institucional próprio. [Manual oficial](https://www.banpara.b.br/PortalImagens/etnpylcm/manual_de_marca_banpar__-_2019.pdf?mode=pad&rnd=134338698793670000)

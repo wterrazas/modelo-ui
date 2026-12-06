@@ -103,7 +103,13 @@ for (const batch of [1, 2, 3]) {
   }
 }
 const equivalenceAudit = { reviewed: auditedIds.size, total: referencePages.length };
-await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit }));
+const homologation = JSON.parse(await readFile('reports/homologacao-transversal.json', 'utf8'));
+if (!Array.isArray(homologation) || !homologation.length ||
+    new Set(homologation.map(item => item.id)).size !== homologation.length ||
+    homologation.some(item => !item.id || !item.label || !item.detail || typeof item.complete !== 'boolean')) {
+  throw new Error('Critérios de homologação inválidos');
+}
+await writeFile(output + '/andamento.json', JSON.stringify({ coverage, fronts, deliveries, criteria, equivalenceAudit, homologation }));
 await cp('src/andamento.html', output + '/index.html');
 for (const filename of ['andamento.css', 'andamento.js']) {
   await cp('src/' + filename, output + '/' + filename);

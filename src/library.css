@@ -277,8 +277,12 @@ body.dark .lab-single-range[data-range-tone="amber"] {--range-accent: #ffbf69}
 .lab dt{font-weight:650}
 .lab dd{margin:0 0 .5rem;overflow-wrap:anywhere}
 .lab li{margin:.45rem 0;overflow-wrap:anywhere}
-.lab :is(input,textarea,select){color-scheme:light}
-body.dark .lab :is(input,textarea,select){color-scheme:dark}
+:is(.lab,dialog) :is(input,textarea,select){color-scheme:light}
+body.dark :is(.lab,dialog) :is(input,textarea,select){color-scheme:dark}
+#library-view dialog input:is([type=date],[type=time]){
+  padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;
+  background:var(--card);color:var(--text);font:inherit;
+}
 .component-lab .lab-preview,.lab-tabs,.lab-menu,.component-lab fieldset{margin-top:.75rem}
 .lab-tabs [aria-selected=true]{border-color:var(--primary);color:var(--primary);background:var(--soft)}
 .lab-menu{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}

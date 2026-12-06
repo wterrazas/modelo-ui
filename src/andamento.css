@@ -24,3 +24,7 @@
 .progress-page th:nth-child(2){width:20%}
 .progress-page details{margin-block:.6rem;padding-inline-start:.5rem}
 .progress-page summary{padding-block:.35rem;overflow-wrap:anywhere}
+
+#progress-homologacao-barra{width:100%;accent-color:var(--primary)}
+#progress-homologacao-criterios li{margin-block:.45rem}
+.progress-page > header{position:static;display:block;height:auto;padding:0;background:transparent;border:0}

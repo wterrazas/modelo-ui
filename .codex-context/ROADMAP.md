@@ -79,3 +79,5 @@ A décima primeira rodada chegou a 164 confirmações. Faltam 44 páginas para f
 Após a décima segunda rodada, restam 25 páginas com equivalência parcial. Priorize as referências pendentes na matriz e registre testes de interação antes de atualizar o indicador. [Relatório](../reports/equivalencia-integral-rodada-12.md)
 
 Restam cinco referências para fechar a equivalência integral. A confirmação depende de testar os seletores nativos e as máscaras em aparelho físico, a navegação com leitor de tela, as opções de edição de imagem, tabela e mídia do editor e o panorama real no Street View. [Relatório](../reports/equivalencia-integral-rodada-13.md)
+
+No item 3, a seção de homologação do painel mostra 62,5% (5/8). Para fechar, amplie a revisão visual dos estados interativos, execute a navegação com leitor de tela e valide a aplicação de uma variante oficial da marca em tema escuro. [Relatório](../reports/homologacao-transversal.md)

@@ -1,0 +1,10 @@
+[
+  {"id":"estrutura","label":"Revisão estrutural inicial","complete":true,"detail":"208 de 208 referências revisadas em desktop e celular."},
+  {"id":"estados-visuais","label":"Revisão visual dos estados interativos","complete":false,"detail":"A amostra cobre seis diálogos em 24 cenários. Falta ampliar a revisão às demais famílias e estados."},
+  {"id":"axe","label":"Auditoria automatizada de acessibilidade","complete":true,"detail":"235 rotas nos temas claro e escuro, totalizando 470 verificações sem violações detectadas pelo axe-core."},
+  {"id":"teclado","label":"Navegação por teclado na amostra de diálogos","complete":true,"detail":"24 cenários com foco inicial, retorno nas extremidades, Escape e restauração de foco."},
+  {"id":"leitor-de-tela","label":"Validação com leitor de tela","complete":false,"detail":"Falta verificar os anúncios, a leitura e a navegação com tecnologia assistiva em uso."},
+  {"id":"manual","label":"Manual de Identidade Visual","complete":true,"detail":"Edição de 2019 localizada e consultada no portal institucional do Banpará."},
+  {"id":"marca-escura","label":"Aplicação da marca em tema escuro","complete":false,"detail":"Falta obter o arquivo institucional aprovado para uso digital sobre fundos escuros e homologar sua aplicação."},
+  {"id":"escopo","label":"Escopo de idioma, direção e densidade","complete":true,"detail":"Escopo registrado a partir dos requisitos originais: português do Brasil e inglês, LTR e RTL, densidade ajustável e preferência local. A implementação completa é uma etapa posterior."}
+]
