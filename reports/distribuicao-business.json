@@ -8,12 +8,12 @@
     {
       "id": "acesso-business",
       "label": "Acesso de escrita aos destinos Business previstos",
-      "complete": false
+      "complete": true
     },
     {
       "id": "implantacao-business",
       "label": "Deploy e verificação das URLs nesses destinos",
-      "complete": false
+      "complete": true
     },
     {
       "id": "lighthouse",
@@ -25,22 +25,24 @@
     {
       "name": "Biblioteca",
       "projectId": "appgprj_6b12cb6f9dbc8191ade3782daf5d9a14",
-      "result": "NOT_FOUND"
+      "result": "publicado e verificado por HTTP autenticado",
+      "url": "https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site"
     },
     {
       "name": "Painel",
       "projectId": "appgprj_6b138561840c81918ad97a7607030223",
-      "result": "NOT_FOUND"
+      "result": "publicado e verificado por HTTP autenticado",
+      "url": "https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site"
     }
   ],
   "activeTargets": [
     {
       "name": "Biblioteca",
-      "url": "https://modelo-banpara-ui-cloud.time-de-dese-5242.chatgpt.site"
+      "url": "https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site"
     },
     {
       "name": "Painel",
-      "url": "https://modelo-banpara-andamento-cloud.time-de-dese-5242.chatgpt.site"
+      "url": "https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site"
     }
   ],
   "lighthouse": {
@@ -127,5 +129,20 @@
         "lighthouseVersion": "12.8.2"
       }
     ]
+  },
+  "businessVerification": {
+    "date": "2026-12-07",
+    "sourceCommit": "59dadadaa6f888fa26ba620bb2d9b93d92efdff7",
+    "biblioteca": [
+      "/",
+      "/page-registry.json",
+      "/library.js"
+    ],
+    "painel": [
+      "/",
+      "/andamento.json",
+      "/andamento.js"
+    ],
+    "result": "HTTP 200 autenticado e igualdade de conteúdo com o build correspondente"
   }
 }

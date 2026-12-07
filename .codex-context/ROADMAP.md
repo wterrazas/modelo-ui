@@ -87,3 +87,5 @@ O item 3 está fechado no escopo transversal. Os percentuais restantes dos quatr
 Os itens 1 e 2 estão encerrados por aceite. O item 3 foi homologado e o item 4 concentra as pendências operacionais do projeto. [Registro do aceite](../reports/aceite-itens-1-2.json)
 
 O item 4 está em 50%. Faltam acesso de escrita aos dois projetos Business originais e publicação com validação nos respectivos URLs. [Relatório](../reports/distribuicao-business.md)
+
+O item 4 de distribuição está concluído nos destinos Business originais. A manutenção segue os destinos editáveis da sessão ativa, com publicações separadas. [Relatório](../reports/distribuicao-business.md)

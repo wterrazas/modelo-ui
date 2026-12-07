@@ -238,3 +238,5 @@ O item 3 foi concluído no escopo transversal do roteiro, com 8/8 critérios. A 
 Itens 1 e 2 concluídos por decisão do usuário. O aceite abrange os sete critérios e as cinco páginas que ainda estavam em aberto. As classificações técnicas e as evidências anteriores permanecem distintas do aceite. [Registro do aceite](../reports/aceite-itens-1-2.json)
 
 O item 4 avançou para dois de quatro marcos concluídos. O painel publicado passou de 80 para 100 no Lighthouse de desempenho após estabilizar a renderização inicial. O acesso e o deploy nos destinos Business originais seguem em aberto. [Relatório](../reports/distribuicao-business.md)
+
+O item 4 de distribuição atingiu 4/4 marcos. Os dois projetos Business originais foram publicados e responderam HTTP 200 com autenticação e conteúdo idêntico ao build. Os resultados do Lighthouse são os medidos em 6 de dezembro nos Sites da sessão anterior. [Relatório](../reports/distribuicao-business.md)
