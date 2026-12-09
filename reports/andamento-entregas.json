@@ -1,5 +1,14 @@
 [
   {
+    "commit": "215e398541de680afa03d587e0da25f7706956ff",
+    "label": "Revisão da coleção de Widgets",
+    "summary": "A abertura reúne indicadores, gráficos e armazenamento. A revisão passou em quatro combinações de tela e tema.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "903bda03dbd7f38351dc27386ba274fc4a4c9a53",
     "label": "Homologação de produção do item 4",
     "summary": "O item 4 concluiu dois de quatro marcos. Cinco rotas em produção atingiram a meta Lighthouse de 90.",
