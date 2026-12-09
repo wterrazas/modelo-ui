@@ -1,6 +1,6 @@
 [
   {
-    "commit": "6694c223d8ee34d47bf8668b3db1d11637196fdc",
+    "commit": "dcda9983f42b12e4c42e51d475221865ac387d9a",
     "label": "Reprodução dos widgets do Falcon",
     "summary": "Os widgets dos 12 prints foram reproduzidos com a paleta do Modelo UI e validados em quatro combinações de tela e tema.",
     "checks": 333,
