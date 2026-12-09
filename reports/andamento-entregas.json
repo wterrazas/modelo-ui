@@ -1,5 +1,14 @@
 [
   {
+    "commit": "def41cc76184631dbfacd075a0f177c5463c3378",
+    "label": "Coleção de Widgets Falcon ampliada",
+    "summary": "A coleção abrange os dois conjuntos de prints. As demonstrações antigas saíram da página de Widgets.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "dcda9983f42b12e4c42e51d475221865ac387d9a",
     "label": "Reprodução dos widgets do Falcon",
     "summary": "Os widgets dos 12 prints foram reproduzidos com a paleta do Modelo UI e validados em quatro combinações de tela e tema.",
