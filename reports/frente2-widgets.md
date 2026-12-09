@@ -43,3 +43,26 @@ A rota `#/painel-widgets` começa com cartões de clientes, pedidos e receita. E
 Os indicadores da abertura usam dados fictícios. Os três primeiros cartões levam às páginas relacionadas. A série dos gráficos está disponível como texto, e o uso de armazenamento é apresentado por um medidor nativo. Os filtros e as demonstrações interativas continuam disponíveis abaixo da abertura.
 
 A revisão focada passou em Chromium a 1440 × 900 e 390 × 844, nos temas claro e escuro. Os três atalhos abriram por teclado, a nova abertura coube na largura da tela e o axe-core registrou zero ocorrências no novo bloco.
+
+## Reprodução dos 12 prints
+
+A abertura passa a incorporar o trecho autorizado de Falcon 3.26.0 entre **Number Stats & Charts** e **Candle Chart**, seguindo a composição dos 12 recortes. A paleta do Modelo UI é aplicada aos cartões, destaques, séries e temas. O menu e a navegação pertencem ao Modelo UI. Os exemplos interativos da biblioteca continuam abaixo.
+
+| Print | Componentes da seção |
+| --- | --- |
+| 1 | Clientes, pedidos, receita, vendas semanais, total de pedidos, participação de mercado e produto, armazenamento, usuários ativos, receita e conversão |
+| 2 | Seis indicadores comerciais, quatro métricas de aprendizagem, pagamentos e economia de banda |
+| 3 | Usuários on-line, produtos e vendas por período |
+| 4 | Abas de audiência e sessões por navegador |
+| 5 | Usuários por país, usuários ativos por dispositivo e barras de metas |
+| 6 | Perfil, gastos, tempo no site, notas, palavras-chave, metas mensais e inscrições |
+| 7 | Tendência de rejeição e origem do tráfego |
+| 8 | Mapa de calor por horário, retorno de clientes e radar por local de venda |
+| 9 | Mapa e tabela de localização, despesas de marketing e suas categorias |
+| 10 | Comparação de vendas e métricas do carrinho |
+| 11 | Receita bruta e estatísticas de projetos |
+| 12 | Velas, zoom e indicadores de previsão |
+
+A verificação dedicada percorre os 12 grupos e testa a inicialização das séries, as abas de audiência, o filtro de pagamentos, o zoom de velas, a abertura do menu e a navegação em desktop e celular, nos temas claro e escuro.
+
+A checagem do documento incorporado em desktop registrou zero violações nas regras WCAG 2.0 e 2.1 A/AA do axe-core nos dois temas.

@@ -34,6 +34,7 @@ const sidebarGlyphs = Object.entries(sidebarIcons).map(([item, name]) => {
 await writeFile('dist/sidebar-icons.json', JSON.stringify(Object.fromEntries(sidebarGlyphs)));
 
 await cp('media','dist/media',{recursive:true});
+await cp('src/falcon-widgets','dist/falcon-widgets',{recursive:true});
 
 const vendorAssets = {
   'leaflet.js': 'leaflet/dist/leaflet.js',
