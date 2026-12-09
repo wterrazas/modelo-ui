@@ -1,5 +1,14 @@
 [
   {
+    "commit": "6694c223d8ee34d47bf8668b3db1d11637196fdc",
+    "label": "Reprodução dos widgets do Falcon",
+    "summary": "Os widgets dos 12 prints foram reproduzidos com a paleta do Modelo UI e validados em quatro combinações de tela e tema.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "215e398541de680afa03d587e0da25f7706956ff",
     "label": "Revisão da coleção de Widgets",
     "summary": "A abertura reúne indicadores, gráficos e armazenamento. A revisão passou em quatro combinações de tela e tema.",
