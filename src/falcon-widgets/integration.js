@@ -16,18 +16,29 @@ if (embedded) {
     const height = Math.ceil(widgets.getBoundingClientRect().bottom);
     if (height > 0 && frame.height !== String(height)) frame.height = height;
   };
+  const syncViewport = () => {
+    const view = window.parent;
+    const offset = Math.max(0, -frame.getBoundingClientRect().top);
+    document.body.style.setProperty('--widget-viewport-top', offset + 'px');
+    document.body.style.setProperty('--widget-viewport-height', view.innerHeight + 'px');
+  };
   const themeObserver = new MutationObserver(syncTheme);
   const heightObserver = new ResizeObserver(syncHeight);
   const releaseObservers = () => {
     themeObserver.disconnect();
     heightObserver.disconnect();
     routeObserver.disconnect();
+    window.parent.removeEventListener('scroll', syncViewport);
+    window.parent.removeEventListener('resize', syncViewport);
   };
   const routeObserver = new MutationObserver(() => {
     if (!frame.isConnected) releaseObservers();
   });
   syncTheme();
   syncHeight();
+  syncViewport();
+  window.parent.addEventListener('scroll', syncViewport, {passive: true});
+  window.parent.addEventListener('resize', syncViewport);
   themeObserver.observe(parentDocument.body, {attributes: true, attributeFilter: ['class']});
   heightObserver.observe(widgets);
   routeObserver.observe(frame.parentElement, {childList: true});
@@ -50,4 +61,147 @@ const weeklySalesHint = widgets.querySelector('[data-bs-toggle="tooltip"]');
 weeklySalesHint.setAttribute('role', 'img');
 for (const link of widgets.querySelectorAll('a[href="#!"]')) {
   link.addEventListener('click', event => event.preventDefault());
+}
+
+// Demo submissions stay within the current page.
+widgets.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.target;
+  if (form.matches('[data-dropzone], #addEventForm') || !event.submitter) return;
+  const passwords = Array.from(form.querySelectorAll('input[type="password"]'));
+  if (passwords.length > 1 && passwords.some(input => input.value !== passwords[0].value)) {
+    passwords[1].setCustomValidity('Passwords must match.');
+    passwords[1].reportValidity();
+    passwords[1].setCustomValidity('');
+    return;
+  }
+  passwords.forEach(input => { input.value = ''; });
+  let status = form.querySelector('[data-widget-status]');
+  if (!status) {
+    status = document.createElement('p');
+    status.dataset.widgetStatus = '';
+    status.className = 'fs-10 mt-2 mb-0 text-700';
+    status.setAttribute('role', 'status');
+    form.append(status);
+  }
+  status.textContent = 'Completed in this demo.';
+});
+
+for (const input of widgets.querySelectorAll('input:not([type="hidden"]), textarea')) {
+  if (input.labels?.length || input.hasAttribute('aria-label') || input.hasAttribute('aria-labelledby')) continue;
+  const cell = input.closest('td, th');
+  const label = input.placeholder || input.title || input.name ||
+    (cell && input.type === 'checkbox' ? (cell.matches('th') ? 'Select all rows' : 'Select row') : '');
+  input.setAttribute('aria-label', label || input.type || 'Text');
+}
+
+for (const control of widgets.querySelectorAll('.dz-message')) {
+  control.tabIndex = 0;
+  control.setAttribute('role', 'button');
+  control.addEventListener('keydown', event => {
+    if (!['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    const dropzone = control.closest('[data-dropzone]').dropzone;
+    dropzone?.hiddenFileInput.click();
+  });
+}
+
+const video = widgets.querySelector('[data-plyr-provider="youtube"]');
+const preview = document.createElement('div');
+preview.className = 'widget-video-preview';
+const play = document.createElement('button');
+play.type = 'button';
+play.className = 'btn btn-danger';
+play.setAttribute('aria-label', 'Play View From a Blue Moon');
+play.innerHTML = '<span class="fas fa-play" aria-hidden="true"></span>';
+const posterObserver = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  posterObserver.disconnect();
+  const poster = document.createElement('img');
+  poster.alt = '';
+  poster.decoding = 'async';
+  poster.addEventListener('error', () => poster.remove(), {once: true});
+  poster.src = 'https://i.ytimg.com/vi/' + video.dataset.plyrEmbedId + '/maxresdefault.jpg';
+  preview.prepend(poster);
+});
+posterObserver.observe(preview);
+preview.append(play);
+video.replaceWith(preview);
+play.addEventListener('click', () => {
+  posterObserver.disconnect();
+  preview.replaceWith(video);
+  new Plyr(video, {...JSON.parse(video.dataset.options), autoplay: true});
+}, {once: true});
+
+const cart = widgets.querySelector('[data-quantity]').closest('.card');
+const items = new Map();
+for (const quantity of cart.querySelectorAll('[data-quantity]')) {
+  const row = quantity.closest('.border-bottom');
+  const input = quantity.querySelector('input');
+  const amount = row.querySelector('.order-md-1');
+  const price = Number(amount.textContent.replace(/[^\d.]/g, ''));
+  items.set(row, {input, amount, price});
+  input.setAttribute('aria-label', 'Quantity for ' + row.querySelector('h5').textContent);
+  input.max = '999';
+  for (const button of quantity.querySelectorAll('[data-type]')) {
+    button.setAttribute('aria-label', button.dataset.type === 'plus' ? 'Increase quantity' : 'Decrease quantity');
+  }
+  row.querySelector('a.text-danger').addEventListener('click', event => {
+    event.preventDefault();
+    items.delete(row);
+    row.remove();
+    renderCart();
+  });
+}
+function renderCart() {
+  let count = 0;
+  let total = 0;
+  for (const {input, amount, price} of items.values()) {
+    const quantity = Math.max(1, Math.min(999, Math.trunc(input.valueAsNumber) || 1));
+    const subtotal = quantity * price;
+    input.value = quantity;
+    count += quantity;
+    total += subtotal;
+    amount.textContent = '$' + subtotal;
+  }
+  cart.querySelector('h5').textContent = 'Shopping Cart (' + count + ' Items)';
+  cart.querySelector('.row.fw-bold .text-center').textContent = count + ' (items)';
+  cart.querySelector('.row.fw-bold .text-nowrap').textContent = '$' + total;
+}
+for (const {input} of items.values()) {
+  input.addEventListener('change', renderCart);
+  for (const button of input.parentElement.querySelectorAll('[data-type]')) {
+    button.addEventListener('click', () => {
+      input.valueAsNumber = (input.valueAsNumber || 1) + (button.dataset.type === 'plus' ? 1 : -1);
+      renderCart();
+    });
+  }
+}
+
+for (const progress of widgets.querySelectorAll('[role="progressbar"]:not([aria-label])')) {
+  const row = progress.closest('tr');
+  const label = row?.querySelector('.title, .projects, h5, h6')?.textContent.trim();
+  progress.setAttribute('aria-label', label ? label + ' progress' : 'Progress');
+}
+for (const icon of widgets.querySelectorAll('span[aria-label]:not([role])')) icon.setAttribute('role', 'img');
+for (const label of widgets.querySelectorAll('label[for="email-attachment"], label[for="email-image"]')) {
+  const button = document.createElement('button');
+  button.className = label.className;
+  button.type = 'button';
+  button.innerHTML = label.innerHTML;
+  button.setAttribute('aria-label', label.htmlFor === 'email-image' ? 'Attach image' : 'Attach file');
+  button.addEventListener('click', () => document.getElementById(label.htmlFor).click());
+  label.replaceWith(button);
+}
+for (const link of widgets.querySelectorAll('a[href]')) {
+  if (link.textContent.trim() || link.hasAttribute('aria-label') || link.querySelector('img[alt]:not([alt=""])')) continue;
+  const target = link.getAttribute('href');
+  const image = link.querySelector('img');
+  const heading = link.parentElement.querySelector('h5, h6')?.textContent.trim();
+  link.setAttribute('aria-label', link.title || heading ||
+    (link.dataset.gallery ? 'Open gallery photo' : image ? 'Open image' : 'Open details'));
+  if (!image && target.endsWith('/carrinho')) link.setAttribute('aria-label', 'Edit shopping cart');
+}
+for (const region of widgets.querySelectorAll('.recent-activity-body-height, #management-calendar-events')) {
+  region.tabIndex = 0;
 }

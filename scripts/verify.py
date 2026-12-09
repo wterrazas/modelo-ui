@@ -2900,8 +2900,8 @@ def e2e(browser):
         page.reload()
         expect(page.locator('#supporting-invites li')).to_have_count(1)
         visit('painel-widgets')
-        page.locator('#supporting-widgets').select_option('month')
-        expect(page.locator('#supporting-widgets-panel')).to_contain_text('168')
+        expect(page.locator('#supporting-widgets-panel')).to_have_count(0)
+        expect(page.frame_locator('.widget-reference').get_by_text('Browsing New Courses', exact=True)).to_be_visible()
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)
@@ -3149,8 +3149,9 @@ def e2e(browser):
             expect(page.locator('#builder-order li')).to_have_count(101)
             page.reload()
             expect(page.locator('#builder-order li')).to_have_count(101)
-            page.goto(base+'/dist/#/painel-widgets')
-            page.get_by_role('button',name='Levar ao Page Builder: widget Solicitações').click()
+            page.evaluate("""() => sessionStorage.setItem('banpara-builder-widget',
+                JSON.stringify({type:'card', text:'Solicitações', description:'Total demonstrativo: 42'}))""")
+            page.reload()
             expect(page.locator('#builder-widget-offer')).to_contain_text('Solicitações')
             page.get_by_role('button',name='Inserir widget').click()
             expect(page.locator('#builder-order li')).to_have_count(102)

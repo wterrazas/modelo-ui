@@ -66,3 +66,13 @@ A abertura passa a incorporar o trecho autorizado de Falcon 3.26.0 entre **Numbe
 A verificação dedicada percorre os 12 grupos e testa a inicialização das séries, as abas de audiência, o filtro de pagamentos, o zoom de velas, a abertura do menu e a navegação em desktop e celular, nos temas claro e escuro.
 
 A checagem do documento incorporado em desktop registrou zero violações nas regras WCAG 2.0 e 2.1 A/AA do axe-core nos dois temas.
+
+## Continuação da coleção Falcon
+
+A coleção prossegue depois do gráfico de velas com **Browsing New Courses** e as abas de chamados. A sequência segue pelos recortes de tabelas, arquivos, listas, comércio, usuários, feed, erros, formulários e cartões complementares, até **Please check your email!**.
+
+A rota passou a apresentar um único catálogo. Os indicadores simulados e as demonstrações antigas abaixo da coleção foram retirados da rota a pedido do solicitante. As páginas próprias da biblioteca continuam disponíveis pelo menu.
+
+O mapa de localização usa a malha local do World Atlas e mantém os controles de zoom e os agrupamentos de marcadores. O cartão de vídeo abre o player da referência ao selecionar a reprodução. A miniatura original e a reprodução dependem do YouTube. Formulários, anexos e alterações do carrinho são demonstrativos.
+
+Os roteiros anteriores que acessavam os cartões simulados documentam a versão histórica. A verificação da coleção atual é feita com `python scripts/verify-falcon-widgets.py`.

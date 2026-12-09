@@ -3124,20 +3124,25 @@ var leafletActiveUserInit = function leafletActiveUserInit() {
     L = _window2.L;
   var mapContainer = document.getElementById('map');
   if (L && mapContainer) {
-    var getFilterColor = function getFilterColor() {
-      return utils.isDark() === 'dark' ? ['invert:98%', 'grayscale:69%', 'bright:89%', 'contrast:111%', 'hue:205deg', 'saturate:1000%'] : ['bright:101%', 'contrast:101%', 'hue:23deg', 'saturate:225%'];
+    var mapStyle = function () {
+      return {color: utils.getGrays()[300], fillColor: utils.getGrays()[200], weight: 1, fillOpacity: 1};
     };
-    var tileLayerTheme = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-    var tiles = L.tileLayer(tileLayerTheme, {
-      attribution: null,
-      transparent: true,
-      filter: getFilterColor()
+    var tiles = L.geoJSON(null, {style: mapStyle, interactive: false});
+    fetch('../vendor/countries.json').then(function (response) {
+      if (!response.ok) throw new Error('Map geometry unavailable');
+      return response.json();
+    }).then(function (atlas) {
+      tiles.addData(topojson.feature(atlas, atlas.objects.countries));
+    }).catch(function () {
+      mapContainer.setAttribute('aria-label', 'Project Locations (markers only)');
     });
     var map = L.map('map', {
       center: L.latLng(10.737, 0),
       zoom: 0,
       layers: [tiles],
       minZoom: 1.3,
+      maxZoom: 14,
+      scrollWheelZoom: false,
       zoomSnap: 0.5,
       dragging: !L.Browser.mobile,
       tap: !L.Browser.mobile
@@ -3174,7 +3179,7 @@ var leafletActiveUserInit = function leafletActiveUserInit() {
         control = _ref11$detail.control,
         value = _ref11$detail.value;
       if (control === 'theme') {
-        tiles.updateFilter(value === 'dark' ? ['invert:98%', 'grayscale:69%', 'bright:89%', 'contrast:111%', 'hue:205deg', 'saturate:1000%'] : ['bright:101%', 'contrast:101%', 'hue:23deg', 'saturate:225%']);
+        tiles.setStyle(mapStyle());
       }
     });
   }
@@ -4101,10 +4106,10 @@ var tinymceInit = function tinymceInit() {
       window.tinymce.execCommand('mceFocus', false, 'course-description');
       window.tinymce.init({
         selector: '.tinymce',
-        height: '50vh',
+        height: Math.max(300, Math.round(window.parent.innerHeight / 2)),
         menubar: false,
         license_key: 'gpl',
-        skin: utils.settings.tinymce.theme,
+        skin: 'oxide',
         content_style: "\n          .mce-content-body {\n            color: ".concat(utils.getColors().emphasis, ";\n            background-color: ").concat(utils.getColor('tinymce-bg'), ";\n          }\n        "),
         mobile: {
           theme: 'mobile',
@@ -4116,6 +4121,7 @@ var tinymceInit = function tinymceInit() {
         directionality: utils.getItemFromStore('isRTL') ? 'rtl' : 'ltr',
         theme_advanced_toolbar_align: 'center',
         setup: function setup(editor) {
+          editor.on('init', function () { editor.iframeElement.title = 'Message body'; });
           editor.on('change', function () {
             window.tinymce.triggerSave();
           });
@@ -4129,7 +4135,7 @@ var tinymceInit = function tinymceInit() {
         if (control === 'theme') {
           tinymces.forEach(function (tinymceEl) {
             var instance = window.tinymce.get(tinymceEl.id);
-            instance.dom.addStyle("\n                .mce-content-body {\n                  color: ".concat(utils.getColors().emphasis, " !important;\n                  background-color: ").concat(utils.getColor('tinymce-bg'), " !important;\n                }\n              "));
+            instance?.dom?.addStyle("\n                .mce-content-body {\n                  color: ".concat(utils.getColors().emphasis, " !important;\n                  background-color: ").concat(utils.getColor('tinymce-bg'), " !important;\n                }\n              "));
           });
         }
       });
@@ -6857,7 +6863,7 @@ var browsedCoursesInit = function browsedCoursesInit() {
         window.removeEventListener('scroll', _initChart2);
       }
     };
-    window.addEventListener('scroll', _initChart2);
+    echartSetOption(chart, userOptions, getDefaultOptions);
     newCourseBrowsedEl.addEventListener('click', function () {
       newCourseBrowsedEl.classList.toggle('opacity-50');
       chart.dispatchAction({
@@ -13315,4 +13321,14 @@ docReady(assignmentScoresInit);
 docReady(marketingExpensesInit);
 docReady(chartHalfDoughnutInit);
 docReady(trendingKeywordsInit);
+docReady(bulkSelectInit);
 docReady(listInit);
+docReady(browsedCoursesInit);
+docReady(glightboxInit);
+docReady(dropzoneInit);
+docReady(leafletActiveUserInit);
+docReady(managementCalendarInit);
+docReady(flatpickrIntit);
+docReady(tinymceInit);
+docReady(copyLink);
+docReady(unresolvedTicketsTabInit);

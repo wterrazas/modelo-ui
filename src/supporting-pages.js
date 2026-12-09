@@ -254,30 +254,7 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
     'painel-widgets'() {
       view.insertAdjacentHTML('beforeend',
         '<iframe class="widget-reference" src="falcon-widgets/index.html" title="Widgets do Falcon" height="640"></iframe>');
-      show('Indicadores simulados',`<label>Período <select id="supporting-widgets"><option value="week">Semana</option><option value="month">Mês</option></select></label>
-      <div class="library-grid commerce-segment" id="supporting-widgets-panel"></div>${status}`);
-      const draw=()=>{
-        const month=$('#supporting-widgets').value==='month';
-        const widgets=[['Solicitações',month?168:42,'chamados-cards'],['Resolvidas',month?124:31,'relatorios-suporte'],['Em análise',month?44:11,'tabela-avancada']];
-        $('#supporting-widgets-panel').innerHTML=widgets.map(([label,value,target])=>card(label,
-          `<p class="library-stat">${value}</p><p>${link('Consultar detalhes',target)}</p>
-          <button type="button" class="btn secondary" data-widget="${label}" data-widget-value="${value}"
-          aria-label="Levar ao Page Builder: widget ${label}">Levar ao Page Builder</button>`)).join('');
-        announce(month?'Indicadores do mês.':'Indicadores da semana.');
-      };
-      $('#supporting-widgets').onchange=draw;
-      $('#supporting-widgets-panel').onclick=event=>{
-        const control=event.target.closest('[data-widget]');
-        if(!control)return;
-        try {
-          sessionStorage.setItem('banpara-builder-widget',JSON.stringify({type:'card',text:control.dataset.widget,
-            description:'Total demonstrativo: '+control.dataset.widgetValue}));
-          location.hash='#/builder';
-        }catch {announce('Não foi possível levar o widget ao Page Builder.');}
-      };
-      draw();
-      banparaRevenueWidget(view,{card});
-      banparaWidgetExamples(view,{card,escape});
+
     }
   };
   render[page.id]();

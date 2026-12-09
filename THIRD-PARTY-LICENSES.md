@@ -1,7 +1,7 @@
 # Origem dos ativos e dependências
 
 - **Marca e página inicial.** Extraídas do HTML fornecido junto ao pedido. A autoria e os direitos da marca permanecem com seus respectivos titulares.
-- **Falcon v3.26.0.** ThemeWagon/Prium. A página de Widgets incorpora os cartões, estilos, configurações de gráficos e ativos correspondentes aos 12 prints, com autorização informada pelo solicitante. As capturas em `captures/falcon` documentam as comparações da biblioteca. [Origem e dependências do trecho incorporado](src/falcon-widgets/README.md) · [Demonstração](https://prium.github.io/falcon/v3.26.0/widgets.html) · [Licença do marketplace](https://themes.getbootstrap.com/licenses/)
+- **Falcon v3.26.0.** ThemeWagon/Prium. A página de Widgets incorpora os cartões, estilos, configurações de gráficos e ativos correspondentes aos dois conjuntos de prints, com autorização informada pelo solicitante. As capturas em `captures/falcon` documentam as comparações da biblioteca. [Origem e dependências do trecho incorporado](src/falcon-widgets/README.md) · [Demonstração](https://prium.github.io/falcon/v3.26.0/widgets.html) · [Licença do marketplace](https://themes.getbootstrap.com/licenses/)
 - **axe-core** (MPL-2.0), **Playwright** (Apache-2.0) e **Pillow** (MIT-CMU) são dependências de teste. Nenhuma é carregada pela aplicação de produção.
 - O projeto se destina à prototipação e não implica homologação institucional.
 
