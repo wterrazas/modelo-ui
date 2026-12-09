@@ -2901,7 +2901,7 @@ def e2e(browser):
         expect(page.locator('#supporting-invites li')).to_have_count(1)
         visit('painel-widgets')
         expect(page.locator('#supporting-widgets-panel')).to_have_count(0)
-        expect(page.frame_locator('.widget-reference').get_by_text('Browsing New Courses', exact=True)).to_be_visible()
+        expect(page.frame_locator('.widget-reference').get_by_text('Navegação em novos cursos', exact=True)).to_be_visible()
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)

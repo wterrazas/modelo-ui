@@ -246,3 +246,5 @@ A coleção de Widgets ganhou uma nova abertura em desktop e celular, nos dois t
 Os widgets dos 12 prints foram incorporados à rota `#/painel-widgets`, do painel de indicadores ao gráfico de velas. As quatro combinações de tela e tema passaram na verificação dedicada da coleção. [Relatório](../reports/frente2-widgets.md)
 
 A rota de Widgets foi ampliada com as seções de tabelas, arquivos, listas, comércio, usuários, feed, erros, formulários e cartões complementares dos novos prints. As demonstrações antigas do Modelo UI foram retiradas dessa rota. [Relatório](../reports/frente2-widgets.md)
+
+A coleção passou pela revisão visual dos dois conjuntos de prints, com correção da altura da capa de perfil, das áreas de upload e dos controles dos cartões. Os rótulos principais foram localizados para português. [Revisão e documentação](../reports/frente2-widgets.md#comparação-com-os-dois-conjuntos-de-prints)

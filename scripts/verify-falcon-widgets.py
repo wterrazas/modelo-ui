@@ -8,31 +8,31 @@ from browser import launch_chromium
 
 # One checkpoint for each supplied screenshot, in its desktop reading order.
 PANELS = (
-    ('Customers', 'Weekly Sales', 'Market Share', 'Product Share', 'Using Storage', 'Conversion'),
-    ('Items sold', 'Gross sale', 'New Learners', 'Today', 'Bandwidth Saved'),
-    ('Users online right now', 'Top Products', 'Total Sales'),
-    ('Session Duration', 'Session By Browser'),
-    ('Users By Country', 'Active Users', 'Completed Goals'),
-    ('Last Online', 'Assignment Scores', 'Trending Keywords', 'Monthly Revenue Target',
-     'Monthly Visitor Target', 'Avarage Enrollment Rate'),
-    ('Trend of Bounce Rate', 'Traffic source'),
-    ('Users at a Time', 'Returning Customer Rate', 'Sales by POS location'),
-    ('User Location', 'Marketing Expenses'),
-    ('Total Sales', 'Shopping Cart'),
-    ('Gross revenue', 'Project Statistics'),
-    ('Candle Chart', 'Forecast Hours', 'Workflow Hours', 'Forecast Income'),
+    ('Clientes', 'Vendas semanais', 'Participação de mercado', 'Participação por produto', 'Armazenamento em uso', 'Conversão'),
+    ('Itens vendidos', 'Venda bruta', 'Novos alunos', 'Hoje', 'Economia de banda'),
+    ('Usuários on-line agora', 'Principais produtos', 'Vendas totais'),
+    ('Duração da sessão', 'Sessões por navegador'),
+    ('Usuários por país', 'Usuários ativos', 'Metas concluídas'),
+    ('Último acesso', 'Notas das atividades', 'Palavras-chave em alta', 'Meta mensal de receita',
+     'Meta mensal de visitantes', 'Taxa média de matrículas'),
+    ('Tendência da taxa de rejeição', 'Origem do tráfego'),
+    ('Usuários por horário', 'Taxa de retorno de clientes', 'Vendas por ponto de venda'),
+    ('Localização dos usuários', 'Despesas de marketing'),
+    ('Vendas totais', 'Carrinho de compras'),
+    ('Receita bruta', 'Estatísticas de projetos'),
+    ('Gráfico de velas', 'Horas previstas', 'Horas de trabalho', 'Receita prevista'),
 )
 
 ADDITIONS = (
-    'Browsing New Courses', 'Tickets Created', 'Recent Purchases', 'Customers',
-    'Enrolled Courses', 'Most Popular', 'Payment History', 'Shared Files',
-    'What are my top pages today?', 'Members Activity', 'Transaction Summary',
-    'Ask Falcon Intelligence', 'Running Projects', 'Unsolved Tickets',
-    'Shopping Cart (7 Items)', 'Order Summary', 'Best Selling Products',
-    'You may interested', 'Associations', 'Activity log', 'Add to your feed',
-    'Anthony Hopkins', "The page you're looking for is not found.",
-    'Experiences', 'Reset new password', 'New message', 'Multiple File Upload',
-    'Danger Zone', 'Project Locations', 'Team Progress', 'Please check your email!',
+    'Navegação em novos cursos', 'Chamados abertos', 'Compras recentes', 'Clientes',
+    'Cursos matriculados', 'Mais populares', 'Histórico de pagamentos', 'Arquivos compartilhados',
+    'Quais são as páginas mais vistas hoje?', 'Atividade dos membros', 'Resumo de transações',
+    'Pergunte ao Modelo UI', 'Projetos em andamento', 'Chamados em aberto',
+    'Carrinho de compras (7 itens)', 'Resumo do pedido', 'Produtos mais vendidos',
+    'Pode ser do seu interesse', 'Associações', 'Registro de atividades', 'Adicionar ao seu feed',
+    'Anthony Hopkins', 'A página que você procura não foi encontrada.',
+    'Experiências', 'Redefinir senha', 'Nova mensagem', 'Enviar vários arquivos',
+    'Zona de risco', 'Localização dos projetos', 'Progresso da equipe', 'Confira seu e-mail!',
 )
 
 CHARTS = (
@@ -59,10 +59,15 @@ def run(page, base, dark):
     page.on('response', lambda response: errors.append(f'{response.status}: {response.url}')
             if response.status >= 400 and response.url.startswith(base) else None)
     page.goto(base + '#/painel-widgets')
-    frame_element = page.locator('iframe[title="Widgets do Falcon"]')
+    frame_element = page.locator('iframe[title="Widgets do Modelo UI"]')
     frame = frame_element.element_handle().content_frame()
     expect(frame.locator('#widgets')).to_be_visible()
     page.evaluate('(dark) => window.theme(dark)', dark)
+    expect(frame.locator('html')).to_have_attribute('lang', 'pt-BR')
+    assert not frame.locator('#widgets').evaluate(
+        r'el => /\bfalcon\b/i.test(el.innerText)')
+    cover = frame.locator('.avatar-profile').locator('..')
+    assert cover.evaluate('el => el.getBoundingClientRect().height') <= page.viewport_size['height'] * .3
     expect(frame.locator('html')).to_have_attribute('data-bs-theme', 'dark' if dark else 'light')
     for panel in PANELS:
         for label in panel:
@@ -81,9 +86,9 @@ def run(page, base, dark):
         }""")
         assert not violations, violations
 
-    frame.get_by_role('tab', name='Sessions').press('Enter')
+    frame.get_by_role('tab', name='Sessões').press('Enter')
     expect(frame.locator('#sessions canvas').first).to_be_visible()
-    expect(frame.get_by_role('tab', name='Sessions')).to_have_attribute('aria-selected', 'true')
+    expect(frame.get_by_role('tab', name='Sessões')).to_have_attribute('aria-selected', 'true')
 
     payments = frame.locator('.echart-line-payment')
     payment_data = 'el => echarts.getInstanceByDom(el).getOption().series[0].data'
@@ -98,12 +103,12 @@ def run(page, base, dark):
     candles = frame.locator('.echart-candle-chart')
     zoom_range = 'el => echarts.getInstanceByDom(el).getOption().dataZoom.map(z => [z.start, z.end])'
     initial = candles.evaluate(zoom_range)
-    frame.locator('#candle-chart').get_by_role('button', name='Zoom in', exact=True).press('Enter')
+    frame.locator('#candle-chart').get_by_role('button', name='Ampliar', exact=True).press('Enter')
     assert candles.evaluate(zoom_range) != initial
-    frame.locator('#candle-chart').get_by_role('button', name='Zoom out', exact=True).press('Enter')
+    frame.locator('#candle-chart').get_by_role('button', name='Reduzir', exact=True).press('Enter')
     assert candles.evaluate(zoom_range) == initial
 
-    frame.get_by_role('button', name='Bandwidth Saved menu', exact=True).press('Enter')
+    frame.get_by_role('button', name='Economia de banda — menu', exact=True).press('Enter')
     expect(frame.locator('#dropdown-bandwidth-saved + .dropdown-menu')).to_be_visible()
     assert not errors, errors
 
@@ -111,30 +116,36 @@ def run(page, base, dark):
         expect(frame.locator('#widgets')).to_contain_text(label)
     expect(page.locator('#supporting-widgets, #widget-section-0')).to_have_count(0)
 
-    frame.get_by_role('tab', name='Tickets Resolved').press('Enter')
+    frame.get_by_role('tab', name='Chamados resolvidos').press('Enter')
     expect(frame.locator('#tickets-resolved')).to_be_visible()
 
     purchases = frame.locator('#recentPurchaseTable')
     expect(purchases.locator('tbody tr')).to_have_count(8)
-    purchases.get_by_role('button', name='Next').press('Enter')
+    purchases.get_by_role('button', name='Próximo').press('Enter')
     expect(purchases.locator('tbody tr')).to_have_count(6)
-    expect(purchases.locator('[data-list-info]')).to_contain_text('9 to 14 of 14')
+    expect(purchases.locator('[data-list-info]')).to_contain_text('9 a 14 de 14')
     customers = frame.locator('#customersTable')
     expect(customers.locator('tbody tr')).to_have_count(10)
 
-    cart = frame.get_by_role('heading', name='Shopping Cart (7 Items)')
+    cart = frame.get_by_role('heading', name='Carrinho de compras (7 itens)')
     expect(cart).to_be_visible()
-    frame.get_by_role('button', name='Increase quantity').first.press('Enter')
-    expect(frame.get_by_role('heading', name='Shopping Cart (8 Items)')).to_be_visible()
+    frame.get_by_role('button', name='Aumentar quantidade').first.press('Enter')
+    expect(frame.get_by_role('heading', name='Carrinho de compras (8 itens)')).to_be_visible()
     expect(frame.get_by_text('$9808', exact=True)).to_be_visible()
 
     expect(frame.locator('#map .leaflet-pane').first).to_be_attached()
     expect(frame.locator('#widget-message-editor_ifr')).to_be_attached()
+    upload = frame.locator('#my-awesome-dropzone')
+    assert upload.evaluate('el => el.getBoundingClientRect().height') <= 180
+    with page.expect_file_chooser() as upload_control:
+        upload.get_by_role('button', name='Solte seus arquivos aqui').press('Enter')
+    upload_control.value.set_files('src/falcon-widgets/assets/img/team/avatar.png')
+    expect(upload.locator('[data-dz-name]')).to_have_text('avatar.png')
     current_month = frame.locator('#management-calendar-title').text_content()
     frame.locator('[data-event="next"]').press('Enter')
     expect(frame.locator('#management-calendar-title')).not_to_have_text(current_month)
 
-    frame.get_by_role('link', name='All orders').press('Enter')
+    frame.get_by_role('link', name='Todos os pedidos').press('Enter')
     expect(page).to_have_url(base + '#/pedidos')
     expect(frame_element).to_have_count(0)
 

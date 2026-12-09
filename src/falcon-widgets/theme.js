@@ -932,7 +932,7 @@ var advanceAjaxTableInit = function advanceAjaxTableInit() {
       return orderList.fuzzySearch('');
     });
     var updateListControls = function updateListControls() {
-      listInfo && (listInfo.innerHTML = "".concat(orderList.i, " to ").concat(numberOfcurrentItems, " of ").concat(totalItem));
+      listInfo && (listInfo.innerHTML = "".concat(orderList.i, " a ").concat(numberOfcurrentItems, " de ").concat(totalItem));
       paginationButtonPrev && togglePaginationButtonDisable(paginationButtonPrev, pageCount === 1);
       if (paginationButtonNext) {
         togglePaginationButtonDisable(paginationButtonNext, pageCount === pageQuantity);
@@ -1855,6 +1855,7 @@ var renderCalendar = function renderCalendar(el, option) {
   var _document$querySelect;
   var options = merge({
     initialView: 'dayGridMonth',
+    locale: 'pt-br',
     editable: true,
     direction: document.querySelector('html').getAttribute('dir'),
     headerToolbar: {
@@ -3240,7 +3241,7 @@ var listInit = function listInit() {
           list.fuzzySearch('');
         });
         var updateListControls = function updateListControls() {
-          listInfo && (listInfo.innerHTML = "".concat(list.i, " to ").concat(numberOfcurrentItems, " of ").concat(totalItem));
+          listInfo && (listInfo.innerHTML = "".concat(list.i, " a ").concat(numberOfcurrentItems, " de ").concat(totalItem));
           paginationButtonPrev && togglePaginationButtonDisable(paginationButtonPrev, pageCount === 1);
           paginationButtonNext && togglePaginationButtonDisable(paginationButtonNext, pageCount === pageQuantity);
           if (pageCount > 1 && pageCount < pageQuantity) {
@@ -4121,7 +4122,7 @@ var tinymceInit = function tinymceInit() {
         directionality: utils.getItemFromStore('isRTL') ? 'rtl' : 'ltr',
         theme_advanced_toolbar_align: 'center',
         setup: function setup(editor) {
-          editor.on('init', function () { editor.iframeElement.title = 'Message body'; });
+          editor.on('init', function () { editor.iframeElement.title = 'Corpo da mensagem'; });
           editor.on('change', function () {
             window.tinymce.triggerSave();
           });
@@ -4707,7 +4708,7 @@ var managementCalendarInit = function managementCalendarInit() {
       }
     };
     var updateDay = function updateDay(day) {
-      var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var days = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
       var selectDay = document.getElementById(calendarData === null || calendarData === void 0 ? void 0 : calendarData.day);
       if (selectDay) {
         selectDay.textContent = days[day];
@@ -4798,7 +4799,7 @@ var upcomingMonthNumber = window.dayjs && window.dayjs().add(1, 'month').format(
 var upcomingMonthName = window.dayjs && window.dayjs().format('MMM');
 var thisYear = window.dayjs && window.dayjs().format('YYYY');
 var managementEvents = [{
-  title: 'Monthly team meeting for Falcon React Project',
+  title: 'Reunião mensal da equipe do Modelo UI',
   start: "".concat(thisYear, "-").concat(thisMonthNumber, "-07"),
   end: "".concat(thisYear, "-").concat(thisMonthNumber, "-09"),
   startTime: "07 ".concat(thisMonthName, ", ").concat(thisYear),
@@ -6516,7 +6517,7 @@ var bandwidthSavedInit = function bandwidthSavedInit() {
             height: 14,
             fontSize: 28,
             fontWeight: 500,
-            fontFamily: 'poppins',
+            fontFamily: 'Segoe UI, Arial, sans-serif',
             color: utils.getColor('gray-500'),
             formatter: '{value}%',
             valueAnimation: true
@@ -7609,7 +7610,7 @@ var echartsCustomerSatisfactionInit = function echartsCustomerSatisfactionInit()
           textStyle: {
             color: utils.getGrays()['600'],
             fontSize: 12,
-            fontFamily: 'Poppins',
+            fontFamily: 'Segoe UI, Arial, sans-serif',
             fontWeight: '500'
           },
           itemGap: 16
@@ -7681,7 +7682,7 @@ var dealStorageFunnelInit = function dealStorageFunnelInit() {
               color: utils.getGrays()['700'],
               fontWeight: 500,
               fontSize: 11,
-              fontFamily: 'poppins'
+              fontFamily: 'Segoe UI, Arial, sans-serif'
             }
           },
           axisTick: {
@@ -7699,7 +7700,7 @@ var dealStorageFunnelInit = function dealStorageFunnelInit() {
               color: utils.getColors().primary,
               fontWeight: 500,
               fontSize: 11,
-              fontFamily: 'poppins'
+              fontFamily: 'Segoe UI, Arial, sans-serif'
             },
             borderRadius: 5,
             backgroundColor: utils.getSubtleColors().primary,
@@ -7878,6 +7879,7 @@ var echartSetOption = function echartSetOption(chart, userOptions, getDefaultOpt
   // Merge user options with lodash
   var applyOptions = function () {
     chart.setOption(window._.merge({
+      textStyle: {fontFamily: 'Segoe UI, Arial, sans-serif'},
       aria: {enabled: true},
       animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     }, getDefaultOptions(), userOptions));
@@ -7967,7 +7969,7 @@ var grossRevenueChartInit = function grossRevenueChartInit() {
           textStyle: {
             fontWeight: 500,
             fontSize: 13,
-            fontFamily: 'poppins'
+            fontFamily: 'Segoe UI, Arial, sans-serif'
           }
         },
         legend: {
@@ -9100,7 +9102,7 @@ var marketShareEcommerceInit = function marketShareEcommerceInit() {
           },
           data: [{
             value: 5300000,
-            name: 'Falcon'
+            name: 'Modelo UI'
           }, {
             value: 1900000,
             name: 'Sparrow'
@@ -9906,7 +9908,7 @@ var returningCustomerRateInit = function returningCustomerRateInit() {
           textStyle: {
             fontWeight: 500,
             fontSize: 13,
-            fontFamily: 'poppins',
+            fontFamily: 'Segoe UI, Arial, sans-serif',
             color: utils.getColor('gray-900')
           },
           left: 'left',
@@ -11459,7 +11461,7 @@ var topProductsInit = function topProductsInit() {
   var ECHART_BAR_TOP_PRODUCTS = '.echart-bar-top-products';
   var $echartBarTopProducts = document.querySelector(ECHART_BAR_TOP_PRODUCTS);
   if ($echartBarTopProducts) {
-    var data = [['product', '2019', '2018'], ['Boots4', 43, 85], ['Reign Pro', 83, 73], ['Slick', 86, 62], ['Falcon', 72, 53], ['Sparrow', 80, 50], ['Hideway', 50, 70], ['Freya', 80, 90]];
+    var data = [['product', '2019', '2018'], ['Boots4', 43, 85], ['Reign Pro', 83, 73], ['Slick', 86, 62], ['Modelo UI', 72, 53], ['Sparrow', 80, 50], ['Hideway', 50, 70], ['Freya', 80, 90]];
     var userOptions = utils.getData($echartBarTopProducts, 'options');
     var chart = window.echarts.init($echartBarTopProducts);
     var getDefaultOptions = function getDefaultOptions() {

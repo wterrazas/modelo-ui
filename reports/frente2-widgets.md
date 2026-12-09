@@ -76,3 +76,11 @@ A rota passou a apresentar um único catálogo. Os indicadores simulados e as de
 O mapa de localização usa a malha local do World Atlas e mantém os controles de zoom e os agrupamentos de marcadores. O cartão de vídeo abre o player da referência ao selecionar a reprodução. A miniatura original e a reprodução dependem do YouTube. Formulários, anexos e alterações do carrinho são demonstrativos.
 
 Os roteiros anteriores que acessavam os cartões simulados documentam a versão histórica. A verificação da coleção atual é feita com `python scripts/verify-falcon-widgets.py`.
+
+## Comparação com os dois conjuntos de prints
+
+A revisão conferiu a sequência dos blocos, os agrupamentos e os controles em relação aos prints. A medição na versão publicada encontrou uma capa de perfil que crescia com a altura do catálogo inteiro. A capa passou a usar a altura da janela. O cartão de perfil passou de 9.319 px para 508 px de altura na comparação em desktop. As áreas de upload, a navegação horizontal das abas e os contornos dos botões também foram ajustados.
+
+A tipografia segue a pilha do Modelo UI. Os títulos e as ações principais estão em português, e a marca visível passou a ser **Modelo UI**. A origem do código e dos ativos está identificada na documentação. A composição do mapa usa geografia local, e a miniatura do vídeo depende de acesso ao YouTube.
+
+[Seletores e funções para reutilizar widgets](../src/falcon-widgets/README.md#localizar-um-widget-no-github)

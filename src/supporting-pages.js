@@ -253,7 +253,7 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
     },
     'painel-widgets'() {
       view.insertAdjacentHTML('beforeend',
-        '<iframe class="widget-reference" src="falcon-widgets/index.html" title="Widgets do Falcon" height="640"></iframe>');
+        '<iframe class="widget-reference" src="falcon-widgets/index.html" title="Widgets do Modelo UI" height="640"></iframe>');
 
     }
   };

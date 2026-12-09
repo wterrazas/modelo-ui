@@ -1,6 +1,7 @@
 'use strict';
 
 const widgets = document.getElementById('widgets');
+Chart.defaults.font.family = 'Segoe UI, Arial, sans-serif';
 const embedded = window.parent !== window;
 
 if (embedded) {
@@ -49,11 +50,11 @@ for (const control of widgets.querySelectorAll('select, button')) {
   if (control.textContent.trim() && control.tagName === 'BUTTON') continue;
   const group = control.closest('.card');
   const name = group?.querySelector('h5, h6, h4')?.textContent.trim() || 'Widget';
-  if (control.tagName === 'SELECT') control.setAttribute('aria-label', name + ' options');
-  else if (control.dataset.zoom) control.setAttribute('aria-label', control.dataset.zoom === 'in' ? 'Zoom in' : 'Zoom out');
-  else if (control.dataset.bsToggle === 'dropdown') control.setAttribute('aria-label', name + ' menu');
-  else if (control.matches('.sort')) control.setAttribute('aria-label', 'Sort ' + name);
-  else control.setAttribute('aria-label', 'Refresh ' + name);
+  if (control.tagName === 'SELECT') control.setAttribute('aria-label', name + ' — opções');
+  else if (control.dataset.zoom) control.setAttribute('aria-label', control.dataset.zoom === 'in' ? 'Ampliar' : 'Reduzir');
+  else if (control.dataset.bsToggle === 'dropdown') control.setAttribute('aria-label', name + ' — menu');
+  else if (control.matches('.sort')) control.setAttribute('aria-label', 'Ordenar ' + name);
+  else control.setAttribute('aria-label', 'Atualizar ' + name);
 }
 
 for (const image of widgets.querySelectorAll('img:not([alt])')) image.alt = '';
@@ -70,7 +71,7 @@ widgets.addEventListener('submit', event => {
   if (form.matches('[data-dropzone], #addEventForm') || !event.submitter) return;
   const passwords = Array.from(form.querySelectorAll('input[type="password"]'));
   if (passwords.length > 1 && passwords.some(input => input.value !== passwords[0].value)) {
-    passwords[1].setCustomValidity('Passwords must match.');
+    passwords[1].setCustomValidity('As senhas precisam coincidir.');
     passwords[1].reportValidity();
     passwords[1].setCustomValidity('');
     return;
@@ -84,15 +85,15 @@ widgets.addEventListener('submit', event => {
     status.setAttribute('role', 'status');
     form.append(status);
   }
-  status.textContent = 'Completed in this demo.';
+  status.textContent = 'Concluído nesta demonstração.';
 });
 
 for (const input of widgets.querySelectorAll('input:not([type="hidden"]), textarea')) {
   if (input.labels?.length || input.hasAttribute('aria-label') || input.hasAttribute('aria-labelledby')) continue;
   const cell = input.closest('td, th');
   const label = input.placeholder || input.title || input.name ||
-    (cell && input.type === 'checkbox' ? (cell.matches('th') ? 'Select all rows' : 'Select row') : '');
-  input.setAttribute('aria-label', label || input.type || 'Text');
+    (cell && input.type === 'checkbox' ? (cell.matches('th') ? 'Selecionar todas as linhas' : 'Selecionar linha') : '');
+  input.setAttribute('aria-label', label || input.type || 'Texto');
 }
 
 for (const control of widgets.querySelectorAll('.dz-message')) {
@@ -112,7 +113,7 @@ preview.className = 'widget-video-preview';
 const play = document.createElement('button');
 play.type = 'button';
 play.className = 'btn btn-danger';
-play.setAttribute('aria-label', 'Play View From a Blue Moon');
+play.setAttribute('aria-label', 'Reproduzir View From a Blue Moon');
 play.innerHTML = '<span class="fas fa-play" aria-hidden="true"></span>';
 const posterObserver = new IntersectionObserver(entries => {
   if (!entries.some(entry => entry.isIntersecting)) return;
@@ -120,12 +121,16 @@ const posterObserver = new IntersectionObserver(entries => {
   const poster = document.createElement('img');
   poster.alt = '';
   poster.decoding = 'async';
+  poster.addEventListener('load', () => { previewTitle.hidden = true; }, {once: true});
   poster.addEventListener('error', () => poster.remove(), {once: true});
   poster.src = 'https://i.ytimg.com/vi/' + video.dataset.plyrEmbedId + '/maxresdefault.jpg';
   preview.prepend(poster);
 });
 posterObserver.observe(preview);
-preview.append(play);
+const previewTitle = document.createElement('p');
+previewTitle.className = 'video-preview-title';
+previewTitle.textContent = 'View From a Blue Moon';
+preview.append(play, previewTitle);
 video.replaceWith(preview);
 play.addEventListener('click', () => {
   posterObserver.disconnect();
@@ -141,10 +146,10 @@ for (const quantity of cart.querySelectorAll('[data-quantity]')) {
   const amount = row.querySelector('.order-md-1');
   const price = Number(amount.textContent.replace(/[^\d.]/g, ''));
   items.set(row, {input, amount, price});
-  input.setAttribute('aria-label', 'Quantity for ' + row.querySelector('h5').textContent);
+  input.setAttribute('aria-label', 'Quantidade de ' + row.querySelector('h5').textContent);
   input.max = '999';
   for (const button of quantity.querySelectorAll('[data-type]')) {
-    button.setAttribute('aria-label', button.dataset.type === 'plus' ? 'Increase quantity' : 'Decrease quantity');
+    button.setAttribute('aria-label', button.dataset.type === 'plus' ? 'Aumentar quantidade' : 'Diminuir quantidade');
   }
   row.querySelector('a.text-danger').addEventListener('click', event => {
     event.preventDefault();
@@ -164,8 +169,8 @@ function renderCart() {
     total += subtotal;
     amount.textContent = '$' + subtotal;
   }
-  cart.querySelector('h5').textContent = 'Shopping Cart (' + count + ' Items)';
-  cart.querySelector('.row.fw-bold .text-center').textContent = count + ' (items)';
+  cart.querySelector('h5').textContent = 'Carrinho de compras (' + count + ' itens)';
+  cart.querySelector('.row.fw-bold .text-center').textContent = count + ' (itens)';
   cart.querySelector('.row.fw-bold .text-nowrap').textContent = '$' + total;
 }
 for (const {input} of items.values()) {
@@ -181,7 +186,7 @@ for (const {input} of items.values()) {
 for (const progress of widgets.querySelectorAll('[role="progressbar"]:not([aria-label])')) {
   const row = progress.closest('tr');
   const label = row?.querySelector('.title, .projects, h5, h6')?.textContent.trim();
-  progress.setAttribute('aria-label', label ? label + ' progress' : 'Progress');
+  progress.setAttribute('aria-label', label ? label + ' — progresso' : 'Progresso');
 }
 for (const icon of widgets.querySelectorAll('span[aria-label]:not([role])')) icon.setAttribute('role', 'img');
 for (const label of widgets.querySelectorAll('label[for="email-attachment"], label[for="email-image"]')) {
@@ -189,7 +194,7 @@ for (const label of widgets.querySelectorAll('label[for="email-attachment"], lab
   button.className = label.className;
   button.type = 'button';
   button.innerHTML = label.innerHTML;
-  button.setAttribute('aria-label', label.htmlFor === 'email-image' ? 'Attach image' : 'Attach file');
+  button.setAttribute('aria-label', label.htmlFor === 'email-image' ? 'Anexar imagem' : 'Anexar arquivo');
   button.addEventListener('click', () => document.getElementById(label.htmlFor).click());
   label.replaceWith(button);
 }
@@ -199,8 +204,8 @@ for (const link of widgets.querySelectorAll('a[href]')) {
   const image = link.querySelector('img');
   const heading = link.parentElement.querySelector('h5, h6')?.textContent.trim();
   link.setAttribute('aria-label', link.title || heading ||
-    (link.dataset.gallery ? 'Open gallery photo' : image ? 'Open image' : 'Open details'));
-  if (!image && target.endsWith('/carrinho')) link.setAttribute('aria-label', 'Edit shopping cart');
+    (link.dataset.gallery ? 'Abrir foto da galeria' : image ? 'Abrir imagem' : 'Abrir detalhes'));
+  if (!image && target.endsWith('/carrinho')) link.setAttribute('aria-label', 'Editar carrinho');
 }
 for (const region of widgets.querySelectorAll('.recent-activity-body-height, #management-calendar-events')) {
   region.tabIndex = 0;
