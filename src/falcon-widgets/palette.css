@@ -163,3 +163,6 @@ body :is(.modal, .glightbox-container, .tox-dialog-wrap) {
 #widgets .min-vh-50 { min-height: calc(var(--widget-viewport-height, 100vh) / 2) !important; }
 :root[data-bs-theme="light"] #widgets .marker-cluster div { color: #fff; }
 :root[data-bs-theme="light"] #widgets .marker-cluster-large div { background: #006745; }
+@media (max-width: 575px) {
+  #ticketsTable > .card-header > .d-lg-flex > .row { margin-inline: 0; }
+}
