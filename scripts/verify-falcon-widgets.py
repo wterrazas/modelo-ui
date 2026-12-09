@@ -76,6 +76,8 @@ def run(page, base, dark):
     payments = frame.locator('.echart-line-payment')
     payment_data = 'el => echarts.getInstanceByDom(el).getOption().series[0].data'
     successful = payments.evaluate(payment_data)
+    stroke = payments.evaluate('el => echarts.getInstanceByDom(el).getOption().series[0].lineStyle.color')
+    assert stroke.lower().replace(' ', '') == ('#a8b5ff' if dark else 'rgba(255,255,255,0.8)'), stroke
     payment_filter = frame.locator('#dashboard-chart-select')
     if payment_filter.is_visible():
         payment_filter.select_option('failed')

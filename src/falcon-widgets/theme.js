@@ -171,7 +171,7 @@ var getSystemTheme = function getSystemTheme() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 var isDark = function isDark() {
-  return localStorage.getItem('theme') === 'auto' ? getSystemTheme() : localStorage.getItem('theme');
+  return document.documentElement.dataset.bsTheme || 'light';
 };
 /* --------------------------------- Cookie --------------------------------- */
 
