@@ -1,5 +1,14 @@
 [
   {
+    "commit": "e555f243918e74e73783ac2ccb1da951f8997cbb",
+    "label": "Revisão visual dos Widgets do Modelo UI",
+    "summary": "Foram ajustados a capa do perfil, os uploads, as abas, a tipografia e os botões. Os títulos principais foram traduzidos para português.",
+    "checks": 333,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "f1aa7965ea75daaec2b0d28f6893636f7e4f397f",
     "label": "Coleção de Widgets Falcon ampliada",
     "summary": "A coleção abrange os dois conjuntos de prints. As demonstrações antigas saíram da página de Widgets.",
