@@ -35,3 +35,11 @@ Para repetir a revisão focada, execute `npm run build` e `python scripts/verify
 - **Cartões complementares.** Exercitada a troca de local e a atualização de clima e progresso. Foram conferidos reunião e pedido fictício e abertos os atalhos para catálogo, planos, reunião, agenda e pedido.
 
 Os 34 critérios mapeados estão verificados. A auditoria integral da página segue registrada à parte. As quatro últimas verificações foram repetidas em Chromium nos dois tamanhos e temas da rodada anterior.
+
+## Revisão da abertura da coleção
+
+A rota `#/painel-widgets` começa com cartões de clientes, pedidos e receita. Em seguida, reúne vendas semanais, pedidos por dia, participação por canal, composição de produtos e uso de armazenamento. A sequência usa a página de Widgets do Falcon como referência de hierarquia e mantém cores, superfícies e tipografia da biblioteca Banpará.
+
+Os indicadores da abertura usam dados fictícios. Os três primeiros cartões levam às páginas relacionadas. A série dos gráficos está disponível como texto, e o uso de armazenamento é apresentado por um medidor nativo. Os filtros e as demonstrações interativas continuam disponíveis abaixo da abertura.
+
+A revisão focada passou em Chromium a 1440 × 900 e 390 × 844, nos temas claro e escuro. Os três atalhos abriram por teclado, a nova abertura coube na largura da tela e o axe-core registrou zero ocorrências no novo bloco.

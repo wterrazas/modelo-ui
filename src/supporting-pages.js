@@ -252,6 +252,7 @@ body.dark .minha-previa { border-color: var(--line); }</pre>`],
         <li><strong>0.2.0</strong> · Protótipo aprovado, catálogo e inventário.</li></ol>`);
     },
     'painel-widgets'() {
+      banparaWidgetOverview(view);
       show('Indicadores simulados',`<label>Período <select id="supporting-widgets"><option value="week">Semana</option><option value="month">Mês</option></select></label>
       <div class="library-grid commerce-segment" id="supporting-widgets-panel"></div>${status}`);
       const draw=()=>{
