@@ -64,7 +64,7 @@
 }
 
 #widgets { display: flow-root; padding-inline: 9px; }
-#widgets .bg-line-chart-gradient {
+:is(#widgets, #falcon-analytics) .bg-line-chart-gradient {
   background: linear-gradient(-45deg, var(--widget-gradient-end), var(--widget-gradient-start));
 }
 #widgets .bg-card[style*="corner-1"] { filter: sepia(.3) saturate(.8); }

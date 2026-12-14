@@ -183,7 +183,7 @@ def e2e(browser):
         expect(page.get_by_role('dialog')).to_be_hidden()
         expect(trigger).to_be_focused()
     def period():
-        for route in (route for route in registry if route['kind'] in ('dashboard','charts') and route['id'] != 'operacoes'):
+        for route in (route for route in registry if route['kind'] in ('dashboard','charts') and route['id'] not in ('operacoes', 'analytics')):
             visit(route['id'])
             plot=page.locator('#series-values .dashboard-plot')
             expect(plot).to_be_visible()
@@ -2926,6 +2926,12 @@ def e2e(browser):
         expect(page.locator('#approved-home')).to_be_visible()
         expect(page.locator('.default-dashboard')).to_be_hidden()
     check('Dashboard Default: cartões, gráficos, mês e retorno ao Original',falcon_default)
+    def falcon_analytics():
+        from dashboard_analytics import verify_analytics
+
+        visit('analytics')
+        verify_analytics(page)
+    check('Dashboard Analytics: gráficos, abas, paginação e menu por teclado',falcon_analytics)
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)

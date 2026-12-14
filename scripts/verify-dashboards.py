@@ -38,28 +38,10 @@ def verify(page, base):
         page.go_back()
         expect(page).to_have_url(base + origin)
 
-    visit('analytics')
-    page.locator('#series-period').press('End')
-    expect(page.locator('#dashboard-series-data tr')).to_have_count(3)
-    expect(page.locator('#dashboard-channel-distribution .metricrow strong')).to_have_text(['44%', '37%', '19%'])
-    widget('analytics-engagement').get_by_label('Período').press('ArrowDown')
-    for label, value in [('Usuários','1.592'),('Sessões','2.560'),('Taxa de rejeição','19%'),('Duração média','4 min'),
-                         ('Variação de usuários','12%'),('Variação de sessões','9%'),('Variação da rejeição','-2%')]:
-        metric('analytics-engagement',label,value)
-    for label,value in [('Usuários on-line','24'),('Chrome','271'),('Brasil','370'),('Celular','204')]:
-        metric('audiencia',label,value)
-    for label,value in [('Metas concluídas','76'),('Valor de conversão','4.560,00'),('Taxa de conversão','7,6%')]:
-        metric('analytics-goals',label,value)
-    field('analytics-campaigns','Período','month')
-    expect(widget('analytics-campaigns').locator('tbody tr').first).to_contain_text('5.200,00')
-    expect(widget('analytics-campaigns').locator('tbody tr').first).to_contain_text('2320')
-    expect(widget('analytics-campaigns').locator('tbody tr').first).to_contain_text('16%')
-    field('analytics-traffic','Horário','afternoon')
-    expect(widget('analytics-traffic').locator('tbody tr').first).to_contain_text('162')
-    metric('analytics-traffic','14h','153')
-    for label,dest in [('Comparar páginas mais consultadas','grafico-barras'),('Investigar a tendência das sessões','grafico-serie-temporal'),
-                       ('Identificar a região de atendimento','mapa-regional')]:
-        open_link('sugestoes',label,dest,'analytics')
+    from dashboard_analytics import verify_analytics
+
+    page.goto(base + 'analytics')
+    verify_analytics(page)
     audit()
 
     visit('crm')

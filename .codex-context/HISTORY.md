@@ -209,3 +209,7 @@ A sessão Business recuperou acesso de edição aos projetos originais, publicou
 O menu Dashboards passou a reunir a página inicial sob Original e os oito painéis com os rótulos solicitados. No celular, a abertura do menu direciona o foco ao primeiro controle, o grupo Dashboards.
 
 O Default recebeu os cartões, gráficos e tabelas da referência Falcon 3.26.0 autorizada. A integração usa a paleta e a tipografia do Modelo UI.
+
+## Dashboard Analytics
+
+O Analytics passou a incorporar as quatro fileiras da referência Falcon 3.26.0 autorizada. O Default e o Analytics compartilham a sincronização de tema, a tipografia e a adaptação ao espaço do conteúdo da biblioteca. A regressão exercita abas, paginação e menu com o teclado.

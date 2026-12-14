@@ -1,6 +1,6 @@
 'use strict';
 
-const dashboard = document.getElementById('falcon-default');
+const dashboard = document.querySelector('#falcon-default, #falcon-analytics');
 const frame = window.frameElement;
 
 if (frame) {
@@ -25,6 +25,8 @@ if (frame) {
     heightObserver.disconnect();
   }, {once:true});
 }
+
+if (window.Chart) Chart.defaults.font.family = 'Segoe UI, Arial, sans-serif';
 
 const initChart = echarts.init;
 echarts.init = (element, theme, options) => initChart(element, theme ?? {

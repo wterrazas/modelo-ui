@@ -252,3 +252,5 @@ A coleção passou pela revisão visual dos dois conjuntos de prints, com corre�
 O grupo Dashboards contém Original e oito opções que mantêm as rotas e as telas existentes. Os novos conteúdos serão definidos pelo usuário.
 
 Dashboards → Default está integrado à coleção Falcon autorizada e usa os dados demonstrativos e a disposição de cartões da referência.
+
+Dashboards → Analytics usa os cartões, gráficos, mapa, tabelas e controles do Falcon 3.26.0 com a paleta e a tipografia do Modelo UI. A cobertura desta rodada inclui renderização em desktop e celular nos dois temas, abas de audiência, paginação das páginas e menu de sessões por navegador.
