@@ -250,3 +250,5 @@ A rota de Widgets foi ampliada com as seções de tabelas, arquivos, listas, com
 A coleção passou pela revisão visual dos dois conjuntos de prints, com correção da altura da capa de perfil, das áreas de upload e dos controles dos cartões. Os rótulos principais foram localizados para português. [Revisão e documentação](../reports/frente2-widgets.md#comparação-com-os-dois-conjuntos-de-prints)
 
 O grupo Dashboards contém Original e oito opções que mantêm as rotas e as telas existentes. Os novos conteúdos serão definidos pelo usuário.
+
+Dashboards → Default está integrado à coleção Falcon autorizada e usa os dados demonstrativos e a disposição de cartões da referência.

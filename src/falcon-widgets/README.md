@@ -24,3 +24,7 @@ Abra `src/falcon-widgets/index.html` na branch `main` e busque pelo seletor ou t
 | Carrinho de compras | `#widget-shopping-cart` | `renderCart` em `integration.js` |
 | Gráfico de velas | `#candle-chart` | `candleChartInit` em `theme.js` |
 | Calendário com agenda lateral | `#managementAppCalendar` e `#management-calendar-events` | `managementCalendarInit` em `theme.js` |
+
+## Dashboard Default
+
+A rota `#/operacoes` incorpora `default.html`, com as cinco fileiras de cartões da [página inicial Falcon 3.26.0](https://prium.github.io/falcon/v3.26.0/index.html), conforme autorização informada pelo solicitante. O documento reutiliza o CSS e as inicializações ECharts locais. `default.css` adapta a tipografia e os pontos de quebra ao espaço ocupado pelo painel na biblioteca. `palette.css` fornece as cores e `default-integration.js` sincroniza o tema e a altura com o Modelo UI. Os dados e imagens são os demonstrativos da referência. O menu Original continua em `#inicio`.

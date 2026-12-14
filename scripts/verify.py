@@ -2902,6 +2902,30 @@ def e2e(browser):
         visit('painel-widgets')
         expect(page.locator('#supporting-widgets-panel')).to_have_count(0)
         expect(page.frame_locator('.widget-reference').get_by_text('Navegação em novos cursos', exact=True)).to_be_visible()
+    def falcon_default():
+        visit('operacoes')
+        frame=page.frame_locator('.default-dashboard')
+        for title in ('Weekly Sales','Total Order','Market Share','Weather','Running Projects','Total Sales',
+                      'Best Selling Products','Shared Files','Active Users','Top Products','Bandwidth Saved'):
+            expect(frame.get_by_text(title,exact=True)).to_be_visible()
+        expect(frame.locator('canvas')).to_have_count(6)
+        sales=frame.locator('.echart-line-total-sales')
+        month=frame.locator('.select-month')
+        series="element => echarts.getInstanceByDom(element).getOption().series[0].data"
+        january=sales.evaluate(series)
+        month.select_option('1')
+        assert sales.evaluate(series) != january
+        month.select_option('0')
+        assert sales.evaluate(series) == january
+        menu=frame.locator('#dropdown-total-sales')
+        menu.press('Enter')
+        expect(menu).to_have_attribute('aria-expanded','true')
+        menu.press('Escape')
+        expect(menu).to_have_attribute('aria-expanded','false')
+        page.get_by_role('link',name='Original',exact=True).press('Enter')
+        expect(page.locator('#approved-home')).to_be_visible()
+        expect(page.locator('.default-dashboard')).to_be_hidden()
+    check('Dashboard Default: cartões, gráficos, mês e retorno ao Original',falcon_default)
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)

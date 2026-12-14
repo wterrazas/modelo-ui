@@ -1,0 +1,21 @@
+#falcon-default {
+  display: flow-root;
+  padding: 0 .5rem;
+}
+
+#falcon-default,
+#falcon-default :is(.font-sans-serif, h1, h2, h3, h4, h5, h6, button, input, select) {
+  font-family: var(--widget-font);
+}
+
+/* The iframe measures the dashboard area, while Falcon's breakpoints measure the
+   whole window including its sidebar. Keep the desktop grid at the equivalent size. */
+@media (min-width: 1050px) and (max-width: 1399px) {
+  #falcon-default > .row > .col-xxl-3 { width: 25%; }
+  #falcon-default > .row > .col-xxl-4 { width: 33.333333%; }
+  #falcon-default > .row > .col-xxl-6 { width: 50%; }
+  #falcon-default > .row > .col-xxl-8 { width: 66.666667%; }
+  #falcon-default > .row > .order-xxl-1 { order: 1; }
+  #falcon-default > .row > .px-xxl-2 { padding-inline: .5rem !important; }
+  #falcon-default > .row > .mb-xxl-0 { margin-bottom: 0 !important; }
+}
