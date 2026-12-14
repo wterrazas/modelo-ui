@@ -4735,7 +4735,20 @@ var managementCalendarInit = function managementCalendarInit() {
         li.addEventListener(Events.CLICK, function () {
           var event = managementEvents[index];
           var template = getTemplate(event);
-          document.querySelector(Selectors.EVENT_DETAILS_MODAL_CONTENT).innerHTML = template;
+          var details = document.querySelector(Selectors.EVENT_DETAILS_MODAL_CONTENT);
+          details.innerHTML = template;
+          if (managementCalendar.closest('#falcon-management')) {
+            var edit = details.querySelector('a[href$="create-an-event.html"]');
+            var more = details.querySelector('a[href$="event-detail.html"]');
+            if (edit) {
+              edit.href = '../#/evento-novo';
+              edit.target = '_parent';
+            }
+            if (more) {
+              more.href = '../#/evento';
+              more.target = '_parent';
+            }
+          }
           var modal = new window.bootstrap.Modal(eventDetailsModal);
           modal.show();
         });
@@ -5814,6 +5827,12 @@ var trendingKeywordsInit = function trendingKeywordsInit() {
       value: 34,
       color: '#71AFFF'
     }];
+    if (document.getElementById('falcon-lms')) {
+      var bubbleColor = d3.interpolateRgb('#081f60', '#5369b4');
+      trendingKeywordsData.forEach(function (keyword, index) {
+        keyword.color = bubbleColor((index % 7) / 6);
+      });
+    }
     var generateChart = function generateChart(data) {
       var bubble = function bubble(bubbleData) {
         return d3.pack().size([width, height]).padding(itemsSpacing)(d3.hierarchy({
@@ -7374,6 +7393,10 @@ var courseEnrollmentsInit = function courseEnrollmentsInit() {
         }
       };
     };
+    if (document.getElementById('falcon-lms')) {
+      echartSetOption(chart, userOptions, getDefaultOptions);
+      return;
+    }
     var _initChart3 = function initChart() {
       if (utils.isScrolledIntoView($echartBarCourseEnrollments)) {
         echartSetOption(chart, userOptions, getDefaultOptions);
@@ -11461,7 +11484,7 @@ var topProductsInit = function topProductsInit() {
   var ECHART_BAR_TOP_PRODUCTS = '.echart-bar-top-products';
   var $echartBarTopProducts = document.querySelector(ECHART_BAR_TOP_PRODUCTS);
   if ($echartBarTopProducts) {
-    var data = [['product', '2019', '2018'], ['Boots4', 43, 85], ['Reign Pro', 83, 73], ['Slick', 86, 62], [document.getElementById('falcon-default') ? 'Falcon' : 'Modelo UI', 72, 53], ['Sparrow', 80, 50], ['Hideway', 50, 70], ['Freya', 80, 90]];
+    var data = [['product', '2019', '2018'], ['Boots4', 43, 85], ['Reign Pro', 83, 73], ['Slick', 86, 62], [document.querySelector('#falcon-default, #falcon-ecommerce') ? 'Falcon' : 'Modelo UI', 72, 53], ['Sparrow', 80, 50], ['Hideway', 50, 70], ['Freya', 80, 90]];
     var userOptions = utils.getData($echartBarTopProducts, 'options');
     var chart = window.echarts.init($echartBarTopProducts);
     var getDefaultOptions = function getDefaultOptions() {
@@ -13177,6 +13200,10 @@ var weeklyGoalsInit = function weeklyGoalsInit() {
         }]
       };
     };
+    if (document.getElementById('falcon-lms')) {
+      echartSetOption(chart, userOptions, getDefaultOptions);
+      return;
+    }
     var _initChart6 = function initChart() {
       if (utils.isScrolledIntoView($echartsBandwidthSaved)) {
         echartSetOption(chart, userOptions, getDefaultOptions);
@@ -13316,6 +13343,16 @@ docReady(trafficChannelChartInit);
 docReady(bounceRateChartInit);
 docReady(usersByTimeChartInit);
 docReady(sessionByCountryMapInit);
+if (document.getElementById('falcon-ecommerce')) {
+  docReady(marketShareEcommerceInit);
+}
+if (document.getElementById('falcon-lms')) {
+  docReady(courseEnrollmentsInit);
+  docReady(weeklyGoalsInit);
+}
+if (document.getElementById('falcon-management')) {
+  docReady(reportForThisWeekInit);
+}
 if (document.getElementById('falcon-crm')) {
   docReady(mostLeadsInit);
   docReady(closedVsGoalInit);

@@ -217,3 +217,7 @@ O Analytics passou a incorporar as quatro fileiras da referência Falcon 3.26.0 
 ## Dashboard CRM e títulos em português
 
 Os títulos do Default e do Analytics foram localizados para português do Brasil, padrão registrado para os demais dashboards. O CRM passou a exibir os cartões, gráficos, mapa e tabelas do Falcon 3.26.0 com cores e tipografia do Modelo UI.
+
+## E Commerce, LMS e Management
+
+Os três painéis passaram a incorporar os cartões e controles do Falcon 3.26.0, com os títulos em português e as cores e a tipografia do Modelo UI. O CRM compartilha o mesmo tratamento dos pontos de quebra. Os links com correspondência na biblioteca abrem a demonstração local.

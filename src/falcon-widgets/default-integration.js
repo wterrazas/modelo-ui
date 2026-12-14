@@ -1,6 +1,6 @@
 'use strict';
 
-const dashboard = document.querySelector('#falcon-default, #falcon-analytics, #falcon-crm');
+const dashboard = document.querySelector('#falcon-default, #falcon-analytics, .falcon-dashboard');
 const frame = window.frameElement;
 
 if (frame) {
@@ -15,6 +15,24 @@ if (frame) {
     const height = Math.ceil(dashboard.getBoundingClientRect().bottom);
     if (height > 0 && frame.height !== String(height)) frame.height = height;
   }
+  function fitModal(modal) {
+    const {top, bottom} = frame.getBoundingClientRect();
+    const start = Math.max(0, -top);
+    const end = Math.min(bottom, window.parent.innerHeight) - top;
+    modal.style.top = start + 'px';
+    modal.style.height = Math.max(0, end - start) + 'px';
+  }
+  let activeModal;
+  dashboard.addEventListener('show.bs.modal', event => {
+    activeModal = event.target;
+    fitModal(activeModal);
+  });
+  dashboard.addEventListener('hidden.bs.modal', () => { activeModal = undefined; });
+  function repositionModal() {
+    if (activeModal) fitModal(activeModal);
+  }
+  window.parent.addEventListener('scroll', repositionModal);
+  window.parent.addEventListener('resize', repositionModal);
   const themeObserver = new MutationObserver(syncTheme);
   const heightObserver = new ResizeObserver(syncHeight);
   syncTheme();
@@ -23,6 +41,8 @@ if (frame) {
   window.addEventListener('pagehide', () => {
     themeObserver.disconnect();
     heightObserver.disconnect();
+    window.parent.removeEventListener('scroll', repositionModal);
+    window.parent.removeEventListener('resize', repositionModal);
   }, {once:true});
 }
 

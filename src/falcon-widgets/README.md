@@ -36,3 +36,7 @@ A rota `#/analytics` incorpora `analytics.html`, com as quatro fileiras do [Anal
 ## Dashboard CRM
 
 A rota `#/crm` incorpora `crm.html`, com as quatro fileiras do [CRM do Falcon 3.26.0](https://prium.github.io/falcon/v3.26.0/dashboard/crm.html), conforme autorização informada pelo solicitante. As inicializações do CRM usam os recursos locais da referência, com o mapa ECharts, o seletor Flatpickr e as tabelas List.js. A integração reaproveita o tema, a fonte e o ajuste de altura dos outros painéis. Os títulos e cabeçalhos seguem o português do Brasil.
+
+## E Commerce, LMS e Management
+
+As rotas `#/comercio`, `#/lms` e `#/gestao` incorporam [E Commerce](https://prium.github.io/falcon/v3.26.0/dashboard/e-commerce.html), [LMS](https://prium.github.io/falcon/v3.26.0/dashboard/lms.html) e [Management](https://prium.github.io/falcon/v3.26.0/dashboard/project-management.html) do Falcon 3.26.0 autorizado. O E Commerce reutiliza ECharts e List.js. O LMS usa também o gráfico D3 de palavras-chave. Management reutiliza FullCalendar, Flatpickr e Leaflet com a geometria local, sem serviço de mapas externo. Os links que têm correspondência na biblioteca apontam para as demonstrações locais. O calendário preserva o envio demonstrativo do formulário rápido e oferece acesso à página de criação de eventos em Mais opções.

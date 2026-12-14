@@ -4,24 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CRM · Modelo UI</title>
-  <link id="crm-theme" rel="stylesheet" href="crm-theme.css">
-  <link id="crm-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
-  <script>
-    const wideCrm = window.parent.matchMedia('(min-width: 1540px)');
-    function syncCrmLayout() {
-      document.getElementById('crm-theme').media = wideCrm.matches ? 'not all' : 'all';
-      document.getElementById('crm-wide-theme').media = wideCrm.matches ? 'all' : 'not all';
-    }
-    syncCrmLayout();
-    wideCrm.addEventListener('change', syncCrmLayout);
-    window.addEventListener('pagehide', () => wideCrm.removeEventListener('change', syncCrmLayout), {once:true});
-  </script>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
   <link rel="stylesheet" href="palette.css">
   <link rel="stylesheet" href="default.css">
   <link rel="stylesheet" href="flatpickr.css">
 </head>
 <body>
-  <main id="falcon-crm" class="container-fluid">
+  <main id="falcon-crm" class="container-fluid falcon-dashboard">
 <div class="row gx-3 mb-3">
 <div class="col">
 <div class="card bg-100 shadow-none border">

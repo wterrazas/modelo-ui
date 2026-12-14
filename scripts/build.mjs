@@ -37,7 +37,7 @@ await cp('media','dist/media',{recursive:true});
 await cp('src/falcon-widgets','dist/falcon-widgets',{recursive:true});
 const falconTheme = await readFile('src/falcon-widgets/theme.min.css', 'utf8');
 // The shared Widgets stylesheet activates Falcon's XXL grid at 1050 px.
-await writeFile('dist/falcon-widgets/crm-theme.css', falconTheme
+await writeFile('dist/falcon-widgets/dashboard-theme.css', falconTheme
   .replaceAll('min-width: 1050px', 'min-width: 1540px')
   .replaceAll('max-width: 1049.98px', 'max-width: 1539.98px'));
 

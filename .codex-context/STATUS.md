@@ -256,3 +256,5 @@ Dashboards → Default está integrado à coleção Falcon autorizada e usa os d
 Dashboards → Analytics usa os cartões, gráficos, mapa, tabelas e controles do Falcon 3.26.0 com a paleta e a tipografia do Modelo UI. A cobertura desta rodada inclui renderização em desktop e celular nos dois temas, abas de audiência, paginação das páginas e menu de sessões por navegador.
 
 Default e Analytics têm títulos em português do Brasil. Dashboards → CRM oferece os indicadores, a previsão e o funil de negócios, o mapa de sessões, a lista de tarefas e a tabela de leads da referência. O teste dedicado confere as abas de gráficos, as tarefas, a seleção em lote e o menu pelo teclado.
+
+Os dashboards E Commerce, LMS e Management usam o conteúdo do Falcon autorizado. A verificação dirigida cobre a legenda, a paginação e a seleção coletiva de compras, as abas e os gráficos do LMS e o mapa, o calendário, o diálogo e as tarefas de Management. As ações simuladas da referência, como o envio rápido de um compromisso, mantêm seu comportamento demonstrativo.
