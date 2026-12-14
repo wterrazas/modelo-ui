@@ -3481,7 +3481,7 @@ def e2e(browser):
         menu.focus()
         page.keyboard.press('Enter')
         expect(page.locator('#menu')).to_have_attribute('aria-expanded','true')
-        first_link=sidebar.get_by_role('link',name='Dashboard')
+        first_link=navigation.locator('summary').filter(has_text='Dashboards')
         expect(first_link).to_be_focused()
         page.keyboard.press('Escape')
         expect(menu).to_be_focused()
@@ -3498,6 +3498,17 @@ def e2e(browser):
         page.set_viewport_size(dict(width=1440,height=900))
         expect(sidebar).not_to_have_attribute('inert','')
         expect(first_link).to_be_visible()
+        first_link.press('Enter')
+        dashboard_links=first_link.locator('..').get_by_role('link')
+        expect(dashboard_links.locator('span:not(.navicon)')).to_have_text([
+            'Original','Default','Analytics','CRM','E commerce','LMS','Management','SaaS','Support desk'
+        ])
+        assert [link.get_attribute('href') for link in dashboard_links.all()] == [
+            '#inicio','#/operacoes','#/analytics','#/crm','#/comercio','#/lms','#/gestao','#/saas','#/suporte'
+        ]
+        dashboard_links.first.press('Enter')
+        expect(page.locator('#approved-home')).to_be_visible()
+        expect(dashboard_links.first).to_have_attribute('aria-current','page')
     check('Responsividade e menu móvel',responsive)
     page.close()
     (reports/'internal-links.json').write_text(json.dumps(rendered_links,ensure_ascii=False,indent=2)+'\n')

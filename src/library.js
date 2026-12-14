@@ -1041,6 +1041,14 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       <div class="nav-sublinks">${entries}</div>
     </details>`;
     const group = (name, title = name) => section(title, name, groups[name].map(menuLink).join(''));
+    const dashboardLabels = {
+      operacoes: 'Default', comercio: 'E commerce', lms: 'LMS',
+      gestao: 'Management', suporte: 'Support desk'
+    };
+    const originalDashboard = navigation.querySelector('a[href="#inicio"]');
+    originalDashboard.outerHTML = section('Dashboards', 'Dashboards',
+      menuLink({id:'inicio', route:'#inicio', title:'Original'}) +
+      groups.Dashboards.map(page => menuLink({...page, title: dashboardLabels[page.id] ?? page.title})).join(''));
     const [, library, development] = navigation.querySelectorAll('.navlabel');
     const libraryPages = groups.Biblioteca.filter(page => !['formularios','tabelas','graficos'].includes(page.id));
 
@@ -1057,7 +1065,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     navigation.setAttribute('aria-label','Menu principal');
     library.insertAdjacentHTML('beforebegin', [
       ...groups['Visão geral'].filter(page=>page.kind!=='home').map(menuLink),
-      group('Dashboards'), group('Aplicações')
+      group('Aplicações')
     ].join(''));
     development.insertAdjacentHTML('beforebegin', [
       group('Componentes de interface'),group('Páginas e layouts'),
@@ -1176,7 +1184,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       sidebar.inert=mobile.matches && !expanded;
       menu.setAttribute('aria-expanded',String(expanded));
       menu.setAttribute('aria-label',expanded?'Fechar menu':'Abrir menu');
-      if(expanded) sidebar.querySelector('nav a')?.focus();
+      if(expanded) sidebar.querySelector('nav :is(a, summary)')?.focus();
       if(restoreFocus && mobile.matches) menu.focus();
     }
     menu.onclick=()=>{

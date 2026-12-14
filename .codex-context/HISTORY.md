@@ -205,3 +205,5 @@ O usuário autorizou encerrar os itens 1 e 2 com as verificações restantes dis
 O item 4 recebeu a auditoria Lighthouse em produção nos dois Sites ativos. A incorporação do inventário no HTML eliminou o deslocamento observado no painel. O status de publicação original continua condicionado às permissões do conector. [Relatório](../reports/distribuicao-business.md)
 
 A sessão Business recuperou acesso de edição aos projetos originais, publicou os dois builds e verificou seus endereços autenticados. O item 4 passou de 2/4 para 4/4. [Relatório](../reports/distribuicao-business.md)
+
+O menu Dashboards passou a reunir a página inicial sob Original e os oito painéis com os rótulos solicitados. No celular, a abertura do menu direciona o foco ao primeiro controle, o grupo Dashboards.

@@ -248,3 +248,5 @@ Os widgets dos 12 prints foram incorporados à rota `#/painel-widgets`, do paine
 A rota de Widgets foi ampliada com as seções de tabelas, arquivos, listas, comércio, usuários, feed, erros, formulários e cartões complementares dos novos prints. As demonstrações antigas do Modelo UI foram retiradas dessa rota. [Relatório](../reports/frente2-widgets.md)
 
 A coleção passou pela revisão visual dos dois conjuntos de prints, com correção da altura da capa de perfil, das áreas de upload e dos controles dos cartões. Os rótulos principais foram localizados para português. [Revisão e documentação](../reports/frente2-widgets.md#comparação-com-os-dois-conjuntos-de-prints)
+
+O grupo Dashboards contém Original e oito opções que mantêm as rotas e as telas existentes. Os novos conteúdos serão definidos pelo usuário.
