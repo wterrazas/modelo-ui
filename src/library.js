@@ -494,7 +494,8 @@
   }
   const falconDashboards = {
     operacoes: 'default', analytics: 'analytics', crm: 'crm',
-    comercio: 'ecommerce', lms: 'lms', gestao: 'management'
+    comercio: 'ecommerce', lms: 'lms', gestao: 'management',
+    saas: 'saas', suporte: 'support-desk'
   };
   function dashboard(page) {
     const embedded = falconDashboards[page.id];

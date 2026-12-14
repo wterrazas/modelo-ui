@@ -183,7 +183,7 @@ def e2e(browser):
         expect(page.get_by_role('dialog')).to_be_hidden()
         expect(trigger).to_be_focused()
     def period():
-        for route in (route for route in registry if route['kind'] in ('dashboard','charts') and route['id'] not in ('operacoes', 'analytics', 'crm', 'comercio', 'lms', 'gestao')):
+        for route in (route for route in registry if route['kind'] in ('dashboard','charts') and route['id'] not in ('operacoes', 'analytics', 'crm', 'comercio', 'lms', 'gestao', 'saas', 'suporte')):
             visit(route['id'])
             plot=page.locator('#series-values .dashboard-plot')
             expect(plot).to_be_visible()
@@ -2939,7 +2939,7 @@ def e2e(browser):
         visit('crm')
         verify_crm(page)
     check('Dashboard CRM: gráficos, tarefas, seleção em lote e menu por teclado',falcon_crm)
-    from dashboard_falcon import verify_ecommerce, verify_lms, verify_management
+    from dashboard_falcon import verify_ecommerce, verify_lms, verify_management, verify_saas, verify_support_desk
 
     def falcon_dashboard(route, verify_dashboard):
         visit(route)
@@ -2951,6 +2951,10 @@ def e2e(browser):
           lambda: falcon_dashboard('lms', verify_lms))
     check('Dashboard Management: gráfico, mapa, calendário e tarefas',
           lambda: falcon_dashboard('gestao', verify_management))
+    check('Dashboard SaaS: gráficos, mês e menu de transações',
+          lambda: falcon_dashboard('saas', verify_saas))
+    check('Dashboard Support Desk: gráficos, tarefas e visualizações de chamados',
+          lambda: falcon_dashboard('suporte', verify_support_desk))
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)

@@ -13353,6 +13353,12 @@ if (document.getElementById('falcon-lms')) {
 if (document.getElementById('falcon-management')) {
   docReady(reportForThisWeekInit);
 }
+if (document.getElementById('falcon-support-desk')) {
+  docReady(echartsUnresolvedTicketsInit);
+  docReady(echartsNumberOfTicketsInit);
+  docReady(echartsCustomerSatisfactionInit);
+  docReady(echartTicketPriority);
+}
 if (document.getElementById('falcon-crm')) {
   docReady(mostLeadsInit);
   docReady(closedVsGoalInit);

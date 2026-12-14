@@ -221,3 +221,7 @@ Os títulos do Default e do Analytics foram localizados para português do Brasi
 ## E Commerce, LMS e Management
 
 Os três painéis passaram a incorporar os cartões e controles do Falcon 3.26.0, com os títulos em português e as cores e a tipografia do Modelo UI. O CRM compartilha o mesmo tratamento dos pontos de quebra. Os links com correspondência na biblioteca abrem a demonstração local.
+
+## SaaS e Support Desk
+
+Os dois painéis passaram a incorporar as páginas do Falcon 3.26.0 com os títulos em português e o padrão de cores e tipografia do Modelo UI. A comparação de meses do SaaS ganhou botões operáveis por teclado.

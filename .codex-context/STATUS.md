@@ -258,3 +258,5 @@ Dashboards → Analytics usa os cartões, gráficos, mapa, tabelas e controles d
 Default e Analytics têm títulos em português do Brasil. Dashboards → CRM oferece os indicadores, a previsão e o funil de negócios, o mapa de sessões, a lista de tarefas e a tabela de leads da referência. O teste dedicado confere as abas de gráficos, as tarefas, a seleção em lote e o menu pelo teclado.
 
 Os dashboards E Commerce, LMS e Management usam o conteúdo do Falcon autorizado. A verificação dirigida cobre a legenda, a paginação e a seleção coletiva de compras, as abas e os gráficos do LMS e o mapa, o calendário, o diálogo e as tarefas de Management. As ações simuladas da referência, como o envio rápido de um compromisso, mantêm seu comportamento demonstrativo.
+
+SaaS e Support Desk incorporam a referência Falcon autorizada. A regressão cobre mudança de mês, comparação de receita e menu de transações no SaaS, além de gráficos, tarefas, seleção coletiva, paginação e alternância entre tabela e cartões no Support Desk.
