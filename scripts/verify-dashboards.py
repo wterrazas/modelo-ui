@@ -39,40 +39,14 @@ def verify(page, base):
         expect(page).to_have_url(base + origin)
 
     from dashboard_analytics import verify_analytics
+    from dashboard_crm import verify_crm
 
     page.goto(base + 'analytics')
     verify_analytics(page)
     audit()
 
-    visit('crm')
-    field('crm-indicators','Período','month')
-    for label,value in [('Novos contatos','88'),('Novos usuários','64'),('Novos leads','48')]:
-        metric('crm-indicators',label,value)
-    expect(widget('crm-sources').locator('tbody tr')).to_have_count(4)
-    for row,value in enumerate(('54%','27%','14%','5%')):
-        expect(widget('crm-sources').locator('tbody tr').nth(row)).to_contain_text(value)
-    field('crm-funnel','Janela','prior')
-    expect(widget('crm-funnel').locator('tbody tr').first).to_contain_text('80')
-    expect(widget('crm-funnel').locator('tbody tr').last).to_contain_text('50%')
-    field('crm-forecast','Responsável','south')
-    field('crm-forecast','Período','month')
-    for label,value in [('Previsão','25.200,00'),('Oportunidades fechadas','16.400,00'),('Meta do responsável','27.200,00')]:
-        metric('crm-forecast',label,value)
-    expect(widget('crm-forecast').locator('meter')).to_have_attribute('value','16400')
-    field('crm-forecast','Responsável','north')
-    metric('crm-forecast','Previsão','32.800,00')
-    metric('crm-forecast','Meta do responsável','30.000,00')
-    field('crm-regions','Região','maraba')
-    for label,value in [('Chamadas','48'),('Duração média','6 min'),('Conversão de leads','12%')]:
-        metric('crm-regions',label,value)
-    tasks=widget('crm-tasks')
-    tasks.get_by_role('checkbox').press('Space')
-    expect(tasks.get_by_role('status')).to_have_text('Tarefa concluída.')
-    contact=tasks.get_by_text('Abrir contato da Equipe Norte',exact=True)
-    contact.press('Enter')
-    expect(tasks.get_by_text('Equipe Norte · Retorno agendado · canal e-mail.')).to_be_visible()
-    contact.press('Enter')
-    expect(contact).to_be_focused()
+    page.goto(base + 'crm')
+    verify_crm(page)
     audit()
 
     visit('comercio')

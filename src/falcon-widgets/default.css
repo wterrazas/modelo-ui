@@ -1,10 +1,10 @@
-:is(#falcon-default, #falcon-analytics) {
+:is(#falcon-default, #falcon-analytics, #falcon-crm) {
   display: flow-root;
   padding: 0 .5rem;
 }
 
-:is(#falcon-default, #falcon-analytics),
-:is(#falcon-default, #falcon-analytics) :is(.font-sans-serif, h1, h2, h3, h4, h5, h6, button, input, select) {
+:is(#falcon-default, #falcon-analytics, #falcon-crm),
+:is(#falcon-default, #falcon-analytics, #falcon-crm) :is(.font-sans-serif, h1, h2, h3, h4, h5, h6, button, input, select) {
   font-family: var(--widget-font);
 }
 

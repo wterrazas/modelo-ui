@@ -183,7 +183,7 @@ def e2e(browser):
         expect(page.get_by_role('dialog')).to_be_hidden()
         expect(trigger).to_be_focused()
     def period():
-        for route in (route for route in registry if route['kind'] in ('dashboard','charts') and route['id'] not in ('operacoes', 'analytics')):
+        for route in (route for route in registry if route['kind'] in ('dashboard','charts') and route['id'] not in ('operacoes', 'analytics', 'crm')):
             visit(route['id'])
             plot=page.locator('#series-values .dashboard-plot')
             expect(plot).to_be_visible()
@@ -2905,8 +2905,9 @@ def e2e(browser):
     def falcon_default():
         visit('operacoes')
         frame=page.frame_locator('.default-dashboard')
-        for title in ('Weekly Sales','Total Order','Market Share','Weather','Running Projects','Total Sales',
-                      'Best Selling Products','Shared Files','Active Users','Top Products','Bandwidth Saved'):
+        for title in ('Vendas da semana','Total de pedidos','Participação de mercado','Previsão do tempo',
+                      'Projetos em andamento','Total de vendas','Produtos mais vendidos',
+                      'Arquivos compartilhados','Usuários ativos','Principais produtos','Economia de largura de banda'):
             expect(frame.get_by_text(title,exact=True)).to_be_visible()
         expect(frame.locator('canvas')).to_have_count(6)
         sales=frame.locator('.echart-line-total-sales')
@@ -2932,6 +2933,12 @@ def e2e(browser):
         visit('analytics')
         verify_analytics(page)
     check('Dashboard Analytics: gráficos, abas, paginação e menu por teclado',falcon_analytics)
+    def falcon_crm():
+        from dashboard_crm import verify_crm
+
+        visit('crm')
+        verify_crm(page)
+    check('Dashboard CRM: gráficos, tarefas, seleção em lote e menu por teclado',falcon_crm)
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)

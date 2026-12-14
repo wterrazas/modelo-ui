@@ -254,3 +254,5 @@ O grupo Dashboards contém Original e oito opções que mantêm as rotas e as te
 Dashboards → Default está integrado à coleção Falcon autorizada e usa os dados demonstrativos e a disposição de cartões da referência.
 
 Dashboards → Analytics usa os cartões, gráficos, mapa, tabelas e controles do Falcon 3.26.0 com a paleta e a tipografia do Modelo UI. A cobertura desta rodada inclui renderização em desktop e celular nos dois temas, abas de audiência, paginação das páginas e menu de sessões por navegador.
+
+Default e Analytics têm títulos em português do Brasil. Dashboards → CRM oferece os indicadores, a previsão e o funil de negócios, o mapa de sessões, a lista de tarefas e a tabela de leads da referência. O teste dedicado confere as abas de gráficos, as tarefas, a seleção em lote e o menu pelo teclado.

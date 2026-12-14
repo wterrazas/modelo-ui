@@ -32,3 +32,7 @@ A rota `#/operacoes` incorpora `default.html`, com as cinco fileiras de cartões
 ## Dashboard Analytics
 
 A rota `#/analytics` incorpora `analytics.html`, com as quatro fileiras do [Analytics do Falcon 3.26.0](https://prium.github.io/falcon/v3.26.0/dashboard/analytics.html), conforme autorização informada pelo solicitante. O documento mantém os dados, os componentes e as interações demonstrativas da referência. A paleta, a tipografia e a sincronização com o tema reutilizam a integração do Default. Os gráficos e o mapa usam os recursos locais da coleção Falcon.
+
+## Dashboard CRM
+
+A rota `#/crm` incorpora `crm.html`, com as quatro fileiras do [CRM do Falcon 3.26.0](https://prium.github.io/falcon/v3.26.0/dashboard/crm.html), conforme autorização informada pelo solicitante. As inicializações do CRM usam os recursos locais da referência, com o mapa ECharts, o seletor Flatpickr e as tabelas List.js. A integração reaproveita o tema, a fonte e o ajuste de altura dos outros painéis. Os títulos e cabeçalhos seguem o português do Brasil.

@@ -1,6 +1,6 @@
 'use strict';
 
-const dashboard = document.querySelector('#falcon-default, #falcon-analytics');
+const dashboard = document.querySelector('#falcon-default, #falcon-analytics, #falcon-crm');
 const frame = window.frameElement;
 
 if (frame) {

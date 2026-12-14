@@ -493,7 +493,7 @@
     return card(title,`<div class="library-row">${items.map((item,index)=>`<span class="badge blue">${item} · ${[24,17,8][index]}</span>`).join('')}</div>`+link);
   }
   function dashboard(page) {
-    const embedded = {operacoes:'default', analytics:'analytics'}[page.id];
+    const embedded = {operacoes:'default', analytics:'analytics', crm:'crm'}[page.id];
     if (embedded) {
       view.insertAdjacentHTML('beforeend',
         `<iframe class="widget-reference ${embedded}-dashboard" src="falcon-widgets/${embedded}.html" title="${escape(page.title)} — Dashboard" height="1500"></iframe>`);
@@ -1112,7 +1112,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     document.title=title+' | Modelo Banpará';
     view.innerHTML=`<div class="pageheading"><div class="breadcrumbs" role="navigation" aria-label="Localização"><a href="#inicio">Início</a> / <a href="#/catalogo">Catálogo</a>${page?' / '+escape(page.group):''}</div>
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;
-    if (['operacoes','analytics'].includes(page?.id)) one('.pageheading').classList.add('util-sr-only');
+    if (['operacoes','analytics','crm'].includes(page?.id)) one('.pageheading').classList.add('util-sr-only');
     if (page) {
       (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});

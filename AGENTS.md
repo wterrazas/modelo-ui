@@ -5,6 +5,7 @@
 - Escolha para cada opção do menu um ícone Bootstrap que represente seu assunto. Registre a associação em `src/sidebar-icons.json` e mantenha o rótulo textual como nome acessível.
 - Consulte `page-registry.json`, `component-registry.json`, `design-tokens.json` e `ui-patterns.json` antes de criar demonstrações.
 - Reutilize os estilos e padrões em `src/`. Use HTML semântico, rótulos de campos, estados de foco e alternativas ao arraste por teclado.
+- Use português do Brasil nos títulos e cabeçalhos dos dashboards, inclusive nos painéis incorporados de referências autorizadas. Preserve nomes próprios.
 - Mantenha dados fictícios e valide entradas e importações. Escape dados antes de inseri-los em HTML.
 - Atualize o registro, a documentação e as limitações quando acrescentar demonstrações. Registre cobertura somente após exercitar o fluxo correspondente. Execute `npm test` antes de concluir uma mudança.
 

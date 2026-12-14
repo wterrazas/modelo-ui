@@ -13316,6 +13316,14 @@ docReady(trafficChannelChartInit);
 docReady(bounceRateChartInit);
 docReady(usersByTimeChartInit);
 docReady(sessionByCountryMapInit);
+if (document.getElementById('falcon-crm')) {
+  docReady(mostLeadsInit);
+  docReady(closedVsGoalInit);
+  docReady(leadConversionInit);
+  docReady(dealStorageFunnelInit);
+  docReady(revenueChartInit);
+  docReady(locationBySessionInit);
+}
 docReady(realTimeUsersChartInit);
 docReady(linePaymentChartInit);
 docReady(userByLocationInit);

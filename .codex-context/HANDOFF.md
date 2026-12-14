@@ -221,3 +221,5 @@ O menu Dashboards reúne Original (página inicial aprovada, `#inicio`), Default
 Dashboards → Default (`#/operacoes`) passou a incorporar as cinco fileiras do painel Falcon 3.26.0 autorizado, em `src/falcon-widgets/default.html`, com cores do Modelo UI e tipografia Segoe UI. O menu Original mantém a página inicial aprovada em `#inicio`. Preserve a separação ao editar os outros dashboards.
 
 Dashboards → Analytics (`#/analytics`) incorpora as quatro fileiras da referência Falcon 3.26.0 em `src/falcon-widgets/analytics.html`. O painel compartilha a integração de temas e altura do Default e mantém os dados demonstrativos da referência. Para conferir abas, paginação e menu por teclado, rode `npm test` ou `python scripts/verify-dashboards.py` após o build.
+
+Analytics e Default têm títulos e cabeçalhos em português do Brasil. O CRM (`#/crm`) integra as quatro fileiras da referência autorizada do Falcon 3.26.0 em `src/falcon-widgets/crm.html`. Consulte `scripts/dashboard_crm.py` para os controles exercitados e use o padrão de títulos em português do `AGENTS.md` nos próximos dashboards.
