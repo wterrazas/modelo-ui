@@ -22,7 +22,7 @@
   },
   {
     "id": "operacoes",
-    "title": "Operações",
+    "title": "Default",
     "group": "Dashboards",
     "kind": "dashboard",
     "route": "#/operacoes"

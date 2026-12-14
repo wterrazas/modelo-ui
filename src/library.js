@@ -1107,7 +1107,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       return;
     }
     const page=pages.find(candidate=>candidate.route===hash);
-    const title=page?.id==='operacoes' ? 'Default' : page?.title || 'Página não encontrada';
+    const title=page?.title || 'Página não encontrada';
     document.title=title+' | Modelo Banpará';
     view.innerHTML=`<div class="pageheading"><div class="breadcrumbs" role="navigation" aria-label="Localização"><a href="#inicio">Início</a> / <a href="#/catalogo">Catálogo</a>${page?' / '+escape(page.group):''}</div>
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;

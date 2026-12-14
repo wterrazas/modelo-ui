@@ -10,7 +10,7 @@ import { externalPages } from './external-pages.mjs';
 
 const groups = {
   'Visão geral': [['inicio','Página inicial','home'],['catalogo','Catálogo de demonstrações','catalog'],['cobertura','Indicadores de cobertura','coverage']],
-  'Dashboards': [['operacoes','Operações','dashboard'],['analytics','Analytics','dashboard'],['crm','CRM','dashboard'],['comercio','E-commerce','dashboard'],['lms','Aprendizagem','dashboard'],['gestao','Gestão','dashboard'],['saas','SaaS','dashboard'],['suporte','Central de suporte','dashboard']],
+  'Dashboards': [['operacoes','Default','dashboard'],['analytics','Analytics','dashboard'],['crm','CRM','dashboard'],['comercio','E-commerce','dashboard'],['lms','Aprendizagem','dashboard'],['gestao','Gestão','dashboard'],['saas','SaaS','dashboard'],['suporte','Central de suporte','dashboard']],
   'Aplicações': [['calendario','Calendário','calendar'],['chat','Chat','messages'],['kanban','Kanban','kanban'],['email','E-mail','mail'],['email-redigir','Redigir e-mail','mail'],['eventos','Eventos','calendar'],['chamados','Chamados','records'],['social','Mural da equipe','social-feed']],
   'Biblioteca': [['botoes','Botões e seleção','buttons'],['feedback','Feedback e confirmação','feedback'],['navegacao','Navegação e conteúdo','navigation'],['formularios','Campos e validação','form'],['tabelas','Data Grid','records'],['graficos','Gráficos interativos','charts'],['widgets','Indicadores','dashboard'],['icones','Explorador de ícones','icons'],['mapas','Mapa de atendimento','map'],['utilitarios','Utilitários visuais','tokens']],
   'Páginas e layouts': [['layout-topo','Navegação horizontal','layout'],['layout-contextual','Sidebar contextual','layout'],

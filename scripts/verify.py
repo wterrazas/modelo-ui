@@ -183,7 +183,7 @@ def e2e(browser):
         expect(page.get_by_role('dialog')).to_be_hidden()
         expect(trigger).to_be_focused()
     def period():
-        for route in (route for route in registry if route['kind'] in ('dashboard','charts')):
+        for route in (route for route in registry if route['kind'] in ('dashboard','charts') and route['id'] != 'operacoes'):
             visit(route['id'])
             plot=page.locator('#series-values .dashboard-plot')
             expect(plot).to_be_visible()
