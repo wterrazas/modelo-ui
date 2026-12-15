@@ -237,3 +237,7 @@ Os rótulos do menu foram localizados e os dois aplicativos passaram a usar a es
 ## Tema escuro e E-mail
 
 As superfícies escuras passaram a compartilhar a paleta do Falcon 3.26.0 a partir de `design-tokens.json`. As páginas de caixa de entrada, detalhes e redação foram incorporadas e localizadas para português do Brasil. A caixa postal local anterior segue acessível para os fluxos de rascunho, favoritos e restauração.
+
+## Eventos, Comércio eletrônico, Ensino on-line e Kanban
+
+As 22 rotas do menu foram ligadas aos layouts autorizados da referência. Os arquivos de aplicativo reutilizam a integração de tema e tipografia existente, com ativos locais, interface em português e simulações no navegador.

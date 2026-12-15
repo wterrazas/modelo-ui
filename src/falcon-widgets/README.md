@@ -52,3 +52,7 @@ As rotas `#/calendario` e `#/chat` incorporam as páginas de aplicativos do Falc
 ## E-mail e tema escuro
 
 Caixa de entrada, Detalhes da mensagem e Redigir usam as páginas autorizadas do Falcon 3.26.0, localizadas para português. Redigir usa TinyMCE local e a tradução pt-BR do pacote `tinymce-i18n`. O envio fica no navegador e os anexos guardam o nome exibido. As superfícies do tema escuro vêm do CSS gerado a partir de `design-tokens.json`, compartilhado com a biblioteca.
+
+## Eventos, Comércio eletrônico, Ensino on-line e Kanban
+
+As entradas com `referenceApp` em `page-registry.json` apontam para as 22 páginas incorporadas. Elas compartilham a paleta aprovada, a integração de tema e os recursos locais de Choices, Swiper e Sortable. O adaptador em `app-catalog.js` oferece registros demonstrativos no navegador. As rotas `#/local-<rota>` mantêm os fluxos anteriores com seus dados.

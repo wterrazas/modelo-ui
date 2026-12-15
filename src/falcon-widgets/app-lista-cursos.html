@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista de cursos · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="swiper.css">
+  <link rel="stylesheet" href="glightbox.css">
+  <link rel="stylesheet" href="app-catalog.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard catalog-app" data-app-route="lista-cursos">
+<div class="row g-3">
+<div class="col-xxl-2 col-xl-3">
+<aside aria-labelledby="filterOffcanvasLabel" class="scrollbar-overlay font-sans-serif p-4 p-xl-3 ps-xl-0 offcanvas offcanvas-start offcanvas-filter-sidebar" id="filterOffcanvas" tabindex="-1">
+<div class="d-flex flex-between-center">
+<div class="d-flex gap-2 flex-xl-grow-1 align-items-center justify-content-xl-between">
+<h5 class="mb-0 text-700 d-flex align-items-center" id="filterOffcanvasLabel"><span class="fas fa-filter fs-10 me-1"></span><span>Filtrar</span></h5><button class="btn btn-sm btn-outline-secondary">Limpar</button>
+</div><button aria-label="Fechar" class="btn-close text-reset d-xl-none shadow-none" data-bs-dismiss="offcanvas" type="button"></button>
+</div>
+<div class="d-flex gap-2 flex-wrap my-3"><span class="badge bg-300 text-600 py-0">Gratuito<button class="btn btn-link btn-sm p-0 text-600 ms-1"><span class="fas fa-times fs-11"></span></button></span><span class="badge bg-300 text-600 py-0">Em promoção<button class="btn btn-link btn-sm p-0 text-600 ms-1"><span class="fas fa-times fs-11"></span></button></span><span class="badge bg-300 text-600 py-0">Design<button class="btn btn-link btn-sm p-0 text-600 ms-1"><span class="fas fa-times fs-11"></span></button></span><span class="badge bg-300 text-600 py-0">Inglês<button class="btn btn-link btn-sm p-0 text-600 ms-1"><span class="fas fa-times fs-11"></span></button></span></div>
+<ul class="list-unstyled">
+<li class="border-bottom"><a aria-controls="category-collapse" aria-expanded="true" class="nav-link collapse-indicator-plus fs-11 fw-medium text-600 py-3" data-bs-toggle="collapse" href="#category-collapse">Categoria</a>
+<div class="collapse show" id="category-collapse">
+<ul class="list-unstyled">
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-category-free"><span class="fas fa-file-alt fs-10 me-3"></span>Gratuito</label><input checked="checked" class="form-check-input" id="filter-category-free" name="free" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-category-paid"><span class="fas fa-file-invoice-dollar fs-10 me-3"></span>Pago</label><input class="form-check-input" id="filter-category-paid" name="paid" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-category-on-sale"><span class="fas fa-tags fs-11 me-3"></span>Em promoção</label><input checked="checked" class="form-check-input" id="filter-category-on-sale" name="on-sale" type="checkbox"/></div>
+</li>
+</ul>
+</div>
+</li>
+<li class="border-bottom"><a aria-controls="subject-collapse" aria-expanded="true" class="nav-link collapse-indicator-plus fs-11 fw-medium text-600 py-3" data-bs-toggle="collapse" href="#subject-collapse">Assunto</a>
+<div class="collapse show" id="subject-collapse">
+<ul class="list-unstyled">
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-design"><span class="fas fa-brush fs-10 me-3"></span>Design</label><input checked="checked" class="form-check-input" id="filter-subject-design" name="design" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-web-development"><span class="fas fa-globe fs-10 me-3"></span>Desenvolvimento web</label><input class="form-check-input" id="filter-subject-web-development" name="web-development" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-software"><span class="fas fa-code fs-10 me-3"></span>Software</label><input class="form-check-input" id="filter-subject-software" name="software" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-business"><span class="fas fa-balance-scale-left fs-10 me-3"></span>Negócios</label><input class="form-check-input" id="filter-subject-business" name="business" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-marketing"><span class="fas fa-comment-dollar fs-10 me-3"></span>Marketing</label><input class="form-check-input" id="filter-subject-marketing" name="marketing" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-self-help"><span class="fas fa-hand-holding-water fs-10 me-3"></span>Desenvolvimento pessoal</label><input class="form-check-input" id="filter-subject-self-help" name="self-help" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-photography"><span class="fas fa-camera-retro fs-10 me-3"></span>Fotografia</label><input class="form-check-input" id="filter-subject-photography" name="photography" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-music"><span class="fas fa-music fs-10 me-3"></span>Música</label><input class="form-check-input" id="filter-subject-music" name="music" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-writing"><span class="fas fa-pen-nib fs-10 me-3"></span>Escrita</label><input class="form-check-input" id="filter-subject-writing" name="writing" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-painting"><span class="fas fa-palette fs-10 me-3"></span>Pintura</label><input class="form-check-input" id="filter-subject-painting" name="painting" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-cooking"><span class="fas fa-utensils fs-10 me-3"></span>Culinária</label><input class="form-check-input" id="filter-subject-cooking" name="cooking" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-teaching"><span class="fas fa-book fs-10 me-3"></span>Ensino</label><input class="form-check-input" id="filter-subject-teaching" name="teaching" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-subject-miscellaneous"><span class="fas fa-thumbtack fs-10 me-3"></span>Miscellaneous</label><input class="form-check-input" id="filter-subject-miscellaneous" name="miscellaneous" type="checkbox"/></div>
+</li>
+</ul>
+</div>
+</li>
+<li class="border-bottom"><a aria-controls="rating-collapse" aria-expanded="false" class="nav-link collapse-indicator-plus fs-11 fw-medium text-600 py-3" data-bs-toggle="collapse" href="#rating-collapse">Avaliação</a>
+<div class="collapse" id="rating-collapse">
+<ul class="list-unstyled">
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-rating-4.5-&amp;-up"><span class="fas fa-star fs-10 me-3"></span>4.5 &amp; Up</label><input class="form-check-input" id="filter-rating-4.5-&amp;-up" name="rating" type="radio"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-rating-4.0-&amp;-up"><span class="fas fa-star fs-10 me-3"></span>4.0 &amp; Up</label><input class="form-check-input" id="filter-rating-4.0-&amp;-up" name="rating" type="radio"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-rating-3.5-&amp;-up"><span class="fas fa-star fs-10 me-3"></span>3.5 &amp; Up</label><input class="form-check-input" id="filter-rating-3.5-&amp;-up" name="rating" type="radio"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-rating-3.0-&amp;-up"><span class="fas fa-star fs-10 me-3"></span>3.0 &amp; Up</label><input class="form-check-input" id="filter-rating-3.0-&amp;-up" name="rating" type="radio"/></div>
+</li>
+</ul>
+</div>
+</li>
+<li class="border-bottom"><a aria-controls="proficiency-collapse" aria-expanded="false" class="nav-link collapse-indicator-plus fs-11 fw-medium text-600 py-3" data-bs-toggle="collapse" href="#proficiency-collapse">Proficiência</a>
+<div class="collapse" id="proficiency-collapse">
+<ul class="list-unstyled">
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-proficiency-beginner"><img alt="" class="me-3" src="assets/img/icons/chevron-up.svg" width="13"/>Iniciante</label><input class="form-check-input" id="filter-proficiency-beginner" name="beginner" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-proficiency-intermediate"><img alt="" class="me-3" src="assets/img/icons/double-chevron-up.svg" width="13"/>Intermediário</label><input class="form-check-input" id="filter-proficiency-intermediate" name="intermediate" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-proficiency-professional"><img alt="" class="me-3" src="assets/img/icons/triple-chevron-up.svg" width="13"/>Profissional</label><input class="form-check-input" id="filter-proficiency-professional" name="professional" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-proficiency-master"><span class="fas fa-star fs-10 me-3"></span>Master</label><input class="form-check-input" id="filter-proficiency-master" name="master" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-proficiency-everyone"><span class="fas fa-users fs-10 me-3"></span>Todos</label><input class="form-check-input" id="filter-proficiency-everyone" name="everyone" type="checkbox"/></div>
+</li>
+</ul>
+</div>
+</li>
+<li class="border-bottom"><a aria-controls="language-collapse" aria-expanded="false" class="nav-link collapse-indicator-plus fs-11 fw-medium text-600 py-3" data-bs-toggle="collapse" href="#language-collapse">Idioma</a>
+<div class="collapse" id="language-collapse">
+<ul class="list-unstyled">
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-language-english">Inglês</label><input checked="checked" class="form-check-input" id="filter-language-english" name="english" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-language-spanish">Espanhol</label><input class="form-check-input" id="filter-language-spanish" name="spanish" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-language-french">Francês</label><input class="form-check-input" id="filter-language-french" name="french" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-language-german">Alemão</label><input class="form-check-input" id="filter-language-german" name="german" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-language-bengali">Bengali</label><input class="form-check-input" id="filter-language-bengali" name="bengali" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-language-hindi">Hindi</label><input class="form-check-input" id="filter-language-hindi" name="hindi" type="checkbox"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-language-arabic">Árabe</label><input class="form-check-input" id="filter-language-arabic" name="arabic" type="checkbox"/></div>
+</li>
+</ul>
+</div>
+</li>
+<li><a aria-controls="enrolled-courses-collapse" aria-expanded="false" class="nav-link collapse-indicator-plus fs-11 fw-medium text-600 py-3" data-bs-toggle="collapse" href="#enrolled-courses-collapse">Cursos matriculados</a>
+<div class="collapse" id="enrolled-courses-collapse">
+<ul class="list-unstyled">
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-enrolled-courses-show">Exibir</label><input class="form-check-input" id="filter-enrolled-courses-show" name="enrolled-courses" type="radio"/></div>
+</li>
+<li>
+<div class="form-check d-flex ps-0"><label class="form-check-label fs-10 flex-1 text-truncate" for="filter-enrolled-courses-don’t-show">Ocultar</label><input class="form-check-input" id="filter-enrolled-courses-don’t-show" name="enrolled-courses" type="radio"/></div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</aside>
+</div>
+<div class="col-xxl-10 col-xl-9">
+<div class="card mb-3">
+<div class="card-header position-relative">
+<h5 class="mb-0 mt-1">Todos os cursos</h5>
+<div class="bg-holder d-none d-md-block bg-card" style="background-image:url(assets/img/illustrations/corner-6.png);"></div><!--/.bg-holder-->
+</div>
+<div class="card-body pt-0 pt-md-3">
+<div class="row g-3 align-items-center">
+<div class="col-auto d-xl-none"><button aria-controls="filterOffcanvas" class="btn btn-sm p-0 btn-link position-relative" data-bs-target="#filterOffcanvas" data-bs-toggle="offcanvas" type="button"><span class="fas fa-filter fs-9 text-700"></span></button></div>
+<div class="col">
+<form class="position-relative"><input aria-label="Buscar" class="form-control form-control-sm search-input lh-1 rounded-2 ps-4" placeholder="Buscar…" type="search"/>
+<div class="position-absolute top-50 start-0 translate-middle-y ms-2"><span class="fas fa-search text-400 fs-10"></span></div>
+</form>
+</div>
+<div class="col position-sm-relative position-absolute top-0 end-0 me-3 me-sm-0 p-0">
+<div class="row g-0 g-md-3 justify-content-end">
+<div class="col-auto">
+<form class="row gx-2">
+<div class="col-auto d-none d-lg-block"><small class="fw-semi-bold">Ordenar por:</small></div>
+<div class="col-auto"> <select aria-label="Ações em lote" class="form-select form-select-sm">
+<option value="rating">Avaliação</option>
+<option value="review">Avaliação</option>
+<option value="price">Preço</option>
+</select></div>
+</form>
+</div>
+<div class="col-auto">
+<div class="d-flex align-items-center"><small class="fw-semi-bold d-none d-lg-block lh-1">Visualização:</small>
+<div class="d-flex"><a class="btn btn-link btn-sm text-400 hover-700" data-bs-placement="top" data-bs-toggle="tooltip" href="../#/cursos" target="_parent" title="Catálogo de cursos"><span class="fas fa-th fs-8" data-fa-transform="down-1"></span></a><a class="btn btn-link btn-sm px-1 text-700" data-bs-placement="top" data-bs-toggle="tooltip" href="../#/lista-cursos" target="_parent" title="Lista de cursos"><span class="fas fa-list-ul fs-8" data-fa-transform="down-1"></span></a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course1.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-pen-nib me-1" data-fa-transform="shrink-4"></span><span>Escrita</span></span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-crown me-1" data-fa-transform="shrink-4"></span><span>Instrutor em destaque</span></span><span class="badge rounded-pill badge-subtle-warning"><span class="fas fa-award me-1" data-fa-transform="shrink-4"></span><span>Escolha da equipe</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Oficina de roteiro: introdução aos clichês do setor</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(78,259 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$69.50<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">92,632 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course2.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-thumbtack me-1" data-fa-transform="shrink-4"></span><span>Misc.</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Composição em quadrinhos: leitura entre os quadros</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(34,567 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$39.99<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">92,603 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course3.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-brush me-1" data-fa-transform="shrink-4"></span><span>Design</span></span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-hashtag me-1" data-fa-transform="shrink-4"></span><span>Mais vendido</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Ferramentas avançadas para design moderno</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(108,009 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$69.50<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">11,000 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course4.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-thumbtack me-1" data-fa-transform="shrink-4"></span><span>Misc.</span></span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-crown me-1" data-fa-transform="shrink-4"></span><span>Instrutor em destaque</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Diagramação de quadrinhos: análise dos clássicos</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(26,777 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$49.50<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">32,106 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course5.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-brush me-1" data-fa-transform="shrink-4"></span><span>Design</span></span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-crown me-1" data-fa-transform="shrink-4"></span><span>Instrutor em destaque</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">J. H. Williams III</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Pintura abstrata: do zero ao domínio da técnica tradicional</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(1,527 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$69.50<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">2,304 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course6.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-palette me-1" data-fa-transform="shrink-4"></span><span>Pintura</span></span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-crown me-1" data-fa-transform="shrink-4"></span><span>Instrutor em destaque</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Arte-final: como escolher entre técnica analógica e digital</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(8,179 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$39.99<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">9,312 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course7.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-pen-nib me-1" data-fa-transform="shrink-4"></span><span>Escrita</span></span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-hashtag me-1" data-fa-transform="shrink-4"></span><span>Mais vendido</span></span><span class="badge rounded-pill badge-subtle-warning"><span class="fas fa-award me-1" data-fa-transform="shrink-4"></span><span>Escolha da equipe</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Design de personagens: seu primeiro supervilão</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(201,452 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$99.90<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">292,603 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course8.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-pen-nib me-1" data-fa-transform="shrink-4"></span><span>Escrita</span></span><span class="badge rounded-pill badge-subtle-warning"><span class="fas fa-award me-1" data-fa-transform="shrink-4"></span><span>Escolha da equipe</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Design de personagens: seu primeiro super-herói</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(80,259 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$69.99<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">90,304 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="card mb-3 overflow-hidden">
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-md-4 col-lg-3">
+<div class="hoverbox h-md-100"><a class="text-decoration-none" data-gallery="attachment-bg" href="assets/video/beach.mp4"><img alt="" class="h-100 w-100 object-fit-cover" src="assets/img/elearning/courses/course9.png"/></a>
+<div class="hoverbox-content flex-center pe-none bg-holder overlay overlay-2"><img alt="" class="z-1" src="assets/img/icons/play.svg" width="60"/></div>
+</div>
+</div>
+<div class="col-md-8 col-lg-9 p-x1">
+<div class="row g-0 h-100">
+<div class="col-lg-8 col-xxl-9 d-flex flex-column pe-x1">
+<div class="d-flex gap-2 flex-wrap mb-3"><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-pen-nib me-1" data-fa-transform="shrink-4"></span><span>Escrita</span></span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-crown me-1" data-fa-transform="shrink-4"></span><span>Instrutor em destaque</span></span></div>
+<h5 class="fs-9"><a href="../#/instrutor" target="_parent">Bill Finger</a></h5>
+<h4 class="mt-3 mt-sm-0 fs-9 fs-lg-8"><a class="text-900" href="../#/curso" target="_parent">Design de personagens: seu primeiro ajudante</a></h4>
+<p class="fs-10 mt-2 d-none d-lg-block">Bons roteiristas usam clichês de maneira criativa. Neste curso, Bill Finger apresenta o processo com exemplos e exercícios.</p>
+<div class="flex-1 d-flex align-items-end fw-semi-bold fs-10"><span class="me-1 text-900">4.9</span>
+<div> <span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star-half-alt text-warning star-icon"></span></div><span class="ms-2 text-secondary">(55,699 avaliações)</span>
+</div>
+</div>
+<div class="col-lg-4 col-xxl-3 mt-4 mt-lg-0">
+<div class="h-100 rounded border-lg border-1 d-flex flex-lg-column justify-content-between p-lg-3">
+<div class="mb-lg-4 mt-auto mt-lg-0">
+<h4 class="mb-1 lh-1 fs-7 text-warning d-flex align-items-end">$69.99<del class="ms-1 fs-10 text-500 mb-1">$139.90</del></h4>
+<p class="mb-0 fs-11 text-800">66,304 alunos matriculados</p>
+</div>
+<div class="mt-3 d-flex flex-lg-column gap-2"><button class="btn btn-md btn-falcon-default hover-danger fs-10 text-600"><span class="far fa-heart"></span><span class="ms-1 text-600 d-none d-lg-inline">Adicionar aos favoritos</span></button>
+<button class="btn btn-md btn-primary fs-10"><span class="fas fa-cart-plus"></span><span class="ms-1 d-none d-lg-inline">Adicionar ao carrinho</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<div class="card">
+<div class="card-body">
+<div class="row g-3 flex-center justify-content-md-between">
+<div class="col-auto">
+<form class="row gx-2">
+<div class="col-auto"><small>Exibir:</small></div>
+<div class="col-auto"> <select aria-label="Exibir cursos" class="form-select form-select-sm">
+<option selected="selected" value="9">9</option>
+<option value="20">20</option>
+<option value="50">50</option>
+</select></div>
+</form>
+</div>
+<div class="col-auto"> <button aria-label="Anterior" class="btn btn-falcon-default btn-sm me-2" data-bs-placement="top" data-bs-toggle="tooltip" disabled="disabled" title="Anterior" type="button"><span class="fas fa-chevron-left"></span></button><a class="btn btn-sm btn-falcon-default text-primary me-2" href="#!">1</a><a class="btn btn-sm btn-falcon-default me-2" href="#!">2</a><a class="btn btn-sm btn-falcon-default me-2" href="#!"> <span class="fas fa-ellipsis-h"></span></a><a class="btn btn-sm btn-falcon-default me-2" href="#!">303</a><button aria-label="Próximo" class="btn btn-falcon-default btn-sm" data-bs-placement="top" data-bs-toggle="tooltip" title="Próximo" type="button"><span class="fas fa-chevron-right"></span></button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="swiper.js"></script>
+  <script src="glightbox.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Kanban · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="glightbox.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app" data-app-route="kanban">
+<div class="row gx-0 kanban-header rounded-2 px-x1 py-2 mt-2 mb-3">
+<div class="col d-flex align-items-center">
+<h5 class="mb-0">Modelo UI</h5><button class="btn btn-sm btn-falcon-default ms-3"><span class="far fa-star"></span></button>
+<div class="vertical-line vertical-line-400 position-relative h-100 mx-3"></div>
+<ul class="nav avatar-group mb-0 d-none d-md-flex">
+<li class="nav-item dropdown"></li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Anna Karinina</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Antony Hopkins</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Rowan Atkinson</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">John Doe</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-caret-none p-0 ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-l">
+<div class="avatar-name rounded-circle avatar-button"><span>2+</span></div>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md">
+<h6 class="dropdown-header py-0 px-3 mb-0">Membros do quadro</h6>
+<div class="dropdown-divider"></div>
+<div class="d-flex px-3"><a class="me-2" data-bs-toggle="tooltip" href="../#/perfil" target="_parent" title="Anna Karinina">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a><a class="me-2" data-bs-toggle="tooltip" href="../#/perfil" target="_parent" title="Antony Hopkins">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+</a><a class="me-2" data-bs-toggle="tooltip" href="../#/perfil" target="_parent" title="Rowan Atkinson">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a><a class="me-2" data-bs-toggle="tooltip" href="../#/perfil" target="_parent" title="John Doe">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a><a class="me-2" data-bs-toggle="tooltip" href="../#/perfil" target="_parent" title="Emily Rose">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+</a><a data-bs-toggle="tooltip" href="../#/perfil" target="_parent" title="Marry Jane">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+</a></div>
+</div>
+</li>
+</ul>
+<div class="vertical-line vertical-line-400 position-relative h-100 mx-3 d-none d-md-flex"></div>
+<div class="position-relative"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown" id="invitePeople" type="button"><span class="fas fa-plus me-2"></span>Convidar </button>
+<div aria-labelledby="invitePeople" class="dropdown-menu dropdown-menu-end pt-2 pb-0" style="min-width: 300px;">
+<h6 class="dropdown-header text-center text-uppercase py-1 fs-11 ls fw-semi-bold">Convidar para o quadro</h6>
+<div class="dropdown-divider mb-0"></div>
+<div class="p-3">
+<form>
+<div class="border rounded-1 fs-11 mb-3">
+<div class="d-flex flex-between-center border-bottom bg-200">
+<div class="px-2 text-700">Qualquer pessoa com o link pode participar</div>
+<div class="border-start"><button class="btn btn-link btn-sm text-decoration-none rounded-0 fs-11" data-bs-placement="top" data-bs-trigger="manual" data-copy="#invite-link" id="dataCopy" title="Copiar para a área de transferência" type="button"> <span class="far fa-copy me-2"></span>Copiar link</button></div>
+</div><input class="form-control bg-body-quaternary border-0 fs-11 px-1 rounded-top-0" id="invite-link" readonly="readonly" type="text" value="https://prium.github.io/falcon/kanban/QhNCShh8TdxKx0kYN1oWzzKJDjOYUXhm9IJ035laUVdWMYsUN5"/>
+</div><input class="form-control form-control-sm" placeholder="Digite o nome ou e-mail" type="text"/><button class="btn btn-primary btn-sm d-block w-100 mt-2" type="button">Enviar convite</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class="col-auto d-flex align-items-center"><button class="btn btn-sm btn-falcon-default me-2 d-none d-md-block"><span class="fas fa-plus me-2"></span>Adicionar coluna</button>
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default dropdown-toggle dropdown-caret-none" data-boundary="viewport" data-bs-toggle="dropdown" id="kanbanMenu" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div aria-labelledby="kanbanMenu" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item" href="#!">Configurações</a><a class="dropdown-item" href="#!">Temas</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover </a>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-container scrollbar me-n3">
+<div class="kanban-column">
+<div class="kanban-column-header">
+<h5 class="fs-9 mb-0">Documentação <span class="text-500">(8)</span></h5>
+<div class="dropdown font-sans-serif btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-reveal py-0 px-2" data-bs-toggle="dropdown" id="kanbanColumn0" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div aria-labelledby="kanbanColumn0" class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="kanban-items-container scrollbar" data-sortable="data-sortable">
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">👌 <strong>Arrastar cartões</strong> para qualquer posição em uma lista</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">👇 <strong>Clique</strong> nos cartões para ver os detalhes ou editá-los</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">➕ <strong>Clique em “Adicionar outro cartão” </strong> no fim da lista para criar um cartão</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal"><strong>Ao passar o mouse pelos cartões</strong> revela o botão de reticências (…). Clique nele para ver mais opções</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal"><strong>No topo do quadro, clique em ⭐</strong> para adicionar este quadro aos favoritos </p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">🙋 Para adicionar membros ao quadro, clique em <strong>+ Convidar</strong> no topo do quadro</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">📃 Para adicionar listas a este quadro, clique em <strong>+ Adicionar outra lista</strong></p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal"><strong>Clique no menu de reticências (…)</strong> no topo de uma lista para ver mais opções</p>
+</div>
+</div>
+</div>
+<form class="add-card-form mt-3"><textarea class="form-control" data-input="add-card" placeholder="Digite o título do cartão…" rows="2"></textarea>
+<div class="row gx-2 mt-2">
+<div class="col"><button class="btn btn-primary btn-sm d-block w-100" type="submit">Adicionar</button></div>
+<div class="col"><button class="btn btn-outline-secondary btn-sm d-block w-100 border-400" data-btn-form="hide" type="button">Cancelar</button></div>
+</div>
+</form>
+</div>
+<div class="kanban-column-footer"><button class="btn btn-link btn-sm d-block w-100 btn-add-card text-decoration-none text-600" type="button"><span class="fas fa-plus me-2"></span>Adicionar outro cartão</button></div>
+</div>
+<div class="kanban-column">
+<div class="kanban-column-header">
+<h5 class="fs-9 mb-0">Em andamento <span class="text-500">(4)</span></h5>
+<div class="dropdown font-sans-serif btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-reveal py-0 px-2" data-bs-toggle="dropdown" id="kanbanColumn1" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div aria-labelledby="kanbanColumn1" class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="kanban-items-container scrollbar" data-sortable="data-sortable">
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Adicionar no rodapé um aviso de cookies com link para a política de privacidade.</p>
+<div class="kanban-item-footer cursor-default">
+<div class="text-500 z-2"><span class="me-2" data-bs-toggle="tooltip" title="Você é responsável por este cartão"><span class="fas fa-eye"></span></span><span class="me-2" data-bs-toggle="tooltip" title="Lista de verificação"><span class="fas fa-check me-1"></span><span>3/6</span></span></div>
+<div class="z-2">
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Emma">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="position-relative rounded-top-lg overflow-hidden py-8">
+<div class="bg-holder" style="background-image:url(assets/img/kanban/2.jpg);"></div><!--/.bg-holder-->
+</div>
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-3" data-bs-toggle="modal">Anexar um PDF que descreva os sintomas da COVID-19</p>
+<div class="kanban-item-footer cursor-default">
+<div class="text-500 z-2"><span class="me-2" data-bs-toggle="tooltip" title="Anexos"><span class="fas fa-paperclip me-1"></span><span>1</span></span></div>
+<div class="z-2">
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Shophie">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Rowan">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="mb-2"><span class="badge py-1 me-1 mb-1 badge-subtle-success">Novo</span><span class="badge py-1 me-1 mb-1 badge-subtle-primary">Objetivo</span></div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Criar formulário de cadastro com nome, e-mail e senha</p>
+<div class="kanban-item-footer cursor-default">
+<div class="text-500 z-2"><span class="me-2" data-bs-toggle="tooltip" title="Anexos"><span class="fas fa-paperclip me-1"></span><span>1</span></span><span class="me-2" data-bs-toggle="tooltip" title="Lista de verificação"><span class="fas fa-check me-1"></span><span>2/10</span></span></div>
+<div class="z-2">
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Shophie">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="mb-2"><span class="badge py-1 me-1 mb-1 badge-subtle-info">Melhoria</span></div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Atualizar o perfil com foto de capa e menu de configurações</p>
+<div class="kanban-item-footer cursor-default">
+<div class="text-500 z-2"><span class="me-2" data-bs-toggle="tooltip" title="Você é responsável por este cartão"><span class="fas fa-eye"></span></span><span class="me-2" data-bs-toggle="tooltip" title="Anexos"><span class="fas fa-paperclip me-1"></span><span>1</span></span></div>
+<div class="z-2">
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Emma">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Antony">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Anna">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<form class="add-card-form mt-3"><textarea class="form-control" data-input="add-card" placeholder="Digite o título do cartão…" rows="2"></textarea>
+<div class="row gx-2 mt-2">
+<div class="col"><button class="btn btn-primary btn-sm d-block w-100" type="submit">Adicionar</button></div>
+<div class="col"><button class="btn btn-outline-secondary btn-sm d-block w-100 border-400" data-btn-form="hide" type="button">Cancelar</button></div>
+</div>
+</form>
+</div>
+<div class="kanban-column-footer"><button class="btn btn-link btn-sm d-block w-100 btn-add-card text-decoration-none text-600" type="button"><span class="fas fa-plus me-2"></span>Adicionar outro cartão</button></div>
+</div>
+<div class="kanban-column">
+<div class="kanban-column-header">
+<h5 class="fs-9 mb-0">Avaliação <span class="text-500">(4)</span></h5>
+<div class="dropdown font-sans-serif btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-reveal py-0 px-2" data-bs-toggle="dropdown" id="kanbanColumn2" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div aria-labelledby="kanbanColumn2" class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="kanban-items-container scrollbar" data-sortable="data-sortable">
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="mb-2"><span class="badge py-1 me-1 mb-1 badge-subtle-danger">bug</span></div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Atualizar os pacotes npm e remover plugins obsoletos</p>
+<div class="kanban-item-footer cursor-default">
+<div class="text-500 z-2"><span class="me-2" data-bs-toggle="tooltip" title="Você é responsável por este cartão"><span class="fas fa-eye"></span></span><span class="me-2" data-bs-toggle="tooltip" title="Lista de verificação"><span class="fas fa-check me-1"></span><span>5/5</span></span></div>
+<div class="z-2">
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Sophie">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Antony">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Emma">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="mb-2"><span class="badge py-1 me-1 mb-1 badge-subtle-secondary">Documentação</span></div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Criar uma página de introdução para orientar os primeiros passos</p>
+<div class="kanban-item-footer cursor-default">
+<div class="text-500 z-2"><span class="me-2" data-bs-toggle="tooltip" title="Anexos"><span class="fas fa-paperclip me-1"></span><span>2</span></span></div>
+<div class="z-2">
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Antony">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Revisar e testar todas as tarefas e publicar no servidor</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="mb-2"><span class="badge py-1 me-1 mb-1 badge-subtle-success">Novo</span></div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Carregar dados da API em uma nova seção da página inicial.</p>
+</div>
+</div>
+</div>
+<form class="add-card-form mt-3"><textarea class="form-control" data-input="add-card" placeholder="Digite o título do cartão…" rows="2"></textarea>
+<div class="row gx-2 mt-2">
+<div class="col"><button class="btn btn-primary btn-sm d-block w-100" type="submit">Adicionar</button></div>
+<div class="col"><button class="btn btn-outline-secondary btn-sm d-block w-100 border-400" data-btn-form="hide" type="button">Cancelar</button></div>
+</div>
+</form>
+</div>
+<div class="kanban-column-footer"><button class="btn btn-link btn-sm d-block w-100 btn-add-card text-decoration-none text-600" type="button"><span class="fas fa-plus me-2"></span>Adicionar outro cartão</button></div>
+</div>
+<div class="kanban-column">
+<div class="kanban-column-header">
+<h5 class="fs-9 mb-0">Entrega <span class="text-500">(5)</span></h5>
+<div class="dropdown font-sans-serif btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-reveal py-0 px-2" data-bs-toggle="dropdown" id="kanbanColumn3" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div aria-labelledby="kanbanColumn3" class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="kanban-items-container scrollbar" data-sortable="data-sortable">
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="position-relative rounded-top-lg overflow-hidden py-9">
+<div class="bg-holder" style="background-image:url(assets/img/kanban/1.jpg);"></div><!--/.bg-holder-->
+</div>
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-2" data-bs-toggle="modal">Adicionar uma ilustração à página inicial com contraste adequado ao tema atual </p>
+<div class="kanban-item-footer cursor-default">
+<div class="text-500 z-2"><span class="me-2" data-bs-toggle="tooltip" title="Você é responsável por este cartão"><span class="fas fa-eye"></span></span><span class="me-2" data-bs-toggle="tooltip" title="Anexos"><span class="fas fa-paperclip me-1"></span><span>2</span></span></div>
+<div class="z-2">
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Anna">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Antony">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="avatar avatar-l align-top ms-n2" data-bs-toggle="tooltip" title="Emma">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="mb-2"><span class="badge py-1 me-1 mb-1 badge-subtle-info">Objetivo</span></div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Desenhar a loja virtual, a lista e os detalhes de produtos</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Projetar um aplicativo de clima com previsão local, mapa e widgets.</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<div class="mb-2"><span class="badge py-1 me-1 mb-1 badge-subtle-secondary">Documentação</span></div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Reunir as perguntas frequentes em uma seção na página inicial</p>
+</div>
+</div>
+</div>
+<div class="kanban-item sortable-item-wrapper">
+<div class="card sortable-item kanban-item-card hover-actions-trigger">
+<div class="card-body">
+<div class="position-relative">
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-falcon-default kanban-item-dropdown-btn hover-actions" data-boundary="viewport" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h" data-fa-transform="shrink-2"></span></button>
+<div class="dropdown-menu dropdown-menu-end py-0"><a class="dropdown-item" href="#!">Adicionar cartão</a><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item" href="#!">Copiar link</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+<p class="mb-0 fw-medium font-sans-serif stretched-link" data-bs-target="#kanban-modal-1" data-bs-toggle="modal">Resolver avisos nas dependências e atualizar os pacotes quando necessário</p>
+</div>
+</div>
+</div>
+<form class="add-card-form mt-3"><textarea class="form-control" data-input="add-card" placeholder="Digite o título do cartão…" rows="2"></textarea>
+<div class="row gx-2 mt-2">
+<div class="col"><button class="btn btn-primary btn-sm d-block w-100" type="submit">Adicionar</button></div>
+<div class="col"><button class="btn btn-outline-secondary btn-sm d-block w-100 border-400" data-btn-form="hide" type="button">Cancelar</button></div>
+</div>
+</form>
+</div>
+<div class="kanban-column-footer"><button class="btn btn-link btn-sm d-block w-100 btn-add-card text-decoration-none text-600" type="button"><span class="fas fa-plus me-2"></span>Adicionar outro cartão</button></div>
+</div>
+<div class="kanban-column">
+<div class="collapse bg-100 p-x1 rounded-3 transition-none" id="addListForm">
+<form><textarea class="form-control mb-2" data-input="add-list" placeholder="Digite o título da lista…" rows="2"></textarea>
+<div class="row gx-2">
+<div class="col"><button class="btn btn-primary btn-sm d-block w-100" type="submit">Adicionar</button></div>
+<div class="col"><button class="btn btn-outline-secondary btn-sm d-block w-100 border border-400" data-dismiss="collapse" type="button">Cancelar</button></div>
+</div>
+</form>
+</div><button aria-controls="addListForm" aria-expanded="false" class="btn d-block w-100 btn-secondary bg-400 border border-400" data-bs-target="#addListForm" data-bs-toggle="collapse"><span class="fas fa-plus me-1"> </span>Adicionar outra lista</button>
+</div>
+</div>
+<div aria-hidden="true" aria-labelledby="kanban-modal-label-1" class="modal fade" id="kanban-modal-1" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-lg mt-6" role="document">
+<div class="modal-content border-0">
+<div class="position-absolute top-0 end-0 mt-3 me-3 z-1"><button aria-label="Fechar" class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"></button></div>
+<div class="modal-body p-0">
+<div class="bg-body-tertiary rounded-top-lg py-3 ps-4 pe-6">
+<h4 class="mb-1" id="kanban-modal-label-1">Adicionar uma nova ilustração à página inicial</h4>
+<p class="fs-11 mb-0">Added by <a class="link-600 fw-semi-bold" href="#!">Antony</a></p>
+</div>
+<div class="p-4">
+<div class="row">
+<div class="col-lg-9">
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-user" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Reviewers</h5>
+<ul class="nav avatar-group mb-0">
+<li class="nav-item dropdown"></li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Anna Karinina</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Antony Hopkins</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Rowan Atkinson</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">John Doe</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Emily Rose</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Marry Jane</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-caret-none p-0 ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle avatar-button"><span><span class="fas fa-plus" data-fa-trasnsform="grow-2"></span></span></div>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md" data-list='{"valueNames":["name"]}'>
+<h6 class="dropdown-header py-0 px-3 mb-0">Select Member</h6>
+<div class="dropdown-divider"></div>
+<form class="px-3 mb-2"><input class="form-control form-control-sm search" placeholder="Search team member" type="text"/></form>
+<ul class="list-unstyled list">
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Anna Karinina</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Antony Hopkins</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Rowan Atkinson</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">John Doe</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Emily Rose</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Marry Jane</h6>
+</div>
+</a></li>
+</ul>
+</div>
+</li>
+</ul>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-tag" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Labels</h5>
+<div class="d-flex"><span class="badge me-1 py-2 badge-subtle-success">Novo</span><span class="badge me-1 py-2 badge-subtle-primary">Objetivo</span><span class="badge me-1 py-2 badge-subtle-info">Melhoria</span>
+<div class="dropdown dropend"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-secondary px-2 fsp-75 bg-400 border-400 dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown"><span class="fas fa-plus"></span></button>
+<div class="dropdown-menu">
+<h6 class="dropdown-header py-0 px-3 mb-0">Select Label</h6>
+<div class="dropdown-divider"></div>
+<div class="px-3"><button class="badge-subtle-success dropdown-item rounded-1 mb-2" type="button">Novo</button>
+<button class="badge-subtle-primary dropdown-item rounded-1 mb-2" type="button">Objetivo</button>
+<button class="badge-subtle-info dropdown-item rounded-1 mb-2" type="button">Melhoria</button>
+<button class="badge-subtle-danger dropdown-item rounded-1 mb-2" type="button">Bug</button>
+<button class="badge-subtle-secondary dropdown-item rounded-1 mb-2" type="button">Documentação</button>
+<button class="badge-subtle-warning dropdown-item rounded-1 mb-2" type="button">Helper</button>
+</div>
+<div class="dropdown-divider"></div>
+<div class="px-3"><button class="btn btn-sm d-block w-100 btn-outline-secondary border-400">Create Label</button></div>
+</div>
+</div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-align-left" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Descrição</h5>
+<p class="text-break fs-10">A ilustração deve manter o contraste nos dois temas e descrever o fluxo indicado. <a href="../#/operacoes" target="_parent">https://prium.github.io/Modelo UI/v3.26.0/index.html</a></p>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"> <span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-paperclip" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<div class="d-flex justify-content-between mb-2">
+<h5 class="mb-0 fs-9">Anexos</h5>
+<div class="dropdown"><button aria-expanded="false" aria-haspopup="true" class="btn btn-falcon-default btn-sm dropdown-toggle dropdown-caret-none fs-11" data-bs-toggle="dropdown" type="button"> <span class="fas fa-plus"></span></button>
+<div class="dropdown-menu dropdown-menu-end"><a class="dropdown-item" href="#!">Computer</a><a class="dropdown-item" href="#!">Google Drive</a>
+<div class="dropdown-divider"></div><a class="dropdown-item" href="#!">Attach Link</a>
+</div>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/img/kanban/3.jpg">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/img/kanban/3.jpg);"></div><!--/.bg-holder-->
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/img/kanban/3.jpg">final-img.jpg</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-18 5:25 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/img/kanban/4.jpg">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/img/kanban/4.jpg);"></div><!--/.bg-holder-->
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/img/kanban/4.jpg">picture.png</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-20 4:34 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" href="#!">
+<div class="bg-attachment"><span class="text-uppercase fw-bold">txt</span></div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" href="#!">sample.txt</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-21 2:10 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" href="#!">
+<div class="bg-attachment"><span class="text-uppercase fw-bold">pdf</span></div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" href="#!">example.pdf</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-05-02 11:34 am</p>
+</div>
+</div>
+<div class="d-flex align-items-center"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/video/beach.mp4">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/video/beach.jpg);"></div><!--/.bg-holder-->
+<div class="icon-play"><span class="fas fa-play"></span></div>
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/video/beach.mp4">beach.mp4</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-05-10 3:40 pm</p>
+</div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary far fa-comment" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-3 fs-9">Comments</h5>
+<div class="d-flex">
+<div class="avatar avatar-l me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1 fs-10">
+<div class="position-relative border rounded-1 mb-3">
+<form><textarea class="form-control border-0 rounded-bottom-0 resize-none" contenteditable="true" rows="3"></textarea>
+<div class="d-flex flex-between-center bg-body-tertiary rounded-bottom p-2 mt-1"><button class="btn btn-sm btn-primary" type="submit">Salvar</button>
+<ul class="list-inline mb-0">
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-paperclip"></span></a></li>
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-at"></span></a></li>
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-image"></span></a></li>
+</ul>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div class="d-flex mb-3"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-1 bg-200 rounded-3 p-2"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Rowan </a>Desta vez, devemos concluir a tarefa antes do prazo</p><a href="#!">Curtir</a> • <a href="#!">Responder</a> • 23min
+                            </div>
+</div>
+<div class="d-flex"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-1 bg-200 rounded-3 p-2"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Emma </a>Ainda temos mais tarefas a fazer</p><a href="#!">Curtir</a> • <a href="#!">Responder</a> • 2hour
+                            </div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-list-ul" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-3 fs-9">Activity </h5>
+<div class="d-flex mb-3"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-0"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Rowan </a>Adicionou o cartão</p>
+<div class="fs-11">6 hours ago</div>
+</div>
+</div>
+<div class="d-flex"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-0"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Anna </a>anexou final-pic.png a este cartão</p>
+<div class="fs-11">4 hours ago</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-3">
+<h6 class="mt-5 mt-lg-0">Adicionar ao cartão</h6>
+<ul class="nav flex-lg-column fs-10">
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-user me-2"></span>Membros</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-tag me-2"></span>Rótulo</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-paperclip me-2"></span>Anexos</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-check me-2"></span>Checklists</a></li>
+</ul>
+<h6 class="mt-3">Actions</h6>
+<ul class="nav flex-lg-column fs-10">
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="far fa-copy me-2"> </span>Copiar</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-arrow-right me-2"></span>Move</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"><span class="fas fa-trash-alt me-2"></span>Remover</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" aria-labelledby="kanban-modal-label-3" class="modal fade" id="kanban-modal-3" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-lg mt-6" role="document">
+<div class="modal-content border-0">
+<div class="position-relative overflow-hidden py-8">
+<div class="bg-holder rounded-top-lg" style="background-image:url(assets/img/kanban/2.jpg);"></div><!--/.bg-holder-->
+</div>
+<div class="position-absolute top-0 end-0 mt-3 me-3 z-1"><button aria-label="Fechar" class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"></button></div>
+<div class="modal-body p-0">
+<div class="bg-body-tertiary rounded-top-lg py-3 px-4">
+<h4 class="mb-1" id="kanban-modal-label-3">Adicionar uma nova ilustração à página inicial</h4>
+<p class="fs-11 mb-0">Added by <a class="link-600 fw-semi-bold" href="#!">Antony</a></p>
+</div>
+<div class="p-4">
+<div class="row">
+<div class="col-lg-9">
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-user" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Reviewers</h5>
+<ul class="nav avatar-group mb-0">
+<li class="nav-item dropdown"></li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Anna Karinina</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Antony Hopkins</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Rowan Atkinson</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">John Doe</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Emily Rose</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Marry Jane</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-caret-none p-0 ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle avatar-button"><span><span class="fas fa-plus" data-fa-trasnsform="grow-2"></span></span></div>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md" data-list='{"valueNames":["name"]}'>
+<h6 class="dropdown-header py-0 px-3 mb-0">Select Member</h6>
+<div class="dropdown-divider"></div>
+<form class="px-3 mb-2"><input class="form-control form-control-sm search" placeholder="Search team member" type="text"/></form>
+<ul class="list-unstyled list">
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Anna Karinina</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Antony Hopkins</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Rowan Atkinson</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">John Doe</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Emily Rose</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Marry Jane</h6>
+</div>
+</a></li>
+</ul>
+</div>
+</li>
+</ul>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-tag" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Labels</h5>
+<div class="d-flex"><span class="badge me-1 py-2 badge-subtle-success">Novo</span><span class="badge me-1 py-2 badge-subtle-primary">Objetivo</span><span class="badge me-1 py-2 badge-subtle-info">Melhoria</span>
+<div class="dropdown dropend"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-secondary px-2 fsp-75 bg-400 border-400 dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown"><span class="fas fa-plus"></span></button>
+<div class="dropdown-menu">
+<h6 class="dropdown-header py-0 px-3 mb-0">Select Label</h6>
+<div class="dropdown-divider"></div>
+<div class="px-3"><button class="badge-subtle-success dropdown-item rounded-1 mb-2" type="button">Novo</button>
+<button class="badge-subtle-primary dropdown-item rounded-1 mb-2" type="button">Objetivo</button>
+<button class="badge-subtle-info dropdown-item rounded-1 mb-2" type="button">Melhoria</button>
+<button class="badge-subtle-danger dropdown-item rounded-1 mb-2" type="button">Bug</button>
+<button class="badge-subtle-secondary dropdown-item rounded-1 mb-2" type="button">Documentação</button>
+<button class="badge-subtle-warning dropdown-item rounded-1 mb-2" type="button">Helper</button>
+</div>
+<div class="dropdown-divider"></div>
+<div class="px-3"><button class="btn btn-sm d-block w-100 btn-outline-secondary border-400">Create Label</button></div>
+</div>
+</div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-align-left" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Descrição</h5>
+<p class="text-break fs-10">A ilustração deve manter o contraste nos dois temas e descrever o fluxo indicado. <a href="../#/operacoes" target="_parent">https://prium.github.io/Modelo UI/v3.26.0/index.html</a></p>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"> <span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-paperclip" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<div class="d-flex justify-content-between mb-2">
+<h5 class="mb-0 fs-9">Anexos</h5>
+<div class="dropdown"><button aria-expanded="false" aria-haspopup="true" class="btn btn-falcon-default btn-sm dropdown-toggle dropdown-caret-none fs-11" data-bs-toggle="dropdown" type="button"> <span class="fas fa-plus"></span></button>
+<div class="dropdown-menu dropdown-menu-end"><a class="dropdown-item" href="#!">Computer</a><a class="dropdown-item" href="#!">Google Drive</a>
+<div class="dropdown-divider"></div><a class="dropdown-item" href="#!">Attach Link</a>
+</div>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/img/kanban/3.jpg">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/img/kanban/3.jpg);"></div><!--/.bg-holder-->
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/img/kanban/3.jpg">final-img.jpg</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-18 5:25 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/img/kanban/4.jpg">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/img/kanban/4.jpg);"></div><!--/.bg-holder-->
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/img/kanban/4.jpg">picture.png</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-20 4:34 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" href="#!">
+<div class="bg-attachment"><span class="text-uppercase fw-bold">txt</span></div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" href="#!">sample.txt</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-21 2:10 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" href="#!">
+<div class="bg-attachment"><span class="text-uppercase fw-bold">pdf</span></div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" href="#!">example.pdf</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-05-02 11:34 am</p>
+</div>
+</div>
+<div class="d-flex align-items-center"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/video/beach.mp4">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/video/beach.jpg);"></div><!--/.bg-holder-->
+<div class="icon-play"><span class="fas fa-play"></span></div>
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/video/beach.mp4">beach.mp4</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-05-10 3:40 pm</p>
+</div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary far fa-comment" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-3 fs-9">Comments</h5>
+<div class="d-flex">
+<div class="avatar avatar-l me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1 fs-10">
+<div class="position-relative border rounded-1 mb-3">
+<form><textarea class="form-control border-0 rounded-bottom-0 resize-none" contenteditable="true" rows="3"></textarea>
+<div class="d-flex flex-between-center bg-body-tertiary rounded-bottom p-2 mt-1"><button class="btn btn-sm btn-primary" type="submit">Salvar</button>
+<ul class="list-inline mb-0">
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-paperclip"></span></a></li>
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-at"></span></a></li>
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-image"></span></a></li>
+</ul>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div class="d-flex mb-3"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-1 bg-200 rounded-3 p-2"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Rowan </a>Desta vez, devemos concluir a tarefa antes do prazo</p><a href="#!">Curtir</a> • <a href="#!">Responder</a> • 23min
+                            </div>
+</div>
+<div class="d-flex"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-1 bg-200 rounded-3 p-2"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Emma </a>Ainda temos mais tarefas a fazer</p><a href="#!">Curtir</a> • <a href="#!">Responder</a> • 2hour
+                            </div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-list-ul" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-3 fs-9">Activity </h5>
+<div class="d-flex mb-3"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-0"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Rowan </a>Adicionou o cartão</p>
+<div class="fs-11">6 hours ago</div>
+</div>
+</div>
+<div class="d-flex"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-0"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Anna </a>anexou final-pic.png a este cartão</p>
+<div class="fs-11">4 hours ago</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-3">
+<h6 class="mt-5 mt-lg-0">Adicionar ao cartão</h6>
+<ul class="nav flex-lg-column fs-10">
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-user me-2"></span>Membros</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-tag me-2"></span>Rótulo</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-paperclip me-2"></span>Anexos</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-check me-2"></span>Checklists</a></li>
+</ul>
+<h6 class="mt-3">Actions</h6>
+<ul class="nav flex-lg-column fs-10">
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="far fa-copy me-2"> </span>Copiar</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-arrow-right me-2"></span>Move</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"><span class="fas fa-trash-alt me-2"></span>Remover</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" aria-labelledby="kanban-modal-label-2" class="modal fade" id="kanban-modal-2" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-lg mt-6" role="document">
+<div class="modal-content border-0">
+<div class="position-relative overflow-hidden py-8">
+<div class="bg-holder rounded-top-lg" style="background-image:url(assets/img/kanban/1.jpg);"></div><!--/.bg-holder-->
+</div>
+<div class="position-absolute top-0 end-0 mt-3 me-3 z-1"><button aria-label="Fechar" class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"></button></div>
+<div class="modal-body p-0">
+<div class="bg-body-tertiary rounded-top-lg py-3 px-4">
+<h4 class="mb-1" id="kanban-modal-label-2">Adicionar uma nova ilustração à página inicial</h4>
+<p class="fs-11 mb-0">Added by <a class="link-600 fw-semi-bold" href="#!">Antony</a></p>
+</div>
+<div class="p-4">
+<div class="row">
+<div class="col-lg-9">
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-user" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Reviewers</h5>
+<ul class="nav avatar-group mb-0">
+<li class="nav-item dropdown"></li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Anna Karinina</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Antony Hopkins</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Rowan Atkinson</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">John Doe</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Emily Rose</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link p-0 dropdown-toggle dropdown-caret-none ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md px-0 py-3">
+<div class="d-flex align-items-center position-relative px-3">
+<div class="avatar avatar-2xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/perfil" target="_parent">Marry Jane</a></h6>
+<p class="mb-0 fs-11 text-500">Membro</p>
+</div>
+</div>
+<hr class="my-2"/><a class="dropdown-item" href="#!">Permissão do membro</a><a class="dropdown-item text-danger" href="#!">Remover membro</a>
+</div>
+</li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-caret-none p-0 ms-n1" data-bs-toggle="dropdown" href="#" role="button">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle avatar-button"><span><span class="fas fa-plus" data-fa-trasnsform="grow-2"></span></span></div>
+</div>
+</a>
+<div class="dropdown-menu dropdown-md" data-list='{"valueNames":["name"]}'>
+<h6 class="dropdown-header py-0 px-3 mb-0">Select Member</h6>
+<div class="dropdown-divider"></div>
+<form class="px-3 mb-2"><input class="form-control form-control-sm search" placeholder="Search team member" type="text"/></form>
+<ul class="list-unstyled list">
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Anna Karinina</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Antony Hopkins</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Rowan Atkinson</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">John Doe</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Emily Rose</h6>
+</div>
+</a></li>
+<li><a class="d-flex align-items-center text-decoration-none py-1 px-3" href="#!">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+<div class="flex-1">
+<h6 class="mb-0 link-900 name">Marry Jane</h6>
+</div>
+</a></li>
+</ul>
+</div>
+</li>
+</ul>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-tag" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Labels</h5>
+<div class="d-flex"><span class="badge me-1 py-2 badge-subtle-success">Novo</span><span class="badge me-1 py-2 badge-subtle-primary">Objetivo</span><span class="badge me-1 py-2 badge-subtle-info">Melhoria</span>
+<div class="dropdown dropend"><button aria-expanded="false" aria-haspopup="true" class="btn btn-sm btn-secondary px-2 fsp-75 bg-400 border-400 dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown"><span class="fas fa-plus"></span></button>
+<div class="dropdown-menu">
+<h6 class="dropdown-header py-0 px-3 mb-0">Select Label</h6>
+<div class="dropdown-divider"></div>
+<div class="px-3"><button class="badge-subtle-success dropdown-item rounded-1 mb-2" type="button">Novo</button>
+<button class="badge-subtle-primary dropdown-item rounded-1 mb-2" type="button">Objetivo</button>
+<button class="badge-subtle-info dropdown-item rounded-1 mb-2" type="button">Melhoria</button>
+<button class="badge-subtle-danger dropdown-item rounded-1 mb-2" type="button">Bug</button>
+<button class="badge-subtle-secondary dropdown-item rounded-1 mb-2" type="button">Documentação</button>
+<button class="badge-subtle-warning dropdown-item rounded-1 mb-2" type="button">Helper</button>
+</div>
+<div class="dropdown-divider"></div>
+<div class="px-3"><button class="btn btn-sm d-block w-100 btn-outline-secondary border-400">Create Label</button></div>
+</div>
+</div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-align-left" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-2 fs-9">Descrição</h5>
+<p class="text-break fs-10">A ilustração deve manter o contraste nos dois temas e descrever o fluxo indicado. <a href="../#/operacoes" target="_parent">https://prium.github.io/Modelo UI/v3.26.0/index.html</a></p>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"> <span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-paperclip" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<div class="d-flex justify-content-between mb-2">
+<h5 class="mb-0 fs-9">Anexos</h5>
+<div class="dropdown"><button aria-expanded="false" aria-haspopup="true" class="btn btn-falcon-default btn-sm dropdown-toggle dropdown-caret-none fs-11" data-bs-toggle="dropdown" type="button"> <span class="fas fa-plus"></span></button>
+<div class="dropdown-menu dropdown-menu-end"><a class="dropdown-item" href="#!">Computer</a><a class="dropdown-item" href="#!">Google Drive</a>
+<div class="dropdown-divider"></div><a class="dropdown-item" href="#!">Attach Link</a>
+</div>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/img/kanban/3.jpg">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/img/kanban/3.jpg);"></div><!--/.bg-holder-->
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/img/kanban/3.jpg">final-img.jpg</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-18 5:25 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/img/kanban/4.jpg">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/img/kanban/4.jpg);"></div><!--/.bg-holder-->
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/img/kanban/4.jpg">picture.png</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-20 4:34 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" href="#!">
+<div class="bg-attachment"><span class="text-uppercase fw-bold">txt</span></div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" href="#!">sample.txt</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-04-21 2:10 pm</p>
+</div>
+</div>
+<div class="d-flex align-items-center mb-3"><a class="text-decoration-none me-3" href="#!">
+<div class="bg-attachment"><span class="text-uppercase fw-bold">pdf</span></div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" href="#!">example.pdf</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-05-02 11:34 am</p>
+</div>
+</div>
+<div class="d-flex align-items-center"><a class="text-decoration-none me-3" data-gallery="attachment-bg" href="assets/video/beach.mp4">
+<div class="bg-attachment">
+<div class="bg-holder rounded" style="background-image:url(assets/video/beach.jpg);"></div><!--/.bg-holder-->
+<div class="icon-play"><span class="fas fa-play"></span></div>
+</div>
+</a>
+<div class="flex-1 fs-11">
+<h6 class="mb-1"> <a class="text-decoration-none" data-gallery="attachment-title" href="assets/video/beach.mp4">beach.mp4</a></h6><a class="link-600 fw-semi-bold" href="#!">Editar</a><span class="mx-1">|</span><a class="link-600 fw-semi-bold" href="#!">Remover</a>
+<p class="mb-0">Uploaded at 2020-05-10 3:40 pm</p>
+</div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary far fa-comment" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-3 fs-9">Comments</h5>
+<div class="d-flex">
+<div class="avatar avatar-l me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1 fs-10">
+<div class="position-relative border rounded-1 mb-3">
+<form><textarea class="form-control border-0 rounded-bottom-0 resize-none" contenteditable="true" rows="3"></textarea>
+<div class="d-flex flex-between-center bg-body-tertiary rounded-bottom p-2 mt-1"><button class="btn btn-sm btn-primary" type="submit">Salvar</button>
+<ul class="list-inline mb-0">
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-paperclip"></span></a></li>
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-at"></span></a></li>
+<li class="list-inline-item me-1"><a class="link-600 p-2 transition-base rounded" href="#!"><span class="fas fa-image"></span></a></li>
+</ul>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div class="d-flex mb-3"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-1 bg-200 rounded-3 p-2"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Rowan </a>Desta vez, devemos concluir a tarefa antes do prazo</p><a href="#!">Curtir</a> • <a href="#!">Responder</a> • 23min
+                            </div>
+</div>
+<div class="d-flex"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/1.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-1 bg-200 rounded-3 p-2"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Emma </a>Ainda temos mais tarefas a fazer</p><a href="#!">Curtir</a> • <a href="#!">Responder</a> • 2hour
+                            </div>
+</div>
+<hr class="my-4"/>
+</div>
+</div>
+<div class="d-flex"><span class="fa-stack ms-n1 me-3"><i class="fas fa-circle fa-stack-2x text-200"></i><i class="fa-inverse fa-stack-1x text-primary fas fa-list-ul" data-fa-transform="shrink-2"></i></span>
+<div class="flex-1">
+<h5 class="mb-3 fs-9">Activity </h5>
+<div class="d-flex mb-3"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-0"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Rowan </a>Adicionou o cartão</p>
+<div class="fs-11">6 hours ago</div>
+</div>
+</div>
+<div class="d-flex"><a href="../#/perfil" target="_parent">
+<div class="avatar avatar-l">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+</a>
+<div class="flex-1 ms-2 fs-10">
+<p class="mb-0"><a class="fw-semi-bold" href="../#/perfil" target="_parent">Anna </a>anexou final-pic.png a este cartão</p>
+<div class="fs-11">4 hours ago</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-3">
+<h6 class="mt-5 mt-lg-0">Adicionar ao cartão</h6>
+<ul class="nav flex-lg-column fs-10">
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-user me-2"></span>Membros</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-tag me-2"></span>Rótulo</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-paperclip me-2"></span>Anexos</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-check me-2"></span>Checklists</a></li>
+</ul>
+<h6 class="mt-3">Actions</h6>
+<ul class="nav flex-lg-column fs-10">
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="far fa-copy me-2"> </span>Copiar</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span class="fas fa-arrow-right me-2"></span>Move</a></li>
+<li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"><span class="fas fa-trash-alt me-2"></span>Remover</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="glightbox.js"></script>
+<script src="sortable.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+</body>
+</html>

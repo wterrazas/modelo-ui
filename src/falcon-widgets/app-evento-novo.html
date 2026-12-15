@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Criar evento · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="choices.css" rel="stylesheet"/>
+<link href="flatpickr.css" rel="stylesheet"/>
+<link href="dropzone.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app" data-app-route="evento-novo">
+<div class="card mb-3">
+<div class="card-body">
+<div class="row flex-between-center">
+<div class="col-md">
+<h5 class="mb-2 mb-md-0">Criar evento</h5>
+</div>
+<div class="col-auto"><button class="btn btn-falcon-default btn-sm me-2" role="button">Salvar</button>
+<button class="btn btn-falcon-primary btn-sm" role="button">Publicar evento </button>
+</div>
+</div>
+</div>
+</div>
+<div class="card cover-image mb-3"><img alt="" class="card-img-top" src="assets/img/generic/13.jpg"/><input class="d-none" id="upload-cover-image" type="file"/><label class="cover-image-file-input" for="upload-cover-image"><span class="fas fa-camera me-2"></span><span>Alterar foto de capa</span></label></div>
+<div class="row g-0">
+<div class="col-lg-8 pe-lg-2">
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Detalhes do evento</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<form>
+<div class="row gx-2">
+<div class="col-12 mb-3"><label class="form-label" for="event-name">Título do evento</label><input class="form-control" id="event-name" placeholder="Título do evento" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="start-date">Data de início</label><input class="form-control datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="start-date" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="start-time">Horário de início</label><input class="form-control datetimepicker" data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' id="start-time" placeholder="H:i" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="end-date">Data de término</label><input class="form-control datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="end-date" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="end-time">Horário de término</label><input class="form-control datetimepicker" data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' id="end-time" placeholder="H:i" type="text"/></div>
+<div class="col-sm-6"><label class="form-label" for="registration-deadline">Prazo de inscrição</label><input class="form-control datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="registration-deadline" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-sm-6"><label class="form-label" for="time-zone">Fuso horário</label><select class="form-select" id="time-zone">
+<option>GMT-12:00 Etc/GMT-12</option>
+<option>GMT-11:00 Etc/GMT-11</option>
+<option>GMT-11:00 Pacific/Midway</option>
+<option>GMT-10:00 America/Adak</option>
+<option>GMT-09:00 America/Anchorage</option>
+<option>GMT-09:00 Pacific/Gambier</option>
+<option>GMT-08:00 America/Dawson_Creek</option>
+<option>GMT-08:00 America/Ensenada</option>
+<option>GMT-08:00 America/Los_Angeles</option>
+<option>GMT-07:00 America/Chihuahua</option>
+<option>GMT-07:00 America/Denver</option>
+<option>GMT-06:00 America/Belize</option>
+<option>GMT-06:00 America/Cancun</option>
+<option>GMT-06:00 America/Chicago</option>
+<option>GMT-06:00 Chile/EasterIsland</option>
+<option>GMT-05:00 America/Bogota</option>
+<option>GMT-05:00 America/Havana</option>
+<option>GMT-05:00 America/New_York</option>
+<option>GMT-04:30 America/Caracas</option>
+<option>GMT-04:00 America/Campo_Grande</option>
+<option>GMT-04:00 America/Glace_Bay</option>
+<option>GMT-04:00 America/Goose_Bay</option>
+<option>GMT-04:00 America/Santiago</option>
+<option>GMT-04:00 America/La_Paz</option>
+<option>GMT-03:00 America/Argentina/Buenos_Aires</option>
+<option>GMT-03:00 America/Montevideo</option>
+<option>GMT-03:00 America/Araguaina</option>
+<option>GMT-03:00 America/Godthab</option>
+<option>GMT-03:00 America/Miquelon</option>
+<option>GMT-03:00 America/Sao_Paulo</option>
+<option>GMT-03:30 America/St_Johns</option>
+<option>GMT-02:00 America/Noronha</option>
+<option>GMT-01:00 Atlantic/Cape_Verde</option>
+<option>GMT Europe/Belfast</option>
+<option>GMT Africa/Abidjan</option>
+<option>GMT Europe/Dublin</option>
+<option>GMT Europe/Lisbon</option>
+<option>GMT Europe/London</option>
+<option>UTC UTC</option>
+<option>GMT+01:00 Africa/Algiers</option>
+<option>GMT+01:00 Africa/Windhoek</option>
+<option>GMT+01:00 Atlantic/Azores</option>
+<option>GMT+01:00 Atlantic/Stanley</option>
+<option>GMT+01:00 Europe/Amsterdam</option>
+<option>GMT+01:00 Europe/Belgrade</option>
+<option>GMT+01:00 Europe/Brussels</option>
+<option>GMT+02:00 Africa/Cairo</option>
+<option>GMT+02:00 Africa/Blantyre</option>
+<option>GMT+02:00 Asia/Beirut</option>
+<option>GMT+02:00 Asia/Damascus</option>
+<option>GMT+02:00 Asia/Gaza</option>
+<option>GMT+02:00 Asia/Jerusalem</option>
+<option>GMT+03:00 Africa/Addis_Ababa</option>
+<option>GMT+03:00 Asia/Riyadh89</option>
+<option>GMT+03:00 Europe/Minsk</option>
+<option>GMT+03:30 Asia/Tehran</option>
+<option>GMT+04:00 Asia/Dubai</option>
+<option>GMT+04:00 Asia/Yerevan</option>
+<option>GMT+04:00 Europe/Moscow</option>
+<option>GMT+04:30 Asia/Kabul</option>
+<option>GMT+05:00 Asia/Tashkent</option>
+<option>GMT+05:30 Asia/Kolkata</option>
+<option>GMT+05:45 Asia/Katmandu</option>
+<option>GMT+06:00 Asia/Dhaka</option>
+<option>GMT+06:00 Asia/Yekaterinburg</option>
+<option>GMT+06:30 Asia/Rangoon</option>
+<option>GMT+07:00 Asia/Bangkok</option>
+<option>GMT+07:00 Asia/Novosibirsk</option>
+<option>GMT+08:00 Etc/GMT+8</option>
+<option>GMT+08:00 Asia/Hong_Kong</option>
+<option>GMT+08:00 Asia/Krasnoyarsk</option>
+<option>GMT+08:00 Australia/Perth</option>
+<option>GMT+08:45 Australia/Eucla</option>
+<option>GMT+09:00 Asia/Irkutsk</option>
+<option>GMT+09:00 Asia/Seoul</option>
+<option>GMT+09:00 Asia/Tokyo</option>
+<option>GMT+09:30 Australia/Adelaide</option>
+<option>GMT+09:30 Australia/Darwin</option>
+<option>GMT+09:30 Pacific/Marquesas</option>
+<option>GMT+10:00 Etc/GMT+10</option>
+<option>GMT+10:00 Australia/Brisbane</option>
+<option>GMT+10:00 Australia/Hobart</option>
+<option>GMT+10:00 Asia/Yakutsk</option>
+<option>GMT+10:30 Australia/Lord_Howe</option>
+<option>GMT+11:00 Asia/Vladivostok</option>
+<option>GMT+11:30 Pacific/Norfolk</option>
+<option>GMT+12:00 Etc/GMT+12</option>
+<option>GMT+12:00 Asia/Anadyr</option>
+<option>GMT+12:00 Asia/Magadan</option>
+<option>GMT+12:00 Pacific/Auckland</option>
+<option>GMT+12:45 Pacific/Chatham</option>
+<option>GMT+13:00 Pacific/Tongatapu</option>
+<option>GMT+14:00 Pacific/Kiritimati</option>
+</select></div>
+<div class="col-12">
+<div class="border-bottom border-dashed my-3"></div>
+</div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="event-venue">Local do evento</label><input class="form-control" id="event-venue" placeholder="Local do evento" type="text"/><button class="btn btn-link btn-sm btn p-0" type="button">Evento on-line</button></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="event-address">Endereço</label><input class="form-control" id="event-address" placeholder="Endereço" type="text"/></div>
+<div class="col-sm-4 mb-3"><label class="form-label" for="event-city">Cidade</label><input class="form-control" id="event-city" placeholder="Cidade" type="text"/></div>
+<div class="col-sm-4 mb-3"><label class="form-label" for="event-state">Estado</label><input class="form-control" id="event-state" placeholder="Estado" type="text"/></div>
+<div class="col-sm-4 mb-3"><label class="form-label" for="event-country">País</label><input class="form-control" id="event-country" placeholder="País" type="text"/></div>
+<div class="col-12"><label class="form-label" for="event-description">Descrição</label><textarea class="form-control" id="event-description" rows="6"></textarea></div>
+</div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Preço do ingresso</h5>
+</div>
+<div class="card-body bg-body-tertiary"><button class="btn btn-falcon-default btn-sm" type="button">Gratuito<span class="d-none d-sm-inline"> Ingresso</span></button>
+<button class="btn btn-falcon-primary btn-sm ms-2" type="button">Pago<span class="d-none d-sm-inline"> Ingresso</span></button>
+<button class="btn btn-falcon-default btn-sm ms-2" type="button">Doação</button>
+<hr/>
+<h6 class="fs-9">Opções de preço:</h6>
+<div class="form-check"><input checked="checked" class="form-check-input" id="customCheck1" type="checkbox"/><label class="form-check-label align-top" for="customCheck1">Permitir preços variáveis</label></div>
+<div class="form-check mt-2"><input class="form-check-input" id="customCheck2" type="checkbox"/><label class="form-check-label align-top" for="customCheck2">Permitir compras com opções diferentes.</label></div>
+<div class="scrollbar">
+<table class="table table-bordered table-responsive overflow-hidden border-200 mt-3 bg-body-emphasis">
+<thead>
+<tr class="fs-10">
+<th>Nome da opção</th>
+<th>Preço</th>
+<th>Padrão</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input class="form-control form-control-sm" placeholder="Nome da opção" style="min-width: 7.5rem;" type="text" value="Front desks"/></td>
+<td>
+<div class="input-group input-group-sm" style="min-width: 7.5rem;"><span class="d-none d-sm-block input-group-text">$</span><input class="form-control form-control-sm input-spin-none" placeholder="Preço" type="number" value="0"/></div>
+</td>
+<td class="text-center align-middle">
+<div class="form-check mb-0"><input checked="checked" class="form-check-input float-none" id="customRadio1" name="customRadio" type="radio"/><label class="form-check-label" for="customRadio1"></label></div>
+</td>
+<td class="text-center align-middle"><button class="btn btn-link btn-sm"><span class="fas fa-times-circle text-danger" data-fa-transform="shrink-2"></span></button></td>
+</tr>
+<tr>
+<td><input class="form-control form-control-sm" placeholder="Nome da opção" style="min-width: 7.5rem;" type="text" value="Green gallery"/></td>
+<td>
+<div class="input-group input-group-sm" style="min-width: 7.5rem;"><span class="d-none d-sm-block input-group-text">$</span><input class="form-control form-control-sm input-spin-none" placeholder="Preço" type="number" value="5"/></div>
+</td>
+<td class="text-center align-middle">
+<div class="form-check mb-0"><input class="form-check-input float-none" id="customRadio2" name="customRadio" type="radio"/><label class="form-check-label" for="customRadio2"></label></div>
+</td>
+<td class="text-center align-middle"><button class="btn btn-link btn-sm"><span class="fas fa-times-circle text-danger" data-fa-transform="shrink-2"></span></button></td>
+</tr>
+<tr>
+<td><input class="form-control form-control-sm" placeholder="VIP" style="min-width: 7.5rem;" type="text" value="VIP"/></td>
+<td>
+<div class="input-group input-group-sm" style="min-width: 7.5rem;"><span class="d-none d-sm-block input-group-text">$</span><input class="form-control form-control-sm input-spin-none" placeholder="Preço" type="text" value="20"/></div>
+</td>
+<td class="text-center align-middle">
+<div class="form-check mb-0"><input class="form-check-input float-none" id="customRadio3" name="customRadio" type="radio"/><label class="form-check-label" for="customRadio3"></label></div>
+</td>
+<td class="text-center align-middle"><button class="btn btn-link btn-sm"><span class="fas fa-times-circle text-danger" data-fa-transform="shrink-2"></span></button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Programação</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="border rounded-1 position-relative bg-body-emphasis p-3">
+<div class="position-absolute end-0 top-0 mt-2 me-3 z-1"><button class="btn btn-link btn-sm p-0" type="button"><span class="fas fa-times-circle text-danger" data-fa-transform="shrink-1"></span></button></div>
+<div class="row gx-2">
+<div class="col-12 mb-3"><label class="form-label" for="schedule-title">Título</label><input class="form-control form-control-sm" id="schedule-title" placeholder="Título" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="schedule-start-date">Data de início</label><input class="form-control form-control-sm datetimepicker" data-options='{"dateFormat":"d/m/y","enableTime":false}' id="schedule-start-date" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="schedule-start-time">Horário de início</label><input class="form-control form-control-sm datetimepicker" data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i"}' id="schedule-start-time" placeholder="H:i" type="text"/></div>
+<div class="col-sm-6 mb-3 mb-sm-0"><label class="form-label" for="schedule-end-date">Data de término</label><input class="form-control form-control-sm datetimepicker" data-options='{"dateFormat":"d/m/y","enableTime":false}' id="schedule-end-date" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-sm-6"><label class="form-label" for="schedule-end-time">Horário de término</label><input class="form-control form-control-sm datetimepicker" data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i"}' id="schedule-end-time" placeholder="H:i" type="text"/></div>
+</div>
+</div><button class="btn btn-falcon-default btn-sm mt-2" type="button"><span class="fas fa-plus fs-11 me-1" data-fa-transform="up-1"></span>Adicionar item </button>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Enviar fotos</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<form class="dropzone dropzone-multiple p-0" data-dropzone="data-dropzone" id="my-awesome-dropzone">
+<div class="fallback"><input multiple="multiple" name="file" type="file"/></div>
+<div class="dz-message" data-dz-message="data-dz-message"> <img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="25"/>Solte os arquivos aqui</div>
+<div class="dz-preview dz-preview-multiple m-0 d-flex flex-column">
+<div class="d-flex media align-items-center mb-3 pb-3 border-bottom btn-reveal-trigger"><img alt="..." class="dz-image" data-dz-thumbnail="data-dz-thumbnail" src="assets/img/generic/image-file-2.png"/>
+<div class="flex-1 d-flex flex-between-center">
+<div>
+<h6 data-dz-name="data-dz-name"></h6>
+<div class="d-flex align-items-center">
+<p class="mb-0 fs-10 text-400 lh-1" data-dz-size="data-dz-size"></p>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+</div>
+</div>
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" data-dz-remove="data-dz-remove" href="#!">Remover arquivo</a></div>
+</div>
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
+<div class="card mb-3 mb-lg-0">
+<div class="card-header">
+<h5 class="mb-0">Campos personalizados</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="position-relative rounded-1 border bg-body-emphasis p-3">
+<div class="position-absolute end-0 top-0 mt-2 me-3 z-1"><button class="btn btn-link btn-sm p-0" type="button"><span class="fas fa-times-circle text-danger" data-fa-transform="shrink-1"></span></button></div>
+<div class="row gx-2">
+<div class="col-sm-6 mb-3"><label class="form-label" for="field-name">Nome</label><input class="form-control form-control-sm" id="field-name" placeholder="Nome (ex.: camiseta)" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="field-type">Tipo</label><select class="form-select form-select-sm" id="field-type">
+<option>Selecione um tipo</option>
+<option>Texto</option>
+<option>Caixas de seleção</option>
+<option>Botões de opção</option>
+<option>Área de texto</option>
+<option>Data</option>
+<option>Listas suspensas</option>
+<option>Arquivo</option>
+</select></div>
+<div class="col-12"><label class="form-label" for="field-options">Opções do campo</label><textarea class="form-control form-control-sm" id="field-options" rows="3"></textarea>
+<div class="form-text fs-10 text-warning">* Separe as opções por vírgulas</div>
+</div>
+</div>
+</div><button class="btn btn-falcon-default btn-sm mt-2" type="submit"><span class="fas fa-plus fs-11 me-1" data-fa-transform="up-1"></span>Adicionar item</button>
+</div>
+</div>
+</div>
+<div class="col-lg-4 ps-lg-2">
+<div class="sticky-sidebar">
+<div class="card mb-lg-0">
+<div class="card-header">
+<h5 class="mb-0">Outras informações</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="mb-3">
+<div class="d-flex flex-between-center"><label class="form-label" for="organizer">Organizador</label><button class="btn btn-link btn-sm pe-0" type="button">Adicionar</button></div><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizer" multiple="multiple" name="organizer" size="1">
+<option value="">Selecione o organizador…</option>
+<option>Massachusetts Institute of Technology</option>
+<option>University of Chicago</option>
+<option>GSAS Open Labs At Harvard</option>
+<option>California Institute of Technology</option>
+</select>
+</div>
+<div class="mb-3">
+<div class="d-flex flex-between-center"><label class="form-label" for="sponsors">Patrocinadores</label><button class="btn btn-link btn-sm pe-0" type="button">Adicionar</button></div><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="sponsors" multiple="multiple" name="sponsors" size="1">
+<option value="">Selecione os patrocinadores…</option>
+<option>Microsoft Corporation</option>
+<option>Technext Limited</option>
+<option>Hewlett-Packard</option>
+</select>
+</div>
+<div class="mb-3"><label class="form-label" for="event-type">Tipo de evento</label><select class="form-select" id="event-type" name="event-type">
+<option>Selecione o tipo de evento…</option>
+<option>Aula, treinamento ou oficina</option>
+<option>Show ou apresentação</option>
+<option>Conferência</option>
+<option>Convenção</option>
+<option>Jantar ou gala</option>
+<option>Festival ou feira</option>
+</select></div>
+<div class="mb-3"><label class="form-label" for="event-topic">Tema do evento</label><select class="form-select" id="event-topic" name="even-topic">
+<option selected="selected" value="">Selecione um tema</option>
+<option>Carros, barcos e aviação</option>
+<option>Negócios e carreira</option>
+<option>Caridade e causas sociais</option>
+<option>Comunidade e cultura</option>
+<option>Família e educação</option>
+<option>Moda e beleza</option>
+<option>Cinema, mídia e entretenimento</option>
+<option>Comidas e bebidas</option>
+<option>Governo e política</option>
+</select></div>
+<div class="mb-3">
+<div class="d-flex justify-content-between align-items-center"><label class="mb-0" for="event-tags">Etiquetas</label><button class="btn btn-link btn-sm pe-0" type="button">Adicionar</button></div><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="event-tags" multiple="multiple" name="tags" size="1">
+<option value="">Selecione as etiquetas…</option>
+<option>Show</option>
+<option>Ano-novo</option>
+<option>Festa</option>
+</select>
+</div>
+<div class="border-bottom border-dashed my-3"></div>
+<h6>Privacidade da publicação</h6>
+<div class="mb-3 form-check"><input checked="checked" class="form-check-input" id="customRadio4" name="listingPrivacy" type="radio"/><label class="form-label mb-0" for="customRadio4"> <strong>Página pública:</strong></label>
+<div class="form-text mt-0">Visível para qualquer pessoa no Modelo UI, aos parceiros e nos mecanismos de busca.</div>
+</div>
+<div class="mb-3 form-check"><input class="form-check-input" id="customRadio5" name="listingPrivacy" type="radio"/><label class="form-label mb-0" for="customRadio5"> <strong>Página privada:</strong></label>
+<div class="form-text mt-0">Acessível apenas às pessoas que você indicar. </div>
+</div>
+<div class="border-bottom border-dashed my-3"></div>
+<h6>Ingressos restantes</h6>
+<div class="form-check custom-checkbox mb-0"><input class="form-check-input" id="customRadio6" type="checkbox"/><label class="form-label mb-0" for="customRadio6">Exibir o número de ingressos restantes. </label></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card mt-3">
+<div class="card-body">
+<div class="row justify-content-between align-items-center">
+<div class="col-md">
+<h5 class="mb-2 mb-md-0">Quase pronto!</h5>
+</div>
+<div class="col-auto"><button class="btn btn-falcon-default btn-sm me-2">Salvar</button>
+<button class="btn btn-falcon-primary btn-sm">Publicar evento </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="choices.js"></script>
+<script src="flatpickr.js"></script>
+<script src="dropzone.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+</body>
+</html>

@@ -4110,6 +4110,7 @@ var tinymceInit = function tinymceInit() {
         height: Math.max(300, Math.round(window.parent.innerHeight / 2)),
         menubar: false,
         license_key: 'gpl',
+        language: document.querySelector('.catalog-app') ? 'pt_BR' : 'en',
         skin: 'oxide',
         content_style: "\n          .mce-content-body {\n            color: ".concat(utils.getColors().emphasis, ";\n            background-color: ").concat(utils.getColor('tinymce-bg'), ";\n          }\n        "),
         mobile: {

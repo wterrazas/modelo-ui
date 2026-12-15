@@ -109,7 +109,8 @@
     "title": "Kanban",
     "group": "Aplicações",
     "kind": "kanban",
-    "route": "#/kanban"
+    "route": "#/kanban",
+    "referenceApp": "app-kanban"
   },
   {
     "id": "email",
@@ -144,7 +145,8 @@
     "title": "Eventos",
     "group": "Aplicações",
     "kind": "calendar",
-    "route": "#/eventos"
+    "route": "#/eventos",
+    "referenceApp": "app-eventos"
   },
   {
     "id": "chamados",
@@ -1104,126 +1106,144 @@
     "title": "Catálogo de produtos",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/loja"
+    "route": "#/loja",
+    "referenceApp": "app-loja"
   },
   {
     "id": "produtos",
     "title": "Lista de produtos",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/produtos"
+    "route": "#/produtos",
+    "referenceApp": "app-produtos"
   },
   {
     "id": "produto",
     "title": "Detalhes do produto",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/produto"
+    "route": "#/produto",
+    "referenceApp": "app-produto"
   },
   {
     "id": "produto-novo",
     "title": "Cadastrar produto",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/produto-novo"
+    "route": "#/produto-novo",
+    "referenceApp": "app-produto-novo"
   },
   {
     "id": "carrinho",
     "title": "Carrinho",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/carrinho"
+    "route": "#/carrinho",
+    "referenceApp": "app-carrinho"
   },
   {
     "id": "finalizar-pedido",
     "title": "Finalizar pedido",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/finalizar-pedido"
+    "route": "#/finalizar-pedido",
+    "referenceApp": "app-finalizar-pedido"
   },
   {
     "id": "faturamento-loja",
     "title": "Faturamento demonstrativo",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/faturamento-loja"
+    "route": "#/faturamento-loja",
+    "referenceApp": "app-faturamento-loja"
   },
   {
     "id": "fatura-loja",
     "title": "Fatura do pedido",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/fatura-loja"
+    "route": "#/fatura-loja",
+    "referenceApp": "app-fatura-loja"
   },
   {
     "id": "pedidos",
     "title": "Lista de pedidos",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/pedidos"
+    "route": "#/pedidos",
+    "referenceApp": "app-pedidos"
   },
   {
     "id": "pedido",
     "title": "Detalhes do pedido",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/pedido"
+    "route": "#/pedido",
+    "referenceApp": "app-pedido"
   },
   {
     "id": "clientes-loja",
     "title": "Clientes demonstrativos",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/clientes-loja"
+    "route": "#/clientes-loja",
+    "referenceApp": "app-clientes-loja"
   },
   {
     "id": "cliente-loja",
     "title": "Detalhes do cliente",
     "kind": "commerce",
     "group": "Loja demonstrativa",
-    "route": "#/cliente-loja"
+    "route": "#/cliente-loja",
+    "referenceApp": "app-cliente-loja"
   },
   {
     "id": "cursos",
     "title": "Catálogo de cursos",
     "kind": "learning",
     "group": "Aprendizagem",
-    "route": "#/cursos"
+    "route": "#/cursos",
+    "referenceApp": "app-cursos"
   },
   {
     "id": "lista-cursos",
     "title": "Lista de cursos",
     "kind": "learning",
     "group": "Aprendizagem",
-    "route": "#/lista-cursos"
+    "route": "#/lista-cursos",
+    "referenceApp": "app-lista-cursos"
   },
   {
     "id": "curso",
     "title": "Detalhes do curso",
     "kind": "learning",
     "group": "Aprendizagem",
-    "route": "#/curso"
+    "route": "#/curso",
+    "referenceApp": "app-curso"
   },
   {
     "id": "curso-novo",
     "title": "Criar curso",
     "kind": "learning",
     "group": "Aprendizagem",
-    "route": "#/curso-novo"
+    "route": "#/curso-novo",
+    "referenceApp": "app-curso-novo"
   },
   {
     "id": "aluno",
     "title": "Painel do aluno",
     "kind": "learning",
     "group": "Aprendizagem",
-    "route": "#/aluno"
+    "route": "#/aluno",
+    "referenceApp": "app-aluno"
   },
   {
     "id": "instrutor",
     "title": "Perfil do instrutor",
     "kind": "learning",
     "group": "Aprendizagem",
-    "route": "#/instrutor"
+    "route": "#/instrutor",
+    "referenceApp": "app-instrutor"
   },
   {
     "id": "chamados-cards",
@@ -1272,14 +1292,16 @@
     "title": "Criar evento",
     "kind": "collaboration",
     "group": "Aplicações",
-    "route": "#/evento-novo"
+    "route": "#/evento-novo",
+    "referenceApp": "app-evento-novo"
   },
   {
     "id": "evento",
     "title": "Detalhes do evento",
     "kind": "collaboration",
     "group": "Aplicações",
-    "route": "#/evento"
+    "route": "#/evento",
+    "referenceApp": "app-evento"
   },
   {
     "id": "atividade-social",

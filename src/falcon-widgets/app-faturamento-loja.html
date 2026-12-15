@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Faturamento demonstrativo · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app" data-app-route="faturamento-loja">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Comece seu teste gratuito</h3>
+<p class="mt-2">Equipe Premium com cinco vagas. Teste de 30 dias e cancelamento a qualquer momento. <br/>US$ 6,25 por vaga ao mês após o teste</p>
+<div class="dropdown"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link dropdown-toggle ps-0 btn-sm" data-bs-toggle="dropdown" id="change-plan" type="button">Alterar plano</button>
+<div aria-labelledby="change-plan" class="dropdown-menu py-3" style="min-width: 15rem;">
+<div class="dropdown-item px-3 py-2"><span class="d-flex justify-content-between fs-10 text-black"><span class="fw-semi-bold">Standard License</span><span>$59.00</span></span>
+<ul class="list-unstyled ps-1 my-2 fs-10">
+<li> <span class="fas fa-circle" data-fa-transform="shrink-11"></span><span class="ms-1">Uso em um único produto</span></li>
+<li><span class="fas fa-circle" data-fa-transform="shrink-11"></span><span class="ms-1">Non-paying users only</span></li>
+</ul>
+<p class="fs-11 mb-0">Leia a íntegra da <a href="#!">Standard License </a></p>
+</div>
+<div class="dropdown-divider my-0"></div>
+<div class="dropdown-item px-3 py-2"><span class="d-flex justify-content-between fs-10 text-black"><span class="fw-semi-bold">Licença estendida</span><span>$99.00</span></span>
+<ul class="list-unstyled ps-1 my-2 fs-10">
+<li> <span class="fas fa-circle" data-fa-transform="shrink-11"></span><span class="ms-1">Unlimited websites</span></li>
+<li> <span class="fas fa-circle" data-fa-transform="shrink-11"></span><span class="ms-1">Paying users allowed</span></li>
+</ul>
+<p class="fs-11 mb-0">Leia a íntegra da <a href="#!">Licença estendida</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-8">
+<div class="card h-100">
+<div class="card-header">
+<h5 class="mb-0">Dados de cobrança</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="form-check mb-0"><input class="form-check-input" id="paypal" name="billing" type="radio" value=""/><label class="form-check-label mb-0 d-block" for="paypal"><img alt="" height="20" src="assets/img/icons/icon-paypal-full.png"/></label></div>
+<p class="fs-10 mb-4">Pague com PayPal, Apple Pay, crédito PayPal e outras opções</p>
+<div class="form-check mb-0"><input checked="checked" class="form-check-input" id="credit-card" name="billing" type="radio" value=""/><label class="form-check-label d-flex align-items-center mb-0" for="credit-card"><span class="fs-8 text-nowrap">Cartão de crédito</span><img alt="" class="d-none d-sm-inline-block ms-2 mt-lg-0" height="20" src="assets/img/icons/icon-payment-methods.png"/></label></div>
+<p class="fs-10 mb-4">Transferência segura de valores pela sua conta bancária. Visa, Maestro, Discover e American Express.</p>
+<div class="row g-3 mb-3">
+<div class="col-sm-6"><label class="form-label ls text-uppercase text-600 fw-semi-bold mb-0 fs-10" for="cardNumber">Número do cartão</label><input class="form-control" id="cardNumber" placeholder="XXXX XXXX XXXX XXXX" type="text"/></div>
+<div class="col-sm-6"><label class="form-label ls text-uppercase text-600 fw-semi-bold mb-0 fs-10" for="cardName">Nome no cartão</label><input class="form-control" id="cardName" placeholder="John Doe" type="text"/></div>
+</div>
+<div class="row gx-3">
+<div class="col-6 col-sm-3"><label class="form-label ls text-uppercase text-600 fw-semi-bold mb-0 fs-10" for="inputCountry">País</label><input aria-label="customSelectCountry" class="form-select mb-3" id="inputCountry" list="country-list" placeholder="País"/><datalist class="scrollbar" id="country-list">
+<option>Afeganistão</option>
+<option>Albânia</option>
+<option>Argélia</option>
+<option>Samoa Americana</option>
+<option>Andorra</option>
+<option>Angola</option>
+<option>Anguila</option>
+<option>Antártida</option>
+<option>Antígua e Barbuda</option>
+<option>Argentina</option>
+<option>Armênia</option>
+<option>Aruba</option>
+<option>Austrália</option>
+<option>Áustria</option>
+<option>Azerbaijão</option>
+<option>Bahamas</option>
+<option>Barein</option>
+<option>Bangladesh</option>
+<option>Barbados</option>
+<option>Bielorrússia</option>
+<option>Bélgica</option>
+<option>Belize</option>
+<option>Benin</option>
+<option>Bermudas</option>
+<option>Butão</option>
+<option>Bolívia</option>
+<option>Bósnia e Herzegovina</option>
+<option>Botsuana</option>
+<option>Ilha Bouvet</option>
+<option>Brasil</option>
+<option>Território Britânico do Oceano Índico</option>
+<option>Brunei Darussalam</option>
+<option>Bulgária</option>
+<option>Burquina Faso</option>
+<option>Burundi</option>
+<option>Camboja</option>
+<option>Camarões</option>
+<option>Canadá</option>
+<option>Cabo Verde</option>
+<option>Ilhas Cayman</option>
+<option>República Centro-Africana</option>
+<option>Chade</option>
+<option>Chile</option>
+<option>China</option>
+<option>Ilha Christmas</option>
+<option>Ilhas Cocos (Keeling)</option>
+<option>Colômbia</option>
+<option>Comores</option>
+<option>Congo</option>
+<option>República Democrática do Congo</option>
+<option>Ilhas Cook</option>
+<option>Costa Rica</option>
+<option>Cote d'Ivoire</option>
+<option>Croatia (Hrvatska)</option>
+<option>Cuba</option>
+<option>Chipre</option>
+<option>Czech Republic</option>
+<option>Dinamarca</option>
+<option>Djibuti</option>
+<option>Dominica</option>
+<option>República Dominicana</option>
+<option>East Timor</option>
+<option>Equador</option>
+<option>Egito</option>
+<option>El Salvador</option>
+<option>Guiné Equatorial</option>
+<option>Eritreia</option>
+<option>Estônia</option>
+<option>Etiópia</option>
+<option>Falkland Islands (Malvinas)</option>
+<option>Ilhas Faroé</option>
+<option>Fiji</option>
+<option>Finlândia</option>
+<option>França</option>
+<option>France Metropolitan</option>
+<option>Guiana Francesa</option>
+<option>Polinésia Francesa</option>
+<option>Territórios Franceses do Sul</option>
+<option>Gabão</option>
+<option>Gâmbia</option>
+<option>Geórgia</option>
+<option>Alemanha</option>
+<option>Gana</option>
+<option>Gibraltar</option>
+<option>Grécia</option>
+<option>Groenlândia</option>
+<option>Granada</option>
+<option>Guadalupe</option>
+<option>Guam</option>
+<option>Guatemala</option>
+<option>Guiné</option>
+<option>Guiné-Bissau</option>
+<option>Guiana</option>
+<option>Haiti</option>
+<option>Ilhas Heard e McDonald</option>
+<option>Holy See (Vatican City State)</option>
+<option>Honduras</option>
+<option>Hong Kong</option>
+<option>Hungria</option>
+<option>Islândia</option>
+<option>Índia</option>
+<option>Indonésia</option>
+<option>Iran (Islamic Republic of)</option>
+<option>Iraque</option>
+<option>Irlanda</option>
+<option>Israel</option>
+<option>Itália</option>
+<option>Jamaica</option>
+<option>Japão</option>
+<option>Jordânia</option>
+<option>Cazaquistão</option>
+<option>Quênia</option>
+<option>Quiribati</option>
+<option>Korea, Democratic People's Republic of</option>
+<option>Korea, Republic of</option>
+<option>Kuwait</option>
+<option>Quirguistão</option>
+<option>Lao, People's Democratic Republic</option>
+<option>Letônia</option>
+<option>Líbano</option>
+<option>Lesoto</option>
+<option>Libéria</option>
+<option>Libyan Arab Jamahiriya</option>
+<option>Liechtenstein</option>
+<option>Lituânia</option>
+<option>Luxemburgo</option>
+<option>Macau</option>
+<option>Macedônia do Norte</option>
+<option>Madagascar</option>
+<option>Malaui</option>
+<option>Malásia</option>
+<option>Maldivas</option>
+<option>Mali</option>
+<option>Malta</option>
+<option>Ilhas Marshall</option>
+<option>Martinica</option>
+<option>Mauritânia</option>
+<option>Maurício</option>
+<option>Mayotte</option>
+<option>México</option>
+<option>Micronesia, Federated States of</option>
+<option>Moldova, Republic of</option>
+<option>Mônaco</option>
+<option>Mongólia</option>
+<option>Montserrat</option>
+<option>Marrocos</option>
+<option>Moçambique</option>
+<option>Myanmar</option>
+<option>Namíbia</option>
+<option>Nauru</option>
+<option>Nepal</option>
+<option>Países Baixos</option>
+<option>Netherlands Antilles</option>
+<option>Nova Caledônia</option>
+<option>Nova Zelândia</option>
+<option>Nicarágua</option>
+<option>Níger</option>
+<option>Nigéria</option>
+<option>Niue</option>
+<option>Ilha Norfolk</option>
+<option>Ilhas Marianas do Norte</option>
+<option>Noruega</option>
+<option>Omã</option>
+<option>Paquistão</option>
+<option>Palau</option>
+<option>Panamá</option>
+<option>Papua-Nova Guiné</option>
+<option>Paraguai</option>
+<option>Peru</option>
+<option>Filipinas</option>
+<option>Pitcairn</option>
+<option>Polônia</option>
+<option>Portugal</option>
+<option>Porto Rico</option>
+<option>Catar</option>
+<option>Reunion</option>
+<option>Romênia</option>
+<option>Russian Federation</option>
+<option>Ruanda</option>
+<option>São Cristóvão e Névis</option>
+<option>Saint Lucia</option>
+<option>São Vicente e Granadinas</option>
+<option>Samoa</option>
+<option>San Marino</option>
+<option>São Tomé e Príncipe</option>
+<option>Arábia Saudita</option>
+<option>Senegal</option>
+<option>Seicheles</option>
+<option>Serra Leoa</option>
+<option>Singapura</option>
+<option>Slovakia (Slovak Republic)</option>
+<option>Eslovênia</option>
+<option>Ilhas Salomão</option>
+<option>Somália</option>
+<option>África do Sul</option>
+<option>Ilhas Geórgia do Sul e Sandwich do Sul</option>
+<option>Espanha</option>
+<option>Sri Lanka</option>
+<option>Santa Helena</option>
+<option>São Pedro e Miquelão</option>
+<option>Sudão</option>
+<option>Suriname</option>
+<option>Svalbard e Jan Mayen</option>
+<option>Swaziland</option>
+<option>Suécia</option>
+<option>Suíça</option>
+<option>Syrian Arab Republic</option>
+<option>Taiwan, Province of China</option>
+<option>Tadjiquistão</option>
+<option>Tanzania, United Republic of</option>
+<option>Tailândia</option>
+<option>Togo</option>
+<option>Tokelau</option>
+<option>Tonga</option>
+<option>Trinidad e Tobago</option>
+<option>Tunísia</option>
+<option>Turkey</option>
+<option>Turcomenistão</option>
+<option>Ilhas Turks e Caicos</option>
+<option>Tuvalu</option>
+<option>Uganda</option>
+<option>Ucrânia</option>
+<option>Emirados Árabes Unidos</option>
+<option>Reino Unido</option>
+<option>Estados Unidos</option>
+<option>United States Minor Outlying Islands</option>
+<option>Uruguai</option>
+<option>Uzbequistão</option>
+<option>Vanuatu</option>
+<option>Venezuela</option>
+<option>Vietnã</option>
+<option>Virgin Islands (British)</option>
+<option>Virgin Islands (U.S.)</option>
+<option>Ilhas Wallis e Futuna</option>
+<option>Saara Ocidental</option>
+<option>Iêmen</option>
+<option>Yugoslavia</option>
+<option>Zâmbia</option>
+<option>Zimbábue</option>
+</datalist></div>
+<div class="col-6 col-sm-3"><label class="form-label ls text-uppercase text-600 fw-semi-bold mb-0 fs-10" for="zipCode">Zip Code</label><input class="form-control" id="zipCode" placeholder="1234" type="text"/></div>
+<div class="col-6 col-sm-3"><label class="form-label ls text-uppercase text-600 fw-semi-bold mb-0 fs-10" for="expDate">Validade</label><input class="form-control" id="expDate" placeholder="15/2024" type="text"/></div>
+<div class="col-6 col-sm-3"><label class="form-label ls text-uppercase text-600 fw-semi-bold mb-0 fs-10" for="cvv">CVV<span class="ms-1" data-bs-placement="top" data-bs-toggle="tooltip" title="Código de segurança"><span class="fa fa-question-circle"></span></span></label><input class="form-control" id="cvv" maxlength="3" pattern="[0-9]{3}" placeholder="123" type="text"/></div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4">
+<div class="card h-100">
+<div class="card-header">
+<h5 class="mb-0">Faturamento</h5>
+</div>
+<div class="card-body bg-body-tertiary"><select aria-label="Default select example" class="form-select mb-3">
+<option selected="">Monthly Plan</option>
+<option value="1">Plano anual</option>
+</select>
+<div class="d-flex justify-content-between fs-10 mb-1">
+<p class="mb-0">Vencimento em 30 dias</p><span>$375.00</span>
+</div>
+<div class="d-flex justify-content-between fs-10 mb-1 text-success">
+<p class="mb-0">Economia anual</p><span>$75.00/yr</span>
+</div>
+<hr/>
+<h5 class="d-flex justify-content-between"><span>Vencimento hoje</span><span>$0.00</span></h5>
+<p class="fs-10 text-600">O teste do Modelo UI Premium dura 30 dias. Depois disso, a cobrança segue o plano escolhido. Você pode cancelar durante o teste.</p><button class="btn btn-primary d-block w-100" type="submit"><span class="fa fa-lock me-2"></span>Iniciar teste gratuito</button>
+<div class="text-center mt-2"><small class="d-inline-block">Ao continuar, você aceita os <a href="#!">terms</a> e a cobrança ocorre ao fim do teste. </small></div>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">Perguntas frequentes</h5>
+</div>
+<div class="card-body bg-body-tertiary pb-0">
+<div class="row">
+<div class="col-lg-6">
+<h5 class="fs-9">Como funciona o preço do Modelo UI?</h5>
+<p class="fs-10">A versão gratuita do Modelo UI atende equipes de até 15 pessoas. Os planos Premium oferecem recursos adicionais por usuário.</p>
+<h5 class="fs-9">Quais formas de pagamento são aceitas?</h5>
+<p class="fs-10">O Modelo UI aceita os principais cartões. Para assinaturas anuais, podemos emitir fatura.</p>
+<h5 class="fs-9">Como será a cobrança ao adicionar pessoas à equipe?</h5>
+<p class="fs-10">Você pode acrescentar pessoas antes de alterar a assinatura. A cobrança adicional é proporcional ao restante do período.</p>
+<h5 class="fs-9">Como funciona a segurança do Modelo UI?</h5>
+<p class="fs-10">A proteção dos dados confiados ao Modelo UI é prioridade. Medidas físicas, técnicas e operacionais ajudam a proteger a integridade e a privacidade das informações.</p>
+</div>
+<div class="col-lg-6">
+<h5 class="fs-9">Haverá cobrança de imposto sobre a venda?</h5>
+<p class="fs-10">Desde maio de 2016, os impostos estaduais e municipais sobre vendas são aplicados a clientes com endereço de cobrança no estado de Nova York.</p>
+<h5 class="fs-9">Vocês oferecem descontos?</h5>
+<p class="fs-10">Os preços incluem descontos por faixa para equipes menores. Há também condições específicas para outras modalidades de contratação.</p>
+<h5 class="fs-9">Há preços para instituições de ensino?</h5>
+<p class="fs-10">Fale conosco sobre condições para grupos de estudantes que usam o Modelo UI.</p>
+<h5 class="fs-9">Existe uma versão do Modelo UI para instalação local?</h5>
+<p class="fs-10">O Modelo UI foi projetado para a web. A demonstração apresenta os recursos do serviço hospedado.</p>
+<h5 class="fs-9">Qual é a política de reembolso?</h5>
+<p class="fs-10">Os reembolsos seguem as exceções descritas na política. Se você cancelar antes da renovação, o acesso permanece até o fim do período contratado.</p>
+</div>
+</div>
+</div>
+<div class="card-footer py-3">
+<div class="text-center">
+<h6 class="fs-9 fw-normal">Tem mais perguntas?</h6><a class="btn btn-falcon-primary btn-sm" data-bs-target="#exampleModal" data-bs-toggle="modal" href="#">Fale conosco</a>
+</div>
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="exampleModal" role="dialog" tabindex="-1">
+<div class="modal-dialog" role="document">
+<div class="modal-content border-0">
+<div class="modal-header bg-card-gradient justify-content-between" data-bs-theme="light">
+<h5 class="modal-title text-white" id="exampleModalLabel">Faça sua pergunta</h5>
+<div data-bs-theme="dark"><button aria-label="Fechar" class="btn-close text-white" data-bs-dismiss="modal" type="button"></button></div>
+</div>
+<div class="modal-body">
+<form>
+<div class="mb-3"><label for="name">Nome</label><input class="form-control" id="name" type="text"/></div>
+<div class="mb-3"> <label for="emailModal">E-mail</label><input class="form-control" id="emailModal" type="email"/></div>
+<div class="mb-3"> <label for="question">Question</label><textarea class="form-control" id="question" rows="4"></textarea></div>
+</form><button class="btn btn-primary btn-sm px-4" type="submit"><span aria-hidden="true" class="fas fa-paper-plane me-2"> </span>Send</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+</body>
+</html>

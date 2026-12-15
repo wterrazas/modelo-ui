@@ -256,7 +256,7 @@ function banparaCommerce(view, page, {card, escape, read, save, normalize, downl
         const quantities=new Map(entry.items.map(item=>[item.id,item.quantity]));
         const next={...latest,cart:{},orders:[...latest.orders,entry],products:latest.products.map(item=>({...item,stock:item.stock-(quantities.get(item.id)||0)}))};
         if (!save(key,next)) return;
-        location.hash=save('commerce-focus',{...current,order:id})?'#/pedido':'#/pedidos';
+        location.hash=save('commerce-focus',{...current,order:id})?'#/local-pedido':'#/local-pedidos';
       }
       try {
         if (navigator.locks) await navigator.locks.request(key,place);

@@ -266,3 +266,5 @@ O menu lateral apresenta 216 opções em sua árvore, incluindo Original, com a 
 O menu usa rótulos em português. Calendário e Chat usam a estrutura da referência, com conteúdo e controles localizados. A regressão cobre troca de visualização, criação e consulta de compromissos e troca de conversa, emoji, envio e recuperação de mensagens. O chat é uma demonstração local.
 
 O tema escuro usa o fundo e as superfícies do Falcon 3.26.0 na biblioteca e nos painéis incorporados. Caixa de entrada, Detalhes da mensagem e Redigir estão em português, com a identidade Modelo UI. A verificação cobre filtro de mensagens não lidas, abertura, resposta, envio simulado e recuperação após recarregar.
+
+Eventos, Comércio eletrônico, Ensino on-line e Kanban incorporam 22 telas do Falcon 3.26.0. A cobertura desta entrega inclui carregamento em desktop e celular nos dois temas, publicação local de um evento de teste, abas de produto, alteração de quantidade, abertura de curso e persistência de um cartão no Kanban. Os sistemas anteriores seguem nas rotas de versão local.

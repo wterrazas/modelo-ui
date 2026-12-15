@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes demonstrativos · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="app-catalog.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard catalog-app" data-app-route="clientes-loja">
+<div class="card mb-3" data-list='{"valueNames":["name","email","phone","address","joined"],"page":10,"pagination":true}' id="customersTable">
+<div class="card-header">
+<div class="row flex-between-center">
+<div class="col-4 col-sm-auto d-flex align-items-center pe-0">
+<h5 class="fs-9 mb-0 text-nowrap py-2 py-xl-0">Clientes</h5>
+</div>
+<div class="col-8 col-sm-auto text-end ps-2">
+<div class="d-none" id="table-customers-actions">
+<div class="d-flex"><select aria-label="Ações em lote" class="form-select form-select-sm">
+<option selected="">Ações em lote</option>
+<option value="Refund">Reembolso</option>
+<option value="Delete">Excluir</option>
+<option value="Archive">Arquivar</option>
+</select><button class="btn btn-falcon-default btn-sm ms-2" type="button">Aplicar</button></div>
+</div>
+<div id="table-customers-replace-element"><button class="btn btn-falcon-default btn-sm" type="button"><span class="fas fa-plus" data-fa-transform="shrink-3 down-2"></span><span class="d-none d-sm-inline-block ms-1">Novo</span></button>
+<button class="btn btn-falcon-default btn-sm mx-2" type="button"><span class="fas fa-filter" data-fa-transform="shrink-3 down-2"></span><span class="d-none d-sm-inline-block ms-1">Filtrar</span></button>
+<button class="btn btn-falcon-default btn-sm" type="button"><span class="fas fa-external-link-alt" data-fa-transform="shrink-3 down-2"></span><span class="d-none d-sm-inline-block ms-1">Exportar</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body p-0">
+<div class="table-responsive scrollbar">
+<table class="table table-sm table-striped fs-10 mb-0 overflow-hidden">
+<thead class="bg-200">
+<tr>
+<th>
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select='{"body":"table-customers-body","actions":"table-customers-actions","replacedElement":"table-customers-replace-element"}' id="checkbox-bulk-customers-select" type="checkbox"/></div>
+</th>
+<th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="name">Nome</th>
+<th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="email">E-mail</th>
+<th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="phone">Telefone</th>
+<th class="text-900 sort pe-1 align-middle white-space-nowrap ps-5" data-sort="address" style="min-width: 200px;">Endereço de cobrança</th>
+<th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="joined">Cadastro</th>
+<th class="align-middle no-sort"></th>
+</tr>
+</thead>
+<tbody class="list" id="table-customers-body">
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-0" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>RA</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Ricky Antony</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:ricky@example.com">ricky@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:2012001851">(201) 200-1851</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">2392 Main Avenue, Penasauka, New Jersey 02139</td>
+<td class="joined align-middle py-2">30/03/2018</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-0" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-0" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-1" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Emma Watson</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:emma@example.com">emma@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:2122288403">(212) 228-8403</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">2289 5th Avenue, New York, New York, 10037</td>
+<td class="joined align-middle py-2">11/07/2017</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-1" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-1" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-2" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>RA</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Rowen Atkinson</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:rown@example.com">rown@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:2012001851">(201) 200-1851</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">112 Bostwick Avenue, Jersey City, New Jersey, 0730</td>
+<td class="joined align-middle py-2">05/04/2016</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-2" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-2" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-3" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Antony Hopkins</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:antony@example.com">antony@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:9013243127">(901) 324-3127</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">3448 Ile De France St #242, Fort Wainwright, Alaska, 99703</td>
+<td class="joined align-middle py-2">05/04/2018</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-3" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-3" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-4" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Jennifer Schramm</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:jennifer@example.com">jennifer@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:8283829631">(828) 382-9631</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">659 Hannah Street, Charlotte, NC 28273</td>
+<td class="joined align-middle py-2">17/03/2016</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-4" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-4" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-5" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>RM</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Raymond Mims</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:raymond@example.com">raymond@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:5624685646">(562) 468-5646</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">2298 Locust Court, Artesia, CA 90701</td>
+<td class="joined align-middle py-2">12/07/2014</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-5" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-5" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-6" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Michael Jenkins</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:jenkins@example.com">jenkins@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:3026138829">(302) 613-8829</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">4678 Maud Street, Philadelphia, DE 19103</td>
+<td class="joined align-middle py-2">15/06/2014</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-6" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-6" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-7" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/13.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Kristine Cadena</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:cadena@example.com">cadena@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:3172737814">(317) 273-7814</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">3412 Crestview Manor, Indianapolis, IN 46234</td>
+<td class="joined align-middle py-2">15/04/2015</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-7" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-7" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-8" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>SM</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Suzanne Martinez</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:suzanne@example.com">suzanne@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:2123449983">(212) 344-9983</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">4895 Farnum Road, New York, NY 10004</td>
+<td class="joined align-middle py-2">15/04/2016</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-8" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-8" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-9" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>MC</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Marie Cohen</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:cohen@example.com">cohen@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:4806103481">(480) 610-3481</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">3291 Hillside Street, Mesa, AZ 85201</td>
+<td class="joined align-middle py-2">25/08/2016</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-9" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-9" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-10" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/9.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Michael Scates</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:scates@example.com">scates@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:3238814878">(323) 881-4878</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">162 Hillhaven Drive, Los Angeles, CA 90063</td>
+<td class="joined align-middle py-2">20/12/2016</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-10" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-10" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-11" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/14.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Kathryn Love</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:kathryn@example.com">kathryn@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:4074463482">(407) 446-3482</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">2551 Ocala Street, Orlando, FL 32805</td>
+<td class="joined align-middle py-2">12/01/2015</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-11" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-11" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-12" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>EP</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Estell Pollich</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:estell@example.com">estell@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:2014474782">(201) 447-4782</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">13572 Kurt Mews South Merritt, IA 52491</td>
+<td class="joined align-middle py-2">23/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-12" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-12" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-13" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Ara Mueller</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:ara@example.com">ara@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:2029984702">(202) 998-4702</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">91979 Kohler Place Waelchiborough, CT 41291</td>
+<td class="joined align-middle py-2">23/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-13" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-13" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-14" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>LB</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Lucienne Blick</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:blick@example.com">blick@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:8512654641">(851) 265-4641</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">6757 Giuseppe Meadows Geraldinemouth, MO 48819-4970</td>
+<td class="joined align-middle py-2">23/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-14" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-14" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-15" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Laverne Haag</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:haag@example.com">haag@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:2459881927">(245) 988-1927</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">2327 Kaylee Mill East Citlalli, AZ 89582-3143</td>
+<td class="joined align-middle py-2">22/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-15" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-15" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-16" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/6.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Brandon Bednar</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:bednar@example.com">bednar@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:9535899324">(953) 589-9324 </a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">25156 Isaac Crossing Apt. 810 Lonborough, CO 83774-5999</td>
+<td class="joined align-middle py-2">22/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-16" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-16" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-17" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>DB</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Dimitri Boehm</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:dimitri@example.com">dimitri@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:9434099147">(943) 409-9147</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">71603 Wolff Plains Apt. 885 Johnstonton, MI 01581</td>
+<td class="joined align-middle py-2">23/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-17" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-17" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-18" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>TF</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Trace Farrell</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:trace@example.com">trace@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:4424850384">(442) 485-0384</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">431 Steuber Mews Apt. 252 Germanland, AK 25882</td>
+<td class="joined align-middle py-2">26/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-18" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-18" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-19" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/13.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Estell Nienow</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:nienow@example.com">nienow@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:5056977549">(505) 697-7549</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">4167 Laverna Manor Marysemouth, NV 74590</td>
+<td class="joined align-middle py-2">26/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-19" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-19" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-20" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<img alt="" class="rounded-circle" src="assets/img/team/14.jpg"/>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Daisha Howe</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:howe@example.com">howe@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:3375713547">(337) 571-3547</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">829 Lavonne Valley Apt. 074 Stehrfort, RI 77914-0379</td>
+<td class="joined align-middle py-2">25/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-20" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-20" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-21" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>MH</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Miles Haley</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:haley@example.com">haley@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:7646194683">(764) 619-4683</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">53150 Thad Squares Apt. 263 Archibaldfort, MO 00837</td>
+<td class="joined align-middle py-2">24/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-21" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-21" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-22" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>BW</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Brenda Watsica</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:watsica@example.com">watsica@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:9616476123">(961) 647-6123</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">9198 O'Kon Harbors Morarborough, IA 75409-7383</td>
+<td class="joined align-middle py-2">24/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-22" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-22" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-23" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>EOR</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Ellie O'Reilly</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:ellie@example.com">ellie@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:6016888144"> (601) 688-8144</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">1478 Kaitlin Haven Apt. 061 Lake Muhammadmouth, SC 35848</td>
+<td class="joined align-middle py-2">24/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-23" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-23" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle py-2" style="width: 28px;">
+<div class="form-check fs-9 mb-0 d-flex align-items-center"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="customer-24" type="checkbox"/></div>
+</td>
+<td class="name align-middle white-space-nowrap py-2"><a href="../#/cliente-loja" target="_parent">
+<div class="d-flex d-flex align-items-center">
+<div class="avatar avatar-xl me-2">
+<div class="avatar-name rounded-circle"><span>GB</span></div>
+</div>
+<div class="flex-1">
+<h5 class="mb-0 fs-10">Garry Brainstrow</h5>
+</div>
+</div>
+</a></td>
+<td class="email align-middle py-2"><a href="mailto:garry@example.com">garry@example.com</a></td>
+<td class="phone align-middle white-space-nowrap py-2"><a href="tel:4018799970">(401) 879-9970</a></td>
+<td class="address align-middle white-space-nowrap ps-5 py-2">Garry Brainstrow, 13572 Kurt Mews South Merritt, IA 52491</td>
+<td class="joined align-middle py-2">23/04/2019</td>
+<td class="align-middle white-space-nowrap py-2 text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" id="customer-dropdown-24" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="customer-dropdown-24" class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card-footer d-flex align-items-center justify-content-center"><button aria-label="Anterior" class="btn btn-sm btn-falcon-default me-1" data-list-pagination="prev" title="Anterior" type="button"><span class="fas fa-chevron-left"></span></button>
+<ul class="pagination mb-0"></ul><button aria-label="Próximo" class="btn btn-sm btn-falcon-default ms-1" data-list-pagination="next" title="Próximo" type="button"><span class="fas fa-chevron-right"></span></button>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar produto · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="choices.css">
+  <link rel="stylesheet" href="flatpickr.css">
+  <link rel="stylesheet" href="dropzone.css">
+  <link rel="stylesheet" href="app-catalog.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard catalog-app" data-app-route="produto-novo">
+<div class="card mb-3">
+<div class="card-body">
+<div class="row flex-between-center">
+<div class="col-md">
+<h5 class="mb-2 mb-md-0">Cadastrar produto</h5>
+</div>
+<div class="col-auto"><button class="btn btn-link text-secondary p-0 me-3 fw-medium" role="button">Descartar</button>
+<button class="btn btn-primary" role="button">Cadastrar produto </button>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-0">
+<div class="col-lg-8 pe-lg-2">
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Informações básicas</h6>
+</div>
+<div class="card-body">
+<form>
+<div class="row gx-2">
+<div class="col-12 mb-3"><label class="form-label" for="product-name">Nome do produto:</label><input class="form-control" id="product-name" type="text"/></div>
+<div class="col-12 mb-3"><label class="form-label" for="manufacturar-name">Fabricante:</label><input class="form-control" id="manufacturar-name" type="text"/></div>
+<div class="col-12 mb-3"><label class="form-label" for="identification-no">Número de identificação do produto:</label><input class="form-control" id="identification-no" type="text"/></div>
+<div class="col-12 mb-3"><label class="form-label" for="product-summary">Resumo do produto: </label><input class="form-control" id="product-summary" type="text"/></div>
+</div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Adicionar imagens</h6>
+</div>
+<div class="card-body">
+<form class="dropzone dropzone-multiple p-0" data-dropzone="data-dropzone" data-options='{"acceptedFiles":"image/*"}' id="dropzoneMultipleFileUpload">
+<div class="fallback"><input multiple="multiple" name="file" type="file"/></div>
+<div class="dz-message" data-dz-message="data-dz-message"> <img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="25"/><span class="d-none d-lg-inline">Arraste a imagem para cá<br/>ou </span><span class="btn btn-link p-0 fs-10">Procurar</span></div>
+<div class="dz-preview dz-preview-multiple m-0 d-flex flex-column">
+<div class="d-flex media align-items-center mb-3 pb-3 border-bottom btn-reveal-trigger"><img alt="..." class="dz-image" data-dz-thumbnail="data-dz-thumbnail" src="assets/img/icons/cloud-upload.svg"/>
+<div class="flex-1 d-flex flex-between-center">
+<div>
+<h6 data-dz-name="data-dz-name"></h6>
+<div class="d-flex align-items-center">
+<p class="mb-0 fs-10 text-400 lh-1" data-dz-size="data-dz-size"></p>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+</div>
+</div>
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" data-dz-remove="data-dz-remove" href="#!">Remover arquivo</a></div>
+</div>
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Detalhes</h6>
+</div>
+<div class="card-body">
+<div class="row gx-2">
+<div class="col-12 mb-3"><label class="form-label" for="product-description">Descrição do produto:</label>
+<div class="create-product-description-textarea"><textarea class="tinymce d-none" data-tinymce="data-tinymce" id="product-description" name="product-description" required="required"></textarea></div>
+</div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="import-status">Situação da importação: </label><select class="form-select" id="import-status" name="import-status">
+<option value="imported">Importado</option>
+<option value="processing">Em processamento </option>
+<option value="validating">Em validação </option>
+<option value="draft">Rascunho</option>
+</select></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="origin-country">País de origem: </label><select class="form-select" id="origin-country" name="origin-country">
+<option value="">Selecionar </option>
+<option value="China">China</option>
+<option value="India">Índia</option>
+<option value="United States">Estados Unidos</option>
+<option value="Indonesia">Indonésia</option>
+<option value="Pakistan">Paquistão</option>
+<option value="Brazil">Brasil</option>
+<option value="Nigeria">Nigéria</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="Russia">Rússia</option>
+<option value="Japan">Japão</option>
+<option value="Mexico">México</option>
+<option value="Philippines">Filipinas</option>
+<option value="Egypt">Egito</option>
+<option value="Vietnam">Vietnã</option>
+<option value="Ethiopia">Etiópia</option>
+<option value="DR Congo">DR Congo</option>
+<option value="Iran">Irã</option>
+<option value="Turkey">Turkey</option>
+<option value="Germany">Alemanha</option>
+<option value="France">França</option>
+</select></div>
+<div class="col-12 mb-3"><label class="form-label" for="release-date">Data de lançamento: </label><input class="form-control datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="release-date" type="text"/></div>
+<div class="col-12 mb-3"><label class="form-label" for="warranty-length">Prazo de garantia: </label><input class="form-control" id="warranty-length" type="text"/></div>
+<div class="col-12 mb-3"><label class="form-label" for="warranty-policy">Política de garantia: </label><input class="form-control" id="warranty-policy" type="text"/></div>
+</div>
+</div>
+</div>
+<div class="card mb-3 mb-lg-0">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Especificações</h6>
+</div>
+<div class="card-body">
+<div class="row gx-2 flex-between-center mb-3">
+<div class="col-sm-3">
+<h6 class="mb-0 text-600">Processador</h6>
+</div>
+<div class="col-sm-9">
+<div class="d-flex flex-between-center">
+<h6 class="mb-0 text-700">2.3GHz quad-core Intel Core i5</h6><a class="btn btn-sm btn-link text-danger" data-bs-placement="top" data-bs-toggle="tooltip" href="#!" title="Remover"><span class="fs-10 fas fa-trash-alt"></span></a>
+</div>
+</div>
+</div>
+<div class="row gx-2 flex-between-center mb-3">
+<div class="col-sm-3">
+<h6 class="mb-0 text-600">Memória</h6>
+</div>
+<div class="col-sm-9">
+<div class="d-flex flex-between-center">
+<h6 class="mb-0 text-700">8GB of 2133MHz LPDDR3 onboard memory</h6><a class="btn btn-sm btn-link text-danger" data-bs-placement="top" data-bs-toggle="tooltip" href="#!" title="Remover"><span class="fs-10 fas fa-trash-alt"></span></a>
+</div>
+</div>
+</div>
+<div class="row gx-2 flex-between-center mb-3">
+<div class="col-sm-3">
+<h6 class="mb-0 text-600">Marca</h6>
+</div>
+<div class="col-sm-9">
+<div class="d-flex flex-between-center">
+<h6 class="mb-0 text-700">Apple</h6><a class="btn btn-sm btn-link text-danger" data-bs-placement="top" data-bs-toggle="tooltip" href="#!" title="Remover"><span class="fs-10 fas fa-trash-alt"></span></a>
+</div>
+</div>
+</div>
+<div class="row gy-3 gx-2">
+<div class="col-sm-3"><input class="form-control form-control-sm" id="specification-label" placeholder="Rótulo" type="text"/></div>
+<div class="col-sm-9">
+<div class="d-flex gap-2 flex-between-center"><input class="form-control form-control-sm" id="specification-property" placeholder="Propriedade" type="text"/><button class="btn btn-sm btn-falcon-default">Adicionar</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4 ps-lg-2">
+<div class="sticky-sidebar">
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Tipo</h6>
+</div>
+<div class="card-body">
+<div class="row gx-2">
+<div class="col-12 mb-3"><label class="form-label" for="product-category">Selecione a categoria:</label><select class="form-select" id="product-category" name="product-category">
+<option value="computerAccessories">Computadores e acessórios</option>
+<option>Aula, treinamento ou oficina</option>
+<option>Show ou apresentação</option>
+<option>Conferência</option>
+<option>Convenção</option>
+<option>Jantar ou gala</option>
+<option>Festival ou feira</option>
+</select></div>
+<div class="col-12"><label class="form-label" for="product-subcategory">Selecione a subcategoria:</label><select class="form-select" id="product-subcategory" name="product-subcategory">
+<option value="laptop">Laptop</option>
+<option>Aula, treinamento ou oficina</option>
+<option>Show ou apresentação</option>
+<option>Conferência</option>
+<option>Convenção</option>
+<option>Jantar ou gala</option>
+<option>Festival ou feira</option>
+</select></div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Etiquetas</h6>
+</div>
+<div class="card-body"><label class="form-label" for="product-tags">Adicionar palavra-chave:</label><input class="form-control js-choice" data-options='{"removeItemButton":true,"placeholder":false}' id="product-tags" name="tags" required="required" size="1" type="text"/></div>
+</div>
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Preços</h6>
+</div>
+<div class="card-body">
+<div class="row gx-2">
+<div class="col-8 mb-3"><label class="form-label" for="base-price">Preço base: <span data-bs-placement="top" data-bs-toggle="tooltip" title="Preço regular do produto"><span class="fas fa-question-circle text-primary fs-10 ms-1"></span></span></label><input class="form-control" id="base-price" type="text"/></div>
+<div class="col-4"> <label class="form-label" for="price-currency">Moeda:</label><select class="form-select" id="price-currency" name="price-currency">
+<option value="usd">USD</option>
+<option value="eur">EUR</option>
+<option value="gbp">GBP</option>
+<option value="cad">CAD</option>
+</select></div>
+<div class="col-12 mb-4"><label class="form-label" for="discount-percentage">Desconto percentual:</label><input class="form-control" id="discount-percentage" type="text"/></div>
+<div class="col-12"><label class="form-label" for="final-price">Preço final:<span data-bs-placement="top" data-bs-toggle="tooltip" title="Preço final do produto"><span class="fas fa-question-circle text-primary fs-10 ms-1"></span></span></label><input class="form-control" disabled="disabled" id="final-price" type="text"/></div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Entrega</h6>
+</div>
+<div class="card-body">
+<div class="form-check"><input class="form-check-input p-2" id="vendor-delivery" name="product-shipping" type="radio"/><label class="form-check-label fs-9 fw-normal text-700" for="vendor-delivery">Entregue pelo vendedor</label></div>
+<div class="form-check"><input class="form-check-input p-2" id="falcon-delivery" name="product-shipping" type="radio"/><label class="form-check-label fs-9 fw-normal text-700" for="falcon-delivery">Entregue pelo Modelo UI <span class="badge badge-subtle-warning rounded-pill ms-2">Recomendado</span></label></div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h6 class="mb-0">Situação do estoque</h6>
+</div>
+<div class="card-body">
+<div class="form-check"><input class="form-check-input p-2" id="in-stock" name="stock-status" type="radio"/><label class="form-check-label fs-9 fw-normal text-700" for="in-stock">Em estoque</label></div>
+<div class="form-check"><input class="form-check-input p-2" id="unavailable" name="stock-status" type="radio"/><label class="form-check-label fs-9 fw-normal text-700" for="unavailable">Indisponível</label></div>
+<div class="form-check"><input class="form-check-input p-2" id="to-be-announced" name="stock-status" type="radio"/><label class="form-check-label fs-9 fw-normal text-700" for="to-be-announced">A anunciar</label></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card mt-3">
+<div class="card-body">
+<div class="row justify-content-between align-items-center">
+<div class="col-md">
+<h5 class="mb-2 mb-md-0">Quase pronto!</h5>
+</div>
+<div class="col-auto"><button class="btn btn-link text-secondary p-0 me-3 fw-medium" role="button">Descartar</button>
+<button class="btn btn-primary" role="button">Cadastrar produto </button>
+</div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="tinymce/tinymce.min.js"></script>
+  <script src="choices.js"></script>
+  <script src="flatpickr.js"></script>
+  <script src="dropzone.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="tinymce-pt-br.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+</body>
+</html>

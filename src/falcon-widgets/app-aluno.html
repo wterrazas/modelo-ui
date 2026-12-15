@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Painel do aluno · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app" data-app-route="aluno">
+<div class="card mb-3">
+<div class="card-body d-flex flex-wrap flex-between-center">
+<div>
+<h6 class="text-primary">Aluno</h6>
+<h5 class="mb-0">Michael Giacchino</h5>
+</div>
+<div><button class="btn btn-primary btn-md me-2" type="button"><span class="fas fa-envelope me-md-1"> </span><span class="d-none d-md-inline">Mensagem</span></button>
+<button class="btn btn-falcon-default btn-md" type="button"><span class="fas fa-users me-md-1"></span><span class="d-none d-md-inline">Seguidores</span></button>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-xxl-6">
+<div class="row g-3">
+<div class="col-12">
+<div class="card font-sans-serif">
+<div class="card-body d-flex gap-3 flex-column flex-sm-row align-items-center"><img alt="" class="rounded-3" src="assets/img/elearning/avatar/student.png" width="112"/>
+<table class="table table-borderless fs-10 fw-medium mb-0">
+<tbody>
+<tr>
+<td class="p-1" style="width: 35%;">Último acesso:</td>
+<td class="p-1 text-600">3 hours ago</td>
+</tr>
+<tr>
+<td class="p-1" style="width: 35%;">Cadastro:</td>
+<td class="p-1 text-600">2021/01/12 23:13</td>
+</tr>
+<tr>
+<td class="p-1" style="width: 35%;">E-mail:</td>
+<td class="p-1"><a class="text-600 text-decoration-none" href="mailto:goodguy@nicemail.com">goodguy@nicemail.com </a><span class="badge rounded-pill badge-subtle-success d-md-inline-block ms-md-2"><span>Verified</span><span class="fas fa-check ms-1" data-fa-transform="shrink-4"></span></span></td>
+</tr>
+<tr>
+<td class="p-1" style="width: 35%;">Celular:</td>
+<td class="p-1"><a class="text-600 text-decoration-none" href="tel:+01234567890 ">+012-345-67890 </a><span class="badge rounded-pill badge-subtle-primary d-md-inline-block ms-md-2"><span>Verificação em duas etapas</span><span class="fas fa-link ms-1" data-fa-transform="shrink-4"></span></span></td>
+</tr>
+</tbody>
+</table>
+<div class="dropdown btn-reveal-trigger position-absolute top-0 end-0 m-3"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link btn-reveal text-600 btn-sm dropdown-toggle dropdown-caret-none" data-boundary="viewport" data-bs-toggle="dropdown" id="studentInfoDropdown" type="button"><span class="fas fa-ellipsis-h fs-11"></span></button>
+<div aria-labelledby="studentInfoDropdown" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">View Profile</a><a class="dropdown-item" href="#!">Cursos matriculados</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Sair</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card font-sans-serif">
+<div class="card-header pb-0">
+<h6 class="mb-0">Gastos</h6>
+</div>
+<div class="card-body">
+<div class="row g-0">
+<div class="col-6">
+<h4 class="text-700 lh-1 mb-1"> $1971.52</h4><span class="badge rounded-pill badge-subtle-danger fs-11 align-bottom"><span class="fas fa-caret-down me-1" data-fa-transform="shrink-4"></span><span>5.1% no mês passado</span></span>
+</div>
+<div class="col-6 mt-n4 d-flex justify-content-end">
+<div class="echart-default" data-echart-responsive="true" data-echarts='{"xAxis":{"data":["Day 1","Day 2","Day 3","Day 4","Day 5","Day 6","Day 7","Day 8","Day 9","Day 10"]},"series":[{"type":"line","data":[85,60,120,70,100,15,65,80,60,75,45],"smooth":true,"lineStyle":{"width":2}}],"grid":{"bottom":"2%","top":"2%","right":"0px","left":"0px"}}'></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card font-sans-serif">
+<div class="card-header pb-0">
+<h6 class="mb-0">Tempo no site</h6>
+</div>
+<div class="card-body">
+<div class="row g-0">
+<div class="col-6">
+<h4 class="text-700 lh-1 mb-1"> 121h 11m</h4><span class="badge rounded-pill badge-subtle-success fs-11 align-bottom"><span class="fas fa-caret-up me-1" data-fa-transform="shrink-4"></span><span>3.6% no mês passado</span></span>
+</div>
+<div class="col-6 mt-n4 d-flex justify-content-end">
+<div class="echart-default" data-echart-responsive="true" data-echarts='{"xAxis":{"data":["Day 1","Day 2","Day 3","Day 4","Day 5","Day 6","Day 7","Day 8"]},"series":[{"type":"line","data":[55,60,40,120,70,80,35,80,85],"smooth":true,"lineStyle":{"width":2}}],"grid":{"bottom":"2%","top":"2%","right":"0px","left":"10px"}}'></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-xxl-6">
+<div class="card h-100 font-sans-serif">
+<div class="card-header bg-body-tertiary d-flex flex-between-center py-2">
+<h6 class="mb-0">Notas das atividades</h6><a class="btn btn-link btn-sm px-0 fw-medium" href="#!">Resultados individuais<span class="fas fa-angle-right ms-1 fs-10"></span></a>
+</div>
+<div class="card-body">
+<div class="row g-0 h-100">
+<div class="col-sm-7 order-1 order-sm-0">
+<div class="row g-sm-0 gy-4 row-cols-2 h-100 align-content-between">
+<div class="col">
+<div class="d-flex gap-2 mb-3">
+<div class="vr rounded ps-1 bg-success"></div>
+<h6 class="lh-base text-700 mb-0">90-100%</h6>
+</div>
+<h5 class="fw-normal"> 10 cursos</h5>
+<h6 class="mb-0"><span class="text-500 me-2">nesta semana</span><span class="badge rounded-pill badge-subtle-success"><span class="fas fa-caret-up me-1" data-fa-transform="shrink-4"></span><span>2.1%</span></span></h6>
+</div>
+<div class="col">
+<div class="d-flex gap-2 mb-3">
+<div class="vr rounded ps-1 bg-primary"></div>
+<h6 class="lh-base text-700 mb-0">70-90%</h6>
+</div>
+<h5 class="fw-normal"> 16 cursos</h5>
+<h6 class="mb-0"><span class="text-500 me-2">nesta semana</span><span class="badge rounded-pill badge-subtle-danger"><span class="fas fa-caret-down me-1" data-fa-transform="shrink-4"></span><span>5.1%</span></span></h6>
+</div>
+<div class="col">
+<div class="d-flex gap-2 mb-3">
+<div class="vr rounded ps-1 bg-info"></div>
+<h6 class="lh-base text-700 mb-0">40-70%</h6>
+</div>
+<h5 class="fw-normal"> 12 cursos</h5>
+<h6 class="mb-0"><span class="text-500 me-2">nesta semana</span><span class="badge rounded-pill badge-subtle-secondary"><span>0.0%</span><span class="ms-1" data-fa-transform="shrink-4"></span></span></h6>
+</div>
+<div class="col">
+<div class="d-flex gap-2 mb-3">
+<div class="vr rounded ps-1 bg-warning"></div>
+<h6 class="lh-base text-700 mb-0">0-40%</h6>
+</div>
+<h5 class="fw-normal"> 2 cursos</h5>
+<h6 class="mb-0"><span class="text-500 me-2">nesta semana</span><span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-plus me-1" data-fa-transform="shrink-4"></span><span>3.5%</span></span></h6>
+</div>
+</div>
+</div>
+<div class="col-sm-5 mb-5 mb-sm-0"><!-- Find the JS file for the following chart at: src/js/charts/echarts/assignment-scores.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js-->
+<div class="echart-assignment-scores" data-echart-responsive="true"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-5 col-xxl-3">
+<div class="card h-100">
+<div class="card-header bg-body-tertiary d-flex flex-between-center py-2">
+<h6 class="mb-0">Formas de pagamento</h6>
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown-payment-methods" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown-payment-methods" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</div>
+<div class="card-body">
+<div class="row g-3 h-100">
+<div class="col-sm-6 col-lg-12">
+<div class="card position-relative rounded-4">
+<div class="bg-holder bg-card rounded-4" style="background-image:url(assets/img/icons/spot-illustrations/corner-2.png);"></div><!--/.bg-holder-->
+<div class="card-body p-3 pt-5 pt-xxl-4"><img alt="" class="mb-3" src="assets/img/icons/chip.png" width="30"/>
+<h6 class="text-primary font-base lh-1 mb-1">**** **** **** 9876</h6>
+<h6 class="fs-11 fw-semi-bold text-facebook mb-3">12/26</h6>
+<h6 class="mb-0 text-facebook">Michael Giacchino</h6><img alt="" class="position-absolute end-0 bottom-0 mb-2 me-2" src="assets/img/icons/master-card.png" width="70"/>
+</div>
+</div>
+</div>
+<div class="col-sm-6 col-lg-12">
+<table class="table table-borderless fw-medium font-sans-serif fs-10 mb-2">
+<tbody>
+<tr>
+<td class="p-1" style="width: 35%;">Type:</td>
+<td class="p-1 text-600">Cartão de débito Mastercard</td>
+</tr>
+<tr>
+<td class="p-1" style="width: 35%;">Nome:</td>
+<td class="p-1 text-600">Michael Giacchino</td>
+</tr>
+<tr>
+<td class="p-1" style="width: 35%;">Validade:</td>
+<td class="p-1 text-600">DEC 2026</td>
+</tr>
+<tr>
+<td class="p-1" style="width: 35%;">Emissor:</td>
+<td class="p-1 text-600">Modelo UI Finances</td>
+</tr>
+<tr>
+<td class="p-1" style="width: 35%;">Identificador:</td>
+<td class="p-1 text-600">card_3d1avx3zcafd62</td>
+</tr>
+</tbody>
+</table><span class="badge rounded-pill badge-subtle-success me-2"><span>Verified</span><span class="fas fa-check ms-1" data-fa-transform="shrink-4"></span></span><span class="badge rounded-pill badge-subtle-warning"><span>Não faturável</span><span class="fas fa-exclamation-triangle ms-1" data-fa-transform="shrink-4"></span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-xxl-8 col-xxl-9 order-xxl-1 order-lg-2 order-1">
+<div class="card h-100" data-list='{"valueNames":["course","invoice","date","amount","status"],"page":5}' id="paymentHistoryTable">
+<div class="card-header d-flex flex-between-center">
+<h5 class="mb-0 text-nowrap py-2 py-xl-0">Histórico de pagamentos</h5>
+<div><button class="btn btn-falcon-default btn-sm me-2" type="button"><span class="fas fa-filter fs-11"></span><span class="d-none d-sm-inline-block ms-1 align-middle">Filtrar</span></button>
+<button class="btn btn-falcon-default btn-sm" type="button"><span class="fas fa-external-link-alt fs-11"></span><span class="d-none d-sm-inline-block ms-1 align-middle">Exportar</span></button>
+</div>
+</div>
+<div class="card-body p-0">
+<div class="table-responsive scrollbar">
+<table class="table mb-0 fs-10 border-200 overflow-hidden">
+<thead class="bg-body-tertiary font-sans-serif">
+<tr>
+<th class="text-900 sort align-middle fw-medium" data-sort="course">Curso</th>
+<th class="text-900 sort align-middle fw-medium" data-sort="invoice">Número da fatura</th>
+<th class="text-900 sort align-middle fw-medium" data-sort="date">Data</th>
+<th class="text-900 sort align-middle fw-medium text-end" data-sort="amount">Valor</th>
+<th class="text-900 sort align-middle fw-medium text-end" data-sort="status">Situação do pagamento</th>
+</tr>
+</thead>
+<tbody class="list">
+<tr class="fw-semi-bold">
+<td class="align-middle pe-5 py-3 course"><a href="../#/curso" target="_parent">Curso nº 123232</a></td>
+<td class="align-middle white-space-nowrap pe-6 py-3 invoice">#FA613145</td>
+<td class="align-middle white-space-nowrap pe-6 py-3 date">01/10/21</td>
+<td class="align-middle white-space-nowrap py-3 text-end amount">$39.99</td>
+<td class="align-middle text-end fw-medium font-sans-serif py-3 status text-warning">Pendente</td>
+</tr>
+<tr class="fw-semi-bold">
+<td class="align-middle pe-5 py-3 course"><a href="../#/curso" target="_parent">Curso nº 147832</a></td>
+<td class="align-middle white-space-nowrap pe-6 py-3 invoice">#LC014357</td>
+<td class="align-middle white-space-nowrap pe-6 py-3 date">12/12/21</td>
+<td class="align-middle white-space-nowrap py-3 text-end amount">$19.99</td>
+<td class="align-middle text-end fw-medium font-sans-serif py-3 status text-success">Successful</td>
+</tr>
+<tr class="fw-semi-bold">
+<td class="align-middle pe-5 py-3 course"><a href="../#/curso" target="_parent">Curso nº 965473</a></td>
+<td class="align-middle white-space-nowrap pe-6 py-3 invoice">#FC657916</td>
+<td class="align-middle white-space-nowrap pe-6 py-3 date">23/08/21</td>
+<td class="align-middle white-space-nowrap py-3 text-end amount">$35.99</td>
+<td class="align-middle text-end fw-medium font-sans-serif py-3 status text-warning">Pendente</td>
+</tr>
+<tr class="fw-semi-bold">
+<td class="align-middle pe-5 py-3 course"><a href="../#/curso" target="_parent">Curso nº 854763</a></td>
+<td class="align-middle white-space-nowrap pe-6 py-3 invoice">#TN654236</td>
+<td class="align-middle white-space-nowrap pe-6 py-3 date">09/04/21</td>
+<td class="align-middle white-space-nowrap py-3 text-end amount">$20.99</td>
+<td class="align-middle text-end fw-medium font-sans-serif py-3 status text-danger">Recusado</td>
+</tr>
+<tr class="fw-semi-bold">
+<td class="align-middle pe-5 py-3 course"><a href="../#/curso" target="_parent">Curso nº 232645</a></td>
+<td class="align-middle white-space-nowrap pe-6 py-3 invoice">#ON820965</td>
+<td class="align-middle white-space-nowrap pe-6 py-3 date">03/09/21</td>
+<td class="align-middle white-space-nowrap py-3 text-end amount">$45.49</td>
+<td class="align-middle text-end fw-medium font-sans-serif py-3 status text-success">Successful</td>
+</tr>
+<tr class="fw-semi-bold">
+<td class="align-middle pe-5 py-3 course"><a href="../#/curso" target="_parent">Curso nº 232471</a></td>
+<td class="align-middle white-space-nowrap pe-6 py-3 invoice">#TN755429</td>
+<td class="align-middle white-space-nowrap pe-6 py-3 date">31/12/21</td>
+<td class="align-middle white-space-nowrap py-3 text-end amount">$99.95</td>
+<td class="align-middle text-end fw-medium font-sans-serif py-3 status text-danger">Recusado</td>
+</tr>
+<tr class="fw-semi-bold">
+<td class="align-middle pe-5 py-3 course"><a href="../#/curso" target="_parent">Curso nº 232558</a></td>
+<td class="align-middle white-space-nowrap pe-6 py-3 invoice">#TN789426</td>
+<td class="align-middle white-space-nowrap pe-6 py-3 date">31/12/21</td>
+<td class="align-middle white-space-nowrap py-3 text-end amount">$55.95</td>
+<td class="align-middle text-end fw-medium font-sans-serif py-3 status text-warning">Pendente</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card-footer text-end bg-body-tertiary">
+<p class="mb-0 fs-10"><span class="d-none d-sm-inline-block me-2" data-list-info="data-list-info"> </span><span class="d-none d-sm-inline-block me-2">—  </span><a class="fw-semi-bold" data-list-view="*" href="#!">View all<span class="fas fa-angle-right ms-1" data-fa-transform="down-1"></span></a><a class="fw-semi-bold d-none" data-list-view="less" href="#!">View less<span class="fas fa-angle-right ms-1" data-fa-transform="down-1"></span></a></p>
+</div>
+</div>
+</div>
+<div class="col-md-6 col-lg-6 col-xxl-4 order-xxl-2 order-lg-3 order-2">
+<div class="card h-100">
+<div class="card-header bg-body-tertiary d-flex flex-between-center py-2">
+<h6 class="mb-0">Endereço de cobrança</h6>
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown-billing-address" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown-billing-address" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</div>
+<div class="card-body p-0">
+<div class="row g-0">
+<div class="col-12">
+<div class="googlemap" data-icon="assets/img/icons/map-marker.png" data-latlng="48.8583701,2.2922873,17" data-mapid="a2a07f618947e1cca5b1a9b0" data-scrollwheel="false" data-theme="Default" data-zoom="17" style="min-height: 18.75rem">
+<div class="marker-content">
+<h5>Excellent Street </h5>
+<div class="mb-0">987, Apartment 6, Excellent Street, Good Area, Clean City 5434, Canada</div>
+</div>
+</div>
+</div>
+<div class="col-12 p-x1">
+<table class="table table-borderless fw-medium font-sans-serif fs-10 mb-0">
+<tbody>
+<tr class="hover-actions-trigger">
+<td class="p-1" style="width: 35%;">Nome:</td>
+<td class="p-1 text-600">Michael Giacchino<a class="btn btn-link p-0 mt-n1 hover-actions" href="#!"><span class="fas fa-pencil-alt ms-1 fs-11"></span></a></td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="p-1" style="width: 35%;">Endereço:</td>
+<td class="p-1 text-600">987, Apartment 6, Excellent Street, Good Area, Clean City 5434, Canada.<a class="btn btn-link p-0 mt-n1 hover-actions" href="#!"><span class="fas fa-pencil-alt ms-1 fs-11"></span></a></td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="p-1" style="width: 35%;">E-mail:</td>
+<td class="p-1 text-600"> <a class="text-600 text-decoration-none" href="mailto:goodguy@nicemail.com">goodguy@nicemail.com </a><a class="btn btn-link p-0 mt-n1 hover-actions" href="#!"><span class="fas fa-pencil-alt ms-1 fs-11"></span></a></td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="p-1" style="width: 35%;">Celular:</td>
+<td class="p-1 text-primary"> <a class="text-600 text-decoration-none" href="tel:+12025550110">+1-202-555-0110</a><a class="btn btn-link p-0 mt-n1 hover-actions" href="#!"><span class="fas fa-pencil-alt ms-1 fs-11"></span></a></td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="p-1" style="width: 35%;">SMS Invoice:</td>
+<td class="p-1 text-600">Ativado<a class="btn btn-link p-0 mt-n1 hover-actions" href="#!"><span class="fas fa-pencil-alt ms-1 fs-11"></span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6 col-lg-7 col-xxl-4 order-xxl-3 order-lg-1 order-3">
+<div class="card h-100 font-sans-serif">
+<div class="card-header bg-body-tertiary d-flex flex-between-center py-2">
+<h6 class="mb-0">Recent Activities</h6>
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown-recent-activities" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown-recent-activities" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</div>
+<div class="card-body py-0 scrollbar-overlay recent-activity-body-height">
+<div class="timeline-simple">
+<div class="timeline-item position-relative">
+<div class="row g-0 align-items-center">
+<div class="col-auto d-flex align-items-center">
+<h6 class="timeline-item-date fs-11 text-500 text-truncate mb-0 me-1"> 3h ago</h6>
+<div class="position-relative">
+<div class="icon-item icon-item-md shadow-none bg-200"><span class="text-primary fas fa-sign-out-alt"></span></div>
+</div>
+</div>
+<div class="col ps-3 fs-10 text-500">
+<div class="py-x1">
+<h5 class="fs-10">Saiu da sessão</h5>
+<p class="mb-0">Saiu da sessão na tela do carrinho</p>
+</div>
+<hr class="text-200 my-0"/>
+</div>
+</div>
+</div>
+<div class="timeline-item position-relative">
+<div class="row g-0 align-items-center">
+<div class="col-auto d-flex align-items-center">
+<h6 class="timeline-item-date fs-11 text-500 text-truncate mb-0 me-1"> 3h ago</h6>
+<div class="position-relative">
+<div class="icon-item icon-item-md shadow-none bg-200"><span class="text-primary fas fa-shopping-cart"></span></div>
+</div>
+</div>
+<div class="col ps-3 fs-10 text-500">
+<div class="py-x1">
+<h5 class="fs-10">Adicionou o curso nº 123456 ao carrinho</h5>
+<p class="mb-0">Adicionou um curso ao carrinho e saiu sem pagar</p>
+</div>
+<hr class="text-200 my-0"/>
+</div>
+</div>
+</div>
+<div class="timeline-item position-relative">
+<div class="row g-0 align-items-center">
+<div class="col-auto d-flex align-items-center">
+<h6 class="timeline-item-date fs-11 text-500 text-truncate mb-0 me-1"> 3h ago</h6>
+<div class="position-relative">
+<div class="icon-item icon-item-md shadow-none bg-200"><span class="text-primary fas fa-download"></span></div>
+</div>
+</div>
+<div class="col ps-3 fs-10 text-500">
+<div class="py-x1">
+<h5 class="fs-10">Baixou materiais do curso nº 121212</h5>
+<p class="mb-0">3 pdf files were downloaded, learner completed 75% </p>
+</div>
+<hr class="text-200 my-0"/>
+</div>
+</div>
+</div>
+<div class="timeline-item position-relative">
+<div class="row g-0 align-items-center">
+<div class="col-auto d-flex align-items-center">
+<h6 class="timeline-item-date fs-11 text-500 text-truncate mb-0 me-1"> 5h ago</h6>
+<div class="position-relative">
+<div class="icon-item icon-item-md shadow-none bg-200"><span class="text-primary fas fa-envelope"></span></div>
+</div>
+</div>
+<div class="col ps-3 fs-10 text-500">
+<div class="py-x1">
+<h5 class="fs-10">Sent a direct mail to Tra_bil37a8</h5>
+<p class="mb-0">Tra_bil37a8 é o instrutor do curso nº 121212 </p>
+</div>
+<hr class="text-200 my-0"/>
+</div>
+</div>
+</div>
+<div class="timeline-item position-relative">
+<div class="row g-0 align-items-center">
+<div class="col-auto d-flex align-items-center">
+<h6 class="timeline-item-date fs-11 text-500 text-truncate mb-0 me-1"> 5h ago</h6>
+<div class="position-relative">
+<div class="icon-item icon-item-md shadow-none bg-200"><span class="text-primary fas fa-file-upload"></span></div>
+</div>
+</div>
+<div class="col ps-3 fs-10 text-500">
+<div class="py-x1">
+<h5 class="fs-10">Submitted assignment no.3</h5>
+<p class="mb-0">A atividade do curso nº 121212 venceu ontem.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card-footer bg-body-tertiary py-2">
+<div class="row justify-content-between">
+<div class="col-auto"><select class="form-select form-select-sm">
+<option selected="selected" value="today">Today</option>
+<option value="week">last week</option>
+<option value="month">no mês passado</option>
+</select></div>
+<div class="col-auto"><a class="btn btn-sm btn-falcon-default" href="#!">View All</a></div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6 col-xxl-4 order-4">
+<div class="card h-100 font-sans-serif">
+<div class="card-header bg-body-tertiary py-2 d-flex flex-between-center">
+<h6 class="mb-0">Situação do curso</h6><a class="btn btn-link btn-sm px-0 fw-medium" href="#!">Detalhes<span class="fas fa-angle-right ms-1 fs-10"></span></a>
+</div>
+<div class="card-body p-0 d-flex flex-column justify-content-between"><!-- Find the JS file for the following chart at: src/js/charts/echarts/course-status.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js-->
+<div class="echart-course-status" data-echart-responsive="true"></div>
+<ul class="list-unstyled mb-0">
+<li class="d-flex gap-2 flex-between-center flex-wrap fs-11 p-x1 bg-body-tertiary">
+<h6 class="fs-xxl-10 fs-lg-11 mb-0 d-flex align-items-center gap-2"><span class="fas fa-circle text-primary" data-fa-transform="shrink-4"></span>Cursos concluídos<span class="badge rounded-pill badge-subtle-success"><span class="fas fa-caret-up me-1" data-fa-transform="shrink-4"></span><span>2.1%</span></span></h6>
+<p class="text-600 mb-0">13 cursos</p>
+</li>
+<li class="d-flex gap-2 flex-between-center flex-wrap fs-11 p-x1">
+<h6 class="fs-xxl-10 fs-lg-11 mb-0 d-flex align-items-center gap-2"><span class="fas fa-circle text-warning" data-fa-transform="shrink-4"></span>Cursos abandonados<span class="badge rounded-pill badge-subtle-primary"><span class="fas fa-caret-up me-1" data-fa-transform="shrink-4"></span><span>3.5%</span></span></h6>
+<p class="text-600 mb-0">10 cursos</p>
+</li>
+<li class="d-flex gap-2 flex-between-center flex-wrap fs-11 p-x1 bg-body-tertiary">
+<h6 class="fs-xxl-10 fs-lg-11 mb-0 d-flex align-items-center gap-2"><span class="fas fa-circle text-success" data-fa-transform="shrink-4"></span>Refund Claimed<span class="badge rounded-pill badge-subtle-secondary"><span class="me-1" data-fa-transform="shrink-4"></span><span>0.00%</span></span></h6>
+<p class="text-600 mb-0">7 cursos</p>
+</li>
+<li class="d-flex gap-2 flex-between-center flex-wrap fs-11 p-x1">
+<h6 class="fs-xxl-10 fs-lg-11 mb-0 d-flex align-items-center gap-2"><span class="fas fa-circle text-info" data-fa-transform="shrink-4"></span>Cursos em andamento<span class="badge rounded-pill badge-subtle-danger"><span class="fas fa-caret-down me-1" data-fa-transform="shrink-4"></span><span>5.1%</span></span></h6>
+<p class="text-600 mb-0">20 cursos</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="card h-100 mb-3">
+<div class="card-header bg-body-tertiary py-3">
+<h6 class="mb-0">Explorando novos cursos</h6>
+</div>
+<div class="card-body"><!-- Find the JS file for the following chart at: src/js/charts/echarts/browsed-courses.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js-->
+<div class="echart-browsed-courses h-100" data-echart-responsive="true" data-options='{"optionOne":"newCourseBrowsed","optionTwo":"paidCourseBrowsed"}'></div>
+</div>
+<div class="card-footer bg-body-tertiary py-2">
+<div class="row flex-between-center g-0">
+<div class="col-auto"><button class="btn btn-sm btn-link fs-11 text-600 text-decoration-none px-0 me-2" id="newCourseBrowsed"><span class="fas fa-circle text-primary text-opacity-25 me-1" data-fa-transform="shrink-4"></span>Novos cursos consultados</button>
+<button class="btn btn-sm btn-link fs-11 text-600 text-decoration-none px-0" id="paidCourseBrowsed"><span class="fas fa-circle text-primary me-1" data-fa-transform="shrink-4"></span>Cursos pagos consultados</button>
+</div>
+<div class="col-auto"><a class="btn btn-link btn-sm px-0 fw-medium" href="#!">View report<span class="fas fa-chevron-right ms-1 fs-11"></span></a></div>
+</div>
+</div>
+</div>
+<div class="card" data-list='{"valueNames":["title","trainer","date","time","progress","price"]}' id="enrolledCoursesTable">
+<div class="card-header d-flex flex-between-center">
+<h6 class="mb-0">Cursos matriculados</h6>
+<div><button class="btn btn-falcon-default btn-sm me-2" type="button"><span class="fas fa-filter fs-11"></span><span class="d-none d-sm-inline-block ms-1 align-middle">Filtrar</span></button>
+<button class="btn btn-falcon-default btn-sm" type="button"><span class="fas fa-expand-arrows-alt fs-11"></span><span class="d-none d-sm-inline-block ms-1 align-middle">Expandir</span></button>
+</div>
+</div>
+<div class="card-body p-0">
+<div class="table-responsive scrollbar">
+<table class="table mb-0 fs-10 border-200 overflow-hidden table-enrolled-courses">
+<thead class="bg-body-tertiary font-sans-serif">
+<tr>
+<th class="text-800 fw-medium sort" data-sort="title">Título do curso </th>
+<th class="text-800 fw-medium sort" data-sort="trainer">Instrutor</th>
+<th class="text-800 fw-medium sort" data-sort="date">Matrícula</th>
+<th class="text-800 fw-medium sort" data-sort="time">Worked</th>
+<th class="text-800 fw-medium sort" data-sort="progress">Progress</th>
+<th class="text-800 fw-medium sort text-end" data-sort="price">Preço</th>
+<th class="text-800 fw-medium no-sort pe-1 align-middle data-table-row-action"></th>
+</tr>
+</thead>
+<tbody class="list">
+<tr class="btn-reveal-trigger fw-semi-bold">
+<td class="align-middle white-space-nowrap title" style="max-width: 23rem;">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/courses/course3.png" width="60"/><a class="stretched-link text-truncate" href="../#/curso" target="_parent">Ferramentas avançadas para design moderno</a></div>
+</td>
+<td class="align-middle text-nowrap trainer"><a class="text-800" href="../#/instrutor" target="_parent">Bill finger</a></td>
+<td class="align-middle date">01/10/21</td>
+<td class="align-middle time">12h:50m:00s</td>
+<td class="align-middle">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="43.72" class="progress rounded-3 worked" role="progressbar" style="height: 5px; width:5rem">
+<div class="progress-bar bg-progress-gradient rounded-pill" style="width: 75%"></div>
+</div>
+</td>
+<td class="align-middle text-end price">$39.99</td>
+<td class="align-middle text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown0" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown0" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger fw-semi-bold">
+<td class="align-middle white-space-nowrap title" style="max-width: 23rem;">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/courses/course8.png" width="60"/><a class="stretched-link text-truncate" href="../#/curso" target="_parent">Design de personagens: seu primeiro super-herói</a></div>
+</td>
+<td class="align-middle text-nowrap trainer"><a class="text-800" href="../#/instrutor" target="_parent">Bruce Timm</a></td>
+<td class="align-middle date">01/10/21</td>
+<td class="align-middle time">10h:40m:50s</td>
+<td class="align-middle">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="43.72" class="progress rounded-3 worked" role="progressbar" style="height: 5px; width:5rem">
+<div class="progress-bar bg-progress-gradient rounded-pill" style="width: 60%"></div>
+</div>
+</td>
+<td class="align-middle text-end price">$69.99</td>
+<td class="align-middle text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown1" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown1" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger fw-semi-bold">
+<td class="align-middle white-space-nowrap title" style="max-width: 23rem;">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/courses/course1.png" width="60"/><a class="stretched-link text-truncate" href="../#/curso" target="_parent">Oficina de roteiro: introdução aos clichês do setor</a></div>
+</td>
+<td class="align-middle text-nowrap trainer"><a class="text-800" href="../#/instrutor" target="_parent">Bill finger</a></td>
+<td class="align-middle date">01/10/21</td>
+<td class="align-middle time">12h:50m:00s</td>
+<td class="align-middle">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="43.72" class="progress rounded-3 worked" role="progressbar" style="height: 5px; width:5rem">
+<div class="progress-bar bg-progress-gradient rounded-pill" style="width: 55%"></div>
+</div>
+</td>
+<td class="align-middle text-end price">$69.55</td>
+<td class="align-middle text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown2" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown2" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger fw-semi-bold">
+<td class="align-middle white-space-nowrap title" style="max-width: 23rem;">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/courses/course5.png" width="60"/><a class="stretched-link text-truncate" href="../#/curso" target="_parent">Pintura abstrata: do zero ao domínio da técnica tradicional</a></div>
+</td>
+<td class="align-middle text-nowrap trainer"><a class="text-800" href="../#/instrutor" target="_parent">J. H. Williams III</a></td>
+<td class="align-middle date">03/09/21</td>
+<td class="align-middle time">38h:10m:09s</td>
+<td class="align-middle">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="43.72" class="progress rounded-3 worked" role="progressbar" style="height: 5px; width:5rem">
+<div class="progress-bar bg-progress-gradient rounded-pill" style="width: 85%"></div>
+</div>
+</td>
+<td class="align-middle text-end price">$45.49</td>
+<td class="align-middle text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown3" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown3" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger fw-semi-bold">
+<td class="align-middle white-space-nowrap title" style="max-width: 23rem;">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/courses/course7.png" width="60"/><a class="stretched-link text-truncate" href="../#/curso" target="_parent">Design de personagens: seu primeiro supervilão</a></div>
+</td>
+<td class="align-middle text-nowrap trainer"><a class="text-800" href="../#/instrutor" target="_parent">Bill finger</a></td>
+<td class="align-middle date">01/10/21</td>
+<td class="align-middle time">02h:29m:00s</td>
+<td class="align-middle">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="43.72" class="progress rounded-3 worked" role="progressbar" style="height: 5px; width:5rem">
+<div class="progress-bar bg-progress-gradient rounded-pill" style="width: 25%"></div>
+</div>
+</td>
+<td class="align-middle text-end price">$39.99</td>
+<td class="align-middle text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown4" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown4" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger fw-semi-bold">
+<td class="align-middle white-space-nowrap title" style="max-width: 23rem;">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/courses/course2.png" width="60"/><a class="stretched-link text-truncate" href="../#/curso" target="_parent">Composição em quadrinhos: leitura entre os quadros</a></div>
+</td>
+<td class="align-middle text-nowrap trainer"><a class="text-800" href="../#/instrutor" target="_parent">Bill finger</a></td>
+<td class="align-middle date">31/12/21</td>
+<td class="align-middle time">00h:50m:30s</td>
+<td class="align-middle">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="43.72" class="progress rounded-3 worked" role="progressbar" style="height: 5px; width:5rem">
+<div class="progress-bar bg-progress-gradient rounded-pill" style="width: 15%"></div>
+</div>
+</td>
+<td class="align-middle text-end price">$99.99</td>
+<td class="align-middle text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown5" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown5" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card-footer bg-body-tertiary py-2 text-center"><a class="btn btn-link btn-sm px-0 fw-medium" href="#!">Show all enrollments<span class="fas fa-chevron-right ms-1 fs-11"></span></a></div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="../vendor/echarts.min.js"></script>
+<script src="dayjs.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+</body>
+</html>

@@ -25,6 +25,7 @@ def e2e(browser):
     errors = []
     failed_resources = []
     registered_routes = {route["route"] for route in registry}
+    registered_routes.update("#/local-" + route["id"] for route in registry if route.get("referenceApp"))
     rendered_links = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda response: failed_resources.append(response.url) if response.status >= 400 else None)
@@ -54,7 +55,9 @@ def e2e(browser):
         except Exception as error:
             results.append(dict(id=name,passed=False,error=str(error)))
     def visit(slug):
-        page.goto(base+'/dist/#/'+slug)
+        entry=next((item for item in registry if item['id']==slug),None)
+        route='local-'+slug if entry and entry.get('referenceApp') else slug
+        page.goto(base+'/dist/#/'+route)
         expect(page.locator('#library-view h1')).to_be_visible()
     def search():
         visit('catalogo')
@@ -2779,14 +2782,14 @@ def e2e(browser):
     def previous_selections():
         tab=browser.new_page()
         try:
-            tab.goto(base+'/dist/#/loja')
+            tab.goto(base+'/dist/#/local-loja')
             tab.evaluate("""() => {
                 localStorage.setItem('library-selection-loja','[0]');
                 localStorage.setItem('library-selection-cursos','[0]');
             }""")
             tab.reload()
             expect(tab.locator('#commerce-count')).to_have_text('Carrinho: 1 item(ns).')
-            tab.goto(base+'/dist/#/aluno')
+            tab.goto(base+'/dist/#/local-aluno')
             expect(tab.locator('.learning-body')).to_contain_text('Acessibilidade digital')
             expect(tab.locator('.learning-body')).to_contain_text('0/3 aulas concluídas')
         finally:
@@ -2974,6 +2977,14 @@ def e2e(browser):
           lambda: check_reference_app(verify_email))
     check('Tema escuro: fundos e superfícies das páginas e dos painéis incorporados',
           lambda: check_reference_app(verify_dark_surfaces))
+    from catalog_reference_checks import verify_catalog_actions, verify_catalog_routes
+
+    def catalog_reference_routes():
+        check_reference_app(lambda tab, url: verify_catalog_routes(tab, url.removesuffix('#/'), registry))
+
+    check('Aplicativos Modelo UI: 22 páginas da referência', catalog_reference_routes)
+    check('Aplicativos Modelo UI: eventos, comércio eletrônico, cursos e Kanban',
+          lambda: check_reference_app(lambda tab, url: verify_catalog_actions(tab, url.removesuffix('#/'))))
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)
@@ -3238,7 +3249,7 @@ def e2e(browser):
         context=browser.new_context()
         page=context.new_page()
         try:
-            page.goto(base+'/dist/#/kanban')
+            page.goto(base+'/dist/#/local-kanban')
             page.locator('#lib-task').fill('Revisar processo teste')
             page.get_by_role('button',name='Adicionar',exact=True).click()
             edit=page.get_by_role('button',name='Editar cartão: Revisar processo teste')
@@ -3474,9 +3485,9 @@ def e2e(browser):
         context=browser.new_context(accept_downloads=True)
         tab=context.new_page()
         try:
-            tab.goto(base+'/dist/#/loja')
+            tab.goto(base+'/dist/#/local-loja')
             tab.get_by_role('button',name='Adicionar ao carrinho: Caderno institucional').click()
-            tab.goto(base+'/dist/#/finalizar-pedido')
+            tab.goto(base+'/dist/#/local-finalizar-pedido')
             tab.get_by_label('Modalidade de entrega').select_option('regular')
             tab.get_by_label('Forma de pagamento simulada').select_option('boleto')
             tab.get_by_label('Cupom',exact=True).fill('exemplo')
@@ -3491,7 +3502,7 @@ def e2e(browser):
             tab.get_by_label('Cupom',exact=True).fill('DEMO10')
             tab.get_by_role('button',name='Aplicar cupom').click()
             tab.get_by_role('button',name='Confirmar pedido fictício').click()
-            expect(tab).to_have_url(re.compile(r'#/pedido$'))
+            expect(tab).to_have_url(re.compile(r'#/local-pedido$'))
             expect(tab.locator('.checkout-totals')).to_contain_text('35,31')
             expect(tab.locator('.commerce-body')).to_contain_text('Entrega padrão')
             expect(tab.locator('.commerce-body')).to_contain_text('Boleto demonstrativo')
@@ -3502,7 +3513,7 @@ def e2e(browser):
                 tab.get_by_role('button',name='Baixar demonstrativo').click()
             invoice=captured.value.path().read_text()
             assert 'Boleto demonstrativo' in invoice and '35,31' in invoice and '2,49' in invoice
-            tab.goto(base+'/dist/#/pedidos')
+            tab.goto(base+'/dist/#/local-pedidos')
             expect(tab.locator('.commerce-body table')).to_contain_text('35,31')
             tab.evaluate("""() => {
               const key='library-commerce-demo', data=JSON.parse(localStorage.getItem(key));
@@ -3564,7 +3575,7 @@ def e2e(browser):
             page.goto(base+'/dist/'+route['route'])
             expect(navigation).to_have_count(1)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route['id']
-        visit('kanban')
+        page.goto(base+'/dist/#/kanban')
         page.reload()
         expect(navigation).to_have_count(1)
         sidebar=page.locator('#sidebar')

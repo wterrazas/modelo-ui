@@ -28,7 +28,7 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
   if(initialDate&&events[initialDate]?.length)focused=asDate(initialDate);
   const categoryOptions=categories.map(value=>`<option>${value}</option>`).join('');
   view.insertAdjacentHTML('beforeend',card('Agenda',`
-    ${page.id==='eventos'?'<p><a href="#/evento-novo">Criar evento com detalhes</a></p>':''}
+    ${page.id==='eventos'?'<p><a href="#/local-evento-novo">Criar evento com detalhes</a></p>':''}
     <div class="library-row agenda-controls"><label for="agenda-mode">Visualização</label>
     <select id="agenda-mode">${Object.entries(modes).map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select>
     <label for="agenda-filter">Categoria</label><select id="agenda-filter"><option value="">Todas</option>${categoryOptions}</select>
@@ -84,7 +84,7 @@ function banparaAgenda(view,page,{card,field,button,escape,read,save,normalize})
       const weekly=mode==='week', adjustable=weekly||mode==='day';
       return `<li${adjustable?'':' draggable="true"'} data-event-row="${reference}">
         ${weekly?`<div class="agenda-week-move" draggable="true">${details}</div>`:details}
-        ${page.id==='eventos'?`<a href="#/evento" data-event-link="${reference}">Inscrição e resumo</a>`:''}
+        ${page.id==='eventos'?`<a href="#/local-evento" data-event-link="${reference}">Inscrição e resumo</a>`:''}
         ${adjustable?durationControl(item,reference):''}</li>`;
     }).join('');
   }

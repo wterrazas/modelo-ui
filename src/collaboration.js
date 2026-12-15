@@ -47,7 +47,7 @@ function banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}) 
           ticket:fields.ticket,price:Math.round(Number(fields.price||0)*100)};
         if (!save(eventKey,{...events,[date]:[...group,record]})) return;
         save('event-focus',{date,index:group.length,id:record.id});
-        location.hash='#/evento';
+        location.hash='#/local-evento';
       };
     },
     evento() {

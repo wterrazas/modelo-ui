@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar curso · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="choices.css">
+  <link rel="stylesheet" href="flatpickr.css">
+  <link rel="stylesheet" href="dropzone.css">
+  <link rel="stylesheet" href="app-catalog.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard catalog-app" data-app-route="curso-novo">
+<div class="row g-lg-3 font-sans-serif">
+<div class="col-lg-8">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body z-1">
+<h3>Criar curso</h3>
+<p class="mb-0">Compartilhe seu conhecimento. Organize o curso, defina o preço e publique as aulas com o editor. <br/>ou <br class="d-lg-none"/>Quer editar um curso existente? Acesse <a href="../#/cursos" target="_parent">Seus cursos</a></p>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Informações do curso</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<form class="row gx-2">
+<div class="col-12 mb-3"><label class="form-label" for="course-name">Título do curso<span class="text-danger">*</span></label><input class="form-control" id="course-name" placeholder="Título do curso" required="required" type="text"/></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="course-category">Categoria<span class="text-danger">*</span></label><select class="form-select" id="course-category" name="course-category">
+<option>Selecione uma categoria</option>
+<option>Academia</option>
+<option>Arte e artesanato</option>
+<option>Design</option>
+<option>Desenvolvimento</option>
+<option>Finanças</option>
+<option>Marketing</option>
+<option>Música</option>
+<option>Estilo de vida</option>
+<option>Fotografia</option>
+<option>Miscellaneous</option>
+</select></div>
+<div class="col-sm-6 mb-3"><label class="form-label" for="course-subcategory">Subcategoria<span class="text-danger">*</span></label><select class="form-select" id="course-subcategory" name="course-sub-category">
+<option>Selecione uma subcategoria</option>
+<option>3D e animação</option>
+<option>Design arquitetônico</option>
+<option>Design gráfico</option>
+<option>Design de jogos</option>
+<option>Design de moda</option>
+<option>Ilustração</option>
+<option>Design de interface</option>
+<option>UX Design</option>
+<option>Web Design</option>
+<option>Outros…</option>
+</select></div>
+<div class="col-12 mb-3"><label class="form-label" for="course-tags">Etiquetas<span class="text-danger">*</span></label><input class="form-control js-choice" data-options='{"removeItemButton":true,"placeholder":true}' data-placeholder="Select upto 4 tags" id="course-tags" name="tags" required="required" size="1" type="text"/></div>
+<div class="col-12"><label class="form-label" for="course-description">Descrição do curso<span class="text-danger">*</span></label>
+<div class="create-course-description-textarea"><textarea class="tinymce d-none" data-tinymce="data-tinymce" id="course-description" name="course-description" required="required"></textarea></div>
+</div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Criar recursos</h5>
+</div>
+<div class="card-body p-0">
+<div class="table-responsive scrollbar">
+<table class="table table-borderless mb-0 fs-10 overflow-hidden">
+<tbody>
+<tr class="btn-reveal-trigger bg-body-tertiary">
+<td class="align-middle white-space-nowrap">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/lessons/intro.png" width="60"/>
+<div>
+<h5 class="fs-9 text-primary">Introdução<span data-bs-placement="top" data-bs-toggle="tooltip" title="Requisito atendido"><span class="text-primary fs-9 ms-2 fas fa-check-circle"></span></span></h5>
+<p class="fs-10 text-900 mb-0">Introdução e objetivos do curso</p>
+</div>
+</div>
+</td>
+<td class="align-middle white-space-nowrap fs-10 text-700">
+<p class="mb-1">1 Slide • 4 Minutes</p>
+<p class="mb-0">0 Tests</p>
+</td>
+<td class="align-middle white-space-nowrap text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown-0" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown-0" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td class="align-middle white-space-nowrap">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/lessons/chapter1.png" width="60"/>
+<div>
+<h5 class="fs-9 text-primary">Capítulo 1<span data-bs-placement="top" data-bs-toggle="tooltip" title="Requisito atendido"><span class="text-primary fs-9 ms-2 fas fa-check-circle"></span></span></h5>
+<p class="fs-10 text-900 mb-0">Primeiros passos no Photoshop</p>
+</div>
+</div>
+</td>
+<td class="align-middle white-space-nowrap fs-10 text-700">
+<p class="mb-1">3 Slide • 11 Minutes</p>
+<p class="mb-0">3 Tests</p>
+</td>
+<td class="align-middle white-space-nowrap text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown-1" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown-1" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger bg-body-tertiary">
+<td class="align-middle white-space-nowrap">
+<div class="d-flex gap-3 align-items-center position-relative"><img alt="" class="rounded-1 border border-200" src="assets/img/elearning/lessons/chapter2.png" width="60"/>
+<div>
+<h5 class="fs-9 text-primary">Capítulo 2<span data-bs-placement="top" data-bs-toggle="tooltip" title="A quantidade de slides e testes ainda não atende ao requisito"><span class="text-primary fs-9 ms-2 fas fa-exclamation-circle"></span></span></h5>
+<p class="fs-10 text-900 mb-0">Entendendo as camadas</p>
+</div>
+</div>
+</td>
+<td class="align-middle white-space-nowrap fs-10 text-700">
+<p class="mb-1">1 Slide • 3 Minutes</p>
+<p class="mb-0">0 Tests</p>
+</td>
+<td class="align-middle white-space-nowrap text-end">
+<div class="dropdown font-sans-serif position-static d-inline-block btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none float-end" data-boundary="window" data-bs-reference="parent" data-bs-toggle="dropdown" id="dropdown-2" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div aria-labelledby="dropdown-2" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Editar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Excluir</a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card-footer py-2 text-center"><a class="btn btn-link btn-sm px-0 fw-medium" href="#!"> <span class="fas fa-plus me-1 fs-11"></span>Adicionar capítulo</a></div>
+</div>
+<div class="card mb-3">
+<div class="card-header bg-body-tertiary">
+<h5 class="mb-0">Requisitos</h5>
+</div>
+<div class="card-body pt-0">
+<ul class="list-unstyled mb-0">
+<li>
+<div class="d-flex hover-actions-trigger align-items-center py-3"><span class="fas fa-grip-lines fs-11 text-secondary me-3"></span>
+<p class="mb-0 fs-10 me-6">O curso exige compreensão de inglês, pois as aulas de referência foram preparadas nesse idioma.</p>
+<div class="hover-actions end-0 top-50 translate-middle-y"><button aria-label="Editar" class="btn btn-link me-3 fs-11 p-0 text-700" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar"><span class="fas fa-pencil-alt"></span></button>
+<button aria-label="Remover" class="btn btn-tertiary icon-item rounded-3 fs-11 icon-item-sm" data-bs-placement="top" data-bs-toggle="tooltip" title="Remover"><span class="fas fa-times"></span></button>
+</div>
+</div>
+</li>
+<li>
+<div class="d-flex hover-actions-trigger align-items-center py-3 border-top border-300"><span class="fas fa-grip-lines fs-11 text-secondary me-3"></span>
+<p class="mb-0 fs-10 me-6">As habilidades a seguir ajudam a acompanhar o curso. Quem está começando também pode praticá-las ao longo das aulas.</p>
+<div class="hover-actions end-0 top-50 translate-middle-y"><button aria-label="Editar" class="btn btn-link me-3 fs-11 p-0 text-700" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar"><span class="fas fa-pencil-alt"></span></button>
+<button aria-label="Remover" class="btn btn-tertiary icon-item rounded-3 fs-11 icon-item-sm" data-bs-placement="top" data-bs-toggle="tooltip" title="Remover"><span class="fas fa-times"></span></button>
+</div>
+</div>
+</li>
+</ul>
+<div class="position-relative focus-actions-trigger"><input class="form-control" placeholder="Adicionar outro requisito…" type="text"/>
+<div class="position-absolute end-0 top-50 translate-middle focus-actions"><button class="btn btn-link btn-sm p-0 text-700 me-2"><span class="fas fa-arrow-right"></span></button></div>
+</div>
+</div>
+</div>
+<div class="card mb-3 mb-lg-0">
+<div class="card-header bg-body-tertiary">
+<h5 class="mb-0">Objetivos e recursos do curso</h5>
+</div>
+<div class="card-body"> <label class="mb-3 form-label lh-1" for="course-goal">Objetivos do curso <span class="text-danger">*</span></label>
+<ul class="list-unstyled mb-0">
+<li>
+<div class="d-flex py-3 hover-actions-trigger align-items-center border-top border-300"><span class="fas fa-grip-lines fs-11 text-secondary me-3"></span>
+<p class="mb-0 fs-10 me-6">Qual ferramenta é mais indicada para cada trabalho.</p>
+<div class="hover-actions end-0 top-50 translate-middle-y"><button aria-label="Editar" class="btn btn-link me-3 fs-11 p-0 text-700" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar"><span class="fas fa-pencil-alt"></span></button>
+<button aria-label="Remover" class="btn btn-tertiary icon-item rounded-3 fs-11 icon-item-sm" data-bs-placement="top" data-bs-toggle="tooltip" title="Remover"><span class="fas fa-times"></span></button>
+</div>
+</div>
+</li>
+<li>
+<div class="d-flex py-3 hover-actions-trigger align-items-center border-top border-300"><span class="fas fa-grip-lines fs-11 text-secondary me-3"></span>
+<p class="mb-0 fs-10 me-6">Como aproveitar críticas para melhorar.</p>
+<div class="hover-actions end-0 top-50 translate-middle-y"><button aria-label="Editar" class="btn btn-link me-3 fs-11 p-0 text-700" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar"><span class="fas fa-pencil-alt"></span></button>
+<button aria-label="Remover" class="btn btn-tertiary icon-item rounded-3 fs-11 icon-item-sm" data-bs-placement="top" data-bs-toggle="tooltip" title="Remover"><span class="fas fa-times"></span></button>
+</div>
+</div>
+</li>
+</ul>
+<div class="position-relative mb-4 focus-actions-trigger"><input class="form-control" id="course-goal" placeholder="Adicionar outro objetivo…" type="text"/>
+<div class="position-absolute end-0 top-50 translate-middle focus-actions"><button class="btn btn-link btn-sm p-0 text-700 me-2"><span class="fas fa-arrow-right"></span></button></div>
+</div>
+<div class="d-flex flex-between-center mb-2"><label class="mb-0 lh-1" for="course-features">Recursos principais<span class="text-danger">*</span></label><button class="btn btn-link btn-sm fw-medium p-0" type="button">Adicionar</button></div><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="course-features" multiple="multiple" name="features" size="1">
+<option value="">Selecione os recursos…</option>
+<option>13 horas de videoaulas</option>
+<option>Acesso a 12 artigos premium</option>
+<option>11 recursos para baixar</option>
+<option>Conteúdo adaptado a celular, tablet e TV </option>
+</select>
+</div>
+</div>
+</div>
+<div class="col-lg-4">
+<div class="sticky-sidebar top-navbar-height d-flex flex-column">
+<div class="card mb-lg-3 order-lg-0 order-1">
+<div class="card-header py-2 d-flex flex-between-center">
+<h5 class="mb-0">Publique seu curso</h5><a class="btn btn-link btn-sm text-secondary px-0" href="#!"><span class="fw-medium d-lg-none d-xxl-inline-block">Prévia</span><span class="fas fa-external-link-alt fs-11 ms-2"></span></a>
+</div>
+<div class="card-body bg-body-tertiary">
+<ul class="list-unstyled fs-10 mb-0">
+<li class="mb-2 hover-actions-trigger"><span class="fas fa-file me-2"></span><span class="ms-1">Condição: </span><span class="text-800 fw-medium me-2">Rascunho</span><a class="btn btn-link btn-sm p-0 lh-sm hover-actions" href="#!">Editar</a></li>
+<li class="mb-2 hover-actions-trigger"><span class="fas fa-unlock-alt me-2"></span><span class="ms-1">Privacidade: </span><span class="text-800 fw-medium me-2">Público</span><a class="btn btn-link btn-sm p-0 lh-sm hover-actions" href="#!">Editar</a></li>
+<li class="mb-2 hover-actions-trigger"><span class="fas fa-globe me-2"></span><span class="ms-1">Visibilidade: </span><span class="text-800 fw-medium me-2">Busca global</span><a class="btn btn-link btn-sm p-0 lh-sm hover-actions" href="#!">Editar</a></li>
+<li class="hover-actions-trigger"><span class="fas fa-clock me-2"></span><span class="ms-1">Publicação: </span><span class="text-800 fw-medium me-2">Agora</span><a class="btn btn-link btn-sm p-0 lh-sm hover-actions" href="#!">Editar</a></li>
+</ul>
+</div>
+<div class="card-footer py-2" id="course-publish-btn">
+<div class="row flex-between-center g-0">
+<div class="col-auto"><a class="btn btn-link btn-sm text-secondary fw-medium px-0" href="#!">Salvar rascunho</a></div>
+<div class="col-auto"><button class="btn btn-primary btn-md px-xxl-5 px-4 fw-medium" type="submit">Publicar</button></div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Enviar foto de capa <span data-bs-placement="top" data-bs-toggle="tooltip" title="Adicionar foto de capa"><span class="fas fa-info-circle text-primary fs-9 ms-2"></span></span></h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<form class="dropzone dropzone-single p-0" data-dropzone="data-dropzone" data-options='{"maxFiles":1,"acceptedFiles":"image/*"}'>
+<div class="fallback"><input name="file" type="file"/></div>
+<div class="dz-preview dz-preview-single">
+<div class="dz-preview-cover dz-complete"><img alt="" class="dz-preview-img" data-dz-thumbnail="" src="assets/img/generic/image-file-2.png"/><a class="dz-remove text-danger" data-dz-remove="data-dz-remove" href="#!"><span class="fas fa-times"></span></a>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+<div class="dz-errormessage m-1"><span data-dz-errormessage="data-dz-errormessage"></span></div>
+</div>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+</div>
+<div class="dz-message fs-10" data-dz-message="data-dz-message"><img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="20"/><span class="d-none d-lg-inline">Arraste a imagem para cá<br/>ou </span><span class="btn btn-link p-0 fs-10">Procurar</span></div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Enviar vídeo de prévia<span data-bs-placement="top" data-bs-toggle="tooltip" title="Enviar vídeo de prévia"><span class="fas fa-info-circle text-primary fs-9 ms-2"></span></span></h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<form class="dropzone dropzone-single p-0" data-dropzone="data-dropzone" data-options='{"maxFiles":1,"acceptedFiles":".mp4,.mkv,.avi"}'>
+<div class="fallback"><input accept="video/*" type="file"/></div>
+<div class="dz-preview dz-preview-single">
+<div class="dz-preview-cover dz-complete"><video class="dz-preview-img" controls="controls" data-dz-thumbnail=""></video><a class="dz-remove text-danger" data-dz-remove="data-dz-remove" href="#!"><span class="fas fa-times"></span></a>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+<div class="dz-errormessage m-1 text-center"><span data-dz-errormessage="data-dz-errormessage"></span></div>
+</div>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+</div>
+<div class="dz-message fs-10" data-dz-message="data-dz-message"><img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="20"/><span class="d-none d-lg-inline">Arraste o arquivo .mp4 ou .mkv para cá<br/>ou </span><span class="btn btn-link p-0 fs-10">Procurar</span></div>
+</form><label class="form-label mt-3" for="video-link">or, paste youtube link here</label>
+<div class="position-relative"><input class="form-control" id="video-link" placeholder="youtu.be/xXxxXxXXxxX" type="url"/>
+<div class="position-absolute top-50 end-0 translate-middle-y lh-1 me-2"><span class="fas fa-link text-400 me-1"></span></div>
+</div>
+</div>
+</div>
+<div class="card mb-3 mb-lg-0">
+<div class="card-header">
+<h5 class="mb-0">Definir preços</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="row gx-2">
+<div class="col-12 mb-3"><label class="form-label" for="base-price">Preço base <span data-bs-placement="top" data-bs-toggle="tooltip" title="Preço regular do curso"><span class="fas fa-question-circle text-primary fs-10 ms-1"></span></span></label><input class="form-control" id="base-price" placeholder="" type="text"/></div>
+<div class="col-12"><label class="form-label" for="discounted-price">Preço com desconto <span data-bs-placement="top" data-bs-toggle="tooltip" title="Preço promocional do curso"><span class="fas fa-question-circle text-primary fs-10 ms-1"></span></span></label><input class="form-control" id="discounted-price" placeholder="" type="text"/></div>
+<div class="text-end"> <a class="fs-10 fw-medium" data-bs-toggle="modal" href="#schedule-discount-modal">Agendar desconto</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card rounded-0 bottom-bar d-lg-none" data-bottom-bar='{"target":"course-publish-btn","breakPoint":"lg"}'>
+<div class="card-body py-2 px-0">
+<div class="container">
+<div class="row flex-between-center g-0">
+<div class="col-auto"><a class="btn btn-link btn-sm text-secondary fw-medium px-0" href="#!">Salvar rascunho</a></div>
+<div class="col-auto"><button class="btn btn-primary btn-md px-5 fw-medium" type="submit">Publicar</button></div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" aria-labelledby="schedule-discount-modal-label" class="modal fade" id="schedule-discount-modal" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+<div class="modal-content">
+<div class="modal-header d-flex align-items-center border-bottom px-4">
+<h4 class="mb-0" id="schedule-discount-modal-label">Agendar desconto </h4>
+</div>
+<div class="modal-body p-4 bg-body-tertiary">
+<form class="row gx-3">
+<div class="col-lg-6 mb-3"><label class="form-label" for="time-zone">Fuso horário</label><select class="form-select" id="time-zone">
+<option>GMT-12:00 Etc/GMT-12</option>
+<option>GMT-11:00 Etc/GMT-11</option>
+<option>GMT-11:00 Pacific/Midway</option>
+<option>GMT-10:00 America/Adak</option>
+<option>GMT-09:00 America/Anchorage</option>
+<option>GMT-09:00 Pacific/Gambier</option>
+<option>GMT-08:00 America/Dawson_Creek</option>
+<option>GMT-08:00 America/Ensenada</option>
+<option>GMT-08:00 America/Los_Angeles</option>
+<option>GMT-07:00 America/Chihuahua</option>
+<option>GMT-07:00 America/Denver</option>
+<option>GMT-06:00 America/Belize</option>
+<option>GMT-06:00 America/Cancun</option>
+<option>GMT-06:00 America/Chicago</option>
+<option>GMT-06:00 Chile/EasterIsland</option>
+<option>GMT-05:00 America/Bogota</option>
+<option>GMT-05:00 America/Havana</option>
+<option>GMT-05:00 America/New_York</option>
+<option>GMT-04:30 America/Caracas</option>
+<option>GMT-04:00 America/Campo_Grande</option>
+<option>GMT-04:00 America/Glace_Bay</option>
+<option>GMT-04:00 America/Goose_Bay</option>
+<option>GMT-04:00 America/Santiago</option>
+<option>GMT-04:00 America/La_Paz</option>
+<option>GMT-03:00 America/Argentina/Buenos_Aires</option>
+<option>GMT-03:00 America/Montevideo</option>
+<option>GMT-03:00 America/Araguaina</option>
+<option>GMT-03:00 America/Godthab</option>
+<option>GMT-03:00 America/Miquelon</option>
+<option>GMT-03:00 America/Sao_Paulo</option>
+<option>GMT-03:30 America/St_Johns</option>
+<option>GMT-02:00 America/Noronha</option>
+<option>GMT-01:00 Atlantic/Cape_Verde</option>
+<option>GMT Europe/Belfast</option>
+<option>GMT Africa/Abidjan</option>
+<option>GMT Europe/Dublin</option>
+<option>GMT Europe/Lisbon</option>
+<option>GMT Europe/London</option>
+<option>UTC UTC</option>
+<option>GMT+01:00 Africa/Algiers</option>
+<option>GMT+01:00 Africa/Windhoek</option>
+<option>GMT+01:00 Atlantic/Azores</option>
+<option>GMT+01:00 Atlantic/Stanley</option>
+<option>GMT+01:00 Europe/Amsterdam</option>
+<option>GMT+01:00 Europe/Belgrade</option>
+<option>GMT+01:00 Europe/Brussels</option>
+<option>GMT+02:00 Africa/Cairo</option>
+<option>GMT+02:00 Africa/Blantyre</option>
+<option>GMT+02:00 Asia/Beirut</option>
+<option>GMT+02:00 Asia/Damascus</option>
+<option>GMT+02:00 Asia/Gaza</option>
+<option>GMT+02:00 Asia/Jerusalem</option>
+<option>GMT+03:00 Africa/Addis_Ababa</option>
+<option>GMT+03:00 Asia/Riyadh89</option>
+<option>GMT+03:00 Europe/Minsk</option>
+<option>GMT+03:30 Asia/Tehran</option>
+<option>GMT+04:00 Asia/Dubai</option>
+<option>GMT+04:00 Asia/Yerevan</option>
+<option>GMT+04:00 Europe/Moscow</option>
+<option>GMT+04:30 Asia/Kabul</option>
+<option>GMT+05:00 Asia/Tashkent</option>
+<option>GMT+05:30 Asia/Kolkata</option>
+<option>GMT+05:45 Asia/Katmandu</option>
+<option>GMT+06:00 Asia/Dhaka</option>
+<option>GMT+06:00 Asia/Yekaterinburg</option>
+<option>GMT+06:30 Asia/Rangoon</option>
+<option>GMT+07:00 Asia/Bangkok</option>
+<option>GMT+07:00 Asia/Novosibirsk</option>
+<option>GMT+08:00 Etc/GMT+8</option>
+<option>GMT+08:00 Asia/Hong_Kong</option>
+<option>GMT+08:00 Asia/Krasnoyarsk</option>
+<option>GMT+08:00 Australia/Perth</option>
+<option>GMT+08:45 Australia/Eucla</option>
+<option>GMT+09:00 Asia/Irkutsk</option>
+<option>GMT+09:00 Asia/Seoul</option>
+<option>GMT+09:00 Asia/Tokyo</option>
+<option>GMT+09:30 Australia/Adelaide</option>
+<option>GMT+09:30 Australia/Darwin</option>
+<option>GMT+09:30 Pacific/Marquesas</option>
+<option>GMT+10:00 Etc/GMT+10</option>
+<option>GMT+10:00 Australia/Brisbane</option>
+<option>GMT+10:00 Australia/Hobart</option>
+<option>GMT+10:00 Asia/Yakutsk</option>
+<option>GMT+10:30 Australia/Lord_Howe</option>
+<option>GMT+11:00 Asia/Vladivostok</option>
+<option>GMT+11:30 Pacific/Norfolk</option>
+<option>GMT+12:00 Etc/GMT+12</option>
+<option>GMT+12:00 Asia/Anadyr</option>
+<option>GMT+12:00 Asia/Magadan</option>
+<option>GMT+12:00 Pacific/Auckland</option>
+<option>GMT+12:45 Pacific/Chatham</option>
+<option>GMT+13:00 Pacific/Tongatapu</option>
+<option>GMT+14:00 Pacific/Kiritimati</option>
+</select></div>
+<div class="col-lg-6"></div>
+<div class="col-lg-6 mb-3"><label class="form-label" for="start-date">Data de início</label><input class="form-control datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="start-date" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-lg-6 mb-3"><label class="form-label" for="start-time">Horário de início</label><input class="form-control datetimepicker" data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' id="start-time" placeholder="23 : 45" type="text"/></div>
+<div class="col-lg-6 mb-3"><label class="form-label" for="end-date">Data de término</label><input class="form-control datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="end-date" placeholder="dd/mm/yyyy" type="text"/></div>
+<div class="col-lg-6 mb-3"><label class="form-label" for="end-time">Horário de término</label><input class="form-control datetimepicker" data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' id="end-time" placeholder="23 : 45" type="text"/></div>
+</form>
+</div>
+<div class="modal-footer border-top text-start py-2 px-4 d-flex justify-content-end"><button class="btn btn-outline-secondary btn-md" data-bs-dismiss="modal"> <span class="fas fa-times me-1 fs-10"></span>Cancelar</button>
+<button class="btn btn-primary btn-md ms-2" type="submit"> <span class="fas fa-check me-1 fs-10"></span>Confirm</button>
+</div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="tinymce/tinymce.min.js"></script>
+  <script src="choices.js"></script>
+  <script src="flatpickr.js"></script>
+  <script src="dropzone.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="tinymce-pt-br.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+</body>
+</html>

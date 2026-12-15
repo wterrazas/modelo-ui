@@ -465,8 +465,8 @@
     operacoes: ['Fila de operações', ['Conciliação diária','Conferência de lançamentos','Validação de relatório'], '#/consulta', 'Consultar fila'],
     analytics: ['Canais de acesso', ['Portal interno','Busca','Links diretos'], '#/graficos', 'Explorar gráficos'],
     crm: ['Etapas do relacionamento', ['Contato inicial','Proposta enviada','Retorno agendado'], '#/cadastro', 'Abrir cadastro'],
-    comercio: ['Operações da loja', ['Pedidos','Itens em seleção','Catálogo'], '#/loja', 'Abrir catálogo'],
-    lms: ['Cursos disponíveis', ['Acessibilidade digital','Introdução a processos','Design de interfaces'], '#/cursos', 'Consultar cursos'],
+    comercio: ['Operações da loja', ['Pedidos','Itens em seleção','Catálogo'], '#/local-loja', 'Abrir catálogo'],
+    lms: ['Cursos disponíveis', ['Acessibilidade digital','Introdução a processos','Design de interfaces'], '#/local-cursos', 'Consultar cursos'],
     gestao: ['Projetos e entregas', ['Relatórios internos','Portal de serviços','Documentação técnica'], '#/processos', 'Abrir processos'],
     saas: ['Planos em uso', ['Essencial','Equipe','Gestão'], '#/precos', 'Consultar planos'],
     suporte: ['Filas de atendimento', ['Acesso e permissões','Ferramentas internas','Equipamentos'], '#/chamados', 'Consultar chamados']
@@ -502,7 +502,7 @@
     mensagem:'email-email-detail', 'email-redigir':'email-compose'
   };
   function embeddedApp(page) {
-    const app = falconApps[page.id];
+    const app = page.referenceApp || falconApps[page.id];
     view.insertAdjacentHTML('beforeend',
       `<iframe class="widget-reference ${app}-app" src="falcon-widgets/${app}.html" title="${escape(page.title)}" height="820"></iframe>`);
   }
@@ -791,7 +791,7 @@
   function layout(page) {
     const examples=[
       ['Visão do dia','Indicadores de atendimento e pendências.','#/operacoes'],
-      ['Tarefas em andamento','Encaminhe atividades entre etapas de trabalho.','#/kanban'],
+      ['Tarefas em andamento','Encaminhe atividades entre etapas de trabalho.','#/local-kanban'],
       ['Agenda de atendimento','Acompanhe compromissos e reuniões.','#/calendario']
     ];
     const items=examples.map(([title,text,href])=>card(title,`<p>${text}</p><a href="${href}">Abrir ${title.toLowerCase()}</a>`));
@@ -1103,13 +1103,14 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     const loginModal = hash === '#/login-modal';
     const page=pages.find(candidate=>candidate.route===(loginModal ? '#/login' : hash));
     const emptyTitle = menuPlaceholders.get(hash);
-    const title=emptyTitle || page?.title || 'Página não encontrada';
+    const title=emptyTitle || page?.displayTitle || page?.title || 'Página não encontrada';
     document.title=title+' | Modelo Banpará';
     view.innerHTML=`<div class="pageheading"><div class="breadcrumbs" role="navigation" aria-label="Localização"><a href="#inicio">Início</a> / <a href="#/catalogo">Catálogo</a>${page?' / '+escape(page.group):''}</div>
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;
-    if (Object.hasOwn(falconDashboards, page?.id) || Object.hasOwn(falconApps, page?.id)) one('.pageheading').classList.add('util-sr-only');
+    if (Object.hasOwn(falconDashboards, page?.id) || Object.hasOwn(falconApps, page?.id) || page?.referenceApp) one('.pageheading').classList.add('util-sr-only');
     if (page) {
-      (renderers[page.kind] || simple)(page);
+      if (page.referenceApp) embeddedApp(page);
+      else (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});
       banparaTableExamples(view,page,{card});
       banparaActionExamples(view,page,{card});
@@ -1140,6 +1141,9 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     [pages,tokens,components,coverageData,sidebarIcons,sidebarMenu]=await Promise.all([
       asset('page-registry.json'),asset('design-tokens.json'),asset('component-registry.json'),
       asset('coverage.json').catch(()=>null),asset('sidebar-icons.json'),asset('sidebar-menu.json')]);
+    pages=pages.flatMap(page=>page.referenceApp ? [page,{
+      ...page, referenceApp:undefined, route:'#/local-'+page.id, displayTitle:page.title, title:page.title+' · versão local'
+    }] : [page]);
     const navigation=document.querySelector('#sidebar nav');
     const originalLinks=[...navigation.querySelectorAll('a')].map(anchor=>({title:anchor.textContent.trim(),route:anchor.hash}));
     mountSidebar(navigation, sidebarIcons, sidebarMenu);
@@ -1217,6 +1221,12 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
         setMenu(false,true);
       }
     });
+    view.addEventListener('click',event=>{
+      if (!location.hash.startsWith('#/local-')) return;
+      const anchor=event.target.closest('a');
+      const entry=pages.find(page=>page.referenceApp && page.route===anchor?.hash);
+      if (entry) anchor.href='#/local-'+entry.id;
+    },true);
     sidebar.addEventListener('click',event=>{
       const anchor = event.target.closest('nav a');
       if (!anchor) return;

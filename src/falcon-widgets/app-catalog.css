@@ -1,0 +1,8 @@
+.catalog-app > .row{--falcon-gutter-x:1rem}
+.catalog-app .kanban-container{overflow-x:auto;max-width:100%}
+.catalog-app .kanban-items-container{min-height:4rem;max-height:64vh;overflow:auto}
+.catalog-app :where(img,video){max-width:100%}
+.catalog-app :focus-visible{outline:2px solid var(--falcon-primary);outline-offset:2px}
+.catalog-app .hover-actions-trigger:focus-within .hover-actions{opacity:1}
+:root[data-bs-theme="dark"] .catalog-app .choices__inner,
+:root[data-bs-theme="dark"] .catalog-app .choices__list--dropdown{background:var(--card);color:var(--text);border-color:var(--line)}
