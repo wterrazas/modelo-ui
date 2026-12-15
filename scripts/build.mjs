@@ -32,6 +32,7 @@ const sidebarGlyphs = Object.entries(sidebarIcons).map(([item, name]) => {
   return [item, glyph];
 });
 await writeFile('dist/sidebar-icons.json', JSON.stringify(Object.fromEntries(sidebarGlyphs)));
+await cp('src/sidebar-menu.json', 'dist/sidebar-menu.json');
 
 await cp('media','dist/media',{recursive:true});
 await cp('src/falcon-widgets','dist/falcon-widgets',{recursive:true});

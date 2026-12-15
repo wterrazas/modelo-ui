@@ -1040,56 +1040,26 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:page=>{serviceMap();if(page.id==='mapas')banparaLeafletExample(view,{card});}, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),
     messages:()=>banparaChat(view,{card,button,escape,read,save,normalize}), mail:page=>banparaMailbox(view,page,{card,escape,read,save,normalize}), builder:()=>banparaPageBuilder(view,{card,escape,read,save,copy,download,tokens}), playground:()=>banparaPlayground(view,{card,escape,copy,download,tokens}), tokens:tokensPage, catalog, coverage};
 
-  function mountSidebar(navigation, icons) {
-    const groups = Object.groupBy(pages, page => page.group);
-    const icon = key => {
+  const menuPlaceholders = new Map();
+  let selectedMenuLink;
+
+  function mountSidebar(navigation, icons, sections) {
+    const menuIcon = key => {
       const glyph = icons[key];
       return Number.isInteger(glyph) ? `<span class="navicon sidebar-icon" aria-hidden="true">${String.fromCodePoint(glyph)}</span>` : '';
     };
-    const menuLink = ({id, route, title}) => `<a href="${route}">${icon(id)}<span>${escape(title)}</span></a>`;
-    const section = (title, key, entries) => `<details name="sidebar-sections">
-      <summary>${icon(key)}<span>${escape(title)}</span></summary>
-      <div class="nav-sublinks">${entries}</div>
-    </details>`;
-    const group = (name, title = name) => section(title, name, groups[name].map(menuLink).join(''));
-    const dashboardLabels = {
-      operacoes: 'Default', comercio: 'E commerce', lms: 'LMS',
-      gestao: 'Management', suporte: 'Support desk'
+    const renderItem = item => {
+      const badge = item.badge ? `<small class="sidebar-badge">${escape(item.badge)}</small>` : '';
+      const label = menuIcon(item.icon) + `<span>${escape(item.label)}</span>` + badge;
+      if (item.items) return `<details><summary>${label}</summary>
+        <div class="nav-sublinks">${item.items.map(renderItem).join('')}</div></details>`;
+      if (item.empty) menuPlaceholders.set(item.route, item.label);
+      return `<a href="${escape(item.route)}">${label}</a>`;
     };
-    const originalDashboard = navigation.querySelector('a[href="#inicio"]');
-    originalDashboard.outerHTML = section('Dashboards', 'Dashboards',
-      menuLink({id:'inicio', route:'#inicio', title:'Original'}) +
-      groups.Dashboards.map(page => menuLink({...page, title: dashboardLabels[page.id] ?? page.title})).join(''));
-    const [, library, development] = navigation.querySelectorAll('.navlabel');
-    const libraryPages = groups.Biblioteca.filter(page => !['formularios','tabelas','graficos'].includes(page.id));
-
-    for (const [id, title, entries] of [
-      ['componentes','Componentes',libraryPages],
-      ['formularios','Formulários',[pages.find(page=>page.id==='formularios'),...groups.Formulários]],
-      ['tabelas','Tabelas',[pages.find(page=>page.id==='tabelas'),...groups.Tabelas]],
-      ['graficos','Gráficos',[pages.find(page=>page.id==='graficos'),...groups.Gráficos]]
-    ]) {
-      const original = navigation.querySelector(`a[href="#${id}"]`);
-      original.outerHTML = section(title, id,
-        menuLink({id, route:`#${id}`, title:'Visão geral'}) + entries.map(menuLink).join(''));
-    }
     navigation.setAttribute('aria-label','Menu principal');
-    library.insertAdjacentHTML('beforebegin', [
-      ...groups['Visão geral'].filter(page=>page.kind!=='home').map(menuLink),
-      group('Aplicações')
-    ].join(''));
-    development.insertAdjacentHTML('beforebegin', [
-      group('Componentes de interface'),group('Páginas e layouts'),
-      group('Templates corporativos'),group('Autenticação'),
-      group('Utilitários CSS'),group('Loja demonstrativa'),
-      group('Aprendizagem'),group('Central de suporte'),group('Ícones')
-    ].join(''));
-    navigation.insertAdjacentHTML('beforeend',group('Desenvolvimento','Ferramentas e guias'));
-    navigation.querySelectorAll('a > .navicon:not(.sidebar-icon)').forEach(element=>{
-      element.setAttribute('aria-hidden','true');
-      const glyph = icon(element.parentElement.hash.slice(1));
-      if (glyph) element.outerHTML = glyph;
-    });
+    navigation.innerHTML = sections.map(section =>
+      `${section.label ? `<div class="navlabel">${escape(section.label)}</div>` : ''}
+       ${section.items.map(renderItem).join('')}`).join('');
   }
 
   function route(focusHeading = true) {
@@ -1098,22 +1068,27 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     const expanded=hash.startsWith('#/');
     home.hidden=expanded;
     view.hidden=!expanded;
-    document.querySelectorAll('#sidebar nav a').forEach(anchor=>{
-      const current=anchor.hash === (hash || '#inicio');
-      anchor.classList.toggle('active',current);
-      if (current) {
-        anchor.setAttribute('aria-current','page');
-        const section = anchor.closest('details');
-        if (section) section.open = true;
-      } else anchor.removeAttribute('aria-current');
-    });
+    const links = [...document.querySelectorAll('#sidebar nav a')];
+    const activeHash = hash || '#inicio';
+    const active = selectedMenuLink?.hash === activeHash ? selectedMenuLink :
+      links.find(anchor => anchor.hash === activeHash);
+    for (const anchor of links) {
+      anchor.classList.toggle('active', anchor === active);
+      if (anchor === active) anchor.setAttribute('aria-current','page');
+      else anchor.removeAttribute('aria-current');
+    }
+    for (let group = active?.closest('details'); group; group = group.parentElement.closest('details')) {
+      group.open = true;
+    }
     if (!expanded) {
       document.title='Modelo Banpará - Interactive UI Library';
       if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
       return;
     }
-    const page=pages.find(candidate=>candidate.route===hash);
-    const title=page?.title || 'Página não encontrada';
+    const loginModal = hash === '#/login-modal';
+    const page=pages.find(candidate=>candidate.route===(loginModal ? '#/login' : hash));
+    const emptyTitle = menuPlaceholders.get(hash);
+    const title=emptyTitle || page?.title || 'Página não encontrada';
     document.title=title+' | Modelo Banpará';
     view.innerHTML=`<div class="pageheading"><div class="breadcrumbs" role="navigation" aria-label="Localização"><a href="#inicio">Início</a> / <a href="#/catalogo">Catálogo</a>${page?' / '+escape(page.group):''}</div>
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;
@@ -1133,7 +1108,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
           </div>`));
       }
     }
-    else errorPage({id:'erro-404'});
+    else if (!emptyTitle) errorPage({id:'erro-404'});
     const destination=section && document.getElementById(section[1]);
     if(destination){
       destination.focus({preventScroll:true});
@@ -1141,17 +1116,18 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       return;
     }
     if (focusHeading) one('h1').focus({preventScroll:true});
+    if (loginModal) one('#auth-open-dialog')?.click();
     window.scrollTo({top:0,behavior:'instant'});
   }
 
   async function start() {
-    let sidebarIcons;
-    [pages,tokens,components,coverageData,sidebarIcons]=await Promise.all([
+    let sidebarIcons, sidebarMenu;
+    [pages,tokens,components,coverageData,sidebarIcons,sidebarMenu]=await Promise.all([
       asset('page-registry.json'),asset('design-tokens.json'),asset('component-registry.json'),
-      asset('coverage.json').catch(()=>null),asset('sidebar-icons.json').catch(()=>({}))]);
+      asset('coverage.json').catch(()=>null),asset('sidebar-icons.json'),asset('sidebar-menu.json')]);
     const navigation=document.querySelector('#sidebar nav');
     const originalLinks=[...navigation.querySelectorAll('a')].map(anchor=>({title:anchor.textContent.trim(),route:anchor.hash}));
-    mountSidebar(navigation, sidebarIcons);
+    mountSidebar(navigation, sidebarIcons, sidebarMenu);
     const entries=[...originalLinks,...pages];
     const aliases={calendario:'calendar agenda',tabelas:'table grid registros',formularios:'form validation',botoes:'button actions',
       cadastro:'registration',consulta:'search records',preferencias:'settings theme dark claro escuro',
@@ -1227,7 +1203,12 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       }
     });
     sidebar.addEventListener('click',event=>{
-      if(event.target.closest('a') && mobile.matches)setMenu(false,true);
+      const anchor = event.target.closest('nav a');
+      if (!anchor) return;
+      selectedMenuLink = anchor;
+      if (mobile.matches) setMenu(false,true);
+      if (anchor.hash === location.hash) route();
+
     });
     window.addEventListener('hashchange',()=>{
       setMenu(false);

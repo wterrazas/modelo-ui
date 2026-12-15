@@ -1,0 +1,1402 @@
+[
+  {
+    "label": "",
+    "items": [
+      {
+        "label": "Dashboards",
+        "key": "dashboard",
+        "items": [
+          {
+            "label": "Original",
+            "route": "#inicio"
+          },
+          {
+            "label": "Default",
+            "source": "index.html",
+            "route": "#/operacoes"
+          },
+          {
+            "label": "Analytics",
+            "source": "dashboard/analytics.html",
+            "route": "#/analytics"
+          },
+          {
+            "label": "CRM",
+            "source": "dashboard/crm.html",
+            "route": "#/crm"
+          },
+          {
+            "label": "E commerce",
+            "source": "dashboard/e-commerce.html",
+            "route": "#/comercio"
+          },
+          {
+            "label": "LMS",
+            "source": "dashboard/lms.html",
+            "route": "#/lms"
+          },
+          {
+            "label": "Management",
+            "source": "dashboard/project-management.html",
+            "route": "#/gestao"
+          },
+          {
+            "label": "SaaS",
+            "source": "dashboard/saas.html",
+            "route": "#/saas"
+          },
+          {
+            "label": "Support desk",
+            "source": "dashboard/support-desk.html",
+            "route": "#/suporte"
+          }
+        ],
+        "icon": "falcon-dashboard"
+      }
+    ]
+  },
+  {
+    "label": "App",
+    "items": [
+      {
+        "label": "Calendar",
+        "source": "app/calendar.html",
+        "route": "#/calendario",
+        "icon": "calendario"
+      },
+      {
+        "label": "Chat",
+        "source": "app/chat.html",
+        "route": "#/chat",
+        "icon": "chat"
+      },
+      {
+        "label": "Email",
+        "key": "email",
+        "items": [
+          {
+            "label": "Inbox",
+            "source": "app/email/inbox.html",
+            "route": "#/email"
+          },
+          {
+            "label": "Email detail",
+            "source": "app/email/email-detail.html",
+            "route": "#/mensagem"
+          },
+          {
+            "label": "Compose",
+            "source": "app/email/compose.html",
+            "route": "#/email-redigir"
+          }
+        ],
+        "icon": "falcon-email"
+      },
+      {
+        "label": "Events",
+        "key": "events",
+        "items": [
+          {
+            "label": "Create an event",
+            "source": "app/events/create-an-event.html",
+            "route": "#/evento-novo"
+          },
+          {
+            "label": "Event detail",
+            "source": "app/events/event-detail.html",
+            "route": "#/evento"
+          },
+          {
+            "label": "Event list",
+            "source": "app/events/event-list.html",
+            "route": "#/eventos"
+          }
+        ],
+        "icon": "falcon-events"
+      },
+      {
+        "label": "E commerce",
+        "key": "e-commerce",
+        "items": [
+          {
+            "label": "Product",
+            "key": "product",
+            "items": [
+              {
+                "label": "Product list",
+                "source": "app/e-commerce/product/product-list.html",
+                "route": "#/produtos"
+              },
+              {
+                "label": "Product grid",
+                "source": "app/e-commerce/product/product-grid.html",
+                "route": "#/loja"
+              },
+              {
+                "label": "Product details",
+                "source": "app/e-commerce/product/product-details.html",
+                "route": "#/produto"
+              },
+              {
+                "label": "Add product",
+                "source": "app/e-commerce/product/add-product.html",
+                "route": "#/produto-novo"
+              }
+            ]
+          },
+          {
+            "label": "Orders",
+            "key": "orders",
+            "items": [
+              {
+                "label": "Order list",
+                "source": "app/e-commerce/orders/order-list.html",
+                "route": "#/pedidos"
+              },
+              {
+                "label": "Order details",
+                "source": "app/e-commerce/orders/order-details.html",
+                "route": "#/pedido"
+              }
+            ]
+          },
+          {
+            "label": "Customers",
+            "source": "app/e-commerce/customers.html",
+            "route": "#/clientes-loja"
+          },
+          {
+            "label": "Customer details",
+            "source": "app/e-commerce/customer-details.html",
+            "route": "#/cliente-loja"
+          },
+          {
+            "label": "Shopping cart",
+            "source": "app/e-commerce/shopping-cart.html",
+            "route": "#/carrinho"
+          },
+          {
+            "label": "Checkout",
+            "source": "app/e-commerce/checkout.html",
+            "route": "#/finalizar-pedido"
+          },
+          {
+            "label": "Billing",
+            "source": "app/e-commerce/billing.html",
+            "route": "#/faturamento-loja"
+          },
+          {
+            "label": "Invoice",
+            "source": "app/e-commerce/invoice.html",
+            "route": "#/fatura-loja"
+          }
+        ],
+        "icon": "falcon-e-commerce"
+      },
+      {
+        "label": "E learning",
+        "key": "e-learning",
+        "items": [
+          {
+            "label": "Course",
+            "key": "course",
+            "items": [
+              {
+                "label": "Course list",
+                "source": "app/e-learning/course/course-list.html",
+                "route": "#/lista-cursos"
+              },
+              {
+                "label": "Course grid",
+                "source": "app/e-learning/course/course-grid.html",
+                "route": "#/cursos"
+              },
+              {
+                "label": "Course details",
+                "source": "app/e-learning/course/course-details.html",
+                "route": "#/curso"
+              },
+              {
+                "label": "Create a course",
+                "source": "app/e-learning/course/create-a-course.html",
+                "route": "#/curso-novo"
+              }
+            ]
+          },
+          {
+            "label": "Student overview",
+            "source": "app/e-learning/student-overview.html",
+            "route": "#/aluno"
+          },
+          {
+            "label": "Trainer profile",
+            "source": "app/e-learning/trainer-profile.html",
+            "route": "#/instrutor"
+          }
+        ],
+        "icon": "falcon-e-learning",
+        "badge": "New"
+      },
+      {
+        "label": "Kanban",
+        "source": "app/kanban.html",
+        "route": "#/kanban",
+        "icon": "kanban"
+      },
+      {
+        "label": "Social",
+        "key": "social",
+        "items": [
+          {
+            "label": "Feed",
+            "source": "app/social/feed.html",
+            "route": "#/social"
+          },
+          {
+            "label": "Activity log",
+            "source": "app/social/activity-log.html",
+            "route": "#/atividade-social"
+          },
+          {
+            "label": "Notifications",
+            "source": "app/social/notifications.html",
+            "route": "#/notificacoes-sociais"
+          },
+          {
+            "label": "Followers",
+            "source": "app/social/followers.html",
+            "route": "#/seguidores"
+          }
+        ],
+        "icon": "falcon-social"
+      },
+      {
+        "label": "Support desk",
+        "key": "support-desk",
+        "items": [
+          {
+            "label": "Table view",
+            "source": "app/support-desk/table-view.html",
+            "route": "#/chamados"
+          },
+          {
+            "label": "Card view",
+            "source": "app/support-desk/card-view.html",
+            "route": "#/chamados-cards"
+          },
+          {
+            "label": "Contacts",
+            "source": "app/support-desk/contacts.html",
+            "route": "#/contatos-suporte"
+          },
+          {
+            "label": "Contact details",
+            "source": "app/support-desk/contact-details.html",
+            "route": "#/contato-suporte"
+          },
+          {
+            "label": "Tickets preview",
+            "source": "app/support-desk/tickets-preview.html",
+            "route": "#/chamado"
+          },
+          {
+            "label": "Quick links",
+            "source": "app/support-desk/quick-links.html",
+            "route": "#/atalhos-suporte"
+          },
+          {
+            "label": "Reports",
+            "source": "app/support-desk/reports.html",
+            "route": "#/relatorios-suporte"
+          }
+        ],
+        "icon": "falcon-support-desk"
+      }
+    ]
+  },
+  {
+    "label": "Pages",
+    "items": [
+      {
+        "label": "Starter",
+        "source": "pages/starter.html",
+        "route": "#/pagina-inicial-modelo",
+        "icon": "falcon-pagina-inicial-modelo"
+      },
+      {
+        "label": "Landing",
+        "source": "pages/landing.html",
+        "route": "#/apresentacao",
+        "icon": "falcon-apresentacao"
+      },
+      {
+        "label": "Authentication",
+        "key": "authentication",
+        "items": [
+          {
+            "label": "Simple",
+            "key": "simple",
+            "items": [
+              {
+                "label": "Login",
+                "source": "pages/authentication/simple/login.html",
+                "route": "#/login"
+              },
+              {
+                "label": "Logout",
+                "source": "pages/authentication/simple/logout.html",
+                "route": "#/sessao"
+              },
+              {
+                "label": "Register",
+                "source": "pages/authentication/simple/register.html",
+                "route": "#/registro"
+              },
+              {
+                "label": "Forgot password",
+                "source": "pages/authentication/simple/forgot-password.html",
+                "route": "#/recuperacao"
+              },
+              {
+                "label": "Confirm mail",
+                "source": "pages/authentication/simple/confirm-mail.html",
+                "route": "#/confirmacao-email"
+              },
+              {
+                "label": "Reset password",
+                "source": "pages/authentication/simple/reset-password.html",
+                "route": "#/redefinicao"
+              },
+              {
+                "label": "Lock screen",
+                "source": "pages/authentication/simple/lock-screen.html",
+                "route": "#/bloqueio"
+              }
+            ]
+          },
+          {
+            "label": "Card",
+            "key": "card",
+            "items": [
+              {
+                "label": "Login",
+                "source": "pages/authentication/card/login.html",
+                "route": "#/login-card"
+              },
+              {
+                "label": "Logout",
+                "source": "pages/authentication/card/logout.html",
+                "route": "#/sessao-card"
+              },
+              {
+                "label": "Register",
+                "source": "pages/authentication/card/register.html",
+                "route": "#/registro-card"
+              },
+              {
+                "label": "Forgot password",
+                "source": "pages/authentication/card/forgot-password.html",
+                "route": "#/recuperacao-card"
+              },
+              {
+                "label": "Confirm mail",
+                "source": "pages/authentication/card/confirm-mail.html",
+                "route": "#/confirmacao-email-card"
+              },
+              {
+                "label": "Reset password",
+                "source": "pages/authentication/card/reset-password.html",
+                "route": "#/redefinicao-card"
+              },
+              {
+                "label": "Lock screen",
+                "source": "pages/authentication/card/lock-screen.html",
+                "route": "#/bloqueio-card"
+              }
+            ]
+          },
+          {
+            "label": "Split",
+            "key": "split",
+            "items": [
+              {
+                "label": "Login",
+                "source": "pages/authentication/split/login.html",
+                "route": "#/login-split"
+              },
+              {
+                "label": "Logout",
+                "source": "pages/authentication/split/logout.html",
+                "route": "#/sessao-split"
+              },
+              {
+                "label": "Register",
+                "source": "pages/authentication/split/register.html",
+                "route": "#/registro-split"
+              },
+              {
+                "label": "Forgot password",
+                "source": "pages/authentication/split/forgot-password.html",
+                "route": "#/recuperacao-split"
+              },
+              {
+                "label": "Confirm mail",
+                "source": "pages/authentication/split/confirm-mail.html",
+                "route": "#/confirmacao-email-split"
+              },
+              {
+                "label": "Reset password",
+                "source": "pages/authentication/split/reset-password.html",
+                "route": "#/redefinicao-split"
+              },
+              {
+                "label": "Lock screen",
+                "source": "pages/authentication/split/lock-screen.html",
+                "route": "#/bloqueio-split"
+              }
+            ]
+          },
+          {
+            "label": "Wizard",
+            "source": "pages/authentication/wizard.html",
+            "route": "#/wizard"
+          },
+          {
+            "label": "Modal",
+            "source": "#authentication-modal",
+            "route": "#/login-modal"
+          }
+        ],
+        "icon": "falcon-authentication"
+      },
+      {
+        "label": "User",
+        "key": "user",
+        "items": [
+          {
+            "label": "Profile",
+            "source": "pages/user/profile.html",
+            "route": "#/perfil"
+          },
+          {
+            "label": "Settings",
+            "source": "pages/user/settings.html",
+            "route": "#/preferencias"
+          }
+        ],
+        "icon": "falcon-user"
+      },
+      {
+        "label": "Pricing",
+        "key": "pricing",
+        "items": [
+          {
+            "label": "Pricing default",
+            "source": "pages/pricing/pricing-default.html",
+            "route": "#/precos"
+          },
+          {
+            "label": "Pricing alt",
+            "source": "pages/pricing/pricing-alt.html",
+            "route": "#/planos-comparacao"
+          }
+        ],
+        "icon": "falcon-pricing"
+      },
+      {
+        "label": "Faq",
+        "key": "faq",
+        "items": [
+          {
+            "label": "Faq basic",
+            "source": "pages/faq/faq-basic.html",
+            "route": "#/faq-simples"
+          },
+          {
+            "label": "Faq alt",
+            "source": "pages/faq/faq-alt.html",
+            "route": "#/faq-categorias"
+          },
+          {
+            "label": "Faq accordion",
+            "source": "pages/faq/faq-accordion.html",
+            "route": "#/faq-acordeao"
+          }
+        ],
+        "icon": "falcon-faq"
+      },
+      {
+        "label": "Errors",
+        "key": "errors",
+        "items": [
+          {
+            "label": "404",
+            "source": "pages/errors/404.html",
+            "route": "#/erro-404"
+          },
+          {
+            "label": "500",
+            "source": "pages/errors/500.html",
+            "route": "#/erro-500"
+          }
+        ],
+        "icon": "falcon-errors"
+      },
+      {
+        "label": "Miscellaneous",
+        "key": "miscellaneous",
+        "items": [
+          {
+            "label": "Associations",
+            "source": "pages/miscellaneous/associations.html",
+            "route": "#/associacoes"
+          },
+          {
+            "label": "Invite people",
+            "source": "pages/miscellaneous/invite-people.html",
+            "route": "#/convites"
+          },
+          {
+            "label": "Privacy policy",
+            "source": "pages/miscellaneous/privacy-policy.html",
+            "route": "#/privacidade"
+          }
+        ],
+        "icon": "falcon-miscellaneous"
+      },
+      {
+        "label": "Layouts",
+        "key": "Layouts",
+        "items": [
+          {
+            "label": "Navbar vertical",
+            "source": "demo/navbar-vertical.html",
+            "route": "#/layout-vertical"
+          },
+          {
+            "label": "Top nav",
+            "source": "demo/navbar-top.html",
+            "route": "#/layout-topo"
+          },
+          {
+            "label": "Double top",
+            "source": "demo/navbar-double-top.html",
+            "route": "#/layout-topo-duplo"
+          },
+          {
+            "label": "Combo nav",
+            "source": "demo/combo-nav.html",
+            "route": "#/layout-combinado"
+          }
+        ],
+        "icon": "falcon-Layouts"
+      }
+    ]
+  },
+  {
+    "label": "Modules",
+    "items": [
+      {
+        "label": "Forms",
+        "key": "forms",
+        "items": [
+          {
+            "label": "Basic",
+            "key": "basic",
+            "items": [
+              {
+                "label": "Form control",
+                "source": "modules/forms/basic/form-control.html",
+                "route": "#/campos"
+              },
+              {
+                "label": "Input group",
+                "source": "modules/forms/basic/input-group.html",
+                "route": "#/grupo-input"
+              },
+              {
+                "label": "Select",
+                "source": "modules/forms/basic/select.html",
+                "route": "#/selecao"
+              },
+              {
+                "label": "Checks",
+                "source": "modules/forms/basic/checks.html",
+                "route": "#/marcacao"
+              },
+              {
+                "label": "Range",
+                "source": "modules/forms/basic/range.html",
+                "route": "#/faixa"
+              },
+              {
+                "label": "Layout",
+                "source": "modules/forms/basic/layout.html",
+                "route": "#/layout-formulario"
+              }
+            ]
+          },
+          {
+            "label": "Advance",
+            "key": "advance",
+            "items": [
+              {
+                "label": "Advance select",
+                "source": "modules/forms/advance/advance-select.html",
+                "route": "#/selecao-avancada"
+              },
+              {
+                "label": "Date picker",
+                "source": "modules/forms/advance/date-picker.html",
+                "route": "#/data"
+              },
+              {
+                "label": "Editor",
+                "source": "modules/forms/advance/editor.html",
+                "route": "#/editor"
+              },
+              {
+                "label": "Emoji button",
+                "source": "modules/forms/advance/emoji-button.html",
+                "route": "#/emoji"
+              },
+              {
+                "label": "File uploader",
+                "source": "modules/forms/advance/file-uploader.html",
+                "route": "#/arquivos"
+              },
+              {
+                "label": "Input mask",
+                "source": "modules/forms/advance/input-mask.html",
+                "route": "#/mascara"
+              },
+              {
+                "label": "Range slider",
+                "source": "modules/forms/advance/range-slider.html",
+                "route": "#/faixa-dupla"
+              },
+              {
+                "label": "Rating",
+                "source": "modules/forms/advance/rating.html",
+                "route": "#/avaliacao"
+              }
+            ]
+          },
+          {
+            "label": "Floating labels",
+            "source": "modules/forms/floating-labels.html",
+            "route": "#/rotulo-flutuante"
+          },
+          {
+            "label": "Wizard",
+            "source": "modules/forms/wizard.html",
+            "route": "#/wizard"
+          },
+          {
+            "label": "Validation",
+            "source": "modules/forms/validation.html",
+            "route": "#/validacao"
+          }
+        ],
+        "icon": "falcon-forms"
+      },
+      {
+        "label": "Tables",
+        "key": "tables",
+        "items": [
+          {
+            "label": "Basic tables",
+            "source": "modules/tables/basic-tables.html",
+            "route": "#/tabelas"
+          },
+          {
+            "label": "Advance tables",
+            "source": "modules/tables/advance-tables.html",
+            "route": "#/tabela-avancada"
+          },
+          {
+            "label": "Bulk select",
+            "source": "modules/tables/bulk-select.html",
+            "route": "#/selecao-em-lote"
+          }
+        ],
+        "icon": "falcon-tables"
+      },
+      {
+        "label": "Charts",
+        "key": "charts",
+        "items": [
+          {
+            "label": "Chartjs",
+            "source": "modules/charts/chartjs.html",
+            "route": "#/chartjs"
+          },
+          {
+            "label": "D3js",
+            "source": "modules/charts/d3js.html",
+            "route": "#/d3"
+          },
+          {
+            "label": "ECharts",
+            "key": "eCharts",
+            "items": [
+              {
+                "label": "Line charts",
+                "source": "modules/charts/echarts/line-charts.html",
+                "route": "#/grafico-linhas"
+              },
+              {
+                "label": "Bar charts",
+                "source": "modules/charts/echarts/bar-charts.html",
+                "route": "#/grafico-barras"
+              },
+              {
+                "label": "Candlestick charts",
+                "source": "modules/charts/echarts/candlestick-charts.html",
+                "route": "#/grafico-velas"
+              },
+              {
+                "label": "Geo map",
+                "source": "modules/charts/echarts/geo-map.html",
+                "route": "#/mapa-coropletico"
+              },
+              {
+                "label": "Scatter charts",
+                "source": "modules/charts/echarts/scatter-charts.html",
+                "route": "#/grafico-dispersao"
+              },
+              {
+                "label": "Pie charts",
+                "source": "modules/charts/echarts/pie-charts.html",
+                "route": "#/grafico-rosca"
+              },
+              {
+                "label": "Gauge charts",
+                "source": "modules/charts/echarts/gauge-charts.html",
+                "route": "#/grafico-medidor"
+              },
+              {
+                "label": "Radar charts",
+                "source": "modules/charts/echarts/radar-charts.html",
+                "route": "#/grafico-radar"
+              },
+              {
+                "label": "Heatmap charts",
+                "source": "modules/charts/echarts/heatmap-charts.html",
+                "route": "#/grafico-calor"
+              },
+              {
+                "label": "How to use",
+                "source": "modules/charts/echarts/how-to-use.html",
+                "route": "#/echarts-guia"
+              }
+            ]
+          }
+        ],
+        "icon": "falcon-charts"
+      },
+      {
+        "label": "Icons",
+        "key": "icons",
+        "items": [
+          {
+            "label": "Font awesome",
+            "source": "modules/icons/font-awesome.html",
+            "route": "#/font-awesome"
+          },
+          {
+            "label": "Bootstrap icons",
+            "source": "modules/icons/bootstrap-icons.html",
+            "route": "#/bootstrap-icons"
+          },
+          {
+            "label": "Feather",
+            "source": "modules/icons/feather.html",
+            "route": "#/feather"
+          },
+          {
+            "label": "Material icons",
+            "source": "modules/icons/material-icons.html",
+            "route": "#/material-icons"
+          }
+        ],
+        "icon": "falcon-icons"
+      },
+      {
+        "label": "Maps",
+        "key": "maps",
+        "items": [
+          {
+            "label": "Google map",
+            "source": "modules/maps/google-map.html",
+            "route": "#/mapa-regional"
+          },
+          {
+            "label": "Leaflet map",
+            "source": "modules/maps/leaflet-map.html",
+            "route": "#/mapas"
+          }
+        ],
+        "icon": "falcon-maps"
+      },
+      {
+        "label": "Components",
+        "key": "components",
+        "items": [
+          {
+            "label": "Accordion",
+            "source": "modules/components/accordion.html",
+            "route": "#/navegacao"
+          },
+          {
+            "label": "Alerts",
+            "source": "modules/components/alerts.html",
+            "route": "#/alertas"
+          },
+          {
+            "label": "Anchor",
+            "source": "modules/components/anchor.html",
+            "route": "#/ancoras"
+          },
+          {
+            "label": "Animated icons",
+            "source": "modules/components/animated-icons.html",
+            "route": "#/icones-animados"
+          },
+          {
+            "label": "Background",
+            "source": "modules/components/background.html",
+            "route": "#/fundos-componentes"
+          },
+          {
+            "label": "Badges",
+            "source": "modules/components/badges.html",
+            "route": "#/badges"
+          },
+          {
+            "label": "Bottom bar",
+            "source": "modules/components/bottom-bar.html",
+            "route": "#/barra-inferior"
+          },
+          {
+            "label": "Breadcrumbs",
+            "source": "modules/components/breadcrumbs.html",
+            "route": "#/trilha"
+          },
+          {
+            "label": "Buttons",
+            "source": "modules/components/buttons.html",
+            "route": "#/botoes"
+          },
+          {
+            "label": "Calendar",
+            "source": "modules/components/calendar.html",
+            "route": "#/calendario-componente"
+          },
+          {
+            "label": "Cards",
+            "source": "modules/components/cards.html",
+            "route": "#/cards"
+          },
+          {
+            "label": "Carousel",
+            "key": "carousel",
+            "items": [
+              {
+                "label": "Bootstrap",
+                "source": "modules/components/carousel/bootstrap.html",
+                "route": "#/carrossel"
+              },
+              {
+                "label": "Swiper",
+                "source": "modules/components/carousel/swiper.html",
+                "route": "#/carrossel-toque"
+              }
+            ]
+          },
+          {
+            "label": "Collapse",
+            "source": "modules/components/collapse.html",
+            "route": "#/recolhimento"
+          },
+          {
+            "label": "Cookie notice",
+            "source": "modules/components/cookie-notice.html",
+            "route": "#/aviso-cookies"
+          },
+          {
+            "label": "Countup",
+            "source": "modules/components/countup.html",
+            "route": "#/contador-animado"
+          },
+          {
+            "label": "Dropdowns",
+            "source": "modules/components/dropdowns.html",
+            "route": "#/menus"
+          },
+          {
+            "label": "Jquery",
+            "source": "modules/components/jquery-components.html",
+            "route": "#/plugins-legados"
+          },
+          {
+            "label": "List group",
+            "source": "modules/components/list-group.html",
+            "route": "#/lista-grupo"
+          },
+          {
+            "label": "Modals",
+            "source": "modules/components/modals.html",
+            "route": "#/feedback"
+          },
+          {
+            "label": "Navs & Tabs",
+            "key": "navs-_and_-Tabs",
+            "items": [
+              {
+                "label": "Navs",
+                "source": "modules/components/navs-and-tabs/navs.html",
+                "route": "#/nav-pilhas"
+              },
+              {
+                "label": "Navbar",
+                "source": "modules/components/navs-and-tabs/navbar.html",
+                "route": "#/nav-horizontal"
+              },
+              {
+                "label": "Navbar vertical",
+                "source": "modules/components/navs-and-tabs/vertical-navbar.html",
+                "route": "#/nav-vertical"
+              },
+              {
+                "label": "Top nav",
+                "source": "modules/components/navs-and-tabs/top-navbar.html",
+                "route": "#/nav-superior"
+              },
+              {
+                "label": "Double top",
+                "source": "modules/components/navs-and-tabs/double-top-navbar.html",
+                "route": "#/nav-dupla"
+              },
+              {
+                "label": "Combo nav",
+                "source": "modules/components/navs-and-tabs/combo-navbar.html",
+                "route": "#/nav-combinada"
+              },
+              {
+                "label": "Tabs",
+                "source": "modules/components/navs-and-tabs/tabs.html",
+                "route": "#/abas"
+              }
+            ]
+          },
+          {
+            "label": "Offcanvas",
+            "source": "modules/components/offcanvas.html",
+            "route": "#/gaveta"
+          },
+          {
+            "label": "Pictures",
+            "key": "pictures",
+            "items": [
+              {
+                "label": "Avatar",
+                "source": "modules/components/pictures/avatar.html",
+                "route": "#/avatar"
+              },
+              {
+                "label": "Images",
+                "source": "modules/components/pictures/images.html",
+                "route": "#/imagens"
+              },
+              {
+                "label": "Figures",
+                "source": "modules/components/pictures/figures.html",
+                "route": "#/figuras"
+              },
+              {
+                "label": "Hoverbox",
+                "source": "modules/components/pictures/hoverbox.html",
+                "route": "#/imagem-revelacao"
+              },
+              {
+                "label": "Lightbox",
+                "source": "modules/components/pictures/lightbox.html",
+                "route": "#/galeria-modal"
+              }
+            ]
+          },
+          {
+            "label": "Progress bar",
+            "source": "modules/components/progress-bar.html",
+            "route": "#/progresso"
+          },
+          {
+            "label": "Placeholder",
+            "source": "modules/components/placeholder.html",
+            "route": "#/esqueleto"
+          },
+          {
+            "label": "Pagination",
+            "source": "modules/components/pagination.html",
+            "route": "#/paginacao"
+          },
+          {
+            "label": "Popovers",
+            "source": "modules/components/popovers.html",
+            "route": "#/popover"
+          },
+          {
+            "label": "Scrollspy",
+            "source": "modules/components/scrollspy.html",
+            "route": "#/indice-rolagem"
+          },
+          {
+            "label": "Search",
+            "source": "modules/components/search.html",
+            "route": "#/busca-componente"
+          },
+          {
+            "label": "Sortable",
+            "source": "modules/components/sortable.html",
+            "route": "#/lista-ordenavel"
+          },
+          {
+            "label": "Spinners",
+            "source": "modules/components/spinners.html",
+            "route": "#/carregamento"
+          },
+          {
+            "label": "Timeline",
+            "source": "modules/components/timeline.html",
+            "route": "#/linha-tempo"
+          },
+          {
+            "label": "Toasts",
+            "source": "modules/components/toasts.html",
+            "route": "#/feedback"
+          },
+          {
+            "label": "Tooltips",
+            "source": "modules/components/tooltips.html",
+            "route": "#/dicas"
+          },
+          {
+            "label": "Treeview",
+            "source": "modules/components/treeview.html",
+            "route": "#/arvore"
+          },
+          {
+            "label": "Typed text",
+            "source": "modules/components/typed-text.html",
+            "route": "#/texto-animado"
+          },
+          {
+            "label": "Videos",
+            "key": "videos",
+            "items": [
+              {
+                "label": "Embed",
+                "source": "modules/components/videos/embed.html",
+                "route": "#/video-incorporado"
+              },
+              {
+                "label": "Plyr",
+                "source": "modules/components/videos/plyr.html",
+                "route": "#/video-controles"
+              }
+            ]
+          }
+        ],
+        "icon": "falcon-components"
+      },
+      {
+        "label": "Utilities",
+        "key": "utilities",
+        "items": [
+          {
+            "label": "Background",
+            "source": "modules/utilities/background.html",
+            "route": "#/fundo"
+          },
+          {
+            "label": "Borders",
+            "source": "modules/utilities/borders.html",
+            "route": "#/bordas"
+          },
+          {
+            "label": "Clearfix",
+            "source": "modules/utilities/clearfix.html",
+            "route": "#/clearfix"
+          },
+          {
+            "label": "Colors",
+            "source": "modules/utilities/colors.html",
+            "route": "#/cores-utilitarias"
+          },
+          {
+            "label": "Colored links",
+            "source": "modules/utilities/colored-links.html",
+            "route": "#/links-coloridos"
+          },
+          {
+            "label": "Display",
+            "source": "modules/utilities/display.html",
+            "route": "#/exibicao"
+          },
+          {
+            "label": "Flex",
+            "source": "modules/utilities/flex.html",
+            "route": "#/flex"
+          },
+          {
+            "label": "Float",
+            "source": "modules/utilities/float.html",
+            "route": "#/flutuacao"
+          },
+          {
+            "label": "Focus ring",
+            "source": "modules/utilities/focus-ring.html",
+            "route": "#/foco"
+          },
+          {
+            "label": "Grid",
+            "source": "modules/utilities/grid.html",
+            "route": "#/grade"
+          },
+          {
+            "label": "Icon link",
+            "source": "modules/utilities/icon-link.html",
+            "route": "#/link-icone"
+          },
+          {
+            "label": "Overlay scrollbar",
+            "source": "modules/utilities/overlayscrollbar.html",
+            "route": "#/rolagem"
+          },
+          {
+            "label": "Position",
+            "source": "modules/utilities/position.html",
+            "route": "#/posicionamento"
+          },
+          {
+            "label": "Ratio",
+            "source": "modules/utilities/ratio.html",
+            "route": "#/proporcao"
+          },
+          {
+            "label": "Spacing",
+            "source": "modules/utilities/spacing.html",
+            "route": "#/espacamento"
+          },
+          {
+            "label": "Sizing",
+            "source": "modules/utilities/sizing.html",
+            "route": "#/dimensoes"
+          },
+          {
+            "label": "Stretched link",
+            "source": "modules/utilities/stretched-link.html",
+            "route": "#/link-estendido"
+          },
+          {
+            "label": "Text truncation",
+            "source": "modules/utilities/text-truncation.html",
+            "route": "#/truncamento"
+          },
+          {
+            "label": "Typography",
+            "source": "modules/utilities/typography.html",
+            "route": "#/tipografia"
+          },
+          {
+            "label": "Vertical align",
+            "source": "modules/utilities/vertical-align.html",
+            "route": "#/alinhamento-vertical"
+          },
+          {
+            "label": "Vertical rule",
+            "source": "modules/utilities/vertical-rule.html",
+            "route": "#/divisor-vertical"
+          },
+          {
+            "label": "Visibility",
+            "source": "modules/utilities/visibility.html",
+            "route": "#/visibilidade"
+          },
+          {
+            "label": "Visually hidden",
+            "source": "modules/utilities/visually-hidden.html",
+            "route": "#/oculto-visual"
+          }
+        ],
+        "icon": "falcon-utilities"
+      },
+      {
+        "label": "Widgets",
+        "source": "widgets.html",
+        "route": "#/painel-widgets",
+        "icon": "falcon-painel-widgets"
+      },
+      {
+        "label": "Multi level",
+        "key": "multi-level",
+        "items": [
+          {
+            "label": "Level two",
+            "key": "level-two",
+            "items": [
+              {
+                "label": "Item 1",
+                "source": "#!.html",
+                "empty": true,
+                "route": "#/menu-level-two-item-1"
+              },
+              {
+                "label": "Item 2",
+                "source": "#!.html",
+                "empty": true,
+                "route": "#/menu-level-two-item-2"
+              }
+            ]
+          },
+          {
+            "label": "Level three",
+            "key": "level-three",
+            "items": [
+              {
+                "label": "Item 3",
+                "source": "#!.html",
+                "empty": true,
+                "route": "#/menu-level-three-item-3"
+              },
+              {
+                "label": "Item 4",
+                "key": "item-4",
+                "items": [
+                  {
+                    "label": "Item 5",
+                    "source": "#!.html",
+                    "empty": true,
+                    "route": "#/menu-item-4-item-5"
+                  },
+                  {
+                    "label": "Item 6",
+                    "source": "#!.html",
+                    "empty": true,
+                    "route": "#/menu-item-4-item-6"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Level four",
+            "key": "level-four",
+            "items": [
+              {
+                "label": "Item 6",
+                "source": "#!.html",
+                "empty": true,
+                "route": "#/menu-level-four-item-6"
+              },
+              {
+                "label": "Item 7",
+                "key": "item-7",
+                "items": [
+                  {
+                    "label": "Item 8",
+                    "source": "#!.html",
+                    "empty": true,
+                    "route": "#/menu-item-7-item-8"
+                  },
+                  {
+                    "label": "Item 9",
+                    "key": "item-9",
+                    "items": [
+                      {
+                        "label": "Item 10",
+                        "source": "#!.html",
+                        "empty": true,
+                        "route": "#/menu-item-9-item-10"
+                      },
+                      {
+                        "label": "Item 11",
+                        "source": "#!.html",
+                        "empty": true,
+                        "route": "#/menu-item-9-item-11"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "icon": "falcon-multi-level"
+      }
+    ]
+  },
+  {
+    "label": "Documentation",
+    "items": [
+      {
+        "label": "Getting started",
+        "source": "documentation/getting-started.html",
+        "route": "#/documentacao",
+        "icon": "falcon-documentacao"
+      },
+      {
+        "label": "Customization",
+        "key": "customization",
+        "items": [
+          {
+            "label": "Configuration",
+            "source": "documentation/customization/configuration.html",
+            "route": "#/guia-configuracao"
+          },
+          {
+            "label": "Styling",
+            "source": "documentation/customization/styling.html",
+            "route": "#/guia-estilos"
+          },
+          {
+            "label": "Dark mode",
+            "source": "documentation/customization/dark-mode.html",
+            "route": "#/guia-tema-escuro"
+          },
+          {
+            "label": "Plugin",
+            "source": "documentation/customization/plugin.html",
+            "route": "#/guia-plugins"
+          }
+        ],
+        "icon": "falcon-customization"
+      },
+      {
+        "label": "Faq",
+        "source": "documentation/faq.html",
+        "route": "#/faq",
+        "icon": "falcon-faq"
+      },
+      {
+        "label": "Gulp",
+        "source": "documentation/gulp.html",
+        "route": "#/guia-build",
+        "icon": "falcon-guia-build"
+      },
+      {
+        "label": "Design file",
+        "source": "documentation/design-file.html",
+        "route": "#/guia-design",
+        "icon": "falcon-guia-design"
+      },
+      {
+        "label": "Changelog",
+        "source": "changelog.html",
+        "route": "#/historico-versoes",
+        "icon": "falcon-historico-versoes"
+      }
+    ]
+  }
+]

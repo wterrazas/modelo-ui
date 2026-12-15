@@ -225,3 +225,7 @@ Os três painéis passaram a incorporar os cartões e controles do Falcon 3.26.0
 ## SaaS e Support Desk
 
 Os dois painéis passaram a incorporar as páginas do Falcon 3.26.0 com os títulos em português e o padrão de cores e tipografia do Modelo UI. A comparação de meses do SaaS ganhou botões operáveis por teclado.
+
+## Menu lateral do Falcon 3.26.0
+
+A navegação anterior foi substituída pela árvore da referência, com os grupos App, Pages, Modules e Documentation. O menu reaproveita as rotas existentes, conserva Original em Dashboards e usa fontes, cores e ícones do Modelo UI. Os itens sem destino no exemplo Multi level foram cadastrados com páginas vazias.

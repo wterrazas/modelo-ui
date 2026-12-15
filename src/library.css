@@ -12,11 +12,18 @@
 #sidebar nav .sidebar-icon{font-family:BanparaBootstrapIcons;font-size:16px;line-height:1}
 #sidebar nav summary{display:flex;gap:12px;align-items:center;color:var(--text);padding:10px 12px;border-radius:6px;font-weight:500;cursor:pointer}
 #sidebar nav summary::-webkit-details-marker{display:none}
-#sidebar nav summary::after{content:'';width:.4em;height:.4em;margin-inline-start:auto;flex:none;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg)}
-#sidebar nav details[open]>summary::after{transform:rotate(45deg)}
+#sidebar nav summary::after{content:'';width:.4em;height:.4em;margin-inline-start:auto;flex:none;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#sidebar nav details[open]>summary::after{transform:rotate(-135deg)}
 #sidebar nav summary:hover{background:var(--soft)}
 #sidebar nav :is(a,summary):focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
-#sidebar nav .nav-sublinks{margin-inline-start:20px;border-inline-start:1px solid var(--line);padding-inline-start:6px}
+#sidebar nav .nav-sublinks{margin-inline-start:26px}
+#sidebar nav :is(a, summary){min-height:32px;padding:6px 8px;gap:12px}
+#sidebar nav :is(a, summary) > span:not(.navicon){min-width:0;overflow-wrap:anywhere}
+#sidebar nav .nav-sublinks :is(a, summary){min-height:26px;padding-block:4px;font-size:13px}
+#sidebar nav .nav-sublinks .nav-sublinks{margin-inline-start:12px}
+#sidebar nav .navlabel{display:flex;align-items:center;gap:14px;font-size:12px;text-transform:none;letter-spacing:normal;margin:16px 8px 6px}
+#sidebar nav .navlabel::after{content:'';height:1px;background:var(--line);flex:1}
+#sidebar nav .sidebar-badge{padding:1px 7px;border-radius:1em;background:var(--soft);color:var(--primary);font-weight:650}
 .library-stat{font-size:26px;font-weight:710;margin:8px 0}
 .library-table{margin-top:10px;overflow:auto}
 .library-table th{text-align:left}

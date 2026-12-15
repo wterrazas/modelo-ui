@@ -3500,25 +3500,45 @@ def e2e(browser):
         navigation=page.locator('#sidebar nav[data-library-ready]')
         visit('validacao')
         expect(page.locator('#sidebar nav')).to_have_count(1)
-        links=navigation.locator('a').evaluate_all("links => links.map(link => link.hash)")
-        assert all(links.count(route['route'])==1 for route in registry)
-        glyphs=json.loads(Path('dist/sidebar-icons.json').read_text())
-        rendered=navigation.locator('a').evaluate_all("""links => Object.fromEntries(links.map(link => [
-            link.hash,link.querySelector('.sidebar-icon[aria-hidden=true]')?.textContent.codePointAt(0)
-        ]))""")
-        assert all(rendered.get(hash)==glyphs[hash.removeprefix('#').lstrip('/')] for hash in links)
-        summaries=navigation.locator('summary')
-        expect(summaries.locator('.sidebar-icon[aria-hidden=true]')).to_have_count(summaries.count())
+        sections=json.loads(Path('dist/sidebar-menu.json').read_text())
+        def signature(items):
+            return [[item['label'], signature(item['items']) if 'items' in item else item['route']]
+                    for item in items]
+        expected=[]
+        for section in sections:
+            if section['label']:
+                expected.append(section['label'])
+            expected.extend(signature(section['items']))
+        actual=navigation.evaluate('''nav => {
+            const list = root => [...root.children].map(node => {
+                if (node.classList.contains('navlabel')) return node.textContent.trim();
+                if (node.matches('a')) return [node.querySelector('span:not(.navicon)').textContent, node.hash];
+                return [node.querySelector('summary > span:not(.navicon)').textContent,
+                        list(node.querySelector('.nav-sublinks'))];
+            });
+            return list(nav);
+        }''')
+        assert actual == expected
+        top_level=navigation.locator(':scope > :is(a, details)')
+        expect(top_level.locator(':scope > .sidebar-icon, :scope > summary > .sidebar-icon')).to_have_count(top_level.count())
         assert page.evaluate("async () => (await document.fonts.load('16px BanparaBootstrapIcons')).some(font => font.status === 'loaded')")
-        expect(navigation.get_by_text('Explorar biblioteca',exact=True)).to_have_count(0)
-        current=navigation.get_by_role('link',name='Validação de formulário',exact=True)
+        current=navigation.get_by_role('link',name='Validation',exact=True)
         expect(current).to_be_visible()
         expect(current).to_have_attribute('aria-current','page')
-        navigation.locator('summary').filter(has_text=re.compile(r'Gráficos$')).press('Enter')
-        expect(current).to_be_hidden()
-        navigation.get_by_role('link',name='Gráfico de barras',exact=True).press('Enter')
+        navigation.locator('summary').filter(has=page.get_by_text('Charts',exact=True)).press('Enter')
+        navigation.locator('summary').filter(has=page.get_by_text('ECharts',exact=True)).press('Enter')
+        bars=navigation.get_by_role('link',name='Bar charts',exact=True)
+        bars.press('Enter')
         expect(page.locator('#library-view h1')).to_be_focused()
-        expect(navigation.get_by_role('link',name='Gráfico de barras',exact=True)).to_have_attribute('aria-current','page')
+        expect(bars).to_have_attribute('aria-current','page')
+        visit('menu-item-9-item-11')
+        blank=navigation.get_by_role('link',name='Item 11',exact=True)
+        expect(blank).to_be_visible()
+        expect(blank).to_have_attribute('aria-current','page')
+        expect(page.locator('#library-view > *')).to_have_count(1)
+        visit('login-modal')
+        expect(page.locator('#auth-dialog')).to_be_visible()
+        page.keyboard.press('Escape')
 
         page.set_viewport_size(dict(width=390,height=844))
         for route in registry:
@@ -3526,6 +3546,8 @@ def e2e(browser):
             expect(navigation).to_have_count(1)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route['id']
         visit('kanban')
+        page.reload()
+        expect(navigation).to_have_count(1)
         sidebar=page.locator('#sidebar')
         menu=page.get_by_role('button',name='Abrir menu')
         expect(sidebar).to_have_attribute('inert','')
@@ -3541,13 +3563,11 @@ def e2e(browser):
         expect(sidebar).to_have_attribute('inert','')
         page.keyboard.press('Space')
         expect(first_link).to_be_focused()
-        navigation.locator('summary').filter(has_text=re.compile(r'Formulários$')).press('Enter')
-        page.keyboard.press('Tab')
-        expect(navigation.get_by_role('link',name='Visão geral',exact=True)).to_be_focused()
-        page.keyboard.press('Enter')
+        navigation.locator('summary').filter(has=page.get_by_text('Forms',exact=True)).press('Enter')
+        navigation.get_by_role('link',name='Validation',exact=True).press('Enter')
         expect(sidebar).not_to_have_class('open')
         expect(menu).to_have_attribute('aria-expanded','false')
-        expect(page).to_have_url(base+'/dist/#formularios')
+        expect(page).to_have_url(base+'/dist/#/validacao')
         page.set_viewport_size(dict(width=1440,height=900))
         expect(sidebar).not_to_have_attribute('inert','')
         expect(first_link).to_be_visible()

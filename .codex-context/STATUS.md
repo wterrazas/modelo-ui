@@ -260,3 +260,5 @@ Default e Analytics têm títulos em português do Brasil. Dashboards → CRM of
 Os dashboards E Commerce, LMS e Management usam o conteúdo do Falcon autorizado. A verificação dirigida cobre a legenda, a paginação e a seleção coletiva de compras, as abas e os gráficos do LMS e o mapa, o calendário, o diálogo e as tarefas de Management. As ações simuladas da referência, como o envio rápido de um compromisso, mantêm seu comportamento demonstrativo.
 
 SaaS e Support Desk incorporam a referência Falcon autorizada. A regressão cobre mudança de mês, comparação de receita e menu de transações no SaaS, além de gráficos, tarefas, seleção coletiva, paginação e alternância entre tabela e cartões no Support Desk.
+
+O menu lateral apresenta 216 opções em sua árvore, incluindo Original, com a ordem do Falcon 3.26.0. Nove destinos demonstrativos de Multi level exibem apenas o título. As páginas existentes mantêm seus endereços, incluindo as rotas do Modelo UI disponíveis pelo catálogo e pela busca.
