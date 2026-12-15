@@ -48,7 +48,14 @@ for (const area of application.querySelectorAll('[data-dropzone]')) {
 }
 
 if (window.Choices) choicesInit();
-if (window.Swiper) swiperInit();
+if (window.Swiper) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const slider of application.querySelectorAll("[data-swiper]")) {
+      slider.dataset.swiper=JSON.stringify({...utils.getData(slider,"swiper"),autoplay:false,speed:0});
+    }
+  }
+  swiperInit();
+}
 if (find('[data-quantity]')) quantityInit();
 
 application.addEventListener('submit',event=>event.preventDefault());

@@ -1647,7 +1647,8 @@
     "title": "Apresentação da biblioteca",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/apresentacao"
+    "route": "#/apresentacao",
+    "referenceApp": "app-apresentacao"
   },
   {
     "id": "associacoes",
@@ -1682,7 +1683,8 @@
     "title": "Página inicializadora",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/pagina-inicial-modelo"
+    "route": "#/pagina-inicial-modelo",
+    "referenceApp": "app-pagina-inicial-modelo"
   },
   {
     "id": "painel-widgets",

@@ -1,3 +1,5 @@
+import re
+
 from playwright.sync_api import expect
 
 
@@ -135,3 +137,47 @@ def verify_social_support_actions(page, base):
     assert reports.locator('canvas').count() >= 5
     shortcuts = open_app('atalhos-suporte')
     assert shortcuts.locator('svg.feather').count() > 0
+
+
+def verify_presentation_pages(page, base):
+    page.goto(base + '#/pagina-inicial-modelo')
+    starter = page.frame_locator('.app-pagina-inicial-modelo-app')
+    expect(starter.locator('html')).to_have_attribute('data-styles', 'ready')
+    starter.get_by_role('link', name='Primeiros passos', exact=True).press('Enter')
+    expect(page).to_have_url(base + '#/documentacao')
+
+    page.goto(base + '#/apresentacao')
+    landing = page.frame_locator('.app-apresentacao-app')
+    expect(landing.locator('html')).to_have_attribute('data-styles', 'ready')
+    expect(landing.locator('#banner h1')).to_contain_text('ao seu aplicativo web')
+    expect(landing.locator('.swiper')).to_have_class(re.compile('swiper-initialized'))
+    landing.get_by_role('button', name='Próximo depoimento').press('Enter')
+    expect(landing.locator('.swiper-slide-active')).to_contain_text('André')
+    landing.get_by_role('button', name='Alterar tema').press('Enter')
+    landing.get_by_role('button', name='Escuro', exact=True).press('Enter')
+    expect(landing.locator('html')).to_have_attribute('data-bs-theme', 'dark')
+
+    landing.get_by_role('button', name='Comece seu aplicativo').press('Enter')
+    signup = landing.locator('#authentication-modal')
+    expect(signup).to_be_visible()
+    signup.get_by_label('Nome', exact=True).fill('Pessoa de Teste')
+    signup.get_by_label('Endereço de e-mail').fill('teste@example.com')
+    signup.get_by_label('Senha', exact=True).fill('Dado-teste-123')
+    confirm = signup.get_by_label('Confirme a senha')
+    confirm.fill('Dado-incorreto')
+    signup.get_by_role('checkbox').check()
+    signup.get_by_role('button', name='Cadastrar', exact=True).press('Enter')
+    assert confirm.evaluate('field => field.validationMessage') == 'As senhas precisam ser iguais.'
+    confirm.fill('Dado-teste-123')
+    signup.get_by_role('button', name='Cadastrar', exact=True).press('Enter')
+    expect(signup.get_by_role('status')).to_contain_text('Cadastro demonstrativo concluído.')
+    signup.get_by_role('button', name='Fechar', exact=True).press('Enter')
+    expect(signup).to_be_hidden()
+
+    page.set_viewport_size({'width':390,'height':844})
+    nav_toggle = landing.get_by_role('button', name='Alternar navegação')
+    nav_toggle.press('Enter')
+    expect(nav_toggle).to_have_attribute('aria-expanded','true')
+    landing.get_by_role('button', name='Dashboards', exact=True).press('Enter')
+    landing.get_by_role('link', name='Padrão', exact=True).press('Enter')
+    expect(page).to_have_url(base + '#/operacoes')

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apresentação da biblioteca · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="app-catalog.css">
+  <link rel="stylesheet" href="swiper.css">
+  <link rel="stylesheet" href="app-apresentacao.css">
+</head>
+<body>
+  <main class="falcon-dashboard catalog-app landing-app" data-app-route="apresentacao">
+<nav aria-label="Navegação da apresentação" class="navbar navbar-standard navbar-expand-lg navbar-dark position-absolute" data-navbar-darken-on-scroll="data-navbar-darken-on-scroll">
+<div class="container"><a class="navbar-brand" href="../#inicio" target="_parent"><span class="text-white dark__text-white">Modelo UI</span></a><button aria-controls="navbarStandard" aria-expanded="false" aria-label="Alternar navegação" class="navbar-toggler collapsed" data-bs-target="#navbarStandard" data-bs-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse scrollbar" id="navbarStandard">
+<ul class="navbar-nav" data-top-nav-dropdowns="data-top-nav-dropdowns">
+<li class="nav-item dropdown"><a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="dashboards" role="button">Dashboards</a>
+<div aria-labelledby="dashboards" class="dropdown-menu dropdown-caret dropdown-menu-card border-0 mt-0">
+<div class="bg-white dark__bg-1000 rounded-3 py-2"><a class="dropdown-item link-600 fw-medium" href="../#/operacoes" target="_parent"> Padrão</a><a class="dropdown-item link-600 fw-medium" href="../#/analytics" target="_parent"> Análise</a><a class="dropdown-item link-600 fw-medium" href="../#/crm" target="_parent"> CRM</a><a class="dropdown-item link-600 fw-medium" href="../#/comercio" target="_parent"> Comércio eletrônico</a><a class="dropdown-item link-600 fw-medium" href="../#/lms" target="_parent"> LMS<span class="badge rounded-pill ms-2 badge-subtle-success">Novo</span></a><a class="dropdown-item link-600 fw-medium" href="../#/gestao" target="_parent"> Gestão de projetos</a><a class="dropdown-item link-600 fw-medium" href="../#/saas" target="_parent"> SaaS</a><a class="dropdown-item link-600 fw-medium" href="../#/suporte" target="_parent"> Central de suporte<span class="badge rounded-pill ms-2 badge-subtle-success">Novo</span></a></div>
+</div>
+</li>
+<li class="nav-item dropdown"><a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="apps" role="button">Aplicações</a>
+<div aria-labelledby="apps" class="dropdown-menu dropdown-caret dropdown-menu-card border-0 mt-0">
+<div class="card navbar-card-app shadow-none dark__bg-1000">
+<div class="card-body scrollbar max-h-dropdown"><img alt="" class="img-dropdown" src="assets/img/icons/spot-illustrations/authentication-corner.png" width="130"/>
+<div class="row">
+<div class="col-6 col-md-4">
+<div class="nav flex-column"><a class="nav-link py-1 link-600 fw-medium" href="../#/calendario" target="_parent"> Calendário</a><a class="nav-link py-1 link-600 fw-medium" href="../#/chat" target="_parent"> Chat</a><a class="nav-link py-1 link-600 fw-medium" href="../#/kanban" target="_parent"> Kanban</a>
+<p class="nav-link text-700 mb-0 fw-bold">Social</p><a class="nav-link py-1 link-600 fw-medium" href="../#/social" target="_parent"> Mural da equipe</a><a class="nav-link py-1 link-600 fw-medium" href="../#/atividade-social" target="_parent"> Atividade do mural</a><a class="nav-link py-1 link-600 fw-medium" href="../#/notificacoes-sociais" target="_parent"> Notificações do mural</a><a class="nav-link py-1 link-600 fw-medium" href="../#/seguidores" target="_parent"> Seguidores do mural</a>
+<p class="nav-link text-700 mb-0 fw-bold">Central de suporte</p><a class="nav-link py-1 link-600 fw-medium" href="../#/chamados" target="_parent"> Chamados</a><a class="nav-link py-1 link-600 fw-medium" href="../#/chamados-cards" target="_parent"> Chamados por situação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/contatos-suporte" target="_parent"> Contatos de suporte</a><a class="nav-link py-1 link-600 fw-medium" href="../#/contato-suporte" target="_parent"> Perfil de contato</a><a class="nav-link py-1 link-600 fw-medium" href="../#/chamado" target="_parent"> Prévia do chamado</a><a class="nav-link py-1 link-600 fw-medium" href="../#/atalhos-suporte" target="_parent"> Atalhos de suporte</a>
+</div>
+</div>
+<div class="col-6 col-md-4">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Ensino on-line</p><a class="nav-link py-1 link-600 fw-medium" href="../#/lista-cursos" target="_parent"> Lista de cursos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/cursos" target="_parent"> Catálogo de cursos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/curso" target="_parent"> Detalhes do curso</a><a class="nav-link py-1 link-600 fw-medium" href="../#/curso-novo" target="_parent"> Criar curso</a><a class="nav-link py-1 link-600 fw-medium" href="../#/aluno" target="_parent"> Painel do aluno</a><a class="nav-link py-1 link-600 fw-medium" href="../#/instrutor" target="_parent"> Perfil do instrutor</a>
+<p class="nav-link text-700 mb-0 fw-bold">Eventos</p><a class="nav-link py-1 link-600 fw-medium" href="../#/evento-novo" target="_parent"> Criar evento</a><a class="nav-link py-1 link-600 fw-medium" href="../#/evento" target="_parent"> Detalhes do evento</a><a class="nav-link py-1 link-600 fw-medium" href="../#/eventos" target="_parent"> Eventos</a>
+<p class="nav-link text-700 mb-0 fw-bold">E-mail</p><a class="nav-link py-1 link-600 fw-medium" href="../#/email" target="_parent"> E-mail</a><a class="nav-link py-1 link-600 fw-medium" href="../#/mensagem" target="_parent"> Detalhes da mensagem</a><a class="nav-link py-1 link-600 fw-medium" href="../#/email-redigir" target="_parent"> Redigir e-mail</a>
+</div>
+</div>
+<div class="col-6 col-md-4">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Comércio eletrônico</p><a class="nav-link py-1 link-600 fw-medium" href="../#/produtos" target="_parent"> Lista de produtos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/loja" target="_parent"> Catálogo de produtos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/produto" target="_parent"> Detalhes do produto</a><a class="nav-link py-1 link-600 fw-medium" href="../#/produto-novo" target="_parent"> Cadastrar produto</a><a class="nav-link py-1 link-600 fw-medium" href="../#/pedidos" target="_parent"> Lista de pedidos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/pedido" target="_parent"> Detalhes do pedido</a><a class="nav-link py-1 link-600 fw-medium" href="../#/clientes-loja" target="_parent"> Clientes demonstrativos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/cliente-loja" target="_parent"> Detalhes do cliente</a><a class="nav-link py-1 link-600 fw-medium" href="../#/carrinho" target="_parent"> Carrinho</a><a class="nav-link py-1 link-600 fw-medium" href="../#/finalizar-pedido" target="_parent"> Finalizar pedido</a><a class="nav-link py-1 link-600 fw-medium" href="../#/faturamento-loja" target="_parent"> Faturamento demonstrativo</a><a class="nav-link py-1 link-600 fw-medium" href="../#/fatura-loja" target="_parent"> Fatura do pedido</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown"><a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="pagess" role="button">Páginas</a>
+<div aria-labelledby="pagess" class="dropdown-menu dropdown-caret dropdown-menu-card border-0 mt-0">
+<div class="card navbar-card-pages shadow-none dark__bg-1000">
+<div class="card-body scrollbar max-h-dropdown"><img alt="" class="img-dropdown" src="assets/img/icons/spot-illustrations/authentication-corner.png" width="130"/>
+<div class="row">
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Autenticação simples</p><a class="nav-link py-1 link-600 fw-medium" href="../#/login" target="_parent"> Entrar</a><a class="nav-link py-1 link-600 fw-medium" href="../#/sessao" target="_parent"> Sair</a><a class="nav-link py-1 link-600 fw-medium" href="../#/registro" target="_parent"> Criar conta</a><a class="nav-link py-1 link-600 fw-medium" href="../#/recuperacao" target="_parent"> Esqueci a senha</a><a class="nav-link py-1 link-600 fw-medium" href="../#/confirmacao-email" target="_parent"> Confirmar e-mail</a><a class="nav-link py-1 link-600 fw-medium" href="../#/redefinicao" target="_parent"> Redefinir senha</a><a class="nav-link py-1 link-600 fw-medium" href="../#/bloqueio" target="_parent"> Bloquear tela</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Autenticação em cartão</p><a class="nav-link py-1 link-600 fw-medium" href="../#/login-card" target="_parent"> Entrar</a><a class="nav-link py-1 link-600 fw-medium" href="../#/sessao-card" target="_parent"> Sair</a><a class="nav-link py-1 link-600 fw-medium" href="../#/registro-card" target="_parent"> Criar conta</a><a class="nav-link py-1 link-600 fw-medium" href="../#/recuperacao-card" target="_parent"> Esqueci a senha</a><a class="nav-link py-1 link-600 fw-medium" href="../#/confirmacao-email-card" target="_parent"> Confirmar e-mail</a><a class="nav-link py-1 link-600 fw-medium" href="../#/redefinicao-card" target="_parent"> Redefinir senha</a><a class="nav-link py-1 link-600 fw-medium" href="../#/bloqueio-card" target="_parent"> Bloquear tela</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Autenticação em tela dividida</p><a class="nav-link py-1 link-600 fw-medium" href="../#/login-split" target="_parent"> Entrar</a><a class="nav-link py-1 link-600 fw-medium" href="../#/sessao-split" target="_parent"> Sair</a><a class="nav-link py-1 link-600 fw-medium" href="../#/registro-split" target="_parent"> Criar conta</a><a class="nav-link py-1 link-600 fw-medium" href="../#/recuperacao-split" target="_parent"> Esqueci a senha</a><a class="nav-link py-1 link-600 fw-medium" href="../#/confirmacao-email-split" target="_parent"> Confirmar e-mail</a><a class="nav-link py-1 link-600 fw-medium" href="../#/redefinicao-split" target="_parent"> Redefinir senha</a><a class="nav-link py-1 link-600 fw-medium" href="../#/bloqueio-split" target="_parent"> Bloquear tela</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Layouts</p><a class="nav-link py-1 link-600 fw-medium" href="../#/layout-vertical" target="_parent"> Layout com menu vertical</a><a class="nav-link py-1 link-600 fw-medium" href="../#/layout-topo" target="_parent"> Navegação horizontal</a><a class="nav-link py-1 link-600 fw-medium" href="../#/layout-topo-duplo" target="_parent"> Layout com barra superior dupla<span class="badge rounded-pill ms-2 badge-subtle-success">Novo</span></a><a class="nav-link py-1 link-600 fw-medium" href="../#/layout-combinado" target="_parent"> Layout com menu combinado</a>
+<p class="nav-link text-700 mb-0 fw-bold">Outros</p><a class="nav-link py-1 link-600 fw-medium" href="../#/pagina-inicial-modelo" target="_parent"> Página inicializadora</a><a class="nav-link py-1 link-600 fw-medium" href="../#/apresentacao" target="_parent"> Apresentação da biblioteca</a>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Usuário</p><a class="nav-link py-1 link-600 fw-medium" href="../#/perfil" target="_parent"> Perfil</a><a class="nav-link py-1 link-600 fw-medium" href="../#/preferencias" target="_parent"> Preferências</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Preços</p><a class="nav-link py-1 link-600 fw-medium" href="../#/precos" target="_parent"> Planos de demonstração</a><a class="nav-link py-1 link-600 fw-medium" href="../#/planos-comparacao" target="_parent"> Comparação de planos</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Erros</p><a class="nav-link py-1 link-600 fw-medium" href="../#/erro-404" target="_parent"> Página indisponível</a><a class="nav-link py-1 link-600 fw-medium" href="../#/erro-500" target="_parent"> Falha simulada</a>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Outras páginas</p><a class="nav-link py-1 link-600 fw-medium" href="../#/associacoes" target="_parent"> Associações de equipes</a><a class="nav-link py-1 link-600 fw-medium" href="../#/convites" target="_parent"> Convites demonstrativos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/privacidade" target="_parent"> Privacidade das demonstrações</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">FAQ</p><a class="nav-link py-1 link-600 fw-medium" href="../#/faq-simples" target="_parent"> FAQ em lista</a><a class="nav-link py-1 link-600 fw-medium" href="../#/faq-categorias" target="_parent"> FAQ por categoria</a><a class="nav-link py-1 link-600 fw-medium" href="../#/faq-acordeao" target="_parent"> FAQ em acordeão</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Outras formas de autenticação</p><a class="nav-link py-1 link-600 fw-medium" href="../#/wizard" target="_parent"> Assistente</a><a class="nav-link py-1 link-600 fw-medium" data-bs-toggle="modal" href="../#/catalogo" target="_parent">Modal</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown"><a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="moduless" role="button">Módulos</a>
+<div aria-labelledby="moduless" class="dropdown-menu dropdown-caret dropdown-menu-card border-0 mt-0">
+<div class="card navbar-card-components shadow-none dark__bg-1000">
+<div class="card-body scrollbar max-h-dropdown"><img alt="" class="img-dropdown" src="assets/img/icons/spot-illustrations/authentication-corner.png" width="130"/>
+<div class="row">
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Componentes</p><a class="nav-link py-1 link-600 fw-medium" href="../#/navegacao" target="_parent"> Navegação e conteúdo</a><a class="nav-link py-1 link-600 fw-medium" href="../#/alertas" target="_parent"> Alertas dispensáveis</a><a class="nav-link py-1 link-600 fw-medium" href="../#/ancoras" target="_parent"> Âncoras de seção</a><a class="nav-link py-1 link-600 fw-medium" href="../#/icones-animados" target="_parent"> Ícones animados</a><a class="nav-link py-1 link-600 fw-medium" href="../#/fundos-componentes" target="_parent"> Fundos de seção</a><a class="nav-link py-1 link-600 fw-medium" href="../#/badges" target="_parent"> Badges de situação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/barra-inferior" target="_parent"> Barra inferior<span class="badge rounded-pill ms-2 badge-subtle-success">Novo</span></a><a class="nav-link py-1 link-600 fw-medium" href="../#/trilha" target="_parent"> Trilha de navegação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/botoes" target="_parent"> Botões e seleção</a><a class="nav-link py-1 link-600 fw-medium" href="../#/calendario-componente" target="_parent"> Calendário</a><a class="nav-link py-1 link-600 fw-medium" href="../#/cards" target="_parent"> Cards de resumo</a><a class="nav-link py-1 link-600 fw-medium" href="../#/carrossel" target="_parent"> Carrossel com controles</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column mt-md-4 pt-md-1"><a class="nav-link py-1 link-600 fw-medium" href="../#/carrossel-toque" target="_parent"> Carrossel com gesto</a><a class="nav-link py-1 link-600 fw-medium" href="../#/recolhimento" target="_parent"> Painéis recolhíveis</a><a class="nav-link py-1 link-600 fw-medium" href="../#/aviso-cookies" target="_parent"> Preferência de armazenamento</a><a class="nav-link py-1 link-600 fw-medium" href="../#/contador-animado" target="_parent"> Contador animado</a><a class="nav-link py-1 link-600 fw-medium" href="../#/menus" target="_parent"> Menus suspensos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/plugins-legados" target="_parent"> Inicialização de componentes legados<span class="badge rounded-pill ms-2 badge-subtle-success">Novo</span></a><a class="nav-link py-1 link-600 fw-medium" href="../#/lista-grupo" target="_parent"> Grupo de itens</a><a class="nav-link py-1 link-600 fw-medium" href="../#/feedback" target="_parent"> Feedback e confirmação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/nav-pilhas" target="_parent"> Navegação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/nav-horizontal" target="_parent"> Barra de navegação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/nav-vertical" target="_parent"> Navegação vertical</a><a class="nav-link py-1 link-600 fw-medium" href="../#/nav-superior" target="_parent"> Navegação superior</a></div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column mt-xxl-4 pt-xxl-1"><a class="nav-link py-1 link-600 fw-medium" href="../#/nav-dupla" target="_parent"> Navegação em dois níveis<span class="badge rounded-pill ms-2 badge-subtle-success">Novo</span></a><a class="nav-link py-1 link-600 fw-medium" href="../#/nav-combinada" target="_parent"> Navegação combinada</a><a class="nav-link py-1 link-600 fw-medium" href="../#/abas" target="_parent"> Abas navegáveis</a><a class="nav-link py-1 link-600 fw-medium" href="../#/gaveta" target="_parent"> Painel lateral modal</a><a class="nav-link py-1 link-600 fw-medium" href="../#/avatar" target="_parent"> Avatares de equipe</a><a class="nav-link py-1 link-600 fw-medium" href="../#/imagens" target="_parent"> Imagens responsivas</a><a class="nav-link py-1 link-600 fw-medium" href="../#/figuras" target="_parent"> Figuras com legenda</a><a class="nav-link py-1 link-600 fw-medium" href="../#/imagem-revelacao" target="_parent"> Imagem com informações sobrepostas</a><a class="nav-link py-1 link-600 fw-medium" href="../#/galeria-modal" target="_parent"> Galeria em diálogo</a><a class="nav-link py-1 link-600 fw-medium" href="../#/progresso" target="_parent"> Barra de progresso</a><a class="nav-link py-1 link-600 fw-medium" href="../#/esqueleto" target="_parent"> Esqueleto de carregamento</a><a class="nav-link py-1 link-600 fw-medium" href="../#/paginacao" target="_parent"> Paginação</a></div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column mt-xxl-4 pt-xxl-1"><a class="nav-link py-1 link-600 fw-medium" href="../#/popover" target="_parent"> Painel flutuante contextual</a><a class="nav-link py-1 link-600 fw-medium" href="../#/indice-rolagem" target="_parent"> Índice com acompanhamento da rolagem</a><a class="nav-link py-1 link-600 fw-medium" href="../#/busca-componente" target="_parent"> Busca de componentes</a><a class="nav-link py-1 link-600 fw-medium" href="../#/lista-ordenavel" target="_parent"> Lista reordenável</a><a class="nav-link py-1 link-600 fw-medium" href="../#/carregamento" target="_parent"> Indicador de carregamento</a><a class="nav-link py-1 link-600 fw-medium" href="../#/linha-tempo" target="_parent"> Linha do tempo</a><a class="nav-link py-1 link-600 fw-medium" href="../#/feedback" target="_parent"> Feedback e confirmação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/dicas" target="_parent"> Dicas de contexto</a><a class="nav-link py-1 link-600 fw-medium" href="../#/arvore" target="_parent"> Hierarquia de navegação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/texto-animado" target="_parent"> Texto animado</a><a class="nav-link py-1 link-600 fw-medium" href="../#/video-incorporado" target="_parent"> Vídeo incorporado</a><a class="nav-link py-1 link-600 fw-medium" href="../#/video-controles" target="_parent"> Controles de vídeo</a></div>
+</div>
+</div>
+<div class="row">
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Utilitários</p><a class="nav-link py-1 link-600 fw-medium" href="../#/fundo" target="_parent"> Superfícies</a><a class="nav-link py-1 link-600 fw-medium" href="../#/bordas" target="_parent"> Bordas e cantos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/clearfix" target="_parent"> Contenção de elementos flutuantes</a><a class="nav-link py-1 link-600 fw-medium" href="../#/cores-utilitarias" target="_parent"> Cores de texto</a><a class="nav-link py-1 link-600 fw-medium" href="../#/links-coloridos" target="_parent"> Links com cor semântica</a><a class="nav-link py-1 link-600 fw-medium" href="../#/exibicao" target="_parent"> Modos de exibição</a><a class="nav-link py-1 link-600 fw-medium" href="../#/flex" target="_parent"> Layout flexível</a><a class="nav-link py-1 link-600 fw-medium" href="../#/flutuacao" target="_parent"> Flutuação de conteúdo</a><a class="nav-link py-1 link-600 fw-medium" href="../#/foco" target="_parent"> Indicadores de foco</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grade" target="_parent"> Grade responsiva</a><a class="nav-link py-1 link-600 fw-medium" href="../#/link-icone" target="_parent"> Links com ícone</a><a class="nav-link py-1 link-600 fw-medium" href="../#/rolagem" target="_parent"> Área de rolagem</a><a class="nav-link py-1 link-600 fw-medium" href="../#/posicionamento" target="_parent"> Posicionamento</a><a class="nav-link py-1 link-600 fw-medium" href="../#/proporcao" target="_parent"> Proporções</a><a class="nav-link py-1 link-600 fw-medium" href="../#/espacamento" target="_parent"> Espaçamento</a><a class="nav-link py-1 link-600 fw-medium" href="../#/dimensoes" target="_parent"> Dimensões</a><a class="nav-link py-1 link-600 fw-medium" href="../#/link-estendido" target="_parent"> Área clicável do card</a><a class="nav-link py-1 link-600 fw-medium" href="../#/truncamento" target="_parent"> Truncamento de texto</a><a class="nav-link py-1 link-600 fw-medium" href="../#/tipografia" target="_parent"> Escala tipográfica</a><a class="nav-link py-1 link-600 fw-medium" href="../#/alinhamento-vertical" target="_parent"> Alinhamento em linha</a><a class="nav-link py-1 link-600 fw-medium" href="../#/divisor-vertical" target="_parent"> Divisor vertical</a><a class="nav-link py-1 link-600 fw-medium" href="../#/visibilidade" target="_parent"> Visibilidade com espaço reservado</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Tabelas</p><a class="nav-link py-1 link-600 fw-medium" href="../#/tabelas" target="_parent"> Data Grid</a><a class="nav-link py-1 link-600 fw-medium" href="../#/tabela-avancada" target="_parent"> Tabela avançada</a><a class="nav-link py-1 link-600 fw-medium" href="../#/selecao-em-lote" target="_parent"> Seleção em lote</a>
+<p class="nav-link text-700 mb-0 fw-bold">Gráficos</p><a class="nav-link py-1 link-600 fw-medium" href="../#/chartjs" target="_parent"> Chart.js</a><a class="nav-link py-1 link-600 fw-medium" href="../#/d3" target="_parent"> D3.js<span class="badge rounded-pill ms-2 badge-subtle-success">Novo</span></a>
+<p class="nav-link text-700 mb-0 fw-bold">ECharts</p><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-linhas" target="_parent"> Gráfico de linhas</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-barras" target="_parent"> Gráfico de barras</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-velas" target="_parent"> Gráfico de velas</a><a class="nav-link py-1 link-600 fw-medium" href="../#/mapa-coropletico" target="_parent"> Mapa coroplético</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-dispersao" target="_parent"> Gráfico de dispersão</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-rosca" target="_parent"> Gráfico de rosca</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-medidor" target="_parent"> Medidor de desempenho</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-radar" target="_parent"> Gráfico de radar</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grafico-calor" target="_parent"> Mapa de calor</a><a class="nav-link py-1 link-600 fw-medium" href="../#/echarts-guia" target="_parent"> Gráfico com Apache ECharts</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column">
+<p class="nav-link text-700 mb-0 fw-bold">Formulários</p><a class="nav-link py-1 link-600 fw-medium" href="../#/campos" target="_parent"> Controles de formulário</a><a class="nav-link py-1 link-600 fw-medium" href="../#/grupo-input" target="_parent"> Grupos de entrada</a><a class="nav-link py-1 link-600 fw-medium" href="../#/selecao" target="_parent"> Seleção simples</a><a class="nav-link py-1 link-600 fw-medium" href="../#/marcacao" target="_parent"> Checkboxes e rádios</a><a class="nav-link py-1 link-600 fw-medium" href="../#/faixa" target="_parent"> Controle de faixa</a><a class="nav-link py-1 link-600 fw-medium" href="../#/layout-formulario" target="_parent"> Layout de formulário</a><a class="nav-link py-1 link-600 fw-medium" href="../#/selecao-avancada" target="_parent"> Seleção com busca</a><a class="nav-link py-1 link-600 fw-medium" href="../#/data" target="_parent"> Seleção de datas</a><a class="nav-link py-1 link-600 fw-medium" href="../#/editor" target="_parent"> Editor com formatação</a><a class="nav-link py-1 link-600 fw-medium" href="../#/emoji" target="_parent"> Seletor de emojis</a><a class="nav-link py-1 link-600 fw-medium" href="../#/arquivos" target="_parent"> Seleção de arquivos</a><a class="nav-link py-1 link-600 fw-medium" href="../#/mascara" target="_parent"> Máscaras de entrada</a><a class="nav-link py-1 link-600 fw-medium" href="../#/faixa-dupla" target="_parent"> Intervalo com dois limites</a><a class="nav-link py-1 link-600 fw-medium" href="../#/avaliacao" target="_parent"> Avaliação por estrelas</a><a class="nav-link py-1 link-600 fw-medium" href="../#/rotulo-flutuante" target="_parent"> Rótulos flutuantes</a><a class="nav-link py-1 link-600 fw-medium" href="../#/wizard" target="_parent"> Assistente</a><a class="nav-link py-1 link-600 fw-medium" href="../#/validacao" target="_parent"> Validação de formulário</a>
+</div>
+</div>
+<div class="col-6 col-xxl-3">
+<div class="nav flex-column pt-xxl-1">
+<p class="nav-link text-700 mb-0 fw-bold">Ícones</p><a class="nav-link py-1 link-600 fw-medium" href="../#/font-awesome" target="_parent"> Font Awesome</a><a class="nav-link py-1 link-600 fw-medium" href="../#/bootstrap-icons" target="_parent"> Bootstrap Icons</a><a class="nav-link py-1 link-600 fw-medium" href="../#/feather" target="_parent"> Feather</a><a class="nav-link py-1 link-600 fw-medium" href="../#/material-icons" target="_parent"> Material Icons</a>
+<p class="nav-link text-700 mb-0 fw-bold">Mapas</p><a class="nav-link py-1 link-600 fw-medium" href="../#/mapa-regional" target="_parent"> Mapa regional navegável</a><a class="nav-link py-1 link-600 fw-medium" href="../#/mapas" target="_parent"> Mapa de atendimento</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown"><a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="documentations" role="button">Documentação</a>
+<div aria-labelledby="documentations" class="dropdown-menu dropdown-caret dropdown-menu-card border-0 mt-0">
+<div class="bg-white dark__bg-1000 rounded-3 py-2"><a class="dropdown-item link-600 fw-medium" href="../#/documentacao" target="_parent"> Documentação</a><a class="dropdown-item link-600 fw-medium" href="../#/guia-configuracao" target="_parent"> Guia de configuração</a><a class="dropdown-item link-600 fw-medium" href="../#/guia-estilos" target="_parent"> Guia de estilos<span class="badge rounded-pill ms-2 badge-subtle-success">Atualizado</span></a><a class="dropdown-item link-600 fw-medium" href="../#/guia-tema-escuro" target="_parent"> Guia de temas</a><a class="dropdown-item link-600 fw-medium" href="../#/guia-plugins" target="_parent"> Guia de integração</a><a class="dropdown-item link-600 fw-medium" href="../#/faq" target="_parent"> Perguntas frequentes</a><a class="dropdown-item link-600 fw-medium" href="../#/guia-build" target="_parent"> Gulp</a><a class="dropdown-item link-600 fw-medium" href="../#/guia-design" target="_parent"> Referências de design</a><a class="dropdown-item link-600 fw-medium" href="../#/historico-versoes" target="_parent"> Histórico de versões</a></div>
+</div>
+</li>
+</ul>
+<ul class="navbar-nav ms-auto">
+<li class="nav-item d-flex align-items-center me-2">
+<div class="dropdown theme-control-dropdown landing-drop"><a aria-label="Alterar tema" aria-expanded="false" aria-haspopup="true" class="nav-link d-flex align-items-center dropdown-toggle fa-icon-wait pe-1" data-bs-toggle="dropdown" href="#" id="themeSwitchDropdown" role="button"><span class="d-none d-lg-block"><span class="fas fa-sun" data-theme-dropdown-toggle-icon="light"></span><span class="fas fa-moon" data-theme-dropdown-toggle-icon="dark"></span><span class="fas fa-adjust" data-theme-dropdown-toggle-icon="auto"></span></span><span class="d-lg-none">Alterar tema</span></a>
+<div aria-labelledby="themeSwitchDropdown" class="dropdown-menu dropdown-menu-end dropdown-caret border py-0 mt-1">
+<div class="bg-white dark__bg-1000 rounded-2 py-2"><button class="dropdown-item link-600 d-flex align-items-center gap-2" data-theme-control="theme" type="button" value="light"><span class="fas fa-sun"></span>Claro<span class="fas fa-check dropdown-check-icon ms-auto text-600"></span></button>
+<button class="dropdown-item link-600 d-flex align-items-center gap-2" data-theme-control="theme" type="button" value="dark"><span class="fas fa-moon" data-fa-transform=""></span>Escuro<span class="fas fa-check dropdown-check-icon ms-auto text-600"></span></button>
+<button class="dropdown-item link-600 d-flex align-items-center gap-2" data-theme-control="theme" type="button" value="auto"><span class="fas fa-adjust" data-fa-transform=""></span>Automático<span class="fas fa-check dropdown-check-icon ms-auto text-600"></span></button>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item dropdown"><a aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="navbarDropdownLogin" role="button">Entrar</a>
+<div aria-labelledby="navbarDropdownLogin" class="dropdown-menu dropdown-caret dropdown-menu-end dropdown-menu-card">
+<div class="card shadow-none navbar-card-login">
+<div class="card-body fs-10 p-4 fw-normal">
+<div class="row text-start justify-content-between align-items-center mb-2">
+<div class="col-auto">
+<h5 class="mb-0">Entrar</h5>
+</div>
+<div class="col-auto">
+<p class="fs-10 text-600 mb-0">ou <a href="../#/registro" target="_parent"> Criar conta</a></p>
+</div>
+</div>
+<form>
+<div class="mb-3"><input aria-label="Endereço de e-mail" class="form-control" placeholder="Endereço de e-mail" required="" type="email"/></div>
+<div class="mb-3"><input aria-label="Senha" class="form-control" placeholder="Senha" required="" type="password"/></div>
+<div class="row flex-between-center">
+<div class="col-auto">
+<div class="form-check mb-0"><input class="form-check-input" id="modal-checkbox" type="checkbox"/><label class="form-check-label mb-0" for="modal-checkbox">Lembrar meu acesso</label></div>
+</div>
+<div class="col-auto"><a class="fs-10" href="../#/recuperacao" target="_parent"> Esqueci a senha</a></div>
+</div>
+<div class="mb-3"><button class="btn btn-primary d-block w-100 mt-3" name="submit" type="submit">Entrar</button></div>
+</form>
+<div class="position-relative mt-4">
+<hr/>
+<div class="divider-content-center">ou entre com</div>
+</div>
+<div class="row g-2 mt-2">
+<div class="col-sm-6"><a class="btn btn-outline-google-plus btn-sm d-block w-100" data-presentation-preview="" href="#"><span class="fab fa-google-plus-g me-2" data-fa-transform="grow-8"></span> Google</a></div>
+<div class="col-sm-6"><a class="btn btn-outline-facebook btn-sm d-block w-100" data-presentation-preview="" href="#"><span class="fab fa-facebook-square me-2" data-fa-transform="grow-8"></span> Facebook</a></div>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li class="nav-item"><a class="nav-link" data-bs-target="#exampleModal" data-bs-toggle="modal" href="#!">Cadastrar</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div aria-hidden="true" aria-labelledby="modalLabel" class="modal fade" id="exampleModal" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered" role="document">
+<div class="modal-content">
+<div class="modal-body p-4">
+<div class="row text-start justify-content-between align-items-center mb-2">
+<div class="col-auto">
+<h5 id="modalLabel">Cadastrar</h5>
+</div>
+<div class="col-auto">
+<p class="fs-10 text-600 mb-0">Já tem uma conta? <a href="../#/login" target="_parent">Entrar</a></p>
+</div>
+</div>
+<form>
+<div class="mb-3"><input aria-label="Nome" autocomplete="on" class="form-control" placeholder="Nome" required="" type="text"/></div>
+<div class="mb-3"><input aria-label="Endereço de e-mail" autocomplete="on" class="form-control" placeholder="Endereço de e-mail" required="" type="email"/></div>
+<div class="row gx-2">
+<div class="mb-3 col-sm-6"><input aria-label="Senha" autocomplete="on" class="form-control" placeholder="Senha" required="" type="password"/></div>
+<div class="mb-3 col-sm-6"><input aria-label="Confirme a senha" autocomplete="new-password" name="confirmation" class="form-control" placeholder="Confirme a senha" required="" type="password"/></div>
+</div>
+<div class="form-check"><input class="form-check-input" id="modal-register-checkbox" required type="checkbox"/><label class="form-label" for="modal-register-checkbox">Aceito os <a data-presentation-preview="" href="#!">termos </a>e <a class="white-space-nowrap" data-presentation-preview="" href="#!">política de privacidade</a></label></div>
+<div class="mb-3"><button class="btn btn-primary d-block w-100 mt-3" name="submit" type="submit">Cadastrar</button></div>
+</form>
+<div class="position-relative mt-4">
+<hr/>
+<div class="divider-content-center">ou cadastre-se com</div>
+</div>
+<div class="row g-2 mt-2">
+<div class="col-sm-6"><a class="btn btn-outline-google-plus btn-sm d-block w-100" data-presentation-preview="" href="#"><span class="fab fa-google-plus-g me-2" data-fa-transform="grow-8"></span> Google</a></div>
+<div class="col-sm-6"><a class="btn btn-outline-facebook btn-sm d-block w-100" data-presentation-preview="" href="#"><span class="fab fa-facebook-square me-2" data-fa-transform="grow-8"></span> Facebook</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="py-0 overflow-hidden" data-bs-theme="dark" id="banner">
+<div class="bg-holder overlay" style="background-image:url(assets/img/generic/bg-1.jpg);background-position: center bottom;"></div>
+<div class="container">
+<div class="row flex-center pt-8 pt-lg-10 pb-lg-9 pb-xl-0">
+<div class="col-md-11 col-lg-8 col-xl-4 pb-7 pb-xl-9 text-center text-xl-start"><a class="btn btn-outline-danger mb-4 fs-10 border-2 rounded-pill" href="../#/planos-comparacao" target="_parent"><span aria-label="Presente" class="me-2" role="img">🎁</span>Conheça os planos</a>
+<h1 class="text-white fw-light">Leve <span class="typed-text fw-bold" data-presentation-words='["design", "beleza", "elegância", "qualidade"]'>design</span><br/>ao seu aplicativo web</h1>
+<p class="lead text-white opacity-75">Use o Modelo UI para se concentrar nas funcionalidades do seu produto enquanto a biblioteca cuida da interface.</p><a class="btn btn-outline-light border-2 rounded-pill btn-lg mt-4 fs-9 py-2" href="../#/documentacao" target="_parent">Comece com o Modelo UI<span class="fas fa-play ms-2" data-fa-transform="shrink-6 down-1"></span></a>
+</div>
+<div class="col-xl-7 offset-xl-1 align-self-end mt-4 mt-xl-0"><a class="img-landing-banner rounded" href="../#/operacoes" target="_parent"><img alt="Prévia do painel Modelo UI" class="img-fluid d-dark-none" src="assets/img/generic/modelo-dashboard-light.webp"/><img alt="Prévia do painel Modelo UI" class="img-fluid d-light-none" src="assets/img/generic/modelo-dashboard-dark.webp"/></a></div>
+</div>
+</div>
+</section>
+<section class="py-3 bg-body-tertiary shadow-sm">
+<div class="container">
+<div class="row flex-center">
+<div class="col-3 col-sm-auto my-1 my-sm-3 px-x1"><img alt="" class="landing-cta-img" height="40" src="assets/img/logos/parceiros/6.png"/></div>
+<div class="col-3 col-sm-auto my-1 my-sm-3 px-x1"><img alt="" class="landing-cta-img" height="45" src="assets/img/logos/parceiros/11.png"/></div>
+<div class="col-3 col-sm-auto my-1 my-sm-3 px-x1"><img alt="" class="landing-cta-img" height="30" src="assets/img/logos/parceiros/2.png"/></div>
+<div class="col-3 col-sm-auto my-1 my-sm-3 px-x1"><img alt="" class="landing-cta-img" height="30" src="assets/img/logos/parceiros/4.png"/></div>
+<div class="col-3 col-sm-auto my-1 my-sm-3 px-x1"><img alt="" class="landing-cta-img" height="35" src="assets/img/logos/parceiros/1.png"/></div>
+<div class="col-3 col-sm-auto my-1 my-sm-3 px-x1"><img alt="" class="landing-cta-img" height="40" src="assets/img/logos/parceiros/10.png"/></div>
+<div class="col-3 col-sm-auto my-1 my-sm-3 px-x1"><img alt="" class="landing-cta-img" height="40" src="assets/img/logos/parceiros/12.png"/></div>
+</div>
+</div>
+</section>
+<section>
+<div class="container">
+<div class="row justify-content-center text-center">
+<div class="col-lg-8 col-xl-7 col-xxl-6">
+<h2 class="fs-7 fs-sm-5 fs-md-4">O tema para seu próximo aplicativo web</h2>
+<p class="lead">Sobre Bootstrap 5, o Modelo UI combina componentes modulares e uma experiência fluida para seu aplicativo web.</p>
+</div>
+</div>
+<div class="row flex-center mt-8">
+<div class="col-md col-lg-5 col-xl-4 ps-lg-6"><img alt="" class="img-fluid px-6 px-md-0" src="assets/img/icons/spot-illustrations/50.png"/></div>
+<div class="col-md col-lg-5 col-xl-4 mt-4 mt-md-0">
+<h5 class="text-danger"><span class="far fa-lightbulb me-2"></span>PLANEJE</h5>
+<h3>Planejamento e design </h3>
+<p>Use os padrões do Modelo UI para transformar os esboços em interfaces.</p>
+</div>
+</div>
+<div class="row flex-center mt-7">
+<div class="col-md col-lg-5 col-xl-4 pe-lg-6 order-md-2"><img alt="" class="img-fluid px-6 px-md-0" src="assets/img/icons/spot-illustrations/49.png"/></div>
+<div class="col-md col-lg-5 col-xl-4 mt-4 mt-md-0">
+<h5 class="text-info"> <span class="far fa-object-ungroup me-2"></span>CONSTRUA</h5>
+<h3>38 conjuntos de componentes</h3>
+<p>Monte sua interface com os layouts, componentes, cores, tipografia e utilitários CSS do Modelo UI.</p>
+</div>
+</div>
+<div class="row flex-center mt-7">
+<div class="col-md col-lg-5 col-xl-4 ps-lg-6"><img alt="" class="img-fluid px-6 px-md-0" src="assets/img/icons/spot-illustrations/48.png"/></div>
+<div class="col-md col-lg-5 col-xl-4 mt-4 mt-md-0">
+<h5 class="text-success"><span class="far fa-paper-plane me-2"></span>PUBLIQUE</h5>
+<h3>Revisão e testes</h3>
+<p>Revise e teste seu aplicativo em diferentes telas, da apresentação à saída da sessão.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-body-tertiary dark__bg-opacity-50 text-center">
+<div class="container">
+<div class="row">
+<div class="col">
+<h2 class="fs-7 fs-sm-5 fs-md-4">O que a biblioteca oferece</h2>
+<p class="lead">Recursos disponíveis no Modelo UI.</p>
+</div>
+</div>
+<div class="row mt-6">
+<div class="col-lg-4">
+<div class="card card-span h-100">
+<div class="card-span-img"><span class="fab fa-sass fs-5 text-info"></span></div>
+<div class="card-body pt-6 pb-4">
+<h5 class="mb-2">Bootstrap 5.x</h5>
+<p>Use Bootstrap e os conjuntos de elementos do Modelo UI para desenvolver aplicativos web.</p>
+</div>
+</div>
+</div>
+<div class="col-lg-4 mt-6 mt-lg-0">
+<div class="card card-span h-100">
+<div class="card-span-img"><span class="fab fa-node-js fs-4 text-success"></span></div>
+<div class="card-body pt-6 pb-4">
+<h5 class="mb-2">Arquivos SCSS e JavaScript</h5>
+<p>Consulte o código-fonte e a documentação de estilos e scripts nos exemplos do Modelo UI.</p>
+</div>
+</div>
+</div>
+<div class="col-lg-4 mt-6 mt-lg-0">
+<div class="card card-span h-100">
+<div class="card-span-img"><span class="fab fa-gulp fs-3 text-danger"></span></div>
+<div class="card-body pt-6 pb-4">
+<h5 class="mb-2">Fluxo com Gulp</h5>
+<p>Automatize etapas de desenvolvimento, como compilação de SCSS e transpilação de JavaScript.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-200 text-center">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-9 col-xl-8">
+<div class="swiper theme-slider" data-swiper='{"a11y":{"prevSlideMessage":"Depoimento anterior","nextSlideMessage":"Próximo depoimento","slideLabelMessage":"{{index}} de {{slidesLength}}"},"autoplay":{"delay":6000,"pauseOnMouseEnter":true},"spaceBetween":5,"loop":true,"loopedSlides":5,"slideToClickedSlide":true}'>
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+<div class="px-5 px-sm-6">
+<p class="fs-sm-8 fs-md-7 fst-italic text-1100">“Com os componentes Bootstrap, conseguimos manter o padrão das telas ao longo do projeto.”</p>
+<p class="fs-9 text-600">— Rafael, desenvolvedor web</p><img alt="" class="w-auto mx-auto" height="45" src="assets/img/logos/google.png"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="px-5 px-sm-6">
+<p class="fs-sm-8 fs-md-7 fst-italic text-1100">“Os módulos facilitam a personalização. A equipe conseguiu montar um painel e testá-lo rapidamente.”</p>
+<p class="fs-9 text-600">— André, desenvolvedor</p><img alt="" class="w-auto mx-auto" height="30" src="assets/img/logos/netflix.png"/>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="px-5 px-sm-6">
+<p class="fs-sm-8 fs-md-7 fst-italic text-1100">“A atenção à interface facilitou a revisão de layouts responsivos com a equipe.”</p>
+<p class="fs-9 text-600">— Marina, designer</p><img alt="" class="w-auto mx-auto" height="45" src="assets/img/logos/paypal.png"/>
+</div>
+</div>
+</div>
+<div class="swiper-nav">
+<button aria-label="Próximo depoimento" class="swiper-button-next swiper-button-white" type="button"></button>
+<button aria-label="Depoimento anterior" class="swiper-button-prev swiper-button-white" type="button"></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-dark landing-callout" data-bs-theme="light">
+<div class="bg-holder overlay" style="background-image:url(assets/img/generic/bg-2.jpg);background-position: center top;"></div>
+<div class="container">
+<div class="row justify-content-center text-center">
+<div class="col-lg-8">
+<p class="fs-6 fs-sm-5 text-white">Explore os componentes da biblioteca para construir sites e aplicativos com uma identidade consistente.</p><button class="btn btn-outline-light border-2 rounded-pill btn-lg mt-4 fs-9 py-2" data-bs-target="#authentication-modal" data-bs-toggle="modal" type="button">Comece seu aplicativo</button>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-dark pt-8 pb-4" data-bs-theme="light">
+<div class="container">
+<div class="position-absolute btn-back-to-top bg-dark"><a class="text-600" aria-label="Voltar ao início da apresentação" data-bs-offset-top="0" href="#banner"><span class="fas fa-chevron-up" data-fa-transform="rotate-45"></span></a></div>
+<div class="row">
+<div class="col-lg-4">
+<h5 class="text-uppercase text-white opacity-85 mb-3">Nossa missão</h5>
+<p class="text-600">O Modelo UI reúne componentes para criar interfaces e conectá-las aos sistemas da sua aplicação, sejam eles baseados em Ruby on Rails, Laravel, Express ou outras tecnologias.</p>
+<div class="icon-group mt-4"><a aria-label="Documentação do Modelo UI" class="icon-item bg-white text-facebook" href="../#/documentacao" target="_parent"><span class="fab fa-facebook-f"></span></a><a aria-label="Documentação do Modelo UI" class="icon-item bg-white text-twitter" href="../#/documentacao" target="_parent"><span class="fab fa-twitter"></span></a><a aria-label="Documentação do Modelo UI" class="icon-item bg-white text-google-plus" href="../#/documentacao" target="_parent"><span class="fab fa-google-plus-g"></span></a><a aria-label="Documentação do Modelo UI" class="icon-item bg-white text-linkedin" href="../#/documentacao" target="_parent"><span class="fab fa-linkedin-in"></span></a><a aria-label="Documentação do Modelo UI" class="icon-item bg-white" href="../#/documentacao" target="_parent"><span class="fab fa-medium-m"></span></a></div>
+</div>
+<div class="col ps-lg-6 ps-xl-8">
+<div class="row mt-5 mt-lg-0">
+<div class="col-6 col-md-3">
+<h5 class="text-uppercase text-white opacity-85 mb-3">Organização</h5>
+<ul class="list-unstyled">
+<li class="mb-1"><a class="link-600" href="../#/apresentacao" target="_parent">Sobre</a></li>
+<li class="mb-1"><a class="link-600" href="../#/contatos-suporte" target="_parent">Contato</a></li>
+<li class="mb-1"><a class="link-600" href="../#/associacoes" target="_parent">Equipes</a></li>
+<li class="mb-1"><a class="link-600" href="../#/documentacao" target="_parent">Artigos</a></li>
+<li class="mb-1"><a class="link-600" href="../#/privacidade" target="_parent">Termos</a></li>
+<li class="mb-1"><a class="link-600" href="../#/privacidade" target="_parent">Privacidade</a></li>
+<li><a class="link-600" href="../#/documentacao" target="_parent">Informações legais</a></li>
+</ul>
+</div>
+<div class="col-6 col-md-3">
+<h5 class="text-uppercase text-white opacity-85 mb-3">Produto</h5>
+<ul class="list-unstyled">
+<li class="mb-1"><a class="link-600" href="../#/catalogo" target="_parent">Recursos</a></li>
+<li class="mb-1"><a class="link-600" href="../#/documentacao" target="_parent">Roteiro</a></li>
+<li class="mb-1"><a class="link-600" href="../#/historico-versoes" target="_parent">Histórico de versões</a></li>
+<li class="mb-1"><a class="link-600" href="../#/planos-comparacao" target="_parent">Preços</a></li>
+<li class="mb-1"><a class="link-600" href="../#/documentacao" target="_parent">Documentação</a></li>
+<li class="mb-1"><a class="link-600" href="../#/relatorios-suporte" target="_parent">Situação dos serviços</a></li>
+<li class="mb-1"><a class="link-600" href="../#/associacoes" target="_parent">Equipes</a></li>
+<li class="mb-1"><a class="link-600" href="../#/planos-comparacao" target="_parent">Empresas</a></li>
+</ul>
+</div>
+<div class="col mt-5 mt-md-0">
+<h5 class="text-uppercase text-white opacity-85 mb-3">Do blog</h5>
+<ul class="list-unstyled">
+<li>
+<h5 class="fs-9 mb-0"><a class="link-600" href="../#/grafico-linhas" target="_parent"> Gráficos interativos</a></h5>
+<p class="text-600 opacity-50">15 jan. · 8 min de leitura </p>
+</li>
+<li>
+<h5 class="fs-9 mb-0"><a class="link-600" href="../#/historico-versoes" target="_parent"> Atualizações da biblioteca</a></h5>
+<p class="text-600 opacity-50">5 jan. · 3 min de leitura ★</p>
+</li>
+<li>
+<h5 class="fs-9 mb-0"><a class="link-600" href="../#/historico-versoes" target="_parent"> Boas festas</a></h5>
+<p class="text-600 opacity-50">25 dez. · 2 min de leitura</p>
+</li>
+<li>
+<h5 class="fs-9 mb-0"><a class="link-600" href="../#/historico-versoes" target="_parent"> O novo tema do Modelo UI</a></h5>
+<p class="text-600 opacity-50">23 dez. · 10 min de leitura </p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-0 bg-dark" data-bs-theme="light">
+<div>
+<hr class="my-0 text-600 opacity-25"/>
+<div class="container py-3">
+<div class="row justify-content-between fs-10">
+<div class="col-12 col-sm-auto text-center">
+<p class="mb-0 text-600 opacity-85">Obrigado por criar com o Modelo UI <span class="d-none d-sm-inline-block">| </span><br class="d-sm-none"/> 2025 © <a class="text-white opacity-85" href="../#inicio" target="_parent">Modelo UI</a></p>
+</div>
+<div class="col-12 col-sm-auto text-center">
+<p class="mb-0 text-600 opacity-85">v3.26.0</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" aria-labelledby="authentication-modal-label" class="modal fade" id="authentication-modal" role="dialog" tabindex="-1">
+<div class="modal-dialog mt-6" role="document">
+<div class="modal-content border-0">
+<div class="modal-header px-5 position-relative modal-shape-header bg-shape">
+<div class="position-relative z-1">
+<h4 class="mb-0 text-white" id="authentication-modal-label">Cadastrar</h4>
+<p class="fs-10 mb-0 text-white">Crie uma conta demonstrativa no Modelo UI</p>
+</div>
+<div data-bs-theme="dark"><button aria-label="Fechar" class="btn-close position-absolute top-0 end-0 mt-2 me-2" data-bs-dismiss="modal"></button></div>
+</div>
+<div class="modal-body py-4 px-5">
+<form>
+<div class="mb-3"><label class="form-label" for="modal-auth-name">Nome</label><input autocomplete="on" class="form-control" id="modal-auth-name" required type="text"/></div>
+<div class="mb-3"><label class="form-label" for="modal-auth-email">Endereço de e-mail</label><input autocomplete="on" class="form-control" id="modal-auth-email" required type="email"/></div>
+<div class="row gx-2">
+<div class="mb-3 col-sm-6"><label class="form-label" for="modal-auth-password">Senha</label><input autocomplete="on" class="form-control" id="modal-auth-password" required type="password"/></div>
+<div class="mb-3 col-sm-6"><label class="form-label" for="modal-auth-confirm-password">Confirme a senha</label><input autocomplete="new-password" name="confirmation" required class="form-control" id="modal-auth-confirm-password" type="password"/></div>
+</div>
+<div class="form-check"><input class="form-check-input" id="modal-auth-register-checkbox" required type="checkbox"/><label class="form-label" for="modal-auth-register-checkbox">Aceito os <a data-presentation-preview="" href="#!">termos </a>e <a class="white-space-nowrap" data-presentation-preview="" href="#!">política de privacidade</a></label></div>
+<div class="mb-3"><button class="btn btn-primary d-block w-100 mt-3" name="submit" type="submit">Cadastrar</button></div>
+</form>
+<div class="position-relative mt-5">
+<hr/>
+<div class="divider-content-center">ou cadastre-se com</div>
+</div>
+<div class="row g-2 mt-2">
+<div class="col-sm-6"><a class="btn btn-outline-google-plus btn-sm d-block w-100" data-presentation-preview="" href="#"><span class="fab fa-google-plus-g me-2" data-fa-transform="grow-8"></span> Google</a></div>
+<div class="col-sm-6"><a class="btn btn-outline-facebook btn-sm d-block w-100" data-presentation-preview="" href="#"><span class="fab fa-facebook-square me-2" data-fa-transform="grow-8"></span> Facebook</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="swiper.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+  <script src="app-apresentacao.js"></script>
+</body>
+</html>

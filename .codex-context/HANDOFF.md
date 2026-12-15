@@ -246,3 +246,11 @@ Os quatro menus Eventos, Comércio eletrônico, Ensino on-line e Kanban têm 22 
 - Preserve a classificação parcial até a auditoria de todos os estados, ações secundárias, acessibilidade e equivalência visual. As alterações das demonstrações são locais ao navegador.
 - Evidência em Chromium: 44 aberturas, combinando as 11 rotas, 1440 × 900 e 390 × 844 nos dois temas. A suíte exercita CSS atrasado e indisponível, publicação, leitura de notificações, busca de seguidores e chamados, navegação por teclado, resposta local e inicialização dos gráficos e ícones.
 - Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
+
+## Página inicializadora e Apresentação da biblioteca
+
+As rotas `#/pagina-inicial-modelo` e `#/apresentacao` incorporam as páginas Starter e Landing da versão 3.26.0, com texto em português e identidade do Modelo UI. A versão inicial conduz à documentação. A apresentação inclui prévias do painel local, navegação interna, tema sincronizado, carrossel e formulários demonstrativos. Os caminhos `#/local-pagina-inicial-modelo` e `#/local-apresentacao` preservam os fluxos anteriores da frente 5. A página inicial aprovada continua em `#inicio`.
+
+Abra as duas rotas em desktop e celular, nos temas claro e escuro. Em apresentação, use o menu móvel, troque o tema, avance o carrossel e teste o cadastro com senhas diferentes e iguais. A suíte cobre esses fluxos em `scripts/catalog_reference_checks.py`. A equivalência integral continua parcial até auditar os demais estados e controles.
+
+Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site). A conferência em Chromium fez oito aberturas nas duas rotas combinando 1440 × 900 e 390 × 844 com temas claro e escuro, sem falhas de recursos ou transbordamento horizontal.

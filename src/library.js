@@ -62,6 +62,12 @@
     if (select) select.value = mode;
   }
   themeControl.onclick = () => setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+  window.addEventListener('message', event => {
+    const landing = one('.app-apresentacao-app');
+    const mode = event.data?.modeloUiTheme;
+    if (landing && event.source === landing.contentWindow && event.origin === location.origin &&
+        ['light','dark','automatic'].includes(mode)) setTheme(mode);
+  });
   systemDark.addEventListener('change', () => {
     if (themeMode() === 'automatic') applyTheme('automatic');
   });

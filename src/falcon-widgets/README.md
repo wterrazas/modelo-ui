@@ -62,3 +62,7 @@ As entradas com `referenceApp` em `page-registry.json` apontam para as 22 págin
 As rotas do menu carregam as versões em português da referência 3.26.0. `app-social-support.js` reúne a publicação local no mural, a leitura de notificações, a busca de seguidores, o registro local de respostas e a inicialização dos gráficos e ícones. As versões anteriores continuam disponíveis nas rotas com prefixo `#/local-`.
 
 O build inclui `src/style-gate.js` nos documentos incorporados. Se faltar uma folha de estilo ativa, o documento mostra uma mensagem de erro com orientação para recarregar.
+
+## Página inicializadora e Apresentação da biblioteca
+
+Os documentos `app-pagina-inicial-modelo.html` e `app-apresentacao.html` são as variantes localizadas de Starter e Landing. A apresentação usa as prévias estáticas de `#/operacoes` nos dois temas. O menu interno aponta para as rotas existentes, com o catálogo como destino para itens sem demonstração correspondente. O seletor de tema envia a preferência à biblioteca para atualizar a página hospedeira e todos os documentos incorporados. A confirmação do cadastro valida os campos na sessão do navegador.

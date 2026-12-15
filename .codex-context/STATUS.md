@@ -272,3 +272,7 @@ Eventos, Comércio eletrônico, Ensino on-line e Kanban incorporam 22 telas do F
 ## Social e Central de suporte
 
 As 11 páginas dos dois menus foram incorporadas a partir do Falcon 3.26.0, com interface em português e identidade do Modelo UI. Os registros anteriores continuam acessíveis em rotas locais. Mantém-se a classificação parcial. A biblioteca e as páginas incorporadas aguardam os estilos antes de revelar o conteúdo.
+
+## Página inicializadora e apresentação
+
+Os dois itens do menu **Páginas** incorporam o conteúdo localizado de Starter e Landing do Falcon 3.26.0. O acesso aguarda o CSS compartilhado e o tema acompanha a biblioteca. Entrar e cadastrar na apresentação são simulações. Os fluxos registrados anteriormente para a frente 5 seguem acessíveis nas rotas com prefixo `#/local-`.

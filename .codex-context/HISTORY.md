@@ -245,3 +245,7 @@ As 22 rotas do menu foram ligadas aos layouts autorizados da referência. Os arq
 ## Aplicações Social e Central de suporte
 
 Foram incorporadas quatro páginas de Social e sete da Central de suporte. O build passou a incluir uma proteção contra a exibição prematura de conteúdo sem estilo na biblioteca e nas páginas incorporadas.
+
+## Starter e Landing
+
+Foram incorporadas a Página inicializadora e a Apresentação da biblioteca no menu Páginas. A apresentação usa prévias do painel Modelo UI, textos em português, navegação para as rotas locais e cadastro demonstrativo.
