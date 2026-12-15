@@ -289,3 +289,4 @@ Os nove itens dos três menus usam a referência autorizada Falcon 3.26.0, em po
 `scripts/navigation_pages_reference_checks.py` cobre os fluxos exercitados. O Chromium abriu as nove rotas em 1440 × 900 e 390 × 844, nos temas claro e escuro, somando 36 aberturas sem falha de recursos ou transbordamento horizontal inicial. A equivalência integral continua parcial até revisar os estados secundários e a acessibilidade de cada página.
 
 Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
+Os layouts sinalizam ao catálogo quando a navegação foi montada. A sinalização também ocorre se o menu precisar usar o atalho para o catálogo como alternativa.

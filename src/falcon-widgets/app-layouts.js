@@ -90,9 +90,10 @@ fetch('../sidebar-menu.json').then(response=>{
     }
   }
   if (hasTop) topbar.append(buildNavigation(groups));
-  shell.dataset.layoutReady='';
 }).catch(()=>{
   const target=hasSide ? sidebar : topbar;
   target.append(makeLink({label:'Abrir catálogo',route:'#/catalogo'}));
+}).finally(()=>{
   shell.dataset.layoutReady='';
+  shell.dataset.appReady='';
 });
