@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>FAQ por categoria · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="app-user-pages.css">
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app" data-app-route="faq-categorias">
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">Perguntas frequentes</h5>
+</div>
+<div class="card-body bg-body-tertiary pb-0">
+<div class="row">
+<div class="col-lg-6">
+<h5 class="fs-9">Como funcionam os preços do Modelo UI?</h5>
+<p class="fs-10">Os valores e limites desta página são exemplos para comparar planos. A demonstração apresenta opções gratuitas e pagas para equipes de diferentes tamanhos.</p>
+<h5 class="fs-9">Quais formas de pagamento são aceitas?</h5>
+<p class="fs-10">Os exemplos de cobrança ilustram cartão e faturamento anual. Nenhum pagamento é processado nesta biblioteca.</p>
+<h5 class="fs-9">Como funciona a cobrança ao adicionar pessoas à equipe?</h5>
+<p class="fs-10">Em um cenário de assinatura, o número de pessoas pode alterar o valor do plano no próximo ciclo de cobrança.</p>
+<h5 class="fs-9">Como é tratada a segurança no Modelo UI?</h5>
+<p class="fs-10">As telas ilustram padrões para controle de acesso e privacidade. Cada aplicação que adotar o Modelo UI define sua própria infraestrutura e controles de segurança.</p>
+</div>
+<div class="col-lg-6">
+<h5 class="fs-9">Há cobrança de impostos?</h5>
+<p class="fs-10">A tributação depende da localização e das regras do serviço que adotar a interface de cobrança.</p>
+<h5 class="fs-9">Há descontos?</h5>
+<p class="fs-10">Os planos anuais mostram um exemplo de desconto para facilitar a comparação com a contratação mensal.</p>
+<h5 class="fs-9">Há condições para instituições de ensino?</h5>
+<p class="fs-10">As condições para instituições de ensino dependem da organização que usa o Modelo UI.</p>
+<h5 class="fs-9">Há uma versão para instalação local?</h5>
+<p class="fs-10">O Modelo UI pode ser usado como biblioteca de interface em projetos locais ou hospedados.</p>
+<h5 class="fs-9">Qual é a política de reembolso?</h5>
+<p class="fs-10">A política de cancelamento e reembolso é definida pelo serviço que adotar a interface. Nesta página, a seleção de plano é demonstrativa.</p>
+</div>
+</div>
+</div>
+<div class="card-footer py-3">
+<div class="text-center py-3">
+<h6 class="fs-9 fw-normal">Tem outras perguntas?</h6><button class="btn btn-falcon-primary btn-sm" data-bs-target="#exampleModal" data-bs-toggle="modal" type="button">Fazer uma pergunta</button>
+</div>
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="exampleModal" role="dialog" tabindex="-1">
+<div class="modal-dialog" role="document">
+<div class="modal-content border-0">
+<div class="modal-header bg-card-gradient justify-content-between" data-bs-theme="light">
+<h5 class="modal-title text-white" id="exampleModalLabel">Envie sua pergunta</h5>
+<div data-bs-theme="dark"><button aria-label="Fechar" class="btn-close text-white" data-bs-dismiss="modal" type="button"></button></div>
+</div>
+<div class="modal-body">
+<form method="dialog">
+<div class="mb-3"><label for="name">Nome</label><input class="form-control" id="name" required="" type="text"/></div>
+<div class="mb-3"> <label for="emailModal">E-mail</label><input class="form-control" id="emailModal" required="" type="email"/></div>
+<div class="mb-3"> <label for="question">Pergunta</label><textarea class="form-control" id="question" required="" rows="4"></textarea></div>
+<button class="btn btn-primary btn-sm px-4" type="submit"><span aria-hidden="true" class="fas fa-paper-plane me-2"> </span>Enviar</button></form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-user-pages.js"></script>
+</body>
+</html>

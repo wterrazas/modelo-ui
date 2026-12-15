@@ -266,3 +266,14 @@ O teste `scripts/auth_reference_checks.py` exercita entrada, bloqueio e desbloqu
 
 Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
 A conferência em Chromium abriu os 23 destinos em 1440 × 900 e 390 × 844, nos temas claro e escuro, totalizando 92 aberturas sem falhas de recursos ou transbordamento na largura testada.
+
+## Usuário, Preços e Perguntas frequentes
+
+Os sete destinos de **Páginas** usam os documentos do Falcon 3.26.0 em português com os estilos e temas do Modelo UI. As versões anteriores seguem em `#/local-<rota>`.
+- Perfil e Preferências compartilham o perfil demonstrativo, os registros locais de experiência e formação e os controles de visibilidade. As fotos escolhidas são prévias da sessão da página.
+- As duas páginas de preços alternam cobrança mensal e anual e simulam a escolha de plano.
+- As três FAQs mantêm os formatos de lista, categorias em colunas e acordeão. A avaliação de utilidade e o envio de pergunta são simulações.
+
+Os testes de interação estão em `scripts/user_pages_reference_checks.py`. A equivalência integral continua parcial até revisar os estados secundários e a acessibilidade de cada página. Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
+
+A revisão automatizada em Chromium registrou 28 aberturas dos sete destinos, combinando 1440 × 900 e 390 × 844 com os temas claro e escuro, sem falha de recursos ou transbordamento horizontal nessas larguras.

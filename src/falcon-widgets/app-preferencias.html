@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Preferências · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="flatpickr.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="app-user-pages.css">
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app" data-app-route="preferencias">
+<div class="row">
+<div class="col-12">
+<div class="card mb-3 btn-reveal-trigger">
+<div class="card-header position-relative min-vh-25 mb-8">
+<div class="cover-image">
+<div class="bg-holder rounded-3 rounded-bottom-0" style="background-image:url(assets/img/generic/4.jpg);"></div><!--/.bg-holder-->
+<input accept="image/*" aria-label="Foto de capa" class="d-none" id="upload-cover-image" type="file"/><label class="cover-image-file-input" for="upload-cover-image"><span class="fas fa-camera me-2"></span><span>Alterar foto de capa</span></label>
+</div>
+<div class="avatar avatar-5xl avatar-profile shadow-sm img-thumbnail rounded-circle">
+<div class="h-100 w-100 rounded-circle overflow-hidden position-relative"> <img alt="" data-dz-thumbnail="data-dz-thumbnail" src="assets/img/team/2.jpg" width="200"/><input accept="image/*" aria-label="Foto do perfil" class="d-none" id="profile-image" type="file"/><label class="mb-0 overlay-icon d-flex flex-center" for="profile-image"><span class="bg-holder overlay overlay-0"></span><span class="z-1 text-white dark__text-white text-center fs-10"><span class="fas fa-camera"></span><span class="d-block">Atualizar</span></span></label></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-0">
+<div class="col-lg-8 pe-lg-2">
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Configurações do perfil</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<form class="row g-3" method="dialog">
+<div class="col-lg-6"> <label class="form-label" for="first-name">Nome</label><input class="form-control" id="first-name" required="" type="text" value="André"/></div>
+<div class="col-lg-6"> <label class="form-label" for="last-name">Sobrenome</label><input class="form-control" id="last-name" required="" type="text" value="Almeida"/></div>
+<div class="col-lg-6"> <label class="form-label" for="email1">E-mail</label><input class="form-control" id="email1" required="" type="email" value="andre@example.test"/></div>
+<div class="col-lg-6"> <label class="form-label" for="email2">Telefone</label><input class="form-control" id="email2" type="tel" value="(91) 99999-0000"/></div>
+<div class="col-lg-12"><label class="form-label" for="email3">Título profissional</label><input class="form-control" id="email3" type="text" value="Engenheiro de software sênior na Equipe de Tecnologia"/></div>
+<div class="col-lg-12"> <label class="form-label" for="intro">Apresentação</label><textarea class="form-control" cols="30" id="intro" name="intro" rows="13">Desenvolvedor full stack com experiência em projetos de software e formação de comunidades de aprendizagem. Trabalho com programação, design web, jogos e redes.</textarea></div>
+<div class="col-12 d-flex justify-content-end"><button class="btn btn-primary" type="submit">Atualizar </button></div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Experiências</h5>
+</div>
+<div class="card-body bg-body-tertiary"><a aria-controls="experience-form1" aria-expanded="false" class="mb-4 d-block d-flex align-items-center" data-bs-toggle="collapse" href="#experience-form1"><span class="circle-dashed"><span class="fas fa-plus"></span></span><span class="ms-3">Adicionar experiência</span></a>
+<div class="collapse" id="experience-form1">
+<form class="row" method="dialog">
+<div class="col-3 mb-3 text-lg-end"><label class="form-label" for="company">Empresa</label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm" id="company" required="" type="text"/></div>
+<div class="col-3 mb-3 text-lg-end"><label class="form-label" for="position">Cargo</label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm" id="position" required="" type="text"/></div>
+<div class="col-3 mb-3 text-lg-end"><label class="form-label" for="city">Cidade </label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm" id="city" type="text"/></div>
+<div class="col-3 mb-3 text-lg-end"><label class="form-label" for="exp-description">Descrição </label></div>
+<div class="col-9 col-sm-7 mb-3"> <textarea class="form-control form-control-sm" id="exp-description" rows="3"> </textarea></div>
+<div class="col-9 col-sm-7 offset-3 mb-3">
+<div class="form-check mb-0 lh-1"><input checked="checked" class="form-check-input" id="experience-current" type="checkbox"/><label class="form-check-label mb-0" for="experience-current">Trabalho aqui atualmente</label></div>
+</div>
+<div class="col-3 text-lg-end"><label class="form-label" for="experience-form2">De </label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm text-500 datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="experience-form2" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-3 text-lg-end"><label class="form-label" for="experience-to">Até </label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm text-500 datetimepicker" data-options='{"dateFormat":"d/m/y","disableMobile":true}' id="experience-to" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-9 col-sm-7 offset-3"><button class="btn btn-primary" type="submit">Salvar</button></div>
+</form>
+<div class="border-dashed-bottom my-4"></div>
+</div>
+<div class="d-flex"><a href="#!"> <img alt="" class="img-fluid" src="assets/img/logos/g.png" width="56"/></a>
+<div class="flex-1 position-relative ps-3">
+<h6 class="fs-9 mb-0">Engenheiro de dados<span data-bs-placement="top" data-bs-toggle="tooltip" title="Verificado"><small class="fa fa-check-circle text-primary" data-fa-transform="shrink-4 down-2"></small></span></h6>
+<p class="mb-1"> <a href="#!">Google</a></p>
+<p class="text-1000 mb-0">Abr. de 2012 até o presente · 6 anos e 9 meses</p>
+<p class="text-1000 mb-0">Califórnia, EUA</p>
+<div class="border-bottom border-dashed my-3"></div>
+</div>
+</div>
+<div class="d-flex"><a href="#!"> <img alt="" class="img-fluid" src="assets/img/logos/apple.png" width="56"/></a>
+<div class="flex-1 position-relative ps-3">
+<h6 class="fs-9 mb-0">Engenheiro de software<span data-bs-placement="top" data-bs-toggle="tooltip" title="Verificado"><small class="fa fa-check-circle text-primary" data-fa-transform="shrink-4 down-2"></small></span></h6>
+<p class="mb-1"> <a href="#!">Apple</a></p>
+<p class="text-1000 mb-0">Jan. a abr. de 2012 · 4 meses</p>
+<p class="text-1000 mb-0">Califórnia, EUA</p>
+<div class="border-bottom border-dashed my-3"></div>
+</div>
+</div>
+<div class="d-flex"><a href="#!"> <img alt="" class="img-fluid" src="assets/img/logos/nike.png" width="56"/></a>
+<div class="flex-1 position-relative ps-3">
+<h6 class="fs-9 mb-0">Desenvolvedor de aplicativos móveis<span data-bs-placement="top" data-bs-toggle="tooltip" title="Verificado"><small class="fa fa-check-circle text-primary" data-fa-transform="shrink-4 down-2"></small></span></h6>
+<p class="mb-1"> <a href="#!">Nike</a></p>
+<p class="text-1000 mb-0">Jan. de 2011 a abr. de 2012 · 1 ano e 4 meses</p>
+<p class="text-1000 mb-0">Beaverton, EUA</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3 mb-lg-0">
+<div class="card-header">
+<h5 class="mb-0">Formação</h5>
+</div>
+<div class="card-body bg-body-tertiary"><a aria-controls="education-form" aria-expanded="false" class="mb-4 d-block d-flex align-items-center" data-bs-toggle="collapse" href="#education-form"><span class="circle-dashed"><span class="fas fa-plus"></span></span><span class="ms-3">Adicionar formação</span></a>
+<div class="collapse" id="education-form">
+<form class="row" method="dialog">
+<div class="col-3 mb-3 text-lg-end"><label class="form-label" for="school">Instituição</label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm" id="school" required="" type="text"/></div>
+<div class="col-3 mb-3 text-lg-end"><label class="form-label" for="degree">Grau</label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm" id="degree" required="" type="text"/></div>
+<div class="col-3 mb-3 text-lg-end"><label class="form-label" for="field">Área de estudo</label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm" id="field" type="text"/></div>
+<div class="col-3 text-lg-end"><label class="form-label" for="edu-form3">De </label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm datetimepicker" data-options='{"dateFormat":"d/m/y"}' id="edu-form3" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-3 text-lg-end"><label class="form-label" for="edu-to">Até </label></div>
+<div class="col-9 col-sm-7 mb-3"> <input class="form-control form-control-sm datetimepicker" data-options='{"dateFormat":"d/m/y"}' id="edu-to" placeholder="dd/mm/yy" type="text"/></div>
+<div class="col-9 col-sm-7 offset-3"><button class="btn btn-primary" type="submit">Salvar</button></div>
+</form>
+<div class="border-dashed-bottom my-3"></div>
+</div>
+<div class="d-flex"><a href="#!">
+<div class="avatar avatar-3xl">
+<div class="avatar-name rounded-circle"><span>SU</span></div>
+</div>
+</a>
+<div class="flex-1 position-relative ps-3">
+<h6 class="fs-9 mb-0"> <a href="#!">Stanford University<span data-bs-placement="top" data-bs-toggle="tooltip" title="Verificado"><small class="fa fa-check-circle text-primary" data-fa-transform="shrink-4 down-2"></small></span></a></h6>
+<p class="mb-1">Ciência e engenharia da computação</p>
+<p class="text-1000 mb-0">2010–2014 · 4 anos</p>
+<p class="text-1000 mb-0">Califórnia, EUA</p>
+<div class="border-bottom border-dashed my-3"></div>
+</div>
+</div>
+<div class="d-flex"><a href="#!"> <img alt="" class="img-fluid" src="assets/img/logos/staten.png" width="56"/></a>
+<div class="flex-1 position-relative ps-3">
+<h6 class="fs-9 mb-0"> <a href="#!">Staten Island Technical High School<span data-bs-placement="top" data-bs-toggle="tooltip" title="Verificado"><small class="fa fa-check-circle text-primary" data-fa-transform="shrink-4 down-2"></small></span></a></h6>
+<p class="mb-1">Ensino médio em ciências</p>
+<p class="text-1000 mb-0">2008–2010 · 2 anos</p>
+<p class="text-1000 mb-0">Nova York, EUA</p>
+<div class="border-bottom border-dashed my-3"></div>
+</div>
+</div>
+<div class="d-flex"><a href="#!"> <img alt="" class="img-fluid" src="assets/img/logos/tj-heigh-school.png" width="56"/></a>
+<div class="flex-1 position-relative ps-3">
+<h6 class="fs-9 mb-0"> <a href="#!">Thomas Jefferson High School for Science and Technology<span data-bs-placement="top" data-bs-toggle="tooltip" title="Verificado"><small class="fa fa-check-circle text-primary" data-fa-transform="shrink-4 down-2"></small></span></a></h6>
+<p class="mb-1">Ensino fundamental em ciências</p>
+<p class="text-1000 mb-0">2003–2008 · 5 anos</p>
+<p class="text-1000 mb-0">Alexandria, EUA</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4 ps-lg-2">
+<div class="sticky-sidebar">
+<div class="card mb-3 overflow-hidden">
+<div class="card-header">
+<h5 class="mb-0">Configurações da conta</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<h6 class="fw-bold">Quem pode ver seu perfil?<span class="fs-11 ms-1 text-primary" data-bs-placement="top" data-bs-toggle="tooltip" title="Somente as pessoas selecionadas podem ver seu perfil"><span class="fas fa-question-circle"></span></span></h6>
+<div class="ps-2">
+<div class="form-check mb-0 lh-1"><input class="form-check-input" id="everyone" name="view-settings" type="radio" value=""/><label class="form-check-label mb-0" for="everyone">Todos</label></div>
+<div class="form-check mb-0 lh-1"><input checked="checked" class="form-check-input" id="my-followers" name="view-settings" type="radio" value=""/><label class="form-check-label mb-0" for="my-followers">Meus seguidores</label></div>
+<div class="form-check mb-0 lh-1"><input class="form-check-input" id="only-me" name="view-settings" type="radio" value=""/><label class="form-check-label mb-0" for="only-me">Somente eu</label></div>
+</div>
+<h6 class="mt-2 fw-bold">Quem pode marcar você?<span class="fs-11 ms-1 text-primary" data-bs-placement="top" data-bs-toggle="tooltip" title="Somente as pessoas selecionadas podem marcar você"><span class="fas fa-question-circle"></span></span></h6>
+<div class="ps-2">
+<div class="form-check mb-0 lh-1"><input class="form-check-input" id="tag-everyone" name="tag-settings" type="radio" value=""/><label class="form-check-label mb-0" for="tag-everyone">Todos</label></div>
+<div class="form-check mb-0 lh-1"><input checked="checked" class="form-check-input" id="group-members" name="tag-settings" type="radio" value=""/><label class="form-check-label mb-0" for="group-members">Membros do grupo</label></div>
+</div>
+<div class="border-dashed-bottom my-3"></div>
+<div class="form-check mb-0 lh-1"><input checked="checked" class="form-check-input" id="userSettings1" type="checkbox"/><label class="form-check-label mb-0" for="userSettings1">Permitir que usuários vejam seus seguidores</label></div>
+<div class="form-check mb-0 lh-1"><input checked="checked" class="form-check-input" id="userSettings2" type="checkbox"/><label class="form-check-label mb-0" for="userSettings2">Permitir que usuários vejam seu e-mail</label></div>
+<div class="form-check mb-0 lh-1"><input class="form-check-input" id="userSettings3" type="checkbox"/><label class="form-check-label mb-0" for="userSettings3">Permitir que usuários vejam suas experiências</label></div>
+<div class="border-bottom border-dashed my-3"></div>
+<div class="form-check form-switch mb-0 lh-1"><input checked="checked" class="form-check-input" id="flexSwitchCheckDefault" type="checkbox"/><label class="form-check-label mb-0" for="flexSwitchCheckDefault">Mostrar seu telefone</label></div>
+<div class="form-check form-switch mb-0 lh-1"><input class="form-check-input" id="flexSwitchCheckChecked" type="checkbox"/><label class="form-check-label mb-0" for="flexSwitchCheckChecked">Permitir que outros usuários sigam você</label></div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Configurações de cobrança</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<h5>Plano</h5>
+<p class="fs-9"><strong>Desenvolvedor</strong>– Repositórios privados ilimitados</p><a class="btn btn-falcon-default btn-sm" href="../#/precos" target="_parent">Alterar plano</a>
+</div>
+<div class="card-body bg-body-tertiary border-top">
+<h5>Pagamento</h5>
+<p class="fs-9">Nenhuma forma de pagamento cadastrada.</p><a class="btn btn-falcon-default btn-sm" href="../#/faturamento-loja" target="_parent">Adicionar pagamento </a>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Alterar senha</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<form method="dialog">
+<div class="mb-3"><label class="form-label" for="old-password">Senha atual</label><input class="form-control" id="old-password" minlength="8" required="" type="password"/></div>
+<div class="mb-3"><label class="form-label" for="new-password">Nova senha</label><input class="form-control" id="new-password" minlength="8" required="" type="password"/></div>
+<div class="mb-3"><label class="form-label" for="confirm-password">Confirmar senha</label><input class="form-control" id="confirm-password" minlength="8" required="" type="password"/></div><button class="btn btn-primary d-block w-100" type="submit">Atualizar senha </button>
+</form>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">Área de risco</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<h5 class="fs-9">Transferir titularidade</h5>
+<p class="fs-10">Transfira a titularidade da conta para outro usuário ou organização.</p><a class="btn btn-falcon-warning d-block" data-account-demo="" href="#!">Transferir</a>
+<div class="border-bottom border-dashed my-4"></div>
+<h5 class="fs-9">Excluir esta conta</h5>
+<p class="fs-10">A exclusão de uma conta é permanente. Confirme sua decisão antes de continuar.</p><a class="btn btn-falcon-danger d-block" data-account-demo="" href="#!">Desativar conta</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="flatpickr.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-user-pages.js"></script>
+</body>
+</html>

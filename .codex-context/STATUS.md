@@ -280,3 +280,7 @@ Os dois itens do menu **Páginas** incorporam o conteúdo localizado de Starter 
 ## Autenticação incorporada
 
 Os 23 itens do menu Autenticação seguem a organização da referência Falcon 3.26.0, com textos e controles em português, identidade Modelo UI, temas compartilhados e espera pelo CSS. As versões locais anteriores continuam disponíveis para os sete fluxos em três variantes e para o Assistente. Os formulários continuam demonstrativos, inclusive acesso social e cobrança. A revisão de equivalência dos novos documentos é parcial.
+
+## Usuário, Preços e Perguntas frequentes
+
+Perfil, Preferências, Planos de demonstração, Comparação de planos e as três FAQs foram incorporados da referência autorizada com interface em português. A revisão cobre interações demonstrativas e o estado inicial em desktop e celular nos dois temas. A equivalência integral permanece parcial.

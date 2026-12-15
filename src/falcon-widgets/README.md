@@ -70,3 +70,7 @@ Os documentos `app-pagina-inicial-modelo.html` e `app-apresentacao.html` são as
 ## Autenticação
 
 Os grupos Simples, Cartão e Tela dividida incorporam as três variantes localizadas do Falcon 3.26.0. O Assistente usa a sequência Conta, Perfil, Cobrança e Conclusão. O Modal usa o cadastro da referência dentro de um diálogo nativo da biblioteca. `app-auth.js` reutiliza as validações, mensagens e transições. O armazenamento da aba conserva somente indicadores da sessão demonstrativa e a preferência do controle Lembrar meu acesso. Os dados de cartão do Assistente são fixos e fictícios.
+
+## Usuário, Preços e Perguntas frequentes
+
+As sete páginas localizadas usam `app-user-pages.js` para as interações e `app-user-pages.css` para limitar a altura da capa dentro do iframe e ajustar o contraste dos botões de plano no tema escuro. O perfil demonstrativo, as preferências de visibilidade e os registros de experiência e formação usam armazenamento local. Preços, avaliação das FAQs e envio de perguntas são demonstrações.

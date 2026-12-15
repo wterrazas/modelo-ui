@@ -253,3 +253,7 @@ Foram incorporadas a Página inicializadora e a Apresentação da biblioteca no 
 ## Autenticação em três variantes
 
 Foram incorporados os 21 fluxos das variantes Simples, Cartão e Tela dividida, o Assistente de quatro etapas e o Modal de cadastro. Os formulários usam dados demonstrativos, e a biblioteca mantém os fluxos locais anteriores em rotas com o prefixo `#/local-`.
+
+## Usuário, Preços e Perguntas frequentes
+
+Foram incorporados sete destinos de Páginas. Perfil e Preferências compartilham os dados demonstrativos locais. Preços ganhou alternância mensal e anual, e as FAQs incluem acordeão, avaliação de utilidade e envio simulado de perguntas.

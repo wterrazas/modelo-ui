@@ -2982,7 +2982,7 @@ def e2e(browser):
     def catalog_reference_routes():
         check_reference_app(lambda tab, url: verify_catalog_routes(tab, url.removesuffix('#/'), registry))
 
-    check('Aplicativos Modelo UI: 58 páginas da referência', catalog_reference_routes)
+    check('Aplicativos Modelo UI: 65 páginas da referência', catalog_reference_routes)
     check('Aplicativos Modelo UI: eventos, comércio eletrônico, cursos e Kanban',
           lambda: check_reference_app(lambda tab, url: verify_catalog_actions(tab, url.removesuffix('#/'))))
     from catalog_reference_checks import verify_social_support_actions, verify_styles_ready
@@ -3000,6 +3000,10 @@ def e2e(browser):
           lambda: check_reference_app(lambda tab, url: verify_reference_authentication(tab, url.removesuffix('#/'))))
     check('Assistente incorporado: validação, navegação e reinício',
           lambda: check_reference_app(lambda tab, url: verify_reference_auth_wizard(tab, url.removesuffix('#/'))))
+
+    from user_pages_reference_checks import verify_user_pages
+    check('Usuário, preços e FAQ: edição local, planos, ações e teclado',
+          lambda: check_reference_app(lambda tab, url: verify_user_pages(tab, url.removesuffix('#/'))))
 
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):

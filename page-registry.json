@@ -260,7 +260,8 @@
     "title": "Planos de demonstração",
     "group": "Páginas e layouts",
     "kind": "pricing",
-    "route": "#/precos"
+    "route": "#/precos",
+    "referenceApp": "app-precos"
   },
   {
     "id": "erro-403",
@@ -288,14 +289,16 @@
     "title": "Perfil",
     "group": "Páginas e layouts",
     "kind": "form",
-    "route": "#/perfil"
+    "route": "#/perfil",
+    "referenceApp": "app-perfil"
   },
   {
     "id": "preferencias",
     "title": "Preferências",
     "group": "Páginas e layouts",
     "kind": "settings",
-    "route": "#/preferencias"
+    "route": "#/preferencias",
+    "referenceApp": "app-preferencias"
   },
   {
     "id": "faq",
@@ -1648,21 +1651,24 @@
     "title": "FAQ em lista",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/faq-simples"
+    "route": "#/faq-simples",
+    "referenceApp": "app-faq-simples"
   },
   {
     "id": "faq-acordeao",
     "title": "FAQ em acordeão",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/faq-acordeao"
+    "route": "#/faq-acordeao",
+    "referenceApp": "app-faq-acordeao"
   },
   {
     "id": "faq-categorias",
     "title": "FAQ por categoria",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/faq-categorias"
+    "route": "#/faq-categorias",
+    "referenceApp": "app-faq-categorias"
   },
   {
     "id": "apresentacao",
@@ -1698,7 +1704,8 @@
     "title": "Comparação de planos",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/planos-comparacao"
+    "route": "#/planos-comparacao",
+    "referenceApp": "app-planos-comparacao"
   },
   {
     "id": "pagina-inicial-modelo",

@@ -1,0 +1,11 @@
+.catalog-app[data-app-route="perfil"] .min-vh-25,
+.catalog-app[data-app-route="preferencias"] .min-vh-25 {
+  min-height:clamp(10rem,24vw,15rem)!important;
+}
+:root[data-bs-theme="dark"] .catalog-app [data-plan-action].btn-outline-primary {
+  --falcon-btn-color:var(--primary);
+  --falcon-btn-border-color:var(--primary);
+  --falcon-btn-hover-color:var(--bg);
+  --falcon-btn-hover-bg:var(--primary);
+  --falcon-btn-hover-border-color:var(--primary);
+}
