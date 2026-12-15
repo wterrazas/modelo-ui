@@ -51,7 +51,7 @@ Para atualizar o inventário e a matriz, rode `npm run report:coverage` após os
 
 ## Publicação no Sites
 
-1. A cada commit, registre no painel a mudança e as verificações realizadas. Envie o commit à `main` e gere os dois builds a partir dele.
+1. A cada interação com entrega no projeto, registre no painel a mudança e as verificações realizadas. Envie o commit à `main` e gere os dois builds a partir dele.
 2. Use o conector do Sites da sessão logada no momento para localizar os dois projetos editáveis. Os manifestos versionados são atalhos quando os projetos pertencem à sessão ativa. Se um ID for de outra sessão, procure o projeto correspondente no Sites atual. Se ele estiver ausente, crie um projeto privado nessa sessão. Mantenha a biblioteca e o painel em projetos separados.
 3. Para a biblioteca, execute `npm run build` e use `dist/`. Para o painel, execute `npm run build:andamento` e copie `dist-andamento/` para `dist/` no checkout de publicação do painel.
 4. Em cada checkout de publicação, escreva `.openai/hosting.json` com o ID confirmado na sessão ativa e com `static.directory` apontando para `dist`. Associe a distribuição ao SHA do GitHub, envie o commit de distribuição, empacote e publique no Sites. Preserve o acesso dos projetos existentes e aguarde o resultado de ambas as publicações.

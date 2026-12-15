@@ -18,7 +18,7 @@
 ## Contexto para continuidade
 
 - Ao concluir uma interação com mudanças no projeto, atualize o handoff com o estado verificado, as pendências e o próximo passo. Registre as alterações em um commit e publique no GitHub na branch de trabalho acordada para que outra sessão possa retomar pelo repositório. Se a publicação estiver bloqueada, informe o commit local e o motivo.
-- A cada commit, atualize o painel de andamento com o que mudou e os resultados verificados. Publique o build da biblioteca e o build do painel em dois projetos separados no Sites da sessão logada no momento, mesmo quando apenas um dos builds mudar. Confirme as duas publicações e registre os links. Use os identificadores versionados somente se forem editáveis na sessão ativa. Se pertencerem a outra sessão, encontre os projetos correspondentes na sessão ativa ou crie os privados que estiverem faltando. Siga o [guia de publicação](.codex-context/ENVIRONMENT.md#publicação-no-sites).
+- A cada interação com entrega no projeto, atualize o GitHub na branch acordada e atualize o painel de andamento com o que mudou e os resultados verificados. Publique o build da biblioteca e o build do painel em dois projetos separados no Sites da sessão logada no momento, mesmo quando apenas um dos builds mudar. Confirme as duas publicações e registre os links. Use os identificadores versionados somente se forem editáveis na sessão ativa. Se pertencerem a outra sessão, encontre os projetos correspondentes na sessão ativa ou crie os privados que estiverem faltando. Siga o [guia de publicação](.codex-context/ENVIRONMENT.md#publicação-no-sites).
 
 Leia os documentos nesta ordem para retomar o desenvolvimento:
 

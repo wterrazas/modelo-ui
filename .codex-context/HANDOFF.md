@@ -290,3 +290,7 @@ Os nove itens dos três menus usam a referência autorizada Falcon 3.26.0, em po
 
 Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
 Os layouts sinalizam ao catálogo quando a navegação foi montada. A sinalização também ocorre se o menu precisar usar o atalho para o catálogo como alternativa.
+
+## Sites da sessão atual
+
+Cada interação com entrega atualiza a branch acordada no GitHub, o painel de andamento e os dois projetos do Sites. Os manifestos identificam os projetos da sessão atual. A biblioteca usa [Modelo Banpará UI](https://modelo-banpara-ui.frostytide37.chatgpt.site) e o painel usa [Modelo Banpará Andamento](https://modelo-banpara-andamento.frostytide37.chatgpt.site). Gere ambos os builds a partir do mesmo commit e confirme as duas publicações. Os endereços Business anteriores permanecem como registro histórico.
