@@ -233,3 +233,7 @@ A navegação anterior foi substituída pela árvore da referência, com os grup
 ## Menu em português, Calendário e Chat
 
 Os rótulos do menu foram localizados e os dois aplicativos passaram a usar a estrutura autorizada do Falcon 3.26.0, com fonte, cores e marca do Modelo UI. As rotas Agenda local e Chat local preservam as implementações e o armazenamento anteriores.
+
+## Tema escuro e E-mail
+
+As superfícies escuras passaram a compartilhar a paleta do Falcon 3.26.0 a partir de `design-tokens.json`. As páginas de caixa de entrada, detalhes e redação foram incorporadas e localizadas para português do Brasil. A caixa postal local anterior segue acessível para os fluxos de rascunho, favoritos e restauração.

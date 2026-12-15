@@ -4,7 +4,7 @@ const original = await readFile('reference/modelo-banpara-hero-original.html', '
 const [, css] = original.match(/<style>([\s\S]*?)<\/style>/);
 const [, logo] = original.match(/class="logo" alt="Banpará" src="([^"]+)"/);
 const html = original
-  .replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="prototype.css"><link rel="stylesheet" href="library.css"><link rel="stylesheet" href="vendor/leaflet.css">')
+  .replace(/<style>[\s\S]*?<\/style>/, '<link rel="stylesheet" href="prototype.css"><link rel="stylesheet" href="dark-palette.css"><link rel="stylesheet" href="library.css"><link rel="stylesheet" href="vendor/leaflet.css">')
   .replace(logo, 'marca.png')
   .replace('class="btn demo" style="background:#00a66c"', 'class="btn demo success-action" style="background:#00a66c"')
   .replace('class="btn demo" style="background:#EA1C24"', 'class="btn demo danger-action" style="background:#EA1C24"')
@@ -16,6 +16,13 @@ const mapsEmbedBrowserKey = process.env.BANPARA_MAPS_EMBED_BROWSER_KEY?.trim() |
 await writeFile('dist/maps-config.json', JSON.stringify({ mapsEmbedBrowserKey }));
 await writeFile('dist/index.html', html);
 await writeFile('dist/prototype.css', css);
+const {dark} = JSON.parse(await readFile('design-tokens.json', 'utf8'));
+const darkProperties = Object.entries(dark).map(([name, value]) => `  --${name}: ${value};`).join('\n');
+await writeFile('dist/dark-palette.css', `:root[data-bs-theme="dark"], body.dark {
+  color-scheme: dark;
+${darkProperties}
+}\n`);
+
 await writeFile('dist/marca.png', Buffer.from(logo.split(',')[1], 'base64'));
 for (const filename of ['library.css', 'library.js', 'form-lab.js', 'component-lab.js', 'chart-lab.js', 'utility-lab.js', 'commerce.js', 'learning.js', 'support-flow.js', 'collaboration.js', 'interface-lab.js', 'navigation-lab.js', 'supporting-pages.js', 'widget-examples.js', 'dashboard-widgets.js', 'external-lab.js', 'chart-examples.js', 'table-examples.js', 'action-examples.js', 'mailbox.js', 'social-feed.js', 'page-builder.js', 'playground.js', 'board.js', 'agenda.js', 'chat.js']) await cp('src/' + filename, 'dist/' + filename);
 for (const filename of ['coverage.json','coverage-pages.json','validation-matrix.csv','design-tokens.json','page-registry.json','component-registry.json','ui-patterns.json','llms.txt']) await cp(filename, 'dist/' + filename);

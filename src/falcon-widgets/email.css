@@ -1,0 +1,11 @@
+[id^="modelo-email-"] [hidden]{display:none!important}
+[id^="modelo-email-"] [data-email-row]:focus-within .hover-actions{display:flex;opacity:1}
+[id^="modelo-email-"] .mail-message-content{max-width:64ch;white-space:pre-wrap;overflow-wrap:anywhere}
+#modelo-email-compose .email-compose-textarea{min-height:350px!important}
+#modelo-email-compose textarea{min-height:350px}
+:root[data-bs-theme="dark"] #modelo-email-compose .tox :is(.tox-editor-header,.tox-toolbar,.tox-toolbar__primary,.tox-toolbar__overflow,.tox-tbtn,.tox-menubar,.tox-menu,.tox-collection__item){background:var(--card);color:var(--text)}
+:root[data-bs-theme="dark"] #modelo-email-compose .tox .tox-tbtn svg{fill:currentColor}
+:root[data-bs-theme="dark"] #modelo-email-compose .tox-tinymce{border-color:var(--line)}
+#modelo-email-email-detail .mail-illustration{position:relative;container-type:inline-size}
+#modelo-email-email-detail .mail-illustration-title{position:absolute;inset:39% 43% 34% 19%;display:grid;align-content:center;text-align:center;background:#f9fafd;color:#5e6e82;font-size:3cqw;line-height:1.1}
+#modelo-email-email-detail .mail-illustration-title strong{color:#ae1720;font-size:6cqw}

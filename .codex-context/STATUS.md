@@ -264,3 +264,5 @@ SaaS e Support Desk incorporam a referência Falcon autorizada. A regressão cob
 O menu lateral apresenta 216 opções em sua árvore, incluindo Original, com a ordem do Falcon 3.26.0. Nove destinos demonstrativos de Multi level exibem apenas o título. As páginas existentes mantêm seus endereços, incluindo as rotas do Modelo UI disponíveis pelo catálogo e pela busca.
 
 O menu usa rótulos em português. Calendário e Chat usam a estrutura da referência, com conteúdo e controles localizados. A regressão cobre troca de visualização, criação e consulta de compromissos e troca de conversa, emoji, envio e recuperação de mensagens. O chat é uma demonstração local.
+
+O tema escuro usa o fundo e as superfícies do Falcon 3.26.0 na biblioteca e nos painéis incorporados. Caixa de entrada, Detalhes da mensagem e Redigir estão em português, com a identidade Modelo UI. A verificação cobre filtro de mensagens não lidas, abertura, resposta, envio simulado e recuperação após recarregar.

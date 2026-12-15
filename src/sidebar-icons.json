@@ -279,5 +279,8 @@
   "falcon-guia-design": "palette",
   "falcon-historico-versoes": "diagram-2",
   "agenda-local": "calendar3",
-  "chat-local": "chat-dots-fill"
+  "chat-local": "chat-dots-fill",
+  "email-local": "envelope",
+  "mensagem-local": "envelope-open",
+  "redigir-local": "envelope-plus"
 }

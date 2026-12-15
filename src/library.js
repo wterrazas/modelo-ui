@@ -497,7 +497,10 @@
     comercio: 'ecommerce', lms: 'lms', gestao: 'management',
     saas: 'saas', suporte: 'support-desk'
   };
-  const falconApps = {calendario:'calendar', chat:'chat'};
+  const falconApps = {
+    calendario:'calendar', chat:'chat', email:'email-inbox',
+    mensagem:'email-email-detail', 'email-redigir':'email-compose'
+  };
   function embeddedApp(page) {
     const app = falconApps[page.id];
     view.insertAdjacentHTML('beforeend',
@@ -1047,7 +1050,10 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:page=>{serviceMap();if(page.id==='mapas')banparaLeafletExample(view,{card});}, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>falconApps[page.id] ? embeddedApp(page) : banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),
     'local-calendar':page=>banparaAgenda(view,{...page,id:'calendario'},{card,field,button,escape,read,save,normalize}),
     messages:embeddedApp,
-    'local-messages':()=>banparaChat(view,{card,button,escape,read,save,normalize}), mail:page=>banparaMailbox(view,page,{card,escape,read,save,normalize}), builder:()=>banparaPageBuilder(view,{card,escape,read,save,copy,download,tokens}), playground:()=>banparaPlayground(view,{card,escape,copy,download,tokens}), tokens:tokensPage, catalog, coverage};
+    'local-messages':()=>banparaChat(view,{card,button,escape,read,save,normalize}), mail:embeddedApp,
+    'local-mail':page=>banparaMailbox(view,{...page,id:{
+      'email-local':'email','mensagem-local':'mensagem','redigir-local':'email-redigir'
+    }[page.id]},{card,escape,read,save,normalize}), builder:()=>banparaPageBuilder(view,{card,escape,read,save,copy,download,tokens}), playground:()=>banparaPlayground(view,{card,escape,copy,download,tokens}), tokens:tokensPage, catalog, coverage};
 
   const menuPlaceholders = new Map();
   let selectedMenuLink;

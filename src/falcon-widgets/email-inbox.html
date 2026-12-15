@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caixa de entrada · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="apps.css">
+  <link rel="stylesheet" href="glightbox.css">
+  <link rel="stylesheet" href="email.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard" id="modelo-email-inbox">
+<div class="card">
+<div class="card-header">
+<div class="row align-items-center">
+<div class="col d-flex align-items-center">
+<div class="form-check mb-0 d-none d-sm-block"><input aria-label="Selecionar todas as mensagens" class="form-check-input checkbox-bulk-select" data-bulk-select='{"body":"emails","actions":"emails-actions"}' type="checkbox"/></div><button class="btn btn-falcon-default btn-sm ms-sm-1" onclick="location.reload()" type="button"><span class="fas fa-redo"></span></button>
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-falcon-default text-600 btn-sm dropdown-toggle dropdown-caret-none ms-2" data-bs-toggle="dropdown" id="email-filter" type="button"><span class="fas fa-sliders-h"></span></button>
+<div aria-labelledby="email-filter" class="dropdown-menu border py-0">
+<div class="bg-body-quaternary py-2"><a class="dropdown-item d-flex justify-content-between" data-mail-filter="all" href="#!">Todas<span class="fas fa-check" data-fa-transform="down-4 shrink-4"></span></a><a class="dropdown-item" data-mail-filter="unread" href="#!">Não lidas</a><a class="dropdown-item" data-mail-filter="to-me" href="#!">Para mim</a><a class="dropdown-item" data-mail-filter="starred" href="#!">Sinalizadas</a><a class="dropdown-item" data-mail-filter="mentions" href="#!">Menções</a><a class="dropdown-item" data-mail-filter="attachments" href="#!">Anexos</a></div>
+</div>
+</div>
+<div class="border-start ms-3 ps-3 d-none" id="emails-actions">
+<div class="btn-group btn-group-sm"><button aria-label="Arquivar" class="btn btn-falcon-default" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-falcon-default" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-falcon-default" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-falcon-default" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+</div>
+</div>
+<div class="col-auto"><a class="btn btn-falcon-primary btn-sm" href="../#/email-redigir" target="_parent"><span class="fas fa-plus me-1" data-fa-transform="shrink-3"></span>Redigir</a></div>
+</div>
+</div>
+<div class="card-body fs-10 border-top border-200 p-0" id="emails">
+<h5 class="fs-9 px-3 pt-3 pb-2 mb-0 border-bottom border-200">Não lidas</h5>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-email-row="referencia-1">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como lida" type="button"><span class="fas fa-envelope-open"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-white dark__bg-dark">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 1" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-2" type="checkbox"/></div><span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/team/17.jpg"/>
+</div>
+<div class="flex-1 ms-2"><a class="fw-bold stretched-link inbox-link" href="../#/mensagem" target="_parent">Diana</a><span class="badge badge-subtle-success badge-pill ms-2">NOVA</span></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span class="fw-bold">Seu resumo diário de trabalho</span><span class="mx-1">–</span><span>Isso pode causar bastante impacto em...</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span class="fw-bold">26 mar.</span><span class="fas text-warning fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-email-row="referencia-2">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como lida" type="button"><span class="fas fa-envelope-open"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-white dark__bg-dark">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 2" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-7" type="checkbox"/></div><span class="far text-300 fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/unsplash.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="fw-bold stretched-link inbox-link" href="../#/mensagem" target="_parent">Equipe Unsplash</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span class="fw-bold">Participe do Dia Internacional da Mulher 👩</span><span class="mx-1">–</span><span>O link abaixo já funciona no Chrome...</span></a><a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" data-gallery="gallery-7" href="assets/img/generic/1.jpg"><span class="fas fa-image text-danger" data-fa-transform="grow-4"></span><span class="ms-2">Inverno</span></a><a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" data-gallery="gallery-7" href="assets/img/generic/8.jpg"><span class="fas fa-image text-danger" data-fa-transform="grow-4"></span><span class="ms-2">Café</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span class="fw-bold">16 dez.</span><span class="far text-300 fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-email-row="referencia-3">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como lida" type="button"><span class="fas fa-envelope-open"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-white dark__bg-dark">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 3" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-12" type="checkbox"/></div><span class="far text-300 fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/goodreads.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="fw-bold stretched-link inbox-link" href="../#/mensagem" target="_parent">Goodreads</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span class="fw-bold">Boletim do Goodreads: 5 de março de 2019</span><span class="mx-1">–</span><span>Os livros mais aguardados da primavera, leituras em destaque e muito mais...</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span class="fw-bold">5 mar.</span><span class="far text-300 fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<h5 class="fs-9 px-3 pt-3 pb-2 mb-0 border-bottom border-200">Demais mensagens</h5>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-4">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 4" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-1" type="checkbox"/></div><span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/github.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">GitHub</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>[GitHub] Inscrição em notificações de technext/photogallery</span><span class="mx-1">–</span><span>Olá, escrevemos para informar que você foi...</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>11h50</span><span class="fas text-warning fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-5">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 5" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-3" type="checkbox"/></div><span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/coursera.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">Coursera</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>Recomendado: desenvolvimento de servidor com Node.js, Express e MongoDB</span><span class="mx-1">–</span><span>Pesquisamos nosso catálogo e encontramos cursos...</span></a><a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="#!"><span class="fas fa-file-archive text-warning" data-fa-transform="grow-4"></span><span class="ms-2">programa do curso</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>3 mar.</span><span class="fas text-warning fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-6">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 6" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-4" type="checkbox"/></div><span class="far text-300 fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/spectrum.jpg"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">Spectrum</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>Resumo semanal do Spectrum: bate-papo da ZEIT e sala de fuga</span><span class="mx-1">–</span><span>Você não ganhou reputação na semana passada. A reputação é...</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>21 fev.</span><span class="far text-300 fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-7">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 7" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-5" type="checkbox"/></div><span class="far text-300 fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/pinterest.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">Pinterest</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>Tony, 14 ideias de sári rosa</span><span class="mx-1">–</span><span>Novas ideias para você em desenvolvimento web...</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>16 jan.</span><span class="far text-300 fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-8">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 8" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-6" type="checkbox"/></div><span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/medium.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">Medium</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>Resumo de tecnologia: quem nos protege?</span><span class="mx-1">–</span><span>As políticas do Google, do Twitter e do Pinterest mostram que a equipe começa a perceber...</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>11 jan.</span><span class="fas text-warning fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-9">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 9" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-8" type="checkbox"/></div><span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/stripe.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">Stripe</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>Confirme seu e-mail do Stripe!</span><span class="mx-1">–</span><span>Confirme seu e-mail antes de aceitar pagamentos...</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>11 dez.</span><span class="fas text-warning fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-10">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 10" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-9" type="checkbox"/></div><span class="far text-300 fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/team/4.jpg"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">Tony Stark</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>Bruce Banner convidou você para editar</span><span class="mx-1">–</span><span>Tony Stark convidou você para editar o seguinte documento...</span></a><a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="#!"><span class="fas fa-file-alt text-primary" data-fa-transform="grow-4"></span><span class="ms-2">Cronograma da etapa final</span></a><a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="#!"><span class="fas fa-file-pdf text-danger" data-fa-transform="grow-4"></span><span class="ms-2">Cronograma da etapa final</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>9 mar.</span><span class="far text-300 fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-11">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 11" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-10" type="checkbox"/></div><span class="far text-300 fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/logos/youtube.png"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">YouTube</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>O Firebase acabou de publicar um vídeo</span><span class="mx-1">–</span><span>O Firebase publicou um vídeo sobre as configurações do Cloud Functions...</span></a><a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="#!"><span class="fab fa-youtube text-youtube" data-fa-transform="grow-4"></span><span class="ms-2">Cloud Functions</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>19 nov.</span><span class="far text-300 fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-body-tertiary" data-email-row="referencia-12">
+<div class="btn-group btn-group-sm z-2 hover-actions end-0 me-3" style="width: 10rem;"><button aria-label="Arquivar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Arquivar" type="button"><span class="fas fa-archive"></span></button>
+<button aria-label="Excluir" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+<button aria-label="Marcar como não lida" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Marcar como não lida" type="button"><span class="fas fa-envelope"></span></button>
+<button aria-label="Adiar" class="btn btn-tertiary hover-bg-200" data-bs-placement="top" data-bs-toggle="tooltip" title="Adiar" type="button"><span class="fas fa-clock"></span></button>
+</div>
+<div class="col-auto d-none d-sm-block">
+<div class="d-flex bg-body-tertiary">
+<div class="form-check mb-0 fs-9"><input aria-label="Selecionar mensagem 12" class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="checkbox-11" type="checkbox"/></div><span class="far text-300 fa-star ms-1" data-fa-transform="down-4"></span>
+</div>
+</div>
+<div class="col col-md-9 col-xxl-10">
+<div class="row">
+<div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+<div class="d-flex position-relative">
+<div class="avatar avatar-s">
+<img alt="" class="rounded-soft" src="assets/img/team/5.jpg"/>
+</div>
+<div class="flex-1 ms-2"><a class="stretched-link inbox-link" href="../#/mensagem" target="_parent">Bruce Banner</a></div>
+</div>
+</div>
+<div class="col"><a class="d-block inbox-link" href="../#/mensagem" target="_parent"><span>Convite para migração</span><span class="mx-1">–</span><span>Bruce Wayne, você recebeu um convite de migração...</span></a><a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="#!"><span class="fas fa-file-pdf text-danger" data-fa-transform="grow-4"></span><span class="ms-2">Convite</span></a></div>
+</div>
+</div>
+<div class="col-auto ms-auto d-flex flex-column justify-content-between"><span>26 out.</span><span class="far text-300 fa-star ms-auto mb-2 d-sm-none" data-fa-transform="down-7"></span></div>
+</div>
+</div>
+<div class="card-footer d-flex justify-content-between align-items-center"><small>2,29 GB <span class="d-none d-sm-inline-block">(13%)  </span> usados de 17 GB</small>
+<div><small>1–12 de 354</small><button class="btn btn-falcon-default btn-sm ms-1 ms-sm-2" disabled="disabled" type="button"><span class="fas fa-chevron-left"></span></button>
+<button class="btn btn-falcon-default btn-sm ms-1 ms-sm-2" type="button"><span class="fas fa-chevron-right"></span></button>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="glightbox.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-email.js"></script>
+</body>
+</html>

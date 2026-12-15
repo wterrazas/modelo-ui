@@ -2764,7 +2764,7 @@ def e2e(browser):
         page.get_by_role('link',name='Voltar à agenda').click()
         expect(page.locator('#date-label')).to_contain_text('17 de dezembro de 2026')
         expect(page.locator('#event-list')).to_contain_text('Demonstração de agenda')
-        visit('email')
+        visit('email-local')
         page.get_by_role('link',name='Equipe Modelo Banpará',exact=True).click()
         expect(page.locator('.message-detail-text')).to_have_text('Este espaço utiliza dados demonstrativos.')
         visit('seguidores')
@@ -2961,6 +2961,19 @@ def e2e(browser):
           lambda: falcon_dashboard('calendario', verify_calendar))
     check('Chat Modelo UI: troca de conversa, emoji, envio e persistência',
           lambda: falcon_dashboard('chat', verify_chat))
+    from email_reference_checks import verify_email, verify_dark_surfaces
+
+    def check_reference_app(verify_app):
+        tab = browser.new_page()
+        try:
+            verify_app(tab, base+'/dist/#/')
+        finally:
+            tab.close()
+
+    check('E-mail Modelo UI: filtro, leitura, resposta e envio local',
+          lambda: check_reference_app(verify_email))
+    check('Tema escuro: fundos e superfícies das páginas e dos painéis incorporados',
+          lambda: check_reference_app(verify_dark_surfaces))
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)
@@ -2995,7 +3008,7 @@ def e2e(browser):
     check('Chart.js, D3, ECharts e mapas locais',external_charts)
     check('Coleções de ícones: busca e identificadores',icon_catalogs)
     def mailbox_flow():
-        visit('email')
+        visit('email-local')
         search=page.get_by_label('Pesquisar mensagens')
         search.fill('demonstrativos')
         expect(page.locator('#mail-items li')).to_have_count(1)
@@ -3046,7 +3059,7 @@ def e2e(browser):
     def mailbox_migration():
         tab=browser.new_page()
         try:
-            tab.goto(base+'/dist/#/email')
+            tab.goto(base+'/dist/#/email-local')
             tab.evaluate("""() => {
                 localStorage.setItem('library-messages-email',JSON.stringify([{subject:'Assunto antigo',content:'Conteúdo preservado.'}]));
                 localStorage.setItem('library-mail-focus','0');
@@ -3090,11 +3103,11 @@ def e2e(browser):
         first=context.new_page()
         second=context.new_page()
         try:
-            first.goto(base+'/dist/#/email-redigir')
+            first.goto(base+'/dist/#/redigir-local')
             first.get_by_label('Assunto',exact=True).fill('Rascunho compartilhado')
             first.get_by_role('button',name='Salvar rascunho').click()
             expect(first.locator('#mail-status')).to_have_text('Rascunho salvo.')
-            second.goto(base+'/dist/#/email')
+            second.goto(base+'/dist/#/email-local')
             second.get_by_role('button',name='Rascunhos').click()
             second.get_by_role('link',name='Rascunho compartilhado').click()
             second.get_by_label('Assunto',exact=True).fill('Edição mais recente')

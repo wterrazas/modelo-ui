@@ -48,3 +48,7 @@ As rotas `#/saas` e `#/suporte` incorporam [SaaS](https://prium.github.io/falcon
 ## Calendário e Chat
 
 As rotas `#/calendario` e `#/chat` incorporam as páginas de aplicativos do Falcon 3.26.0 com a identidade Modelo UI, conteúdo em português do Brasil e dados fictícios. A versão de calendário usa o FullCalendar local e guarda compromissos novos no navegador. A versão de chat reutiliza as abas, a galeria e a lateral da referência. O envio é local, e o anexo guarda apenas o nome exibido. Agenda local e Chat local fornecem as implementações anteriores e seus dados.
+
+## E-mail e tema escuro
+
+Caixa de entrada, Detalhes da mensagem e Redigir usam as páginas autorizadas do Falcon 3.26.0, localizadas para português. Redigir usa TinyMCE local e a tradução pt-BR do pacote `tinymce-i18n`. O envio fica no navegador e os anexos guardam o nome exibido. As superfícies do tema escuro vêm do CSS gerado a partir de `design-tokens.json`, compartilhado com a biblioteca.

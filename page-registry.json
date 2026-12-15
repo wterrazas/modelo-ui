@@ -119,11 +119,25 @@
     "route": "#/email"
   },
   {
+    "id": "email-local",
+    "title": "Caixa postal local",
+    "group": "Aplicações",
+    "kind": "local-mail",
+    "route": "#/email-local"
+  },
+  {
     "id": "email-redigir",
     "title": "Redigir e-mail",
     "group": "Aplicações",
     "kind": "mail",
     "route": "#/email-redigir"
+  },
+  {
+    "id": "redigir-local",
+    "title": "Redigir e-mail local",
+    "group": "Aplicações",
+    "kind": "local-mail",
+    "route": "#/redigir-local"
   },
   {
     "id": "eventos",
@@ -1294,6 +1308,13 @@
     "kind": "mail",
     "group": "Aplicações",
     "route": "#/mensagem"
+  },
+  {
+    "id": "mensagem-local",
+    "title": "Mensagem local",
+    "kind": "local-mail",
+    "group": "Aplicações",
+    "route": "#/mensagem-local"
   },
   {
     "id": "ancoras",

@@ -24,7 +24,7 @@ function banparaMailbox(view,page,{card,escape,read,save,normalize}) {
   const selected=new Set();
   const button=(label,attributes='')=>`<button type="button" class="btn secondary" ${attributes}>${label}</button>`;
   const nav=`<nav class="mail-navigation library-row" aria-label="Caixa postal">
-    <a href="#/email" id="mail-home">Pastas</a><a href="#/email-redigir" id="mail-new">Redigir mensagem</a></nav>`;
+    <a href="#/email-local" id="mail-home">Pastas</a><a href="#/redigir-local" id="mail-new">Redigir mensagem</a></nav>`;
   view.insertAdjacentHTML('beforeend', `<div class="mailbox">${nav}<p id="mail-status" role="status"></p><div id="mail-panel"></div></div>`);
   const root=view.querySelector('.mailbox');
   const $=selector=>root.querySelector(selector);
@@ -100,7 +100,7 @@ function banparaMailbox(view,page,{card,escape,read,save,normalize}) {
         return `<li class="mail-row ${message.seen?'':'mail-unread'}">
           <input type="checkbox" data-mail-select="${id}" aria-label="Selecionar ${title}" ${selected.has(message.id)?'checked':''}>
           <div>
-            <a href="${message.folder==='draft'?'#/email-redigir':'#/mensagem'}" data-mail-open="${id}">${title}</a>
+            <a href="${message.folder==='draft'?'#/redigir-local':'#/mensagem-local'}" data-mail-open="${id}">${title}</a>
             <span class="mail-meta">${destination(message)} ${escape(message.contact || 'Sem destinatário')} · ${message.seen?'Lida':'Não lida'}</span>
             <p class="mail-preview">${escape(message.body || 'Sem conteúdo')}</p>
           </div>${button(message.star?'★':'☆',`data-mail-star="${id}" aria-label="Favoritar ${title}" aria-pressed="${Boolean(message.star)}"`)}
@@ -173,7 +173,7 @@ function banparaMailbox(view,page,{card,escape,read,save,normalize}) {
       ${allowed(current,'archive')?button('Arquivar mensagem','id="mail-detail-archive"'):''}
       ${allowed(current,'trash')?button('Mover para lixeira','id="mail-detail-trash"'):''}
       ${allowed(current,'restore')?button('Restaurar mensagem','id="mail-detail-restore"'):''}
-      ${current.folder==='inbox'?'<a href="#/email-redigir" id="mail-reply">Responder</a>':''}
+      ${current.folder==='inbox'?'<a href="#/redigir-local" id="mail-reply">Responder</a>':''}
       </div>`);
     const star=$('#mail-detail-star');
     star.onclick=async()=>{
@@ -188,13 +188,13 @@ function banparaMailbox(view,page,{card,escape,read,save,normalize}) {
       const control=$('#mail-detail-'+action);
       if(control)control.onclick=async()=>{
         control.disabled=true;
-        if(await move(new Set([id]),action)){if(!closed)location.hash='#/email';}
+        if(await move(new Set([id]),action)){if(!closed)location.hash='#/email-local';}
         else if(!closed)control.disabled=false;
       };
     }
     const unread=$('#mail-detail-unread');
     if(unread)unread.onclick=async()=>{
-      if(await setAttributes(id,{seen:false})){if(!closed)location.hash='#/email';}
+      if(await setAttributes(id,{seen:false})){if(!closed)location.hash='#/email-local';}
       else if(!closed)announce('Não foi possível mudar o estado de leitura.');
     };
     const reply=$('#mail-reply');
@@ -242,7 +242,7 @@ function banparaMailbox(view,page,{card,escape,read,save,normalize}) {
         announce('Rascunho salvo.');
       }else{
         session('draft','');session('reply','');session('folder','sent');
-        location.hash='#/email';
+        location.hash='#/email-local';
       }
     }
     form.onsubmit=event=>{event.preventDefault();persist('sent');};

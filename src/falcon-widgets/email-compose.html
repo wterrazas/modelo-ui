@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redigir · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="apps.css">
+  <link rel="stylesheet" href="glightbox.css">
+  <link rel="stylesheet" href="email.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard" id="modelo-email-compose">
+<form class="card">
+<div class="card-header bg-body-tertiary">
+<h5 class="mb-0">Nova mensagem</h5>
+</div>
+<div class="card-body p-0">
+<div class="border border-top-0 border-200"><input aria-label="Para" class="form-control border-0 rounded-0 outline-none px-x1" id="email-to" placeholder="Para" required="required" type="email"/></div>
+<div class="border border-y-0 border-200"><input aria-label="Assunto" class="form-control border-0 rounded-0 outline-none px-x1" id="email-subject" placeholder="Assunto" required="required" type="text"/></div>
+<div class="min-vh-50 email-compose-textarea"><textarea aria-label="Corpo da mensagem" class="form-control rounded-0 border-0" id="email-content" name="content"></textarea></div>
+<div class="bg-body-tertiary px-x1 py-3">
+<div class="d-inline-flex flex-column">
+<div class="border px-2 rounded-3 d-flex flex-between-center bg-white dark__bg-1000 my-1 fs-10"><span class="fs-8 far fa-image"></span><span class="ms-2">inverno.jpg (873 KB)</span><a aria-label="Remover anexo" class="text-300 p-1 ms-6" data-bs-placement="right" data-bs-toggle="tooltip" href="#!" title="Remover anexo"><span class="fas fa-times"></span></a></div>
+<div class="border px-2 rounded-3 d-flex flex-between-center bg-white dark__bg-1000 my-1 fs-10"><span class="fs-8 far fa-file-archive"></span><span class="ms-2">cafe.zip (342 KB)</span><a aria-label="Remover anexo" class="text-300 p-1 ms-6" data-bs-placement="right" data-bs-toggle="tooltip" href="#!" title="Remover anexo"><span class="fas fa-times"></span></a></div>
+</div>
+</div>
+</div>
+<div class="card-footer border-top border-200 d-flex flex-between-center">
+<div class="d-flex align-items-center"><button class="btn btn-primary btn-sm px-5 me-2" type="submit">Enviar</button><input class="d-none" id="email-attachment" type="file"/><label aria-label="Anexar arquivos" class="me-2 btn btn-tertiary btn-sm mb-0 cursor-pointer" data-bs-placement="top" data-bs-toggle="tooltip" for="email-attachment" title="Anexar arquivos"><span class="fas fa-paperclip fs-8" data-fa-transform="down-2"></span></label><input accept="image/*" class="d-none" id="email-image" type="file"/><label aria-label="Anexar imagens" class="btn btn-tertiary btn-sm mb-0 cursor-pointer" data-bs-placement="top" data-bs-toggle="tooltip" for="email-image" title="Anexar imagens"><span class="fas fa-image fs-8" data-fa-transform="down-2"></span></label></div>
+<div class="d-flex align-items-center">
+<div class="dropdown font-sans-serif me-2 btn-reveal-trigger"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-boundary="viewport" data-bs-toggle="dropdown" id="email-options" type="button"><span class="fas fa-ellipsis-v" data-fa-transform="down-2"></span></button>
+<div aria-labelledby="email-options" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Imprimir</a><a class="dropdown-item" href="#!">Verificar ortografia</a><a class="dropdown-item" href="#!">Modo de texto simples</a>
+<div class="dropdown-divider"></div><a class="dropdown-item" href="#!">Arquivar</a>
+</div>
+</div><button aria-label="Excluir" class="btn btn-tertiary btn-sm" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash"></span></button>
+</div>
+</div>
+</form>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="glightbox.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="tinymce/tinymce.min.js"></script>
+  <script src="tinymce-pt-br.js"></script>
+  <script src="app-email.js"></script>
+</body>
+</html>
