@@ -257,3 +257,7 @@ Foram incorporados os 21 fluxos das variantes Simples, Cartão e Tela dividida, 
 ## Usuário, Preços e Perguntas frequentes
 
 Foram incorporados sete destinos de Páginas. Perfil e Preferências compartilham os dados demonstrativos locais. Preços ganhou alternância mensal e anual, e as FAQs incluem acordeão, avaliação de utilidade e envio simulado de perguntas.
+
+## Erros, Diversos e Layouts
+
+Foram incorporadas as páginas 404 e 500, associações, convites e privacidade. O build passou a gerar os quatro layouts da referência a partir do painel Padrão, com navegação vertical, horizontal, superior dupla e combinada.

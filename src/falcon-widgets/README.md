@@ -74,3 +74,7 @@ Os grupos Simples, Cartão e Tela dividida incorporam as três variantes localiz
 ## Usuário, Preços e Perguntas frequentes
 
 As sete páginas localizadas usam `app-user-pages.js` para as interações e `app-user-pages.css` para limitar a altura da capa dentro do iframe e ajustar o contraste dos botões de plano no tema escuro. O perfil demonstrativo, as preferências de visibilidade e os registros de experiência e formação usam armazenamento local. Preços, avaliação das FAQs e envio de perguntas são demonstrações.
+
+## Erros, Diversos e Layouts
+
+Os documentos de Erros e Diversos usam `app-navigation-pages.js` e `app-navigation-pages.css`. O build gera os quatro documentos de Layouts a partir de `default.html`, com a estrutura de navegação compartilhada em `app-layouts.js` e `app-layouts.css`. O índice da privacidade e os menus da demonstração podem ser operados por teclado. Convites e associações são locais e demonstrativos.

@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { buildLayoutPreviews } from "./layout-previews.mjs";
 
 const styleGate = await readFile('src/style-gate.js', 'utf8');
 const gateStyles = markup => markup.replace(/<head[^>]*>/i, tag =>
@@ -52,6 +53,8 @@ for (const filename of await readdir('src/falcon-widgets')) {
   const path = 'dist/falcon-widgets/' + filename;
   await writeFile(path, gateStyles(await readFile(path, 'utf8')));
 }
+
+await buildLayoutPreviews(gateStyles);
 
 const falconTheme = await readFile('src/falcon-widgets/theme.min.css', 'utf8');
 // The shared Widgets stylesheet activates Falcon's XXL grid at 1050 px.

@@ -284,3 +284,7 @@ Os 23 itens do menu Autenticação seguem a organização da referência Falcon 
 ## Usuário, Preços e Perguntas frequentes
 
 Perfil, Preferências, Planos de demonstração, Comparação de planos e as três FAQs foram incorporados da referência autorizada com interface em português. A revisão cobre interações demonstrativas e o estado inicial em desktop e celular nos dois temas. A equivalência integral permanece parcial.
+
+## Erros, Diversos e Layouts
+
+Os nove itens dos três menus usam páginas localizadas conforme a referência autorizada. As demonstrações de layout compartilham o conteúdo e os gráficos do painel Padrão. Convites e associações são operações locais. As versões anteriores continuam disponíveis em rotas com prefixo `#/local-` e a revisão de equivalência dos novos documentos permanece parcial.

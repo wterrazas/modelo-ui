@@ -239,7 +239,8 @@
     "title": "Navegação horizontal",
     "group": "Páginas e layouts",
     "kind": "layout",
-    "route": "#/layout-topo"
+    "route": "#/layout-topo",
+    "referenceApp": "app-layout-topo"
   },
   {
     "id": "layout-contextual",
@@ -275,14 +276,16 @@
     "title": "Página indisponível",
     "group": "Páginas e layouts",
     "kind": "error",
-    "route": "#/erro-404"
+    "route": "#/erro-404",
+    "referenceApp": "app-erro-404"
   },
   {
     "id": "erro-500",
     "title": "Falha simulada",
     "group": "Páginas e layouts",
     "kind": "error",
-    "route": "#/erro-500"
+    "route": "#/erro-500",
+    "referenceApp": "app-erro-500"
   },
   {
     "id": "perfil",
@@ -1604,7 +1607,8 @@
     "type": "combined",
     "kind": "layout-lab",
     "group": "Páginas e layouts",
-    "route": "#/layout-combinado"
+    "route": "#/layout-combinado",
+    "referenceApp": "app-layout-combinado"
   },
   {
     "id": "layout-topo-duplo",
@@ -1612,7 +1616,8 @@
     "type": "double",
     "kind": "layout-lab",
     "group": "Páginas e layouts",
-    "route": "#/layout-topo-duplo"
+    "route": "#/layout-topo-duplo",
+    "referenceApp": "app-layout-topo-duplo"
   },
   {
     "id": "layout-vertical",
@@ -1620,7 +1625,8 @@
     "type": "vertical",
     "kind": "layout-lab",
     "group": "Páginas e layouts",
-    "route": "#/layout-vertical"
+    "route": "#/layout-vertical",
+    "referenceApp": "app-layout-vertical"
   },
   {
     "id": "layout-vertical-card",
@@ -1683,21 +1689,24 @@
     "title": "Associações de equipes",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/associacoes"
+    "route": "#/associacoes",
+    "referenceApp": "app-associacoes"
   },
   {
     "id": "convites",
     "title": "Convites demonstrativos",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/convites"
+    "route": "#/convites",
+    "referenceApp": "app-convites"
   },
   {
     "id": "privacidade",
     "title": "Privacidade das demonstrações",
     "kind": "supporting",
     "group": "Páginas e layouts",
-    "route": "#/privacidade"
+    "route": "#/privacidade",
+    "referenceApp": "app-privacidade"
   },
   {
     "id": "planos-comparacao",

@@ -1,0 +1,13 @@
+.navigation-page .min-vh-100 {
+  min-height:max(25rem,calc(var(--navigation-host-height, 820px) - 82px))!important;
+}
+.navigation-page[data-app-route="privacidade"] .terms-sidebar a[aria-current="location"] {
+  color:var(--falcon-primary);
+  font-weight:700;
+}
+.navigation-page[data-app-route="associacoes"] [data-association][aria-pressed="true"] {
+  color:var(--falcon-primary);
+  font-weight:700;
+}
+.navigation-page #convites-registrados li {overflow-wrap:anywhere}
+.navigation-page [data-invitation-link] {min-width:0}

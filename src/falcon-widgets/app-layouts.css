@@ -1,0 +1,108 @@
+.layout-shell.falcon-dashboard {
+  display:flex;
+  align-items:flex-start;
+  gap:.75rem;
+  max-width:100%;
+}
+.layout-area {flex:1;min-width:0}
+.layout-shell [hidden] {display:none!important}
+.layout-header {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  position:relative;
+  column-gap:.65rem;
+  row-gap:.5rem;
+  z-index:4;
+  padding:.6rem .5rem;
+  margin-bottom:.35rem;
+}
+.layout-brand {
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.15rem;
+  line-height:1;
+  color:var(--falcon-body-color);
+}
+.layout-brand img {max-width:105px;max-height:30px;object-fit:contain}
+.layout-brand span {font-size:.68rem;font-weight:600}
+:root[data-bs-theme="dark"] .layout-brand img {content:url("../media/marca-banpara-escura.png")}
+.layout-search {margin-left:auto;display:flex;align-items:center;gap:.35rem}
+.layout-side {
+  flex:0 0 clamp(9.5rem,17vw,12.75rem);
+  max-height:84vh;
+  overflow:auto;
+  padding:.65rem .5rem;
+}
+.layout-top {flex:1;min-width:0}
+.layout-top ul,.layout-side ul {list-style:none;padding:0;margin:0}
+.layout-top > ul {display:flex;flex-wrap:wrap;gap:.3rem}
+.layout-top a,.layout-side a,.layout-top summary,.layout-side summary {
+  display:block;
+  padding:.3rem .5rem;
+  border-radius:.25rem;
+  color:var(--falcon-body-color);
+  font-size:.78rem;
+  text-align:left;
+}
+.layout-top summary,.layout-side summary,.layout-tools summary {cursor:pointer}
+.layout-top summary::after,.layout-side summary::after {content:"⌄";margin-inline-start:.35rem}
+.layout-top details:not([open]) > ul,.layout-side details:not([open]) > ul {display:none}
+.layout-top details > ul,.layout-side details > ul {padding-inline-start:.65rem}
+.layout-top > ul > li > details,.layout-tools {position:relative}
+.layout-top > ul > li > details > ul,.layout-tools > div {
+  position:absolute;
+  inset-block-start:100%;
+  min-width:11rem;
+  width:max-content;
+  max-width:min(18rem,85vw);
+  max-height:22rem;
+  overflow:auto;
+  padding:.4rem;
+  background:var(--falcon-body-bg);
+  border:1px solid var(--falcon-border-color);
+  border-radius:.35rem;
+  box-shadow:0 .35rem .8rem #0002;
+}
+.layout-tools > div {right:0;min-width:8rem}
+.layout-tools button {
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:.25rem;
+  padding:.35rem .6rem;
+  text-align:left;
+  color:var(--falcon-body-color);
+  background:transparent;
+}
+.layout-tools summary,.layout-shortcut {
+  display:grid;
+  place-items:center;
+  min-width:1.8rem;
+  min-height:1.8rem;
+  text-decoration:none;
+  color:var(--falcon-body-color);
+}
+.layout-shortcut img {border-radius:50%}
+.layout-shell :is(a,summary,button):hover {color:var(--falcon-primary)}
+.layout-shell :is(a,summary,button):focus-visible {outline:2px solid var(--falcon-primary);outline-offset:1px}
+.layout-shell [aria-current="page"] {color:var(--falcon-primary);font-weight:700}
+.layout-shell[data-layout-variant="topo-duplo"] .layout-top {order:5;flex:0 0 100%;border-top:1px solid var(--falcon-border-color);padding-top:.45rem}
+.layout-shell[data-layout-variant="combinado"] .layout-side {padding-top:3.4rem}
+@media (max-width:991.98px) {
+  .layout-shell.falcon-dashboard {display:block;position:relative}
+  .layout-side {position:absolute;z-index:5;inset:3.75rem auto auto .45rem;width:min(16rem,88%);max-height:30rem;background:var(--falcon-body-bg);border:1px solid var(--falcon-border-color);border-radius:.35rem}
+  .layout-shell[data-layout-variant="combinado"] .layout-side {padding-top:.65rem}
+  .layout-top {order:5;flex:0 0 100%}
+  .layout-top > ul {display:block}
+  .layout-top > ul > li > details > ul {position:static;width:auto;max-width:100%;box-shadow:none}
+  .layout-search-text {display:none}
+}
+@media (max-width:380px) {
+  .layout-header {gap:.38rem}
+}
+.layout-side-heading {margin:.9rem .5rem .15rem;color:var(--falcon-secondary-color);font-size:.72rem}
+@media (min-width:992px) {
+  .layout-top > ul > li:last-child > details > ul {inset-inline-end:0}
+}

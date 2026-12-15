@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convites demonstrativos · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="app-catalog.css">
+  <link rel="stylesheet" href="app-navigation-pages.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard catalog-app navigation-page" data-app-route="convites">
+<div class="card">
+<div class="card-body text-center py-5">
+<div class="row justify-content-center">
+<div class="col-7 col-md-5"><img alt="" class="img-fluid" src="assets/img/icons/spot-illustrations/41.png" style="width:58%;"/></div>
+</div>
+<h3 class="mt-3 fw-normal fs-7 mt-md-4 fs-md-6">Convide alguém para sua equipe</h3>
+<p class="lead mb-5">Convide colegas para conhecer as demonstrações do Modelo UI. <br class="d-none d-md-block"/>O envio de e-mail é simulado nesta página.</p>
+<div class="row justify-content-center">
+<div class="col-md-7">
+<form class="row gx-2" data-invitation-form="" method="dialog">
+<div class="col-sm mb-2 mb-sm-0"><input aria-label="E-mail do convite" class="form-control" placeholder="colega@example.test" required="" type="email"/></div>
+<div class="col-sm-auto"><button class="btn btn-primary d-block w-100" type="submit">Enviar convite</button></div>
+</form><ul aria-label="Convites registrados" class="list-unstyled mb-0 mt-3" id="convites-registrados" tabindex="-1"></ul>
+</div>
+</div>
+</div>
+<div class="card-footer bg-body-tertiary text-center pt-4">
+<div class="row justify-content-center">
+<div class="col-11 col-sm-10">
+<h4 class="fw-normal mb-0 fs-8 fs-md-7">Outras formas de <br class="d-sm-none"/> convidar colegas</h4>
+<div class="row gx-2 my-4">
+<div class="col-lg-4"><button class="btn btn-falcon-default d-block w-100 mb-2 mb-xl-0" data-invite-provider="" type="button"><img alt="" src="assets/img/logos/gmail.png" width="20"/><span class="fw-medium ms-2">Convidar pelo Gmail</span></button></div>
+<div class="col-lg-4"><button class="btn btn-falcon-default d-block w-100 mb-2 mb-xl-0" data-bs-target="#copyLinkModal" data-bs-toggle="modal" type="button"><span class="fas fa-link text-700"></span><span class="fw-medium ms-2">Copiar link</span></button>
+<div aria-hidden="true" aria-labelledby="copyLinkModalLabel" class="modal" id="copyLinkModal" role="dialog" tabindex="-1">
+<div class="modal-dialog" role="document">
+<div class="modal-content overflow-hidden">
+<div class="modal-header">
+<h5 class="modal-title" id="copyLinkModalLabel">Link de convite</h5><button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body bg-body-tertiary p-4">
+<div class="input-group"><input aria-label="Link de convite" class="form-control form-control-sm" readonly="" data-invitation-link/><button class="btn btn-primary btn-sm" type="button" data-invite-copy>Copiar</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4"><button class="btn btn-falcon-default d-block w-100 ms-0 mb-xl-0" data-invite-provider="" type="button"><span class="fab fa-facebook-square text-facebook" data-fa-transform="grow-2"></span><span class="fw-medium ms-2">Compartilhar no Facebook</span></button></div>
+</div>
+<p class="mb-2 fs-10">Depois de registrar convites, você pode <a href="#convites-registrados">consultar a situação dos convites</a><br class="d-none d-lg-block d-xxl-none"/> ou visitar a <a href="../#/chamados" target="_parent">Central de suporte </a>se tiver dúvidas. </p>
+</div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+  <script src="app-navigation-pages.js"></script>
+</body>
+</html>

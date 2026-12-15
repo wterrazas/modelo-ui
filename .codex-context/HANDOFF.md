@@ -277,3 +277,15 @@ Os sete destinos de **Páginas** usam os documentos do Falcon 3.26.0 em portugu�
 Os testes de interação estão em `scripts/user_pages_reference_checks.py`. A equivalência integral continua parcial até revisar os estados secundários e a acessibilidade de cada página. Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
 
 A revisão automatizada em Chromium registrou 28 aberturas dos sete destinos, combinando 1440 × 900 e 390 × 844 com os temas claro e escuro, sem falha de recursos ou transbordamento horizontal nessas larguras.
+
+## Erros, Diversos e Layouts
+
+Os nove itens dos três menus usam a referência autorizada Falcon 3.26.0, em português e com a marca, as cores e a tipografia do Modelo UI. As rotas com prefixo `#/local-` preservam as versões anteriores.
+
+- Erros 404 e 500 abrem as telas de status demonstrativas. Os atalhos levam ao Início e à Central de suporte. A tentativa na tela 500 mostra o estado simulado.
+- Diversos inclui associações registradas no navegador, convites locais com prevenção de duplicatas, cópia de link e índice de privacidade. A página de privacidade organiza as sete seções da referência e descreve o comportamento da biblioteca.
+- Os quatro layouts são gerados por `scripts/layout-previews.mjs`, reutilizam o painel Padrão e o menu em português da biblioteca. Use `app-layouts.js` e `app-layouts.css` para ajustar a navegação da demonstração.
+
+`scripts/navigation_pages_reference_checks.py` cobre os fluxos exercitados. O Chromium abriu as nove rotas em 1440 × 900 e 390 × 844, nos temas claro e escuro, somando 36 aberturas sem falha de recursos ou transbordamento horizontal inicial. A equivalência integral continua parcial até revisar os estados secundários e a acessibilidade de cada página.
+
+Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
