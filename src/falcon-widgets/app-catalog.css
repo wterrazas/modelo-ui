@@ -6,3 +6,9 @@
 .catalog-app .hover-actions-trigger:focus-within .hover-actions{opacity:1}
 :root[data-bs-theme="dark"] .catalog-app .choices__inner,
 :root[data-bs-theme="dark"] .catalog-app .choices__list--dropdown{background:var(--card);color:var(--text);border-color:var(--line)}
+.catalog-app[data-app-route="contatos-suporte"] .card-header .input-search-width{max-width:100%}
+.catalog-app[data-app-route="contatos-suporte"] :is(.card,.card-header,.table-responsive){min-width:0;max-width:100%}
+@media (max-width:575.98px){
+  .catalog-app[data-app-route="contatos-suporte"] .card-header .px-x1{padding-inline:.75rem!important}
+  .catalog-app[data-app-route="contatos-suporte"] .card-header .row{margin-inline:0}
+}

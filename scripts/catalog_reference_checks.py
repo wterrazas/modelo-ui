@@ -52,3 +52,86 @@ def verify_catalog_actions(page, base):
     expect(column.get_by_text('Conferir o quadro',exact=True)).to_be_visible()
     page.reload()
     expect(column.get_by_text('Conferir o quadro',exact=True)).to_be_visible()
+
+
+def verify_styles_ready(page, base):
+    def hold(url):
+        pending = []
+        page.route(url, lambda route: pending.append(route))
+        return pending
+
+    def wait_for_request(pending):
+        for _ in range(100):
+            if pending:
+                return
+            page.wait_for_timeout(30)
+        raise AssertionError('A folha de estilo não foi solicitada')
+
+    pending = hold('**/dist/library.css')
+    page.goto(base, wait_until='commit')
+    wait_for_request(pending)
+    expect(page.locator('html')).to_have_css('visibility', 'hidden')
+    pending.pop().continue_()
+    expect(page.locator('html')).to_have_attribute('data-styles', 'ready')
+    page.unroute('**/dist/library.css')
+
+    pending = hold('**/falcon-widgets/app-catalog.css')
+    page.goto(base + '#/chamados')
+    wait_for_request(pending)
+    frame = page.frame_locator('.app-chamados-app')
+    expect(frame.locator('html')).to_have_css('visibility', 'hidden')
+    pending.pop().continue_()
+    expect(frame.locator('html')).to_have_attribute('data-styles', 'ready')
+    expect(frame.locator('main')).to_be_visible()
+
+    page.unroute('**/falcon-widgets/app-catalog.css')
+    page.route('**/falcon-widgets/app-catalog.css', lambda route: route.abort())
+    page.reload()
+    expect(frame.locator('html')).to_have_attribute('data-styles', 'error')
+    expect(frame.get_by_role('alert')).to_contain_text('Recarregue')
+
+
+def verify_social_support_actions(page, base):
+    def open_app(slug):
+        page.goto(base + '#/' + slug)
+        app = page.frame_locator(f'.app-{slug}-app')
+        expect(app.locator('main[data-social-ready]')).to_be_visible()
+        return app
+
+    wall = open_app('social')
+    wall.get_by_placeholder('Sobre o que você quer falar?').fill('Publicação fictícia de verificação')
+    wall.get_by_role('button', name='Compartilhar', exact=True).press('Enter')
+    expect(wall.get_by_role('log')).to_contain_text('Publicação fictícia de verificação')
+    page.reload()
+    expect(wall.get_by_role('log')).to_contain_text('Publicação fictícia de verificação')
+
+    notifications = open_app('notificacoes-sociais')
+    notifications.get_by_role('link', name='Marcar todas como lidas').press('Enter')
+    expect(notifications.locator('.notification-unread')).to_have_count(0)
+    page.reload()
+    expect(notifications.locator('.notification-unread')).to_have_count(0)
+
+    tickets = open_app('chamados')
+    tickets.locator('.search').press_sequentially('resultado-inexistente')
+    expect(tickets.locator('.list tr')).to_have_count(0)
+    tickets.locator('.search').press('Control+a')
+    tickets.locator('.search').press('Backspace')
+    tickets.locator('a[href="../#/chamado"]').first.press('Enter')
+    expect(page).to_have_url(base + '#/chamado')
+
+    reply = page.frame_locator('.app-chamado-app')
+    reply.get_by_role('button', name='Responder', exact=True).first.press('Enter')
+    editor = reply.frame_locator('.tox-edit-area iframe').locator('body')
+    editor.fill('Resposta fictícia de verificação')
+    reply.get_by_role('button', name='Enviar', exact=True).press('Enter')
+    expect(reply.get_by_role('log')).to_contain_text('Resposta fictícia de verificação')
+
+    followers = open_app('seguidores')
+    followers.get_by_role('textbox', name='Buscar seguidores').fill('Emilia')
+    expect(followers.get_by_text('Emilia Clarke',exact=True)).to_be_visible()
+    expect(followers.get_by_text('Kit Harington',exact=True)).to_be_hidden()
+
+    reports = open_app('relatorios-suporte')
+    assert reports.locator('canvas').count() >= 5
+    shortcuts = open_app('atalhos-suporte')
+    assert shortcuts.locator('svg.feather').count() > 0

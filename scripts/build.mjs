@@ -1,4 +1,8 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+
+const styleGate = await readFile('src/style-gate.js', 'utf8');
+const gateStyles = markup => markup.replace(/<head[^>]*>/i, tag =>
+  `${tag}<style>html:not([data-styles]){visibility:hidden}</style><script>${styleGate}</script>`);
 
 const original = await readFile('reference/modelo-banpara-hero-original.html', 'utf8');
 const [, css] = original.match(/<style>([\s\S]*?)<\/style>/);
@@ -14,7 +18,7 @@ const html = original
 await mkdir('dist', { recursive: true });
 const mapsEmbedBrowserKey = process.env.BANPARA_MAPS_EMBED_BROWSER_KEY?.trim() || '';
 await writeFile('dist/maps-config.json', JSON.stringify({ mapsEmbedBrowserKey }));
-await writeFile('dist/index.html', html);
+await writeFile('dist/index.html', gateStyles(html));
 await writeFile('dist/prototype.css', css);
 const {dark} = JSON.parse(await readFile('design-tokens.json', 'utf8'));
 const darkProperties = Object.entries(dark).map(([name, value]) => `  --${name}: ${value};`).join('\n');
@@ -43,6 +47,12 @@ await cp('src/sidebar-menu.json', 'dist/sidebar-menu.json');
 
 await cp('media','dist/media',{recursive:true});
 await cp('src/falcon-widgets','dist/falcon-widgets',{recursive:true});
+for (const filename of await readdir('src/falcon-widgets')) {
+  if (!filename.endsWith('.html')) continue;
+  const path = 'dist/falcon-widgets/' + filename;
+  await writeFile(path, gateStyles(await readFile(path, 'utf8')));
+}
+
 const falconTheme = await readFile('src/falcon-widgets/theme.min.css', 'utf8');
 // The shared Widgets stylesheet activates Falcon's XXL grid at 1050 px.
 await writeFile('dist/falcon-widgets/dashboard-theme.css', falconTheme
@@ -57,6 +67,7 @@ const vendorAssets = {
   'chart.umd.js': 'chart.js/dist/chart.umd.min.js',
   'd3.min.js': 'd3/dist/d3.min.js',
   'echarts.min.js': 'echarts/dist/echarts.min.js',
+  'feather.min.js': 'feather-icons/dist/feather.min.js',
   'topojson.min.js':'topojson-client/dist/topojson-client.min.js',
   'countries.json':'world-atlas/countries-110m.json',
   'bootstrap-icons.woff2':'bootstrap-icons/font/fonts/bootstrap-icons.woff2',

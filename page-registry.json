@@ -153,14 +153,16 @@
     "title": "Chamados",
     "group": "Aplicações",
     "kind": "records",
-    "route": "#/chamados"
+    "route": "#/chamados",
+    "referenceApp": "app-chamados"
   },
   {
     "id": "social",
     "title": "Mural da equipe",
     "group": "Aplicações",
     "kind": "social-feed",
-    "route": "#/social"
+    "route": "#/social",
+    "referenceApp": "app-social"
   },
   {
     "id": "botoes",
@@ -1250,42 +1252,48 @@
     "title": "Chamados por situação",
     "kind": "support-flow",
     "group": "Central de suporte",
-    "route": "#/chamados-cards"
+    "route": "#/chamados-cards",
+    "referenceApp": "app-chamados-cards"
   },
   {
     "id": "chamado",
     "title": "Prévia do chamado",
     "kind": "support-flow",
     "group": "Central de suporte",
-    "route": "#/chamado"
+    "route": "#/chamado",
+    "referenceApp": "app-chamado"
   },
   {
     "id": "contatos-suporte",
     "title": "Contatos de suporte",
     "kind": "support-flow",
     "group": "Central de suporte",
-    "route": "#/contatos-suporte"
+    "route": "#/contatos-suporte",
+    "referenceApp": "app-contatos-suporte"
   },
   {
     "id": "contato-suporte",
     "title": "Perfil de contato",
     "kind": "support-flow",
     "group": "Central de suporte",
-    "route": "#/contato-suporte"
+    "route": "#/contato-suporte",
+    "referenceApp": "app-contato-suporte"
   },
   {
     "id": "atalhos-suporte",
     "title": "Atalhos de suporte",
     "kind": "support-flow",
     "group": "Central de suporte",
-    "route": "#/atalhos-suporte"
+    "route": "#/atalhos-suporte",
+    "referenceApp": "app-atalhos-suporte"
   },
   {
     "id": "relatorios-suporte",
     "title": "Relatórios de suporte",
     "kind": "support-flow",
     "group": "Central de suporte",
-    "route": "#/relatorios-suporte"
+    "route": "#/relatorios-suporte",
+    "referenceApp": "app-relatorios-suporte"
   },
   {
     "id": "evento-novo",
@@ -1308,21 +1316,24 @@
     "title": "Atividade do mural",
     "kind": "collaboration",
     "group": "Aplicações",
-    "route": "#/atividade-social"
+    "route": "#/atividade-social",
+    "referenceApp": "app-atividade-social"
   },
   {
     "id": "seguidores",
     "title": "Seguidores do mural",
     "kind": "collaboration",
     "group": "Aplicações",
-    "route": "#/seguidores"
+    "route": "#/seguidores",
+    "referenceApp": "app-seguidores"
   },
   {
     "id": "notificacoes-sociais",
     "title": "Notificações do mural",
     "kind": "collaboration",
     "group": "Aplicações",
-    "route": "#/notificacoes-sociais"
+    "route": "#/notificacoes-sociais",
+    "referenceApp": "app-notificacoes-sociais"
   },
   {
     "id": "mensagem",

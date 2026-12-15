@@ -11,6 +11,7 @@
 
 - Aplique a linguagem visual do protótipo aprovado a todos os componentes e demonstrações. Use a mesma hierarquia de títulos, cabeçalhos de card, superfícies, tipografia, paleta, controles, espaçamento e estados de foco.
 - Use no tema escuro as superfícies do Falcon 3.26.0 definidas em `design-tokens.json`. Reutilize os tokens também nas páginas incorporadas. Preserve a marca e a tipografia do Modelo UI.
+- Garanta que a biblioteca e os documentos incorporados exibam o conteúdo somente após a carga das folhas de estilo ativas.
 - Dê prioridade visual ao conteúdo de cada card. Em gráficos, use a paleta do protótipo, grade discreta, uma legenda e filtros essenciais no cabeçalho. Em tabelas, destaque os dados e agrupe os comandos secundários. Em formulários, alinhe os rótulos, campos e ações aos exemplos originais.
 - Para aceitar uma alteração visual, compare a demonstração com o protótipo em desktop e celular, nos temas claro e escuro. Revise os estados relevantes e execute os testes de interação.
 

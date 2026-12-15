@@ -1,12 +1,24 @@
 'use strict';
 
 const wideDashboard = window.parent.matchMedia('(min-width: 1540px)');
+const standardDashboardTheme = document.getElementById('dashboard-theme');
+const wideDashboardTheme = document.getElementById('dashboard-wide-theme');
 
-function syncDashboardLayout() {
-  document.getElementById('dashboard-theme').media = wideDashboard.matches ? 'not all' : 'all';
-  document.getElementById('dashboard-wide-theme').media = wideDashboard.matches ? 'all' : 'not all';
+function syncDashboardLayout(initial = false) {
+  const wide = wideDashboard.matches;
+  const next = wide ? wideDashboardTheme : standardDashboardTheme;
+  const previous = wide ? standardDashboardTheme : wideDashboardTheme;
+  const finish = () => {
+    if (wideDashboard.matches === wide) previous.media = 'not all';
+  };
+  if (initial || next.sheet) finish();
+  else next.addEventListener('load', finish, {once:true});
+  next.media = 'all';
 }
 
-syncDashboardLayout();
-wideDashboard.addEventListener('change', syncDashboardLayout);
-window.addEventListener('pagehide', () => wideDashboard.removeEventListener('change', syncDashboardLayout), {once:true});
+syncDashboardLayout(true);
+function updateDashboardLayout() {
+  syncDashboardLayout();
+}
+wideDashboard.addEventListener('change', updateDashboardLayout);
+window.addEventListener('pagehide', () => wideDashboard.removeEventListener('change', updateDashboardLayout), {once:true});

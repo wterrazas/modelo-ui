@@ -7805,7 +7805,7 @@ var echartsDistributionOfPerformanceInit = function echartsDistributionOfPerform
       return {
         color: [utils.getColor('primary'), utils.isDark() === 'dark' ? '#236EA1' : '#7DD7FE'],
         legend: {
-          data: ['Agent Support', 'Group Support'],
+          data: ['Atendimento individual', 'Atendimento em grupo'],
           icon: 'circle',
           itemWidth: 10,
           itemHeight: 10,
@@ -7865,13 +7865,13 @@ var echartsDistributionOfPerformanceInit = function echartsDistributionOfPerform
           }
         },
         series: [{
-          name: 'Agent Support',
+          name: 'Atendimento individual',
           type: 'bar',
           stack: 'one',
           emphasis: emphasisStyle,
           data: data1
         }, {
-          name: 'Group Support',
+          name: 'Atendimento em grupo',
           type: 'bar',
           stack: 'one',
           emphasis: emphasisStyle,
@@ -9672,7 +9672,7 @@ var echartsReceivedTicketsInit = function echartsReceivedTicketsInit() {
       return {
         color: [utils.getColor('primary'), utils.getColor('info'), utils.getGrays()['300']],
         legend: {
-          data: ['All Received Tickets', 'New Received Tickets', 'Total Received Load Tickets'],
+          data: ['Todos os chamados recebidos', 'Novos chamados recebidos', 'Volume total de chamados'],
           icon: 'circle',
           itemWidth: 10,
           itemHeight: 10,
@@ -9733,19 +9733,19 @@ var echartsReceivedTicketsInit = function echartsReceivedTicketsInit() {
           }
         },
         series: [{
-          name: 'All Received Tickets',
+          name: 'Todos os chamados recebidos',
           type: 'bar',
           stack: 'one',
           emphasis: emphasisStyle,
           data: data1
         }, {
-          name: 'New Received Tickets',
+          name: 'Novos chamados recebidos',
           type: 'bar',
           stack: 'two',
           emphasis: emphasisStyle,
           data: data2
         }, {
-          name: 'Total Received Load Tickets',
+          name: 'Volume total de chamados',
           type: 'bar',
           stack: 'three',
           emphasis: emphasisStyle,
@@ -10271,7 +10271,7 @@ var echartsSatisfactionSurveyInit = function echartsSatisfactionSurveyInit() {
       return {
         color: [utils.getColor('primary'), utils.getGrays()['200']],
         legend: {
-          data: ['Satisfied', 'Dissatisfied'],
+          data: ['Satisfeitos', 'Insatisfeitos'],
           icon: 'circle',
           itemWidth: 10,
           itemHeight: 10,
@@ -10331,13 +10331,13 @@ var echartsSatisfactionSurveyInit = function echartsSatisfactionSurveyInit() {
           }
         },
         series: [{
-          name: 'Satisfied',
+          name: 'Satisfeitos',
           type: 'bar',
           stack: 'one',
           emphasis: emphasisStyle1,
           data: data1
         }, {
-          name: 'Dissatisfied',
+          name: 'Insatisfeitos',
           type: 'bar',
           stack: 'two',
           emphasis: emphasisStyle2,
@@ -11216,7 +11216,7 @@ var ticketVolumeChartInit = function ticketVolumeChartInit() {
       return {
         color: [utils.getColors().primary, utils.isDark() === 'dark' ? '#235FAD' : '#6AA2EC', utils.isDark() === 'dark' ? '#1C4477' : '#AACAF4', utils.isDark() === 'dark' ? '#152C48' : '#DFEBFB'],
         legend: {
-          data: ['On Hold Tickets', 'Open Tickets', 'Due Tickets', 'Unassigned Tickets'],
+          data: ['Chamados em espera', 'Chamados abertos', 'Chamados com vencimento', 'Chamados sem responsável'],
           show: false
         },
         xAxis: {
@@ -11277,7 +11277,7 @@ var ticketVolumeChartInit = function ticketVolumeChartInit() {
           formatter: tooltipFormatter
         },
         series: [{
-          name: 'On Hold Tickets',
+          name: 'Chamados em espera',
           type: 'bar',
           stack: 'total',
           data: [8, 6, 5, 12, 9, 6, 9, 6, 4, 7],
@@ -11287,7 +11287,7 @@ var ticketVolumeChartInit = function ticketVolumeChartInit() {
             }
           }
         }, {
-          name: 'Open Tickets',
+          name: 'Chamados abertos',
           type: 'bar',
           stack: 'total',
           data: [15, 10, 7, 7, 5, 6, 15, 10, 7, 12],
@@ -11297,7 +11297,7 @@ var ticketVolumeChartInit = function ticketVolumeChartInit() {
             }
           }
         }, {
-          name: 'Due Tickets',
+          name: 'Chamados com vencimento',
           type: 'bar',
           stack: 'total',
           data: [5, 4, 4, 6, 6, 8, 7, 4, 3, 5],
@@ -11307,7 +11307,7 @@ var ticketVolumeChartInit = function ticketVolumeChartInit() {
             }
           }
         }, {
-          name: 'Unassigned Tickets',
+          name: 'Chamados sem responsável',
           type: 'bar',
           stack: 'total',
           data: [6, 3, 6, 4, 12, 7, 5, 3, 2, 4],

@@ -237,3 +237,12 @@ O tema escuro segue as superfícies do Falcon 3.26.0. Os valores de referência 
 A regressão visual da página inicial compara o layout aprovado sob a paleta escura atual. A cor efetiva do fundo e dos cartões é conferida separadamente em `scripts/email_reference_checks.py`.
 
 Os quatro menus Eventos, Comércio eletrônico, Ensino on-line e Kanban têm 22 páginas incorporadas da referência Falcon 3.26.0, com as cores do Modelo UI e uma edição portuguesa dos textos demonstrativos. A propriedade `referenceApp` no registro liga cada rota ao HTML em `src/falcon-widgets/`. A busca e o catálogo também oferecem as versões locais anteriores em `#/local-<rota>`, com o armazenamento existente. O pedido é simulado. Use `scripts/catalog_reference_checks.py` para conferir a árvore de rotas e as interações exercitadas. Os destinos são a [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/) e o [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/).
+
+## Social, Central de suporte e carregamento de estilos
+
+- As 11 rotas canônicas usam os documentos de `src/falcon-widgets/app-*.html`. As implementações anteriores continuam acessíveis com o prefixo `#/local-`.
+- Abra **Social** para conferir mural, atividade, notificações e seguidores. Abra **Central de suporte** para conferir chamados em tabela e cartões, contatos e perfil, prévia, atalhos e relatórios.
+- `src/style-gate.js` é inserido pelo build no início do HTML da biblioteca e das páginas incorporadas. Mantém o documento oculto até carregar o CSS ativo e apresenta uma mensagem em caso de falha.
+- Preserve a classificação parcial até a auditoria de todos os estados, ações secundárias, acessibilidade e equivalência visual. As alterações das demonstrações são locais ao navegador.
+- Evidência em Chromium: 44 aberturas, combinando as 11 rotas, 1440 × 900 e 390 × 844 nos dois temas. A suíte exercita CSS atrasado e indisponível, publicação, leitura de notificações, busca de seguidores e chamados, navegação por teclado, resposta local e inicialização dos gráficos e ícones.
+- Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).

@@ -56,3 +56,9 @@ Caixa de entrada, Detalhes da mensagem e Redigir usam as páginas autorizadas do
 ## Eventos, Comércio eletrônico, Ensino on-line e Kanban
 
 As entradas com `referenceApp` em `page-registry.json` apontam para as 22 páginas incorporadas. Elas compartilham a paleta aprovada, a integração de tema e os recursos locais de Choices, Swiper e Sortable. O adaptador em `app-catalog.js` oferece registros demonstrativos no navegador. As rotas `#/local-<rota>` mantêm os fluxos anteriores com seus dados.
+
+## Social e Central de suporte
+
+As rotas do menu carregam as versões em português da referência 3.26.0. `app-social-support.js` reúne a publicação local no mural, a leitura de notificações, a busca de seguidores, o registro local de respostas e a inicialização dos gráficos e ícones. As versões anteriores continuam disponíveis nas rotas com prefixo `#/local-`.
+
+O build inclui `src/style-gate.js` nos documentos incorporados. Se faltar uma folha de estilo ativa, o documento mostra uma mensagem de erro com orientação para recarregar.

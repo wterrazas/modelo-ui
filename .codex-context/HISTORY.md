@@ -241,3 +241,7 @@ As superfícies escuras passaram a compartilhar a paleta do Falcon 3.26.0 a part
 ## Eventos, Comércio eletrônico, Ensino on-line e Kanban
 
 As 22 rotas do menu foram ligadas aos layouts autorizados da referência. Os arquivos de aplicativo reutilizam a integração de tema e tipografia existente, com ativos locais, interface em português e simulações no navegador.
+
+## Aplicações Social e Central de suporte
+
+Foram incorporadas quatro páginas de Social e sete da Central de suporte. O build passou a incluir uma proteção contra a exibição prematura de conteúdo sem estilo na biblioteca e nas páginas incorporadas.

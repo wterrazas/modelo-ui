@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contatos de suporte · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="app-catalog.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard catalog-app" data-app-route="contatos-suporte">
+<div class="row gx-3">
+<div class="col-xxl-10 col-xl-9">
+<div class="card" data-list='{"valueNames":["name","phone-number","report","subscription","social"],"page":11,"pagination":true,"fallback":"contact-table-fallback"}' id="allContactTable">
+<div class="card-header border-bottom border-200 px-0">
+<div class="d-lg-flex justify-content-between">
+<div class="row flex-between-center gy-2 px-x1">
+<div class="col-auto pe-0">
+<h6 class="mb-0">Contatos</h6>
+</div>
+<div class="col-auto">
+<form>
+<div class="input-group input-search-width"><input aria-label="Buscar" class="form-control form-control-sm shadow-none search" placeholder="Buscar por nome" type="search"/><button class="btn btn-sm btn-outline-secondary border-300 hover-border-secondary"><span class="fa fa-search fs-10"></span></button></div>
+</form>
+</div>
+</div>
+<div class="border-bottom border-200 my-3"></div>
+<div class="d-flex align-items-center justify-content-between justify-content-lg-end px-x1"><button aria-controls="allContactOffcanvas" class="btn btn-sm btn-falcon-default d-xl-none" data-bs-target="#allContactOffcanvas" data-bs-toggle="offcanvas" type="button"><span class="fas fa-filter" data-fa-transform="shrink-4"></span><span class="ms-1 d-none d-sm-inline-block">Filtrar</span></button>
+<div class="bg-300 mx-3 d-none d-lg-block d-xl-none" style="width:1px; height:29px"></div>
+<div class="d-none" id="table-contact-actions">
+<div class="d-flex"><select aria-label="Ações em lote" class="form-select form-select-sm">
+<option selected="">Ações em lote</option>
+<option value="Refund">Reembolso</option>
+<option value="Delete">Excluir</option>
+<option value="Archive">Arquivar</option>
+</select><button class="btn btn-falcon-default btn-sm ms-2" type="button">Aplicar</button></div>
+</div>
+<div class="d-flex align-items-center" id="table-contact-replace-element"><button class="btn btn-falcon-default btn-sm" type="button"><span class="fas fa-plus" data-fa-transform="shrink-3"></span><span class="d-none d-sm-inline-block d-xl-none d-xxl-inline-block ms-1">Novo</span></button>
+<button class="btn btn-falcon-default btn-sm mx-2" type="button"><span class="fas fa-external-link-alt" data-fa-transform="shrink-3"></span><span class="d-none d-sm-inline-block d-xl-none d-xxl-inline-block ms-1">Exportar</span></button>
+<button class="btn btn-falcon-default btn-sm" type="button"><span class="fas fa-file-import" data--transform="shrink-3"></span><span class="d-none d-sm-inline-block d-xl-none d-xxl-inline-block ms-1">Importar</span></button>
+<div class="dropdown font-sans-serif ms-2"><button aria-expanded="false" aria-haspopup="true" class="btn btn-falcon-default text-600 btn-sm dropdown-toggle dropdown-caret-none" data-boundary="viewport" data-bs-toggle="dropdown" id="preview-dropdown" type="button"><span class="fas fa-ellipsis-h fs-11"></span></button>
+<div aria-labelledby="preview-dropdown" class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" href="#!">Ver</a><a class="dropdown-item" href="#!">Exportar</a>
+<div class="dropdown-divider"></div><a class="dropdown-item text-danger" href="#!">Remover</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body p-0">
+<div class="table-responsive scrollbar">
+<table class="table table-sm fs-10 mb-0">
+<thead class="bg-body-tertiary">
+<tr>
+<th class="py-2 fs-9 pe-2" style="width: 28px;">
+<div class="form-check d-flex align-items-center"><input class="form-check-input" data-bulk-select='{"body":"table-contact-body","actions":"table-contact-actions","replacedElement":"table-contact-replace-element"}' id="checkbox-bulk-tickets-select" type="checkbox"/></div>
+</th>
+<th class="text-800 sort align-middle ps-2" data-sort="name">Nome</th>
+<th class="text-800 sort align-middle pe-5" data-sort="phone-number">Telefone</th>
+<th class="text-800 sort align-middle pe-5" data-sort="report">Nome do relatório</th>
+<th class="text-800 sort align-middle text-end" data-sort="subscription">Assinatura</th>
+<th class="text-800 sort align-middle text-end" data-sort="social">Social</th>
+</tr>
+</thead>
+<tbody class="list" id="table-contact-body">
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-0" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>EW</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Emma Watson</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+611800861302">+61 1800 861 302</a></td>
+<td class="align-middle report"><a href="#!">Análise dos principais clientes</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Facebook</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-1" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>L</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Luke</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+361256523369">+36 1256 523 369</a></td>
+<td class="align-middle report"><a href="#!">Performance of a Group</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-secondary">Inativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-2" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Finley</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+611800861302">+61 1800 861 302</a></td>
+<td class="align-middle report"><a href="#!">Desempenho dos agentes</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-danger">Expirado</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Linkedin</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-3" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>PG</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Peter Gill</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+992536632566">+99 2536 632 566</a></td>
+<td class="align-middle report"><a href="#!">Tempo médio de atendimento</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-4" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/25-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Sallie Reyes</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+843698856963">+84 3698 856 963</a></td>
+<td class="align-middle report"><a href="#!">Tempo médio de atendimento</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-5" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>F</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Freya</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+663256632235">+66 3256 632 235</a></td>
+<td class="align-middle report"><a href="#!">Survey of Customer Satisfaction</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-6" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>M</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Morrison</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+122563223325">+12 2563 223 325</a></td>
+<td class="align-middle report"><a href="#!">Distribuição de desempenho</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-warning">Pendente</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-7" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>AK</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Aar Kay</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+89213658963">+89 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Distribuição de desempenho</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-8" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>M</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Michele</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+39213658963">+39 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Análise dos principais clientes</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-9" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/14-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Banneker</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+69213658963">+69 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Freddy's canned retort</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-10" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Romanin</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+79213658963">+79 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Emailbot Freddy</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-11" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>M</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Michele</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+663256632235">+66 3256 632 235</a></td>
+<td class="align-middle report"><a href="#!">Survey of Customer Satisfaction</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-12" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>M</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Morrison</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+122563223325">+12 2563 223 325</a></td>
+<td class="align-middle report"><a href="#!">Distribuição de desempenho</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-warning">Pendente</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-13" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>AK</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Aar Kay</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+89213658963">+89 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Distribuição de desempenho</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-14" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>EW</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Emma Watson</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+611800861302">+61 1800 861 302</a></td>
+<td class="align-middle report"><a href="#!">Análise dos principais clientes</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Facebook</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-15" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/14-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Banneker</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+361256523369">+36 1256 523 369</a></td>
+<td class="align-middle report"><a href="#!">Performance of a Group</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-secondary">Inativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-16" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Finley</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+611800861302">+61 1800 861 302</a></td>
+<td class="align-middle report"><a href="#!">Desempenho dos agentes</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-danger">Expirado</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Linkedin</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-17" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>PG</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Peter Gill</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+992536632566">+99 2536 632 566</a></td>
+<td class="align-middle report"><a href="#!">Tempo médio de atendimento</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-18" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/25-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Sallie Reyes</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+843698856963">+84 3698 856 963</a></td>
+<td class="align-middle report"><a href="#!">Tempo médio de atendimento</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-19" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>F</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Freya</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+663256632235">+66 3256 632 235</a></td>
+<td class="align-middle report"><a href="#!">Survey of Customer Satisfaction</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-20" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>L</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Luke</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+361256523369">+36 1256 523 369</a></td>
+<td class="align-middle report"><a href="#!">Performance of a Group</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-secondary">Inativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-21" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Finley</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+611800861302">+61 1800 861 302</a></td>
+<td class="align-middle report"><a href="#!">Desempenho dos agentes</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-danger">Expirado</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Linkedin</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-22" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/14-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Banneker</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+69213658963">+69 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Freddy's canned retort</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-23" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/25-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Sallie Reyes</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+843698856963">+84 3698 856 963</a></td>
+<td class="align-middle report"><a href="#!">Tempo médio de atendimento</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-24" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>F</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Freya</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+663256632235">+66 3256 632 235</a></td>
+<td class="align-middle report"><a href="#!">Survey of Customer Satisfaction</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-25" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>L</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Luke</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+361256523369">+36 1256 523 369</a></td>
+<td class="align-middle report"><a href="#!">Performance of a Group</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-secondary">Inativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-26" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/1-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Finley</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+611800861302">+61 1800 861 302</a></td>
+<td class="align-middle report"><a href="#!">Desempenho dos agentes</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-danger">Expirado</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Linkedin</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-27" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>PG</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Peter Gill</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+992536632566">+99 2536 632 566</a></td>
+<td class="align-middle report"><a href="#!">Tempo médio de atendimento</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-28" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/25-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Sallie Reyes</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+843698856963">+84 3698 856 963</a></td>
+<td class="align-middle report"><a href="#!">Tempo médio de atendimento</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-29" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>EW</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Emma Watson</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+663256632235">+66 3256 632 235</a></td>
+<td class="align-middle report"><a href="#!">Survey of Customer Satisfaction</a></td>
+<td class="align-middle subscription text-500 font-sans-serif text-end">N/A</td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-30" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>M</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Morrison</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+122563223325">+12 2563 223 325</a></td>
+<td class="align-middle report"><a href="#!">Distribuição de desempenho</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-warning">Pendente</small></td>
+<td class="align-middle social text-end ps-4"><a href="#!">Twitter</a></td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-31" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>AK</span></div>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Aar Kay</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+89213658963">+89 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Distribuição de desempenho</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+<tr>
+<td class="align-middle fs-9 py-3">
+<div class="form-check mb-0"><input class="form-check-input" data-bulk-select-row="data-bulk-select-row" id="all-contact-32" type="checkbox"/></div>
+</td>
+<td class="align-middle name white-space-nowrap pe-5 ps-2">
+<div class="d-flex align-items-center gap-2 position-relative">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3-thumb.png"/>
+</div>
+<h6 class="mb-0"><a class="stretched-link text-900" href="../#/contato-suporte" target="_parent">Romanin</a></h6>
+</div>
+</td>
+<td class="align-middle phone-number font-sans-serif white-space-nowrap"><a class="text-700" href="tel:+79213658963">+79 213 658 963</a></td>
+<td class="align-middle report"><a href="#!">Emailbot Freddy</a></td>
+<td class="align-middle subscription fs-9 text-end"><small class="badge rounded badge-subtle-success">Ativo</small></td>
+<td class="align-middle social text-end ps-4">
+<p class="mb-0 text-500">N/A</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="text-center d-none" id="contact-table-fallback">
+<p class="fw-bold fs-8 mt-3">Nenhum contato encontrado</p>
+</div>
+</div>
+</div>
+<div class="card-footer d-flex justify-content-center"><button aria-label="Anterior" class="btn btn-sm btn-falcon-default me-1" data-list-pagination="prev" title="Anterior" type="button"><span class="fas fa-chevron-left"></span></button>
+<ul class="pagination mb-0"></ul><button aria-label="Próximo" class="btn btn-sm btn-falcon-default ms-1" data-list-pagination="next" title="Próximo" type="button"><span class="fas fa-chevron-right"></span></button>
+</div>
+</div>
+</div>
+<div class="col-xxl-2 col-xl-3">
+<div aria-labelledby="allContactOffcanvasLabel" class="offcanvas offcanvas-end offcanvas-filter-sidebar border-0 dark__bg-card-dark h-auto rounded-xl-3" id="allContactOffcanvas" tabindex="-1">
+<div class="offcanvas-header d-flex flex-between-center d-xl-none bg-body-tertiary">
+<h6 class="fs-9 mb-0 fw-semi-bold">Filtrar</h6><button aria-label="Fechar" class="btn-close text-reset d-xl-none shadow-none" data-bs-dismiss="offcanvas" id="allContactOffcanvasLabel" type="button"></button>
+</div>
+<div class="card scrollbar shadow-none shadow-show-xl">
+<div class="card-header bg-body-tertiary d-none d-xl-block">
+<h6 class="mb-0">Filtrar</h6>
+</div>
+<div class="card-body">
+<form>
+<div class="mb-2 mt-n2"><label class="mb-1">Contato criado</label><select class="form-select form-select-sm">
+<option>Nenhum</option>
+<option>Today</option>
+<option selected="selected">Último dia</option>
+<option>Últimos 7 dias</option>
+<option>Últimos 30 dias</option>
+<option>Selecione um período</option>
+</select></div>
+<div class="mb-2"><label class="mb-1 mt-2">Fuso horário</label><select class="form-select form-select-sm">
+<option>Nenhum</option>
+<option>Bangladesh Standard Time</option>
+<option>India Standard Time</option>
+<option>Pakistan Standard Time</option>
+<option>Central America Standard Time</option>
+<option>Nepal Standard Time</option>
+</select></div>
+<div class="mb-2"><label class="mb-1 mt-2">Assinatura</label><select class="form-select form-select-sm">
+<option>Nenhum</option>
+<option>Ativo</option>
+<option>Inativo</option>
+<option>Expirado</option>
+<option>Pendente</option>
+</select></div>
+<div class="mb-2"><label class="mb-1 mt-2">Social</label><select class="form-select form-select-sm">
+<option>Nenhum</option>
+<option>Facebook</option>
+<option>Twitter</option>
+<option>LinkedIn</option>
+</select></div>
+<div class="mb-2"><label class="mb-1 mt-2">Agentes</label><select class="form-select form-select-sm">
+<option>Nenhum</option>
+<option>Emma</option>
+<option>Luke</option>
+<option selected="selected">Finley</option>
+<option>Peter Gill</option>
+<option>Sallie Reyes</option>
+<option>Freya</option>
+<option>Morrison</option>
+<option>Aar Kay</option>
+<option>Michele</option>
+<option>Banneker</option>
+<option>Romanin</option>
+</select></div>
+<div class="mb-2"><label class="mb-1 mt-2">Grupo</label><select class="form-select form-select-sm">
+<option>Nenhum</option>
+<option>Meu grupo</option>
+<option>Faturamento</option>
+<option>Central de suporte</option>
+<option>Melhoria</option>
+<option>Sem responsável</option>
+</select></div>
+<div><label class="mb-1 mt-2">Cliente</label><select class="form-select form-select-sm">
+<option>Nenhum</option>
+<option>Emma</option>
+<option>Luke</option>
+<option>Finley</option>
+<option>Peter Gill</option>
+<option>Sallie Reyes</option>
+<option>Freya</option>
+<option>Morrison</option>
+<option>Aar Kay</option>
+<option>Michele</option>
+<option>Banneker</option>
+<option>Romanin</option>
+</select></div>
+</form>
+</div>
+<div class="card-footer border-top border-200 py-x1"><button class="btn btn-primary w-100">Atualizar</button></div>
+</div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+  <script src="app-social-support.js"></script>
+</body>
+</html>

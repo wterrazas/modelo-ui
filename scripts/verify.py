@@ -2982,9 +2982,15 @@ def e2e(browser):
     def catalog_reference_routes():
         check_reference_app(lambda tab, url: verify_catalog_routes(tab, url.removesuffix('#/'), registry))
 
-    check('Aplicativos Modelo UI: 22 páginas da referência', catalog_reference_routes)
+    check('Aplicativos Modelo UI: 33 páginas da referência', catalog_reference_routes)
     check('Aplicativos Modelo UI: eventos, comércio eletrônico, cursos e Kanban',
           lambda: check_reference_app(lambda tab, url: verify_catalog_actions(tab, url.removesuffix('#/'))))
+    from catalog_reference_checks import verify_social_support_actions, verify_styles_ready
+    check('Carregamento: aguarda o CSS da biblioteca e das páginas incorporadas',
+          lambda: check_reference_app(lambda tab, url: verify_styles_ready(tab, url.removesuffix('#/'))))
+    check('Social e suporte: publicação, leitura, busca, navegação e gráficos',
+          lambda: check_reference_app(lambda tab, url: verify_social_support_actions(tab, url.removesuffix('#/'))))
+
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)
