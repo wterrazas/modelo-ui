@@ -140,6 +140,7 @@ def verify_social_support_actions(page, base):
 
 
 def verify_presentation_pages(page, base):
+    page.emulate_media(reduced_motion="reduce")
     page.goto(base + '#/pagina-inicial-modelo')
     starter = page.frame_locator('.app-pagina-inicial-modelo-app')
     expect(starter.locator('html')).to_have_attribute('data-styles', 'ready')

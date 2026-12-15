@@ -254,3 +254,4 @@ As rotas `#/pagina-inicial-modelo` e `#/apresentacao` incorporam as páginas Sta
 Abra as duas rotas em desktop e celular, nos temas claro e escuro. Em apresentação, use o menu móvel, troque o tema, avance o carrossel e teste o cadastro com senhas diferentes e iguais. A suíte cobre esses fluxos em `scripts/catalog_reference_checks.py`. A equivalência integral continua parcial até auditar os demais estados e controles.
 
 Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site). A conferência em Chromium fez oito aberturas nas duas rotas combinando 1440 × 900 e 390 × 844 com temas claro e escuro, sem falhas de recursos ou transbordamento horizontal.
+O teste de avanço do carrossel fixa a preferência de movimento reduzido para conferir a ação de teclado sem disputa com a rotação automática.
