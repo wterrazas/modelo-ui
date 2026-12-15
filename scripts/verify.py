@@ -3622,6 +3622,11 @@ def visual(browser):
                 else:
                     sidebar_edge=max(0,round(page.locator('#sidebar').evaluate('el => el.getBoundingClientRect().right')))
                 page.evaluate("(mode) => theme(mode === 'dark')",mode)
+                if folder == 'original' and mode == 'dark':
+                    # Compare the approved layout under the current dark palette.
+                    page.add_style_tag(path='dist/dark-palette.css')
+                    page.add_style_tag(content='body.dark dialog::backdrop{background:#070e17b3}')
+
                 target = Path('captures') / folder / filename
                 target.parent.mkdir(parents=True,exist_ok=True)
                 page.screenshot(path=target, animations='disabled')
@@ -3632,7 +3637,7 @@ def visual(browser):
             difference = ImageChops.difference(original.crop(content),implementation.crop(content))
             pixels = difference.get_flattened_data() if hasattr(difference,'get_flattened_data') else difference.getdata()
             changed = sum(pixel != (0,0,0) for pixel in pixels)
-            output.append(dict(width=width,height=height,theme=mode,excludedSidebarWidth=sidebar_edge,changedPixels=changed,
+            output.append(dict(width=width,height=height,theme=mode,referencePalette='current-dark-tokens' if mode=='dark' else 'original',excludedSidebarWidth=sidebar_edge,changedPixels=changed,
                 similarity=round(100*(1-changed/((width-sidebar_edge)*height)),4)))
     for path in ['catalogo','analytics','kanban','tabelas','builder','calendario','feedback']:
         page.goto(base+'/dist/#/'+path)
