@@ -282,5 +282,6 @@
   "chat-local": "chat-dots-fill",
   "email-local": "envelope",
   "mensagem-local": "envelope-open",
-  "redigir-local": "envelope-plus"
+  "redigir-local": "envelope-plus",
+  "login-modal": "box-arrow-in-right"
 }

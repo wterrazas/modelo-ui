@@ -66,3 +66,7 @@ O build inclui `src/style-gate.js` nos documentos incorporados. Se faltar uma fo
 ## Página inicializadora e Apresentação da biblioteca
 
 Os documentos `app-pagina-inicial-modelo.html` e `app-apresentacao.html` são as variantes localizadas de Starter e Landing. A apresentação usa as prévias estáticas de `#/operacoes` nos dois temas. O menu interno aponta para as rotas existentes, com o catálogo como destino para itens sem demonstração correspondente. O seletor de tema envia a preferência à biblioteca para atualizar a página hospedeira e todos os documentos incorporados. A confirmação do cadastro valida os campos na sessão do navegador.
+
+## Autenticação
+
+Os grupos Simples, Cartão e Tela dividida incorporam as três variantes localizadas do Falcon 3.26.0. O Assistente usa a sequência Conta, Perfil, Cobrança e Conclusão. O Modal usa o cadastro da referência dentro de um diálogo nativo da biblioteca. `app-auth.js` reutiliza as validações, mensagens e transições. O armazenamento da aba conserva somente indicadores da sessão demonstrativa e a preferência do controle Lembrar meu acesso. Os dados de cartão do Assistente são fixos e fictícios.

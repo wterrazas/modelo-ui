@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redefinir senha · Tela dividida · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="app-catalog.css">
+  <link rel="stylesheet" href="app-auth.css">
+</head>
+<body>
+  <main class="falcon-dashboard catalog-app reference-auth" data-app-route="redefinicao-split" data-auth-flow="reset-password" data-auth-variant="split">
+<div class="container-fluid">
+
+<div class="row min-vh-100 bg-100">
+<div class="col-6 d-none d-lg-block position-relative">
+<div class="bg-holder" style="background-image:url(assets/img/generic/20.jpg);"></div>
+</div>
+<div class="col-sm-10 col-md-6 px-sm-0 align-self-center mx-auto py-5">
+<div class="row justify-content-center g-0">
+<div class="col-lg-9 col-xl-8 col-xxl-6">
+<div class="card">
+<div class="card-header bg-circle-shape bg-shape text-center p-2"><a class="font-sans-serif fw-bolder fs-5 z-1 position-relative link-light" data-bs-theme="light" href="../#inicio" target="_parent">Modelo UI</a></div>
+<div class="card-body p-4">
+<h3 class="text-center">Redefinir senha</h3>
+<form method="dialog" class="mt-3">
+<div class="mb-3"><label class="form-label" for="split-reset-password">Nova senha</label><input autocomplete="new-password" class="form-control" id="split-reset-password" minlength="8" required="" type="password"/></div>
+<div class="mb-3"><label class="form-label" for="split-reset-confirm-password">Confirme a senha</label><input autocomplete="new-password" class="form-control" data-auth-confirm="" id="split-reset-confirm-password" minlength="8" required="" type="password"/></div><button class="btn btn-primary d-block w-100 mt-3" name="submit" type="submit">Salvar senha</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+  <script src="app-auth.js"></script>
+</body>
+</html>

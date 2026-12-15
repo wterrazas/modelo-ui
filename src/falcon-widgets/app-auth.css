@@ -1,0 +1,19 @@
+.reference-auth .min-vh-100 {
+  min-height: max(24rem, calc(var(--auth-host-height, 820px) - 84px)) !important;
+}
+.reference-auth .bg-card-gradient,
+.reference-auth .bg-circle-shape,
+.reference-auth .modal-shape-header {
+  background-color:var(--widget-gradient-start);
+  background-image:linear-gradient(125deg,var(--widget-gradient-start),var(--widget-gradient-end));
+}
+.reference-auth .modal-content {border-radius:0;min-height:0}
+.reference-auth-modal {padding:0}
+.reference-auth .nav-wizard button {border:0;background:none}
+.reference-auth .nav-wizard button[aria-disabled="true"] {opacity:.75}
+.reference-auth [data-auth-status]:focus {outline-offset:2px}
+.reference-auth .auth-wizard-photo input {max-width:100%}
+@media(max-width:767.98px) {
+  .reference-auth .bg-auth-circle-shape,
+  .reference-auth .bg-auth-circle-shape-2 {display:none}
+}

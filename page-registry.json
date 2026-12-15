@@ -365,7 +365,8 @@
     "title": "Formulário em etapas",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/wizard"
+    "route": "#/wizard",
+    "referenceApp": "app-wizard"
   },
   {
     "id": "selecao-avancada",
@@ -577,7 +578,8 @@
     "flow": "login",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/login"
+    "route": "#/login",
+    "referenceApp": "app-login"
   },
   {
     "id": "registro",
@@ -586,7 +588,8 @@
     "flow": "register",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/registro"
+    "route": "#/registro",
+    "referenceApp": "app-registro"
   },
   {
     "id": "recuperacao",
@@ -595,7 +598,8 @@
     "flow": "forgot-password",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/recuperacao"
+    "route": "#/recuperacao",
+    "referenceApp": "app-recuperacao"
   },
   {
     "id": "redefinicao",
@@ -604,7 +608,8 @@
     "flow": "reset-password",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/redefinicao"
+    "route": "#/redefinicao",
+    "referenceApp": "app-redefinicao"
   },
   {
     "id": "confirmacao-email",
@@ -613,7 +618,8 @@
     "flow": "confirm-mail",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/confirmacao-email"
+    "route": "#/confirmacao-email",
+    "referenceApp": "app-confirmacao-email"
   },
   {
     "id": "bloqueio",
@@ -622,7 +628,8 @@
     "flow": "lock-screen",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/bloqueio"
+    "route": "#/bloqueio",
+    "referenceApp": "app-bloqueio"
   },
   {
     "id": "sessao",
@@ -631,7 +638,8 @@
     "flow": "logout",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/sessao"
+    "route": "#/sessao",
+    "referenceApp": "app-sessao"
   },
   {
     "id": "login-card",
@@ -640,7 +648,8 @@
     "flow": "login",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/login-card"
+    "route": "#/login-card",
+    "referenceApp": "app-login-card"
   },
   {
     "id": "registro-card",
@@ -649,7 +658,8 @@
     "flow": "register",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/registro-card"
+    "route": "#/registro-card",
+    "referenceApp": "app-registro-card"
   },
   {
     "id": "recuperacao-card",
@@ -658,7 +668,8 @@
     "flow": "forgot-password",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/recuperacao-card"
+    "route": "#/recuperacao-card",
+    "referenceApp": "app-recuperacao-card"
   },
   {
     "id": "redefinicao-card",
@@ -667,7 +678,8 @@
     "flow": "reset-password",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/redefinicao-card"
+    "route": "#/redefinicao-card",
+    "referenceApp": "app-redefinicao-card"
   },
   {
     "id": "confirmacao-email-card",
@@ -676,7 +688,8 @@
     "flow": "confirm-mail",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/confirmacao-email-card"
+    "route": "#/confirmacao-email-card",
+    "referenceApp": "app-confirmacao-email-card"
   },
   {
     "id": "bloqueio-card",
@@ -685,7 +698,8 @@
     "flow": "lock-screen",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/bloqueio-card"
+    "route": "#/bloqueio-card",
+    "referenceApp": "app-bloqueio-card"
   },
   {
     "id": "sessao-card",
@@ -694,7 +708,8 @@
     "flow": "logout",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/sessao-card"
+    "route": "#/sessao-card",
+    "referenceApp": "app-sessao-card"
   },
   {
     "id": "login-split",
@@ -703,7 +718,8 @@
     "flow": "login",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/login-split"
+    "route": "#/login-split",
+    "referenceApp": "app-login-split"
   },
   {
     "id": "registro-split",
@@ -712,7 +728,8 @@
     "flow": "register",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/registro-split"
+    "route": "#/registro-split",
+    "referenceApp": "app-registro-split"
   },
   {
     "id": "recuperacao-split",
@@ -721,7 +738,8 @@
     "flow": "forgot-password",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/recuperacao-split"
+    "route": "#/recuperacao-split",
+    "referenceApp": "app-recuperacao-split"
   },
   {
     "id": "redefinicao-split",
@@ -730,7 +748,8 @@
     "flow": "reset-password",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/redefinicao-split"
+    "route": "#/redefinicao-split",
+    "referenceApp": "app-redefinicao-split"
   },
   {
     "id": "confirmacao-email-split",
@@ -739,7 +758,8 @@
     "flow": "confirm-mail",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/confirmacao-email-split"
+    "route": "#/confirmacao-email-split",
+    "referenceApp": "app-confirmacao-email-split"
   },
   {
     "id": "bloqueio-split",
@@ -748,7 +768,8 @@
     "flow": "lock-screen",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/bloqueio-split"
+    "route": "#/bloqueio-split",
+    "referenceApp": "app-bloqueio-split"
   },
   {
     "id": "sessao-split",
@@ -757,7 +778,8 @@
     "flow": "logout",
     "group": "Autenticação",
     "kind": "auth",
-    "route": "#/sessao-split"
+    "route": "#/sessao-split",
+    "referenceApp": "app-sessao-split"
   },
   {
     "id": "grafico-barras",
@@ -1804,5 +1826,13 @@
     "kind": "external-chart",
     "group": "Biblioteca",
     "route": "#/mapa-regional"
+  },
+  {
+    "id": "login-modal",
+    "title": "Cadastro em modal",
+    "kind": "auth-modal",
+    "group": "Páginas e layouts",
+    "route": "#/login-modal",
+    "referenceApp": "app-login-modal"
   }
 ]

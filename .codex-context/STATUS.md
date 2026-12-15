@@ -276,3 +276,7 @@ As 11 páginas dos dois menus foram incorporadas a partir do Falcon 3.26.0, com 
 ## Página inicializadora e apresentação
 
 Os dois itens do menu **Páginas** incorporam o conteúdo localizado de Starter e Landing do Falcon 3.26.0. O acesso aguarda o CSS compartilhado e o tema acompanha a biblioteca. Entrar e cadastrar na apresentação são simulações. Os fluxos registrados anteriormente para a frente 5 seguem acessíveis nas rotas com prefixo `#/local-`.
+
+## Autenticação incorporada
+
+Os 23 itens do menu Autenticação seguem a organização da referência Falcon 3.26.0, com textos e controles em português, identidade Modelo UI, temas compartilhados e espera pelo CSS. As versões locais anteriores continuam disponíveis para os sete fluxos em três variantes e para o Assistente. Os formulários continuam demonstrativos, inclusive acesso social e cobrança. A revisão de equivalência dos novos documentos é parcial.

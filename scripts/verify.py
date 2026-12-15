@@ -56,7 +56,7 @@ def e2e(browser):
             results.append(dict(id=name,passed=False,error=str(error)))
     def visit(slug):
         entry=next((item for item in registry if item['id']==slug),None)
-        route='local-'+slug if entry and entry.get('referenceApp') else slug
+        route='local-'+slug if entry and entry.get('referenceApp') and entry['kind']!='auth-modal' else slug
         page.goto(base+'/dist/#/'+route)
         expect(page.locator('#library-view h1')).to_be_visible()
     def search():
@@ -2393,7 +2393,7 @@ def e2e(browser):
         password='Exemplo123!'
         try:
             for suffix in ('','-card','-split'):
-                tab.goto(base+'/dist/#/login'+suffix)
+                tab.goto(base+'/dist/#/local-login'+suffix)
                 opener=tab.get_by_role('button',name='Abrir acesso em diálogo')
                 opener.focus()
                 tab.keyboard.press('Enter')
@@ -2425,7 +2425,7 @@ def e2e(browser):
                 tab.get_by_role('button',name='Encerrar sessão').click()
                 expect(tab.locator('.library-auth')).to_contain_text('encerrada')
 
-                tab.goto(base+'/dist/#/recuperacao'+suffix)
+                tab.goto(base+'/dist/#/local-recuperacao'+suffix)
                 tab.get_by_label('E-mail fictício').fill('pessoa@example.test')
                 tab.get_by_role('button',name='Simular recuperação').click()
                 expect(tab.locator('#auth-result')).to_contain_text('Pedido de recuperação simulado')
@@ -2440,7 +2440,7 @@ def e2e(browser):
                 tab.get_by_role('button',name='Simular redefinição').click()
                 expect(tab.locator('#auth-result')).to_contain_text('concluída')
 
-                tab.goto(base+'/dist/#/registro'+suffix)
+                tab.goto(base+'/dist/#/local-registro'+suffix)
                 tab.get_by_label('Nome fictício').fill('Pessoa de teste')
                 tab.get_by_label('E-mail fictício').fill('pessoa@example.test')
                 tab.get_by_label('Senha fictícia',exact=True).fill(password)
@@ -2982,7 +2982,7 @@ def e2e(browser):
     def catalog_reference_routes():
         check_reference_app(lambda tab, url: verify_catalog_routes(tab, url.removesuffix('#/'), registry))
 
-    check('Aplicativos Modelo UI: 35 páginas da referência', catalog_reference_routes)
+    check('Aplicativos Modelo UI: 58 páginas da referência', catalog_reference_routes)
     check('Aplicativos Modelo UI: eventos, comércio eletrônico, cursos e Kanban',
           lambda: check_reference_app(lambda tab, url: verify_catalog_actions(tab, url.removesuffix('#/'))))
     from catalog_reference_checks import verify_social_support_actions, verify_styles_ready
@@ -2994,6 +2994,12 @@ def e2e(browser):
     from catalog_reference_checks import verify_presentation_pages
     check("Página inicializadora e apresentação: navegação, carrossel, tema e cadastro",
           lambda: check_reference_app(lambda tab, url: verify_presentation_pages(tab, url.removesuffix("#/"))))
+
+    from auth_reference_checks import verify_reference_authentication, verify_reference_auth_wizard
+    check('Autenticação incorporada: três variantes, sete fluxos e cadastro em modal',
+          lambda: check_reference_app(lambda tab, url: verify_reference_authentication(tab, url.removesuffix('#/'))))
+    check('Assistente incorporado: validação, navegação e reinício',
+          lambda: check_reference_app(lambda tab, url: verify_reference_auth_wizard(tab, url.removesuffix('#/'))))
 
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):

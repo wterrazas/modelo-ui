@@ -249,3 +249,7 @@ Foram incorporadas quatro páginas de Social e sete da Central de suporte. O bui
 ## Starter e Landing
 
 Foram incorporadas a Página inicializadora e a Apresentação da biblioteca no menu Páginas. A apresentação usa prévias do painel Modelo UI, textos em português, navegação para as rotas locais e cadastro demonstrativo.
+
+## Autenticação em três variantes
+
+Foram incorporados os 21 fluxos das variantes Simples, Cartão e Tela dividida, o Assistente de quatro etapas e o Modal de cadastro. Os formulários usam dados demonstrativos, e a biblioteca mantém os fluxos locais anteriores em rotas com o prefixo `#/local-`.

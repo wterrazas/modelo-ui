@@ -633,7 +633,7 @@
 
   function authPage(page) {
     const {flow,variant} = page;
-    const family = pages.filter(candidate=>candidate.kind==='auth' && candidate.variant===variant);
+    const family = pages.filter(candidate=>candidate.kind==='auth' && candidate.variant===variant && Boolean(candidate.referenceApp)===Boolean(page.referenceApp));
     const item = action => family.find(candidate=>candidate.flow===action);
     const rememberKey = 'auth-remember-'+variant;
     const sessionKey = variant==='simple'?'mb-demo-session':'mb-demo-session-'+variant;
@@ -1106,8 +1106,8 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
       return;
     }
-    const loginModal = hash === '#/login-modal';
-    const page=pages.find(candidate=>candidate.route===(loginModal ? '#/login' : hash));
+    const page=pages.find(candidate=>candidate.route===hash);
+    const loginModal = page?.kind === 'auth-modal';
     const emptyTitle = menuPlaceholders.get(hash);
     const title=emptyTitle || page?.displayTitle || page?.title || 'Página não encontrada';
     document.title=title+' | Modelo Banpará';
@@ -1115,7 +1115,21 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;
     if (Object.hasOwn(falconDashboards, page?.id) || Object.hasOwn(falconApps, page?.id) || page?.referenceApp) one('.pageheading').classList.add('util-sr-only');
     if (page) {
-      if (page.referenceApp) embeddedApp(page);
+      if (loginModal) {
+        view.insertAdjacentHTML('beforeend',`<button class="btn" type="button" id="auth-open-dialog" aria-haspopup="dialog">Abrir cadastro</button>
+          <dialog id="auth-dialog" class="reference-auth-dialog" aria-label="Cadastro demonstrativo"></dialog>`);
+        const dialog=one('#auth-dialog');
+        const opener=one('#auth-open-dialog');
+        const frame=document.createElement('iframe');
+        frame.className='widget-reference app-login-modal-app';
+        frame.src='falcon-widgets/app-login-modal.html';
+        frame.title='Cadastro demonstrativo';
+        frame.height='510';
+        dialog.append(frame);
+        opener.onclick=()=>dialog.showModal();
+        dialog.addEventListener('close',()=>opener.focus());
+        dialog.showModal();
+      } else if (page.referenceApp) embeddedApp(page);
       else (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});
       banparaTableExamples(view,page,{card});
@@ -1137,8 +1151,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       destination.scrollIntoView({block:'start',behavior:'instant'});
       return;
     }
-    if (focusHeading) one('h1').focus({preventScroll:true});
-    if (loginModal) one('#auth-open-dialog')?.click();
+    if (focusHeading && !loginModal) one('h1').focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   }
 
@@ -1147,7 +1160,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     [pages,tokens,components,coverageData,sidebarIcons,sidebarMenu]=await Promise.all([
       asset('page-registry.json'),asset('design-tokens.json'),asset('component-registry.json'),
       asset('coverage.json').catch(()=>null),asset('sidebar-icons.json'),asset('sidebar-menu.json')]);
-    pages=pages.flatMap(page=>page.referenceApp ? [page,{
+    pages=pages.flatMap(page=>page.referenceApp && page.kind!=='auth-modal' ? [page,{
       ...page, referenceApp:undefined, route:'#/local-'+page.id, displayTitle:page.title, title:page.title+' · versão local'
     }] : [page]);
     const navigation=document.querySelector('#sidebar nav');

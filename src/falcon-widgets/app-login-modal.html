@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar em modal · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="app-catalog.css">
+  <link rel="stylesheet" href="app-auth.css">
+</head>
+<body>
+  <main class="falcon-dashboard catalog-app reference-auth reference-auth-modal" data-app-route="login-modal" data-auth-flow="register" data-auth-variant="modal">
+<div class="modal-content border-0">
+<div class="modal-header px-5 position-relative modal-shape-header bg-shape">
+<div class="position-relative z-1">
+<h4 class="mb-0 text-white" id="authentication-modal-label">Cadastrar</h4>
+<p class="fs-10 mb-0 text-white">Crie uma conta demonstrativa no Modelo UI</p>
+</div>
+<div data-bs-theme="dark"><button aria-label="Fechar" class="btn-close position-absolute top-0 end-0 mt-2 me-2" data-auth-close=""></button></div>
+</div>
+<div class="modal-body py-4 px-5">
+<form method="dialog">
+<div class="mb-3"><label class="form-label" for="modal-auth-name">Nome</label><input autocomplete="on" class="form-control" id="modal-auth-name" required="" type="text"/></div>
+<div class="mb-3"><label class="form-label" for="modal-auth-email">Endereço de e-mail</label><input autocomplete="on" class="form-control" id="modal-auth-email" required="" type="email"/></div>
+<div class="row gx-2">
+<div class="mb-3 col-sm-6"><label class="form-label" for="modal-auth-password">Senha</label><input autocomplete="on" class="form-control" id="modal-auth-password" required="" type="password"/></div>
+<div class="mb-3 col-sm-6"><label class="form-label" for="modal-auth-confirm-password">Confirme a senha</label><input autocomplete="new-password" class="form-control" data-auth-confirm="" id="modal-auth-confirm-password" name="confirmation" required="" type="password"/></div>
+</div>
+<div class="form-check"><input class="form-check-input" id="modal-auth-register-checkbox" required="" type="checkbox"/><label class="form-label" for="modal-auth-register-checkbox">Aceito os <a href="../#/privacidade" target="_parent">termos </a>e <a class="white-space-nowrap" href="../#/privacidade" target="_parent">política de privacidade</a></label></div>
+<div class="mb-3"><button class="btn btn-primary d-block w-100 mt-3" name="submit" type="submit">Cadastrar</button></div>
+</form>
+<div class="position-relative mt-5">
+<hr/>
+<div class="divider-content-center">ou cadastre-se com</div>
+</div>
+<div class="row g-2 mt-2">
+<div class="col-sm-6"><button class="btn btn-outline-google-plus btn-sm d-block w-100" data-auth-social="" type="button"><span class="fab fa-google-plus-g me-2" data-fa-transform="grow-8"></span> Google</button></div>
+<div class="col-sm-6"><button class="btn btn-outline-facebook btn-sm d-block w-100" data-auth-social="" type="button"><span class="fab fa-facebook-square me-2" data-fa-transform="grow-8"></span> Facebook</button></div>
+</div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="list.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-catalog.js"></script>
+  <script src="app-auth.js"></script>
+</body>
+</html>

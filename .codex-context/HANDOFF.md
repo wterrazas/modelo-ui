@@ -255,3 +255,14 @@ Abra as duas rotas em desktop e celular, nos temas claro e escuro. Em apresenta�
 
 Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site). A conferência em Chromium fez oito aberturas nas duas rotas combinando 1440 × 900 e 390 × 844 com temas claro e escuro, sem falhas de recursos ou transbordamento horizontal.
 O teste de avanço do carrossel fixa a preferência de movimento reduzido para conferir a ação de teclado sem disputa com a rotação automática.
+
+## Autenticação
+
+O menu **Páginas → Autenticação** incorpora 23 destinos em português da referência 3.26.0. São sete fluxos em cada uma das variantes Simples, Cartão e Tela dividida, além do Assistente e do Modal. O registro aponta para os documentos em `src/falcon-widgets/`. `app-auth.js` reúne navegação, validação, confirmação e estado demonstrativo de sessão. `#/local-<rota>` mantém o acesso às versões anteriores dos 21 fluxos e do assistente.
+
+No Assistente, a cobrança usa dados de exemplo fixos. Os formulários usam dados fictícios, sem integração externa. A aplicação usa apenas indicadores de sessão e de preferência no armazenamento da aba. Senhas e dados do formulário não são armazenados.
+
+O teste `scripts/auth_reference_checks.py` exercita entrada, bloqueio e desbloqueio, saída, cadastro com correção de senhas, confirmação, recuperação, redefinição, avanço, volta e reinício no Assistente, além de cadastro e Escape no Modal. A equivalência integral permanece parcial até a auditoria dos estados e da acessibilidade de cada variante.
+
+Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
+A conferência em Chromium abriu os 23 destinos em 1440 × 900 e 390 × 844, nos temas claro e escuro, totalizando 92 aberturas sem falhas de recursos ou transbordamento na largura testada.

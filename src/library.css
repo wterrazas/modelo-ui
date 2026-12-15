@@ -1607,3 +1607,6 @@ html:has(#demo-drawer:modal[data-backdrop="modal"]) { overflow: hidden; }
 
 body.dark :is(.lab-navigation-inverted .lab-nav-aside, #library-view #lab-nav-preview[data-style="inverted"] :is(.lab-nav-top,.lab-nav-aside), #library-view #lab-nav-preview.lab-nav-shaded .lab-nav-top, .ui-video){background:var(--bg)}
 body.dark dialog::backdrop{background:#070e17b3}
+
+#auth-dialog.reference-auth-dialog {padding:0;border:0;background:transparent}
+.reference-auth-dialog .widget-reference {display:block;width:100%;margin:0}
