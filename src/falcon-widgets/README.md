@@ -44,3 +44,7 @@ As rotas `#/comercio`, `#/lms` e `#/gestao` incorporam [E Commerce](https://priu
 ## SaaS e Support Desk
 
 As rotas `#/saas` e `#/suporte` incorporam [SaaS](https://prium.github.io/falcon/v3.26.0/dashboard/saas.html) e [Support Desk](https://prium.github.io/falcon/v3.26.0/dashboard/support-desk.html). O SaaS oferece gráficos de receita, comparação de meses, velas e resumo de transações. O Support Desk apresenta os gráficos de chamados, a lista de tarefas e os chamados em tabela ou cartões. As ações de negócio são demonstrativas e os links de detalhes disponíveis abrem as páginas correspondentes da biblioteca.
+
+## Calendário e Chat
+
+As rotas `#/calendario` e `#/chat` incorporam as páginas de aplicativos do Falcon 3.26.0 com a identidade Modelo UI, conteúdo em português do Brasil e dados fictícios. A versão de calendário usa o FullCalendar local e guarda compromissos novos no navegador. A versão de chat reutiliza as abas, a galeria e a lateral da referência. O envio é local, e o anexo guarda apenas o nome exibido. Agenda local e Chat local fornecem as implementações anteriores e seus dados.

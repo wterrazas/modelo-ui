@@ -84,11 +84,25 @@
     "route": "#/calendario"
   },
   {
+    "id": "agenda-local",
+    "title": "Agenda local",
+    "group": "Aplicações",
+    "kind": "local-calendar",
+    "route": "#/agenda-local"
+  },
+  {
     "id": "chat",
     "title": "Chat",
     "group": "Aplicações",
     "kind": "messages",
     "route": "#/chat"
+  },
+  {
+    "id": "chat-local",
+    "title": "Chat local",
+    "group": "Aplicações",
+    "kind": "local-messages",
+    "route": "#/chat-local"
   },
   {
     "id": "kanban",

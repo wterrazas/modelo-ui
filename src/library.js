@@ -497,6 +497,13 @@
     comercio: 'ecommerce', lms: 'lms', gestao: 'management',
     saas: 'saas', suporte: 'support-desk'
   };
+  const falconApps = {calendario:'calendar', chat:'chat'};
+  function embeddedApp(page) {
+    const app = falconApps[page.id];
+    view.insertAdjacentHTML('beforeend',
+      `<iframe class="widget-reference ${app}-app" src="falcon-widgets/${app}.html" title="${escape(page.title)}" height="820"></iframe>`);
+  }
+
   function dashboard(page) {
     const embedded = falconDashboards[page.id];
     if (embedded) {
@@ -1037,8 +1044,10 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     supporting:page=>banparaSupportingPages(view,page,{card,escape,read,save,copy,themeMode,setTheme}),
     'interface-lab':page=>banparaInterfaceLab(view,page,{card,escape,read,save,normalize,pages}),
     'layout-lab':page=>banparaNavigationLab(view,page,{card}),
-    collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:page=>{serviceMap();if(page.id==='mapas')banparaLeafletExample(view,{card});}, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),
-    messages:()=>banparaChat(view,{card,button,escape,read,save,normalize}), mail:page=>banparaMailbox(view,page,{card,escape,read,save,normalize}), builder:()=>banparaPageBuilder(view,{card,escape,read,save,copy,download,tokens}), playground:()=>banparaPlayground(view,{card,escape,copy,download,tokens}), tokens:tokensPage, catalog, coverage};
+    collaboration:page=>banparaCollaboration(view,page,{card,escape,read,save,normalize,copy}), 'support-flow':page=>banparaSupport(view,page,{card,escape,read,save,normalize,download,csvField,sampleRecords,statuses}), commerce:page=>banparaCommerce(view,page,{card,escape,read,save,normalize,download}), learning:page=>banparaLearning(view,page,{card,escape,read,save,normalize}), 'chart-lab': page => banparaChartLab(view, page, {card, download, csvField}), 'utility-lab':page=>banparaUtilityLab(view,page,{card,copy}), 'component-lab': page => banparaComponentLab(view, page, {card, copy}), 'form-lab': page => banparaFormLab(view, page, {card, copy}), records, form, auth:authPage, layout, pricing, error:errorPage, map:page=>{serviceMap();if(page.id==='mapas')banparaLeafletExample(view,{card});}, dashboard, charts:dashboard, kanban:page=>banparaBoard(view,page,{card,field,button,escape,read,save,normalize,statuses}), calendar:page=>falconApps[page.id] ? embeddedApp(page) : banparaAgenda(view,page,{card,field,button,escape,read,save,normalize}),
+    'local-calendar':page=>banparaAgenda(view,{...page,id:'calendario'},{card,field,button,escape,read,save,normalize}),
+    messages:embeddedApp,
+    'local-messages':()=>banparaChat(view,{card,button,escape,read,save,normalize}), mail:page=>banparaMailbox(view,page,{card,escape,read,save,normalize}), builder:()=>banparaPageBuilder(view,{card,escape,read,save,copy,download,tokens}), playground:()=>banparaPlayground(view,{card,escape,copy,download,tokens}), tokens:tokensPage, catalog, coverage};
 
   const menuPlaceholders = new Map();
   let selectedMenuLink;
@@ -1092,7 +1101,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     document.title=title+' | Modelo Banpará';
     view.innerHTML=`<div class="pageheading"><div class="breadcrumbs" role="navigation" aria-label="Localização"><a href="#inicio">Início</a> / <a href="#/catalogo">Catálogo</a>${page?' / '+escape(page.group):''}</div>
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;
-    if (Object.hasOwn(falconDashboards, page?.id)) one('.pageheading').classList.add('util-sr-only');
+    if (Object.hasOwn(falconDashboards, page?.id) || Object.hasOwn(falconApps, page?.id)) one('.pageheading').classList.add('util-sr-only');
     if (page) {
       (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});

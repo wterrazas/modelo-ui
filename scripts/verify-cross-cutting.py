@@ -11,7 +11,7 @@ from browser import launch_chromium
 
 
 CASES = (
-    ('calendario','#event-list button','Detalhes do compromisso','input[name=title]'),
+    ('agenda-local','#event-list button','Detalhes do compromisso','input[name=title]'),
     ('kanban','[data-edit="1"]','Editar cartão','input[name=title]'),
     ('gaveta','#demo-drawer-open','Solicitação fictícia','button[autofocus]'),
     ('login','#auth-open-dialog','Acesso fictício','#lib-auth-email'),
@@ -31,7 +31,7 @@ class Handler(SimpleHTTPRequestHandler):
 def exercise(page, base, route, trigger, name, initial, size, theme, captures):
     page.goto(base+'#/'+route)
     opener=page.locator(trigger)
-    if route=='calendario':
+    if route=='agenda-local':
         field=page.locator('#lib-event')
         field.fill('Evento de teste')
         field.press('Enter')

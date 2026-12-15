@@ -207,7 +207,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
 
     page.set_viewport_size({'width':1440,'height':900})
-    visit('#/calendario')
+    visit('#/agenda-local')
     page.locator('#lib-event').fill('Revisão de atendimento')
     page.get_by_role('button',name='Adicionar à agenda').click()
     page.get_by_role('button',name='Revisão de atendimento',exact=True).click()
@@ -221,7 +221,7 @@ with sync_playwright() as p:
     page.locator('#agenda-mode').select_option('week')
     snap('agenda-semanal')
     page.set_viewport_size({'width':390,'height':844})
-    visit('#/chat')
+    visit('#/chat-local')
     page.get_by_role('button',name='Equipe de Tecnologia',exact=True).click()
     page.locator('#chat-message').fill('Mensagem fictícia para revisão.')
     page.locator('#chat-file').set_input_files({'name':'exemplo.txt','mimeType':'text/plain','buffer':b'dados de exemplo'})

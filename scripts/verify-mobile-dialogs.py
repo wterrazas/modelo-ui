@@ -13,7 +13,7 @@ with sync_playwright() as p:
         context=browser.new_context(viewport={'width':390,'height':844},color_scheme=theme)
         page=context.new_page()
         for route,trigger,name,initial in (
-            ('calendario','#event-list button','Detalhes do compromisso','input[name=title]'),
+            ('agenda-local','#event-list button','Detalhes do compromisso','input[name=title]'),
             ('kanban','[data-edit="1"]','Editar cartão','input[name=title]'),
             ('gaveta','#demo-drawer-open','Solicitação fictícia','button[autofocus]'),
             ('login','#auth-open-dialog','Acesso fictício','#lib-auth-email'),
@@ -22,7 +22,7 @@ with sync_playwright() as p:
         ):
             page.goto(url+'#/'+route)
             page.evaluate("mode => window.theme(mode === 'dark')",theme)
-            if route=='calendario':
+            if route=='agenda-local':
                 page.locator('#lib-event').fill('Evento de teste')
                 page.locator('#lib-event').press('Enter')
             opener=page.locator(trigger)

@@ -48,10 +48,12 @@ if (frame) {
 
 if (window.Chart) Chart.defaults.font.family = 'Segoe UI, Arial, sans-serif';
 
-const initChart = echarts.init;
-echarts.init = (element, theme, options) => initChart(element, theme ?? {
-  textStyle: {fontFamily:'Segoe UI, Arial, sans-serif'}
-}, options);
+if (window.echarts) {
+  const initChart = echarts.init;
+  echarts.init = (element, theme, options) => initChart(element, theme ?? {
+    textStyle: {fontFamily:'Segoe UI, Arial, sans-serif'}
+  }, options);
+}
 
 dashboard.addEventListener('click', event => {
   if (event.target.closest('a[href="#!"]')) event.preventDefault();

@@ -229,3 +229,7 @@ Os dois painéis passaram a incorporar as páginas do Falcon 3.26.0 com os títu
 ## Menu lateral do Falcon 3.26.0
 
 A navegação anterior foi substituída pela árvore da referência, com os grupos App, Pages, Modules e Documentation. O menu reaproveita as rotas existentes, conserva Original em Dashboards e usa fontes, cores e ícones do Modelo UI. Os itens sem destino no exemplo Multi level foram cadastrados com páginas vazias.
+
+## Menu em português, Calendário e Chat
+
+Os rótulos do menu foram localizados e os dois aplicativos passaram a usar a estrutura autorizada do Falcon 3.26.0, com fonte, cores e marca do Modelo UI. As rotas Agenda local e Chat local preservam as implementações e o armazenamento anteriores.

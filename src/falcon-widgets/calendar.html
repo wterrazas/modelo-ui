@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendário · Modelo UI</title>
+  <link id="dashboard-theme" rel="stylesheet" href="dashboard-theme.css">
+  <link id="dashboard-wide-theme" rel="stylesheet" href="theme.min.css" media="not all">
+  <script src="dashboard-layout.js"></script>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="apps.css">
+</head>
+<body>
+  <main class="container-fluid falcon-dashboard" id="modelo-calendar">
+<div class="card overflow-hidden">
+<div class="card-header">
+<div class="row gx-0 align-items-center">
+<div class="col-auto d-flex justify-content-end order-md-1"><button class="btn icon-item icon-item-sm shadow-none p-0 me-1 ms-md-2" data-bs-toggle="tooltip" data-event="prev" title="Anterior" aria-label="Período anterior" type="button"><span class="fas fa-arrow-left"></span></button>
+<button class="btn icon-item icon-item-sm shadow-none p-0 me-1 me-lg-2" data-bs-toggle="tooltip" data-event="next" title="Próximo" aria-label="Próximo período" type="button"><span class="fas fa-arrow-right"></span></button>
+</div>
+<div class="col-auto col-md-auto order-md-2">
+<h4 aria-live="polite" class="mb-0 fs-9 fs-sm-8 fs-lg-7 calendar-title"></h4>
+</div>
+<div class="col col-md-auto d-flex justify-content-end order-md-3"><button class="btn btn-falcon-primary btn-sm" data-event="today" type="button">Hoje</button></div>
+<div class="col-md-auto d-md-none">
+<hr/>
+</div>
+<div class="col-auto d-flex order-md-0"><button class="btn btn-primary btn-sm" data-bs-target="#addEventModal" data-bs-toggle="modal" type="button"> <span class="fas fa-plus me-2"></span>Novo compromisso</button></div>
+<div class="col d-flex justify-content-end order-md-2">
+<div class="dropdown font-sans-serif me-md-2"><button aria-expanded="false" aria-haspopup="true" class="btn btn-falcon-default text-600 btn-sm dropdown-toggle dropdown-caret-none" data-boundary="viewport" data-bs-toggle="dropdown" id="email-filter" type="button"><span data-view-title="data-view-title">Visualização mensal</span><span class="fas fa-sort ms-2 fs-10"></span></button>
+<div aria-labelledby="email-filter" class="dropdown-menu dropdown-menu-end border py-2"><a class="active dropdown-item d-flex justify-content-between" data-fc-view="dayGridMonth" href="#!">Visualização mensal<span class="icon-check"><span class="fas fa-check" data-fa-transform="down-4 shrink-4"></span></span></a><a class="dropdown-item d-flex justify-content-between" data-fc-view="timeGridWeek" href="#!">Visualização semanal<span class="icon-check"><span class="fas fa-check" data-fa-transform="down-4 shrink-4"></span></span></a><a class="dropdown-item d-flex justify-content-between" data-fc-view="timeGridDay" href="#!">Visualização diária<span class="icon-check"><span class="fas fa-check" data-fa-transform="down-4 shrink-4"></span></span></a><a class="dropdown-item d-flex justify-content-between" data-fc-view="listWeek" href="#!">Visualização em lista<span class="icon-check"><span class="fas fa-check" data-fa-transform="down-4 shrink-4"></span></span></a><a class="dropdown-item d-flex justify-content-between" data-fc-view="listYear" href="#!">Visualização anual<span class="icon-check"><span class="fas fa-check" data-fa-transform="down-4 shrink-4"></span></span></a></div>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body p-0 scrollbar">
+<div class="calendar-outline" id="appCalendar"></div>
+</div>
+</div>
+<div aria-label="Novo compromisso" class="modal fade" id="addEventModal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content border">
+<form autocomplete="off" id="addEventForm">
+<div class="modal-header px-x1 bg-body-tertiary border-bottom-0">
+<h5 class="modal-title">Novo compromisso</h5><button aria-label="Fechar" class="btn-close me-n1" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body p-x1">
+<div class="mb-3"><label class="fs-9" for="eventTitle">Título</label><input class="form-control" id="eventTitle" name="title" required="required" type="text"/></div>
+<div class="mb-3"><label class="fs-9" for="eventStartDate">Início</label><input class="form-control" id="eventStartDate" name="startDate" required="required" type="datetime-local"/></div>
+<div class="mb-3"><label class="fs-9" for="eventEndDate">Término</label><input class="form-control" id="eventEndDate" name="endDate" type="datetime-local"/></div>
+<div class="form-check"><input class="form-check-input" id="eventAllDay" name="allDay" type="checkbox"/><label class="form-check-label" for="eventAllDay">Dia inteiro</label></div>
+<div class="mb-3"> <label class="fs-9">Reunião</label>
+<div><a class="btn badge-subtle-success btn-sm" href="#!"><span class="fas fa-video me-2"></span>Adicionar link de videoconferência</a></div>
+</div>
+<div class="mb-3"><label class="fs-9" for="eventDescription">Descrição</label><textarea class="form-control" id="eventDescription" name="description" rows="3"></textarea></div>
+<div class="mb-3"><label class="fs-9" for="eventLabel">Categoria</label><select class="form-select" id="eventLabel" name="label">
+<option selected="selected" value="">Nenhuma</option>
+<option value="primary">Trabalho</option>
+<option value="danger">Importante</option>
+<option value="success">Pessoal</option>
+<option value="warning">Presença obrigatória</option>
+</select></div>
+</div>
+<div class="modal-footer d-flex justify-content-end align-items-center bg-body-tertiary border-0"><a class="me-3 text-600" href="../#/evento-novo" target="_parent">Mais opções</a><button class="btn btn-primary px-4" type="submit">Salvar</button></div>
+</form>
+</div>
+</div>
+</div>
+<div aria-label="Detalhes do compromisso" class="modal fade" id="eventDetailsModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content border"></div>
+</div>
+</div>
+  </main>
+  <script src="popper.js"></script>
+  <script src="bootstrap.js"></script>
+  <script src="lodash.js"></script>
+  <script src="calendar.js"></script>
+  <script src="dayjs.js"></script>
+  <script src="fontawesome.js"></script>
+  <script src="default-integration.js"></script>
+  <script src="theme.js"></script>
+  <script src="app-calendar.js"></script>
+</body>
+</html>

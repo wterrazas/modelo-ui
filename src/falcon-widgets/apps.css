@@ -1,0 +1,11 @@
+#modelo-calendar .fc{font-family:var(--widget-font)}
+#modelo-calendar .calendar-title{text-transform:none}
+#modelo-calendar .card-body{overflow:auto}
+#modelo-calendar #appCalendar{min-width:340px;height:var(--modelo-calendar-height,700px)!important}
+#modelo-chat .card-chat{height:var(--modelo-chat-height,720px)}
+#modelo-chat .chat-content-scroll-area,#modelo-chat .contacts-list{overflow-y:auto}
+#modelo-chat .emoji-options{position:absolute;z-index:5;inset-inline-end:0;bottom:100%;min-width:10rem}
+#modelo-chat .chat-emoji-picker{position:relative}
+#modelo-chat .chat-message-txt{overflow-wrap:anywhere;white-space:pre-wrap}
+
+#modelo-chat .chat-message.bg-primary{background-color:var(--widget-gradient-start)!important}

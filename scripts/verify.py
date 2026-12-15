@@ -135,7 +135,7 @@ def e2e(browser):
         page.reload()
         expect(page.locator('[data-stage="2"]').get_by_text('Conferir relatório')).to_be_visible()
     def calendar():
-        visit('calendario')
+        visit('agenda-local')
         page.locator('#month-next').click()
         page.locator('#lib-event').fill('Reunião de exemplo')
         page.get_by_role('button',name='Adicionar à agenda').click()
@@ -2955,6 +2955,12 @@ def e2e(browser):
           lambda: falcon_dashboard('saas', verify_saas))
     check('Dashboard Support Desk: gráficos, tarefas e visualizações de chamados',
           lambda: falcon_dashboard('suporte', verify_support_desk))
+    from app_reference_checks import verify_calendar, verify_chat
+
+    check('Calendário Modelo UI: visualizações, criação e persistência',
+          lambda: falcon_dashboard('calendario', verify_calendar))
+    check('Chat Modelo UI: troca de conversa, emoji, envio e persistência',
+          lambda: falcon_dashboard('chat', verify_chat))
     def external_charts():
         for slug in ('chartjs','d3','echarts-guia'):
             visit(slug)
@@ -3258,7 +3264,7 @@ def e2e(browser):
         context=browser.new_context()
         tab=context.new_page()
         try:
-            tab.goto(base+'/dist/#/calendario')
+            tab.goto(base+'/dist/#/agenda-local')
             active=tab.locator('#calendar [tabindex="0"]')
             expect(active).to_have_count(1)
             initial=active.get_attribute('data-day')
@@ -3332,7 +3338,7 @@ def e2e(browser):
             tab.locator('#agenda-mode').select_option('day')
             expect(end_control).to_have_attribute('aria-valuetext','23:59')
             stale=context.new_page()
-            stale.goto(base+'/dist/#/calendario')
+            stale.goto(base+'/dist/#/agenda-local')
             stale.locator('#agenda-mode').select_option('day')
             trigger.click()
             dialog.get_by_label('Término',exact=True).fill('12:00')
@@ -3404,7 +3410,7 @@ def e2e(browser):
         context=browser.new_context()
         tab=context.new_page()
         try:
-            tab.goto(base+'/dist/#/chat')
+            tab.goto(base+'/dist/#/chat-local')
             tab.locator('#chat-message').wait_for()
             tab.evaluate("""() => localStorage.setItem('library-messages-chat',JSON.stringify([
                 {subject:'Equipe anterior',content:'Histórico preservado.'}]))""")
@@ -3522,12 +3528,12 @@ def e2e(browser):
         top_level=navigation.locator(':scope > :is(a, details)')
         expect(top_level.locator(':scope > .sidebar-icon, :scope > summary > .sidebar-icon')).to_have_count(top_level.count())
         assert page.evaluate("async () => (await document.fonts.load('16px BanparaBootstrapIcons')).some(font => font.status === 'loaded')")
-        current=navigation.get_by_role('link',name='Validation',exact=True)
+        current=navigation.get_by_role('link',name='Validação de formulário',exact=True)
         expect(current).to_be_visible()
         expect(current).to_have_attribute('aria-current','page')
-        navigation.locator('summary').filter(has=page.get_by_text('Charts',exact=True)).press('Enter')
+        navigation.locator('summary').filter(has=page.get_by_text('Gráficos',exact=True)).press('Enter')
         navigation.locator('summary').filter(has=page.get_by_text('ECharts',exact=True)).press('Enter')
-        bars=navigation.get_by_role('link',name='Bar charts',exact=True)
+        bars=navigation.get_by_role('link',name='Gráfico de barras',exact=True)
         bars.press('Enter')
         expect(page.locator('#library-view h1')).to_be_focused()
         expect(bars).to_have_attribute('aria-current','page')
@@ -3556,15 +3562,15 @@ def e2e(browser):
         menu.focus()
         page.keyboard.press('Enter')
         expect(page.locator('#menu')).to_have_attribute('aria-expanded','true')
-        first_link=navigation.locator('summary').filter(has_text='Dashboards')
+        first_link=navigation.locator('summary').filter(has_text='Painéis')
         expect(first_link).to_be_focused()
         page.keyboard.press('Escape')
         expect(menu).to_be_focused()
         expect(sidebar).to_have_attribute('inert','')
         page.keyboard.press('Space')
         expect(first_link).to_be_focused()
-        navigation.locator('summary').filter(has=page.get_by_text('Forms',exact=True)).press('Enter')
-        navigation.get_by_role('link',name='Validation',exact=True).press('Enter')
+        navigation.locator('summary').filter(has=page.get_by_text('Formulários',exact=True)).press('Enter')
+        navigation.get_by_role('link',name='Validação de formulário',exact=True).press('Enter')
         expect(sidebar).not_to_have_class('open')
         expect(menu).to_have_attribute('aria-expanded','false')
         expect(page).to_have_url(base+'/dist/#/validacao')
@@ -3574,7 +3580,7 @@ def e2e(browser):
         first_link.press('Enter')
         dashboard_links=first_link.locator('..').get_by_role('link')
         expect(dashboard_links.locator('span:not(.navicon)')).to_have_text([
-            'Original','Default','Analytics','CRM','E commerce','LMS','Management','SaaS','Support desk'
+            'Original','Padrão','Análise','CRM','Comércio eletrônico','LMS','Gestão de projetos','SaaS','Central de suporte'
         ])
         assert [link.get_attribute('href') for link in dashboard_links.all()] == [
             '#inicio','#/operacoes','#/analytics','#/crm','#/comercio','#/lms','#/gestao','#/saas','#/suporte'

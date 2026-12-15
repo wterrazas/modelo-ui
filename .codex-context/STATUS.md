@@ -262,3 +262,5 @@ Os dashboards E Commerce, LMS e Management usam o conteúdo do Falcon autorizado
 SaaS e Support Desk incorporam a referência Falcon autorizada. A regressão cobre mudança de mês, comparação de receita e menu de transações no SaaS, além de gráficos, tarefas, seleção coletiva, paginação e alternância entre tabela e cartões no Support Desk.
 
 O menu lateral apresenta 216 opções em sua árvore, incluindo Original, com a ordem do Falcon 3.26.0. Nove destinos demonstrativos de Multi level exibem apenas o título. As páginas existentes mantêm seus endereços, incluindo as rotas do Modelo UI disponíveis pelo catálogo e pela busca.
+
+O menu usa rótulos em português. Calendário e Chat usam a estrutura da referência, com conteúdo e controles localizados. A regressão cobre troca de visualização, criação e consulta de compromissos e troca de conversa, emoji, envio e recuperação de mensagens. O chat é uma demonstração local.
