@@ -104,3 +104,14 @@ def verify_reference_layouts(page, base):
     page.keyboard.press('Escape')
     expect(toggle).to_have_attribute('aria-expanded','false')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+    for variant in ('topo','topo-duplo'):
+        page.goto(base+'#/layout-'+variant)
+        expect(page.locator('body')).to_have_attribute('data-site-layout',variant)
+        expect(page.locator('#sidebar')).to_be_hidden()
+        expect(page.locator('#layout-navigation')).to_be_hidden()
+        expect(toggle).to_have_attribute('aria-controls','layout-navigation')
+        toggle.press('Enter')
+        expect(page.locator('#layout-navigation')).to_be_visible()
+        page.keyboard.press('Escape')
+        expect(page.locator('#layout-navigation')).to_be_hidden()

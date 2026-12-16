@@ -1222,7 +1222,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     const sidebar=document.querySelector('#sidebar');
     const menu=document.querySelector('#menu');
     const mobile=window.matchMedia('(max-width:800px)');
-    const narrowLayout=window.matchMedia('(max-width:1100px)');
+    const narrowLayout=window.matchMedia('(max-width:991.98px)');
     const options=new Set(pages.map(page=>page.siteLayout).filter(Boolean));
     const requestedLayout=()=>pages.find(page=>page.route===location.hash)?.siteLayout;
     const urlLayout=new URL(location.href).searchParams.get('layout');
@@ -1230,19 +1230,21 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     function compactMenu() {
       return currentLayout==='vertical' ? mobile.matches : narrowLayout.matches;
     }
+    const upperLayout=()=>currentLayout==='topo' || currentLayout==='topo-duplo';
     function applyLayout(layout) {
       currentLayout=options.has(layout) ? layout : 'vertical';
-      const upper=currentLayout==='topo' || currentLayout==='topo-duplo';
+      const upper=upperLayout();
       const combined=currentLayout==='combinado' && !compactMenu();
       const split=sidebarMenu.findIndex(section=>section.label==='Módulos');
-      const sideSections=!compactMenu() && upper ? [] : combined ? sidebarMenu.slice(split) : sidebarMenu;
-      const topSections=!compactMenu() && upper ? sidebarMenu : combined ? sidebarMenu.slice(0,split) : [];
+      const sideSections=upper ? [] : combined ? sidebarMenu.slice(split) : sidebarMenu;
+      const topSections=upper ? sidebarMenu : combined ? sidebarMenu.slice(0,split) : [];
       document.body.dataset.siteLayout=currentLayout;
       document.body.dataset.layoutCompact=String(compactMenu());
       mountSidebar(navigation,sidebarIcons,sideSections);
       mountSidebar(topNavigation,sidebarIcons,topSections,true);
       sidebar.hidden=!sideSections.length;
-      topNavigation.hidden=!topSections.length;
+      topNavigation.hidden=!topSections.length || (upper && compactMenu());
+      menu.setAttribute('aria-controls',upper ? topNavigation.id : sidebar.id);
     }
     function syncLayoutSelection() {
       const selected=requestedLayout();
@@ -1256,14 +1258,15 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     }
     applyLayout(requestedLayout() || urlLayout || read('site-layout','vertical'));
     syncLayoutSelection();
-    menu.setAttribute('aria-controls','sidebar');
     function setMenu(open, restoreFocus=false) {
       const expanded=compactMenu() && open;
-      sidebar.classList.toggle('open',expanded);
-      sidebar.inert=compactMenu() && !expanded;
+      const controlled=upperLayout() ? topNavigation : sidebar;
+      sidebar.classList.toggle('open',expanded && controlled===sidebar);
+      sidebar.inert=compactMenu() && (controlled!==sidebar || !expanded);
+      if (upperLayout()) topNavigation.hidden=compactMenu() && !expanded;
       menu.setAttribute('aria-expanded',String(expanded));
       menu.setAttribute('aria-label',expanded?'Fechar menu':'Abrir menu');
-      if(expanded) sidebar.querySelector('nav :is(a, summary)')?.focus();
+      if(expanded) controlled.querySelector(':is(a, summary)')?.focus();
       if(restoreFocus && compactMenu()) menu.focus();
     }
     menu.onclick=()=>{

@@ -1682,3 +1682,28 @@ body[data-layout-compact="true"] > #sidebar {
 }
 body[data-layout-compact="true"] > #sidebar.open {transform:none}
 body[data-layout-compact="true"] #menu {display:inline-grid}
+
+body:is([data-site-layout="topo"],[data-site-layout="topo-duplo"])[data-layout-compact="true"] > main > header {
+  height:auto;
+  min-height:72px;
+  flex-wrap:wrap;
+  padding-block:.55rem;
+}
+body[data-layout-compact="true"] #layout-navigation {
+  order:5;
+  flex:0 0 100%;
+  flex-direction:column;
+  align-items:stretch;
+  max-height:65dvh;
+  overflow:auto;
+  border-top:1px solid var(--line);
+  padding-top:.4rem;
+}
+body[data-layout-compact="true"] #layout-navigation > details > .nav-sublinks {
+  position:static;
+  width:auto;
+  max-height:none;
+  box-shadow:none;
+  border:0;
+  background:transparent;
+}

@@ -296,7 +296,7 @@ Cada interação com entrega atualiza a branch acordada no GitHub, o painel de a
 
 ## Correção da estrutura global dos layouts
 
-A seleção no menu navega para o documento principal com `?layout=` e a rota escolhida. O layout permanece ativo nas rotas seguintes e fica salvo no navegador. Vertical mantém o menu lateral, horizontal move a navegação para cima, barra dupla usa duas linhas e combinado distribui os grupos entre topo e lateral. Em telas estreitas, o menu lateral recolhível reúne todos os grupos. Os gráficos vêm do painel Padrão compartilhado. O painel incorporado contém somente o conteúdo da demonstração.
+A seleção no menu navega para o documento principal com `?layout=` e a rota escolhida. O layout permanece ativo nas rotas seguintes e fica salvo no navegador. Vertical mantém o menu lateral, horizontal move a navegação para cima, barra dupla usa duas linhas e combinado distribui os grupos entre topo e lateral. Em telas estreitas, as variantes horizontal e dupla expandem a navegação no cabeçalho. As variantes vertical e combinada usam o menu lateral recolhível. Os gráficos vêm do painel Padrão compartilhado. O painel incorporado contém somente o conteúdo da demonstração.
 
 O teste dirigido em `scripts/navigation_pages_reference_checks.py` verifica a recarga real pelo tempo de início da navegação, a persistência, a ausência de navegação dentro do painel, a troca de tema e o menu móvel. A revisão complementar usou 1722 × 954 e 390 × 844 nos dois temas.
 
