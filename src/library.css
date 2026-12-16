@@ -8,6 +8,10 @@
 .library-stack{display:grid;gap:16px;min-width:0}
 .library-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .library-links a{display:block;padding:7px 0}
+#sidebar{scrollbar-width:none}
+#sidebar::-webkit-scrollbar{display:none}
+:is(#sidebar nav,#layout-navigation) :is(a,summary){font-family:inherit;font-weight:500;color:var(--text)}
+:is(#sidebar nav .nav-sublinks,#layout-navigation .layout-mega-column) :is(a,summary){font-size:13px}
 #sidebar nav .navicon{flex:none}
 #sidebar nav .sidebar-icon{font-family:BanparaBootstrapIcons;font-size:16px;line-height:1}
 #sidebar nav summary{display:flex;gap:12px;align-items:center;color:var(--text);padding:10px 12px;border-radius:6px;font-weight:500;cursor:pointer}
@@ -15,11 +19,12 @@
 #sidebar nav summary::after{content:'';width:.4em;height:.4em;margin-inline-start:auto;flex:none;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
 #sidebar nav details[open]>summary::after{transform:rotate(-135deg)}
 #sidebar nav summary:hover{background:var(--soft)}
+#sidebar nav a:is(:hover,.active){color:var(--primary)}
 #sidebar nav :is(a,summary):focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 #sidebar nav .nav-sublinks{margin-inline-start:26px}
 #sidebar nav :is(a, summary){min-height:32px;padding:6px 8px;gap:12px}
 #sidebar nav :is(a, summary) > span:not(.navicon){min-width:0;overflow-wrap:anywhere}
-#sidebar nav .nav-sublinks :is(a, summary){min-height:26px;padding-block:4px;font-size:13px}
+#sidebar nav .nav-sublinks :is(a, summary){min-height:26px;padding-block:4px}
 #sidebar nav .nav-sublinks .nav-sublinks{margin-inline-start:12px}
 #sidebar nav .navlabel{display:flex;align-items:center;gap:14px;font-size:12px;text-transform:none;letter-spacing:normal;margin:16px 8px 6px}
 #sidebar nav .navlabel::after{content:'';height:1px;background:var(--line);flex:1}
@@ -1762,7 +1767,6 @@ body.falcon-layout[data-site-layout] > main {
   inset:65px auto 0 var(--layout-gutter);
   width:202px;
   padding:0;
-  scrollbar-width:thin;
 }
 .falcon-layout[data-layout-compact="false"] #sidebar .brand,
 .falcon-layout[data-layout-compact="false"] #sidebar .sub,
@@ -1830,8 +1834,6 @@ body.falcon-layout[data-site-layout] > main {
 .layout-settings-links {display:grid;gap:.55rem;margin-block:.75rem 1rem}
 .falcon-layout #layout-navigation {gap:0}
 .falcon-layout #layout-navigation > details > summary {
-  font-weight:650;
-  font-size:14px;
   padding:.4rem .55rem;
 }
 .falcon-layout #layout-navigation > details > summary::after {
@@ -1861,7 +1863,7 @@ body.falcon-layout[data-site-layout] > main {
 .falcon-layout #layout-navigation > details[open] > .layout-mega[data-columns="1"] {grid-template-columns:1fr}
 .falcon-layout #layout-navigation > details > .layout-mega[data-columns="3"] {width:640px}
 .falcon-layout #layout-navigation > details[open] > .layout-mega[data-columns="3"] {grid-template-columns:repeat(3,minmax(0,1fr))}
-.falcon-layout #layout-navigation .layout-mega-column > a {min-height:28px;padding:3px 9px;line-height:20px;color:var(--muted)}
+.falcon-layout #layout-navigation .layout-mega-column > a {min-height:28px;padding:3px 9px;line-height:20px}
 .falcon-layout #layout-navigation .layout-mega-column > a.active,
 .falcon-layout #layout-navigation .layout-mega-column > a:hover {color:var(--primary)}
 .layout-mega-heading {font-weight:700;margin:6px 9px 7px}
@@ -1888,8 +1890,6 @@ body.falcon-layout[data-site-layout] > main {
   .falcon-layout[data-layout-compact="true"] .layout-mega-column:not(:first-child) > a:first-child {margin-top:0}
   .falcon-layout[data-layout-compact="true"] #sidebar {inset:65px auto 0 0}
 }
-.falcon-layout #layout-navigation > details:not([open]) > summary {color:var(--muted)}
-.falcon-layout #layout-navigation > details[open] > summary {color:var(--text)}
 .falcon-layout:not(.dark) #layout-navigation > details > .layout-mega[data-columns="4"] {
   background-image:url("falcon-widgets/assets/img/icons/spot-illustrations/corner-1.png");
   background-position:right bottom;

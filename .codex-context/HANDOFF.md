@@ -309,3 +309,5 @@ A auditoria de acessibilidade carrega o axe em cada documento que abrir sem a fe
 Foram comparadas as quatro páginas do Falcon 3.26.0 em 1897, 1440 e 390 px. A geometria aplicada ao Modelo UI usa um contêiner centralizado de até 1480 px, com 250 px reservados à lateral nas variantes vertical e combinada em desktop. As superfícies do painel alinham com a primeira coluna útil do cabeçalho. A barra dupla tem duas linhas, e os grupos dos menus superiores são organizados em colunas conforme `src/layout-mega-menu.json`. Os nomes e destinos apontam para o conteúdo em português da biblioteca. O layout combinado conserva todos os grupos na lateral e no menu superior.
 
 `scripts/navigation_pages_reference_checks.py` verifica a largura e o alinhamento do painel, o menu Módulos com quatro colunas e 850 px no desktop, a navegação e o comportamento móvel. A revisão visual comparou os quatro layouts em 1897 × 954 e 390 × 844, nos temas claro e escuro.
+
+Os menus superiores e laterais compartilham a família tipográfica, o peso e a cor de texto. A barra de rolagem lateral fica oculta e a navegação continua rolável.
