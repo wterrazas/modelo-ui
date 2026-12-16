@@ -3712,7 +3712,13 @@ def accessibility(browser, full=False):
                 expect(page.locator('#library-view h1')).to_have_text(target['title'])
             page.evaluate("(mode) => window.theme(mode === 'dark')",theme)
             if target['kind']=='external-chart':
-                expect(page.locator('#vendor-table tbody tr').first).to_be_visible()
+                embed = target.get('referenceApp')
+                if embed:
+                    frame = page.frame_locator(f'.{embed}-app')
+                    expect(frame.locator('html')).to_have_attribute('data-bs-theme', theme)
+                    expect(frame.locator('main[data-tables-charts-ready]')).to_be_visible()
+                else:
+                    expect(page.locator('#vendor-table tbody tr').first).to_be_visible()
             results = page.evaluate("""async () => (await axe.run({runOnly: {type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations
                 .map(({id,impact,description,nodes}) => ({id,impact,description,nodes:nodes.map(({target})=>target)}))""")
             report.append(dict(route=route,theme=theme,violations=results))
