@@ -296,3 +296,7 @@ A revisão visual alinhou o contêiner, as barras superiores e o painel de cada 
 ## Menu Formulários
 
 As 17 páginas do menu foram adaptadas da referência Falcon 3.26.0 autorizada, com suas demonstrações em português e integração visual ao Modelo UI. A [revisão de Formulários](../reports/formularios-referencia.md) descreve as rotas e os limites da validação.
+
+## Menus Tabelas e Gráficos
+
+As 15 rotas canônicas apresentam as demonstrações da referência autorizada Falcon 3.26.0 em português e com a identidade do Modelo UI. A [revisão dos dois menus](../reports/tabelas-graficos-referencia.md) registra os estados exercitados e os testes de renderização.

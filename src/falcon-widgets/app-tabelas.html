@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Grade de dados · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-tables-charts.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app tables-charts-reference" data-app-route="tabelas">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Tabelas</h3>
+<p class="mb-0">Documentação e exemplos de estilos de tabela no Modelo UI.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/content/tables/" target="_blank">Tabelas no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header border-bottom">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Tabela básica</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">A classe .table aplica o estilo básico às tabelas.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-b95b6085-a07e-4a28-9cc3-733d84463f94" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-b95b6085-a07e-4a28-9cc3-733d84463f94" data-bs-toggle="pill" id="tab-dom-b95b6085-a07e-4a28-9cc3-733d84463f94" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-16646a78-4353-4e22-a2ee-d47f11cc7d39" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-16646a78-4353-4e22-a2ee-d47f11cc7d39" data-bs-toggle="pill" id="tab-dom-16646a78-4353-4e22-a2ee-d47f11cc7d39" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-b95b6085-a07e-4a28-9cc3-733d84463f94" class="tab-pane preview-tab-pane active" id="dom-b95b6085-a07e-4a28-9cc3-733d84463f94" role="tabpanel">
+<div class="table-responsive scrollbar">
+<table class="table">
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+<th class="text-end" scope="col">Ações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tab-dom-16646a78-4353-4e22-a2ee-d47f11cc7d39" class="tab-pane code-tab-pane" id="dom-16646a78-4353-4e22-a2ee-d47f11cc7d39" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="table-responsive scrollbar"&gt;
+&lt;table class="table"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;th class="text-end" scope="col"&gt;Ações&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card z-1 h-100">
+<div class="card-header border-bottom">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Linhas alternadas</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use .table-striped para alternar o fundo das linhas no tbody.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-6760199d-fe6c-4670-85be-84231dc0623e" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-6760199d-fe6c-4670-85be-84231dc0623e" data-bs-toggle="pill" id="tab-dom-6760199d-fe6c-4670-85be-84231dc0623e" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-3af0a6f5-67bf-4b38-8ff6-a91445000757" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-3af0a6f5-67bf-4b38-8ff6-a91445000757" data-bs-toggle="pill" id="tab-dom-3af0a6f5-67bf-4b38-8ff6-a91445000757" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-6760199d-fe6c-4670-85be-84231dc0623e" class="tab-pane preview-tab-pane active" id="dom-6760199d-fe6c-4670-85be-84231dc0623e" role="tabpanel">
+<div class="table-responsive scrollbar">
+<table class="table table-striped overflow-hidden">
+<thead>
+<tr class="btn-reveal-trigger">
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+<th class="text-end" scope="col">Ações</th>
+</tr>
+</thead>
+<tbody>
+<tr class="btn-reveal-trigger">
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tab-dom-3af0a6f5-67bf-4b38-8ff6-a91445000757" class="tab-pane code-tab-pane" id="dom-3af0a6f5-67bf-4b38-8ff6-a91445000757" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="table-responsive scrollbar"&gt;
+&lt;table class="table table-striped overflow-hidden"&gt;
+&lt;thead&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;th class="text-end" scope="col"&gt;Ações&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Escuro</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">A classe .table-dark aplica a variante escura.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-056687a1-d84b-430f-aac7-e4ad1c6a8e89" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-056687a1-d84b-430f-aac7-e4ad1c6a8e89" data-bs-toggle="pill" id="tab-dom-056687a1-d84b-430f-aac7-e4ad1c6a8e89" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-58ddfa86-d536-4c73-8623-1db421aba5e4" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-58ddfa86-d536-4c73-8623-1db421aba5e4" data-bs-toggle="pill" id="tab-dom-58ddfa86-d536-4c73-8623-1db421aba5e4" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-056687a1-d84b-430f-aac7-e4ad1c6a8e89" class="tab-pane preview-tab-pane active" id="dom-056687a1-d84b-430f-aac7-e4ad1c6a8e89" role="tabpanel">
+<table class="table table-dark">
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+</tr>
+<tr>
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+</tr>
+<tr>
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+</tr>
+<tr>
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+</tr>
+<tr>
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-labelledby="tab-dom-58ddfa86-d536-4c73-8623-1db421aba5e4" class="tab-pane code-tab-pane" id="dom-58ddfa86-d536-4c73-8623-1db421aba5e4" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;table class="table table-dark"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-header border-bottom">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Realce ao passar o ponteiro</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-8e2f721c-708e-4576-a0fc-95d92deafe5c" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-8e2f721c-708e-4576-a0fc-95d92deafe5c" data-bs-toggle="pill" id="tab-dom-8e2f721c-708e-4576-a0fc-95d92deafe5c" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-a2e2c518-a5b1-419b-8f26-c06703628cba" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-a2e2c518-a5b1-419b-8f26-c06703628cba" data-bs-toggle="pill" id="tab-dom-a2e2c518-a5b1-419b-8f26-c06703628cba" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-8e2f721c-708e-4576-a0fc-95d92deafe5c" class="tab-pane preview-tab-pane active" id="dom-8e2f721c-708e-4576-a0fc-95d92deafe5c" role="tabpanel">
+<div class="table-responsive scrollbar">
+<table class="table table-hover">
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+<th scope="col"> </th>
+<th scope="col">Adesão</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hover-actions-trigger">
+<td class="align-middle text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="ms-2">Ricky Antony</div>
+</div>
+</td>
+<td class="align-middle text-nowrap">ricky@exemplo.test</td>
+<td class="w-auto">
+<div class="btn-group btn-group hover-actions end-0 me-4"><button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="fas fa-edit"></span></button>
+<button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+</div>
+</td>
+<td class="align-middle text-nowrap">30/03/2018</td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="align-middle text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/13.jpg"/>
+</div>
+<div class="ms-2">Emma Watson</div>
+</div>
+</td>
+<td class="align-middle text-nowrap">emma@exemplo.test</td>
+<td class="w-auto">
+<div class="btn-group btn-group hover-actions end-0 me-4"><button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="fas fa-edit"></span></button>
+<button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+</div>
+</td>
+<td class="align-middle text-nowrap">11/07/2017</td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="align-middle text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>RA</span></div>
+</div>
+<div class="ms-2">Rowen Atkinson</div>
+</div>
+</td>
+<td class="align-middle text-nowrap">rown@exemplo.test</td>
+<td class="w-auto">
+<div class="btn-group btn-group hover-actions end-0 me-4"><button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="fas fa-edit"></span></button>
+<button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+</div>
+</td>
+<td class="align-middle text-nowrap">05/04/2016</td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="align-middle text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="ms-2">Antony Hopkins</div>
+</div>
+</td>
+<td class="align-middle text-nowrap">antony@exemplo.test</td>
+<td class="w-auto">
+<div class="btn-group btn-group hover-actions end-0 me-4"><button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="fas fa-edit"></span></button>
+<button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+</div>
+</td>
+<td class="align-middle text-nowrap">05/04/2018</td>
+</tr>
+<tr class="hover-actions-trigger">
+<td class="align-middle text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="ms-2">Jennifer Schramm</div>
+</div>
+</td>
+<td class="align-middle text-nowrap">jennifer@exemplo.test</td>
+<td class="w-auto">
+<div class="btn-group btn-group hover-actions end-0 me-4"><button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="fas fa-edit"></span></button>
+<button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="fas fa-trash-alt"></span></button>
+</div>
+</td>
+<td class="align-middle text-nowrap">17/03/2016</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tab-dom-a2e2c518-a5b1-419b-8f26-c06703628cba" class="tab-pane code-tab-pane" id="dom-a2e2c518-a5b1-419b-8f26-c06703628cba" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="table-responsive scrollbar"&gt;
+&lt;table class="table table-hover"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;th scope="col"&gt; &lt;/th&gt;
+&lt;th scope="col"&gt;Adesão&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr class="hover-actions-trigger"&gt;
+&lt;td class="align-middle text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Ricky Antony&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;td class="w-auto"&gt;
+&lt;div class="btn-group btn-group hover-actions end-0 me-4"&gt;&lt;button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;30/03/2018&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="hover-actions-trigger"&gt;
+&lt;td class="align-middle text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/13.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Emma Watson&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;emma@exemplo.test&lt;/td&gt;
+&lt;td class="w-auto"&gt;
+&lt;div class="btn-group btn-group hover-actions end-0 me-4"&gt;&lt;button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;11/07/2017&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="hover-actions-trigger"&gt;
+&lt;td class="align-middle text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;div class="avatar-name rounded-circle"&gt;&lt;span&gt;RA&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Rowen Atkinson&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;rown@exemplo.test&lt;/td&gt;
+&lt;td class="w-auto"&gt;
+&lt;div class="btn-group btn-group hover-actions end-0 me-4"&gt;&lt;button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;05/04/2016&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="hover-actions-trigger"&gt;
+&lt;td class="align-middle text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Antony Hopkins&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;antony@exemplo.test&lt;/td&gt;
+&lt;td class="w-auto"&gt;
+&lt;div class="btn-group btn-group hover-actions end-0 me-4"&gt;&lt;button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;05/04/2018&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="hover-actions-trigger"&gt;
+&lt;td class="align-middle text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Jennifer Schramm&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;td class="w-auto"&gt;
+&lt;div class="btn-group btn-group hover-actions end-0 me-4"&gt;&lt;button class="btn btn-tertiary pe-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-tertiary ps-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="align-middle text-nowrap"&gt;17/03/2016&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Tabelas com bordas </h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use .table-bordered para exibir bordas na tabela e nas células.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-88e690ee-9370-411f-b8be-38c08e7cf97b" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-88e690ee-9370-411f-b8be-38c08e7cf97b" data-bs-toggle="pill" id="tab-dom-88e690ee-9370-411f-b8be-38c08e7cf97b" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-4d480db3-2630-4b9a-95e3-8dd294170599" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-4d480db3-2630-4b9a-95e3-8dd294170599" data-bs-toggle="pill" id="tab-dom-4d480db3-2630-4b9a-95e3-8dd294170599" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-88e690ee-9370-411f-b8be-38c08e7cf97b" class="tab-pane preview-tab-pane active" id="dom-88e690ee-9370-411f-b8be-38c08e7cf97b" role="tabpanel">
+<table class="table table-bordered">
+<thead class="table-dark">
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+</tr>
+<tr>
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+</tr>
+<tr>
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+</tr>
+<tr>
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+</tr>
+<tr>
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-labelledby="tab-dom-4d480db3-2630-4b9a-95e3-8dd294170599" class="tab-pane code-tab-pane" id="dom-4d480db3-2630-4b9a-95e3-8dd294170599" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;table class="table table-bordered"&gt;
+&lt;thead class="table-dark"&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-header border-bottom">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Legendas de tabela</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-4e7519bd-6fd9-4706-86b3-b9221785be94" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-4e7519bd-6fd9-4706-86b3-b9221785be94" data-bs-toggle="pill" id="tab-dom-4e7519bd-6fd9-4706-86b3-b9221785be94" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-b11d5dde-2417-475b-a68f-43800f30ec72" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-b11d5dde-2417-475b-a68f-43800f30ec72" data-bs-toggle="pill" id="tab-dom-b11d5dde-2417-475b-a68f-43800f30ec72" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-4e7519bd-6fd9-4706-86b3-b9221785be94" class="tab-pane preview-tab-pane active" id="dom-4e7519bd-6fd9-4706-86b3-b9221785be94" role="tabpanel">
+<table class="table">
+<caption>Lista de usuários</caption>
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+</tr>
+<tr>
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+</tr>
+<tr>
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+</tr>
+<tr>
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+</tr>
+<tr>
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-labelledby="tab-dom-b11d5dde-2417-475b-a68f-43800f30ec72" class="tab-pane code-tab-pane" id="dom-b11d5dde-2417-475b-a68f-43800f30ec72" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;table class="table"&gt;
+&lt;caption&gt;Lista de usuários&lt;/caption&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header border-bottom">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Tabelas compactas</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use .table-sm para reduzir o espaçamento das células.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-6fbc56eb-034c-45f7-939f-1433d127a369" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-6fbc56eb-034c-45f7-939f-1433d127a369" data-bs-toggle="pill" id="tab-dom-6fbc56eb-034c-45f7-939f-1433d127a369" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-a38d94c0-0800-4348-86a6-4bcec70183dc" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-a38d94c0-0800-4348-86a6-4bcec70183dc" data-bs-toggle="pill" id="tab-dom-a38d94c0-0800-4348-86a6-4bcec70183dc" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-6fbc56eb-034c-45f7-939f-1433d127a369" class="tab-pane preview-tab-pane active" id="dom-6fbc56eb-034c-45f7-939f-1433d127a369" role="tabpanel">
+<table class="table table-sm">
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+</tr>
+<tr>
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+</tr>
+<tr>
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+</tr>
+<tr>
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+</tr>
+<tr>
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+</tr>
+<tr>
+<td>Mizan Rifat</td>
+<td>mizan@exemplo.test</td>
+</tr>
+<tr>
+<td>Tony Robbins</td>
+<td>tony@exemplo.test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-labelledby="tab-dom-a38d94c0-0800-4348-86a6-4bcec70183dc" class="tab-pane code-tab-pane" id="dom-a38d94c0-0800-4348-86a6-4bcec70183dc" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;table class="table table-sm"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Mizan Rifat&lt;/td&gt;
+&lt;td&gt;mizan@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Tony Robbins&lt;/td&gt;
+&lt;td&gt;tony@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Coluna em destaque</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-f1f657a3-b311-4aa4-af3a-4cf92d728d56" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-f1f657a3-b311-4aa4-af3a-4cf92d728d56" data-bs-toggle="pill" id="tab-dom-f1f657a3-b311-4aa4-af3a-4cf92d728d56" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-13e17647-5ec7-4bce-8bbb-6467b97efa93" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-13e17647-5ec7-4bce-8bbb-6467b97efa93" data-bs-toggle="pill" id="tab-dom-13e17647-5ec7-4bce-8bbb-6467b97efa93" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-f1f657a3-b311-4aa4-af3a-4cf92d728d56" class="tab-pane preview-tab-pane active" id="dom-f1f657a3-b311-4aa4-af3a-4cf92d728d56" role="tabpanel">
+<div class="table-responsive scrollbar">
+<table class="table table-bordered overflow-hidden">
+<colgroup>
+<col class="bg-primary-subtle"/>
+<col/>
+<col/>
+</colgroup>
+<thead>
+<tr class="btn-reveal-trigger">
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+<th class="text-end" scope="col">Ações</th>
+</tr>
+</thead>
+<tbody>
+<tr class="btn-reveal-trigger">
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr class="btn-reveal-trigger">
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+<td class="text-end">
+<div class="dropdown font-sans-serif position-static"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h fs-10"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-0">
+<div class="py-2"><a class="dropdown-item" href="#!">Editar</a><a class="dropdown-item text-danger" href="#!">Excluir</a></div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tab-dom-13e17647-5ec7-4bce-8bbb-6467b97efa93" class="tab-pane code-tab-pane" id="dom-13e17647-5ec7-4bce-8bbb-6467b97efa93" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="table-responsive scrollbar"&gt;
+&lt;table class="table table-bordered overflow-hidden"&gt;
+&lt;colgroup&gt;
+&lt;col class="bg-primary-subtle"/&gt;
+&lt;col/&gt;
+&lt;col/&gt;
+&lt;/colgroup&gt;
+&lt;thead&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;th class="text-end" scope="col"&gt;Ações&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="btn-reveal-trigger"&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div class="dropdown font-sans-serif position-static"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" data-boundary="window" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h fs-10"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-0"&gt;
+&lt;div class="py-2"&gt;&lt;a class="dropdown-item" href="#!"&gt;Editar&lt;/a&gt;&lt;a class="dropdown-item text-danger" href="#!"&gt;Excluir&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Tabela ativa</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use .table-active para destacar uma linha ou célula.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-fde92b2f-3e2b-4e8a-9ce5-b64cfcbc879f" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-fde92b2f-3e2b-4e8a-9ce5-b64cfcbc879f" data-bs-toggle="pill" id="tab-dom-fde92b2f-3e2b-4e8a-9ce5-b64cfcbc879f" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-962378b3-f6a6-445c-acdc-49f42aa70b60" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-962378b3-f6a6-445c-acdc-49f42aa70b60" data-bs-toggle="pill" id="tab-dom-962378b3-f6a6-445c-acdc-49f42aa70b60" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-fde92b2f-3e2b-4e8a-9ce5-b64cfcbc879f" class="tab-pane preview-tab-pane active" id="dom-fde92b2f-3e2b-4e8a-9ce5-b64cfcbc879f" role="tabpanel">
+<div class="table-responsive scrollbar">
+<table class="table table-bordered">
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+<th class="text-end" scope="col">Ações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr class="table-active">
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td>Antony Hopkins</td>
+<td class="table-active">antony@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+<td class="text-end">
+<div><button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"><span class="text-500 fas fa-edit"></span></button>
+<button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"><span class="text-500 fas fa-trash-alt"></span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tab-dom-962378b3-f6a6-445c-acdc-49f42aa70b60" class="tab-pane code-tab-pane" id="dom-962378b3-f6a6-445c-acdc-49f42aa70b60" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="table-responsive scrollbar"&gt;
+&lt;table class="table table-bordered"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;th class="text-end" scope="col"&gt;Ações&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="table-active"&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td class="table-active"&gt;antony@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;td class="text-end"&gt;
+&lt;div&gt;&lt;button class="btn btn-link p-0" data-bs-placement="top" data-bs-toggle="tooltip" title="Editar" type="button"&gt;&lt;span class="text-500 fas fa-edit"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class="btn btn-link p-0 ms-2" data-bs-placement="top" data-bs-toggle="tooltip" title="Excluir" type="button"&gt;&lt;span class="text-500 fas fa-trash-alt"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card h-100">
+<div class="card-header border-bottom">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Variantes</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use classes contextuais para colorir tabelas, linhas ou células.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-f24426a5-201c-45ca-b5ca-28cbe55baf00" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-f24426a5-201c-45ca-b5ca-28cbe55baf00" data-bs-toggle="pill" id="tab-dom-f24426a5-201c-45ca-b5ca-28cbe55baf00" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-48dbd3f7-e792-4482-8eed-7ad6510e5ab4" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-48dbd3f7-e792-4482-8eed-7ad6510e5ab4" data-bs-toggle="pill" id="tab-dom-48dbd3f7-e792-4482-8eed-7ad6510e5ab4" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-f24426a5-201c-45ca-b5ca-28cbe55baf00" class="tab-pane preview-tab-pane active" id="dom-f24426a5-201c-45ca-b5ca-28cbe55baf00" role="tabpanel">
+<table class="table">
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="table-primary">
+<td>Ricky Antony</td>
+<td>ricky@exemplo.test</td>
+</tr>
+<tr class="table-secondary">
+<td>Emma Watson</td>
+<td>emma@exemplo.test</td>
+</tr>
+<tr class="table-success">
+<td>Rowen Atkinson</td>
+<td>rown@exemplo.test</td>
+</tr>
+<tr class="table-danger">
+<td>Antony Hopkins</td>
+<td>antony@exemplo.test</td>
+</tr>
+<tr class="table-warning">
+<td>Jennifer Schramm</td>
+<td>jennifer@exemplo.test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-labelledby="tab-dom-48dbd3f7-e792-4482-8eed-7ad6510e5ab4" class="tab-pane code-tab-pane" id="dom-48dbd3f7-e792-4482-8eed-7ad6510e5ab4" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;table class="table"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr class="table-primary"&gt;
+&lt;td&gt;Ricky Antony&lt;/td&gt;
+&lt;td&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="table-secondary"&gt;
+&lt;td&gt;Emma Watson&lt;/td&gt;
+&lt;td&gt;emma@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="table-success"&gt;
+&lt;td&gt;Rowen Atkinson&lt;/td&gt;
+&lt;td&gt;rown@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="table-danger"&gt;
+&lt;td&gt;Antony Hopkins&lt;/td&gt;
+&lt;td&gt;antony@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="table-warning"&gt;
+&lt;td&gt;Jennifer Schramm&lt;/td&gt;
+&lt;td&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header border-bottom">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Tabela responsiva</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use .table-responsive para permitir rolagem horizontal. Os sufixos sm, md, lg, xl e xxl limitam o comportamento por tamanho de tela.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-c022e04d-9e3c-4dd0-8986-5880ec4138a0" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-c022e04d-9e3c-4dd0-8986-5880ec4138a0" data-bs-toggle="pill" id="tab-dom-c022e04d-9e3c-4dd0-8986-5880ec4138a0" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-272a6318-9c41-4e96-8773-8c8c1c307387" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-272a6318-9c41-4e96-8773-8c8c1c307387" data-bs-toggle="pill" id="tab-dom-272a6318-9c41-4e96-8773-8c8c1c307387" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body pt-0">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-c022e04d-9e3c-4dd0-8986-5880ec4138a0" class="tab-pane preview-tab-pane active" id="dom-c022e04d-9e3c-4dd0-8986-5880ec4138a0" role="tabpanel">
+<div class="table-responsive scrollbar">
+<table class="table table-hover table-striped overflow-hidden">
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">E-mail</th>
+<th scope="col">Telefone</th>
+<th scope="col">Endereço</th>
+<th scope="col">Situação</th>
+<th class="text-end" scope="col">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="align-middle">
+<td class="text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/>
+</div>
+<div class="ms-2">Ricky Antony</div>
+</div>
+</td>
+<td class="text-nowrap">ricky@exemplo.test</td>
+<td class="text-nowrap">(201) 200-1851</td>
+<td class="text-nowrap">2392 Main Avenue, Penasauka</td>
+<td><span class="badge badge rounded-pill d-block p-2 badge-subtle-success">Concluído<span class="ms-1 fas fa-check" data-fa-transform="shrink-2"></span></span></td>
+<td class="text-end">$99</td>
+</tr>
+<tr class="align-middle">
+<td class="text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/13.jpg"/>
+</div>
+<div class="ms-2">Emma Watson</div>
+</div>
+</td>
+<td class="text-nowrap">emma@exemplo.test</td>
+<td class="text-nowrap">(212) 228-8403</td>
+<td class="text-nowrap">2289 5th Avenue, New York</td>
+<td><span class="badge badge rounded-pill d-block p-2 badge-subtle-success">Concluído<span class="ms-1 fas fa-check" data-fa-transform="shrink-2"></span></span></td>
+<td class="text-end">$199</td>
+</tr>
+<tr class="align-middle">
+<td class="text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<div class="avatar-name rounded-circle"><span>RA</span></div>
+</div>
+<div class="ms-2">Rowen Atkinson</div>
+</div>
+</td>
+<td class="text-nowrap">rown@exemplo.test</td>
+<td class="text-nowrap">(201) 200-1851</td>
+<td class="text-nowrap">112 Bostwick Avenue, Jersey City</td>
+<td><span class="badge badge rounded-pill d-block p-2 badge-subtle-primary">Em processamento<span class="ms-1 fas fa-redo" data-fa-transform="shrink-2"></span></span></td>
+<td class="text-end">$755</td>
+</tr>
+<tr class="align-middle">
+<td class="text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/>
+</div>
+<div class="ms-2">Antony Hopkins</div>
+</div>
+</td>
+<td class="text-nowrap">antony@exemplo.test</td>
+<td class="text-nowrap">(901) 324-3127</td>
+<td class="text-nowrap">3448 Ile De France St #242</td>
+<td><span class="badge badge rounded-pill d-block p-2 badge-subtle-secondary">Em espera<span class="ms-1 fas fa-ban" data-fa-transform="shrink-2"></span></span></td>
+<td class="text-end">$50</td>
+</tr>
+<tr class="align-middle">
+<td class="text-nowrap">
+<div class="d-flex align-items-center">
+<div class="avatar avatar-xl">
+<img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/>
+</div>
+<div class="ms-2">Jennifer Schramm</div>
+</div>
+</td>
+<td class="text-nowrap">jennifer@exemplo.test</td>
+<td class="text-nowrap">(828) 382-9631</td>
+<td class="text-nowrap">659 Hannah Street, Charlotte</td>
+<td><span class="badge badge rounded-pill d-block p-2 badge-subtle-warning">Pendente<span class="ms-1 fas fa-stream" data-fa-transform="shrink-2"></span></span></td>
+<td class="text-end">$150</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tab-dom-272a6318-9c41-4e96-8773-8c8c1c307387" class="tab-pane code-tab-pane" id="dom-272a6318-9c41-4e96-8773-8c8c1c307387" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="table-responsive scrollbar"&gt;
+&lt;table class="table table-hover table-striped overflow-hidden"&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th scope="col"&gt;Nome&lt;/th&gt;
+&lt;th scope="col"&gt;E-mail&lt;/th&gt;
+&lt;th scope="col"&gt;Telefone&lt;/th&gt;
+&lt;th scope="col"&gt;Endereço&lt;/th&gt;
+&lt;th scope="col"&gt;Situação&lt;/th&gt;
+&lt;th class="text-end" scope="col"&gt;Valor&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr class="align-middle"&gt;
+&lt;td class="text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/4.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Ricky Antony&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;ricky@exemplo.test&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;(201) 200-1851&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;2392 Main Avenue, Penasauka&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge rounded-pill d-block p-2 badge-subtle-success"&gt;Concluído&lt;span class="ms-1 fas fa-check" data-fa-transform="shrink-2"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+&lt;td class="text-end"&gt;$99&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="align-middle"&gt;
+&lt;td class="text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/13.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Emma Watson&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;emma@exemplo.test&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;(212) 228-8403&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;2289 5th Avenue, New York&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge rounded-pill d-block p-2 badge-subtle-success"&gt;Concluído&lt;span class="ms-1 fas fa-check" data-fa-transform="shrink-2"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+&lt;td class="text-end"&gt;$199&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="align-middle"&gt;
+&lt;td class="text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;div class="avatar-name rounded-circle"&gt;&lt;span&gt;RA&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Rowen Atkinson&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;rown@exemplo.test&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;(201) 200-1851&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;112 Bostwick Avenue, Jersey City&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge rounded-pill d-block p-2 badge-subtle-primary"&gt;Em processamento&lt;span class="ms-1 fas fa-redo" data-fa-transform="shrink-2"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+&lt;td class="text-end"&gt;$755&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="align-middle"&gt;
+&lt;td class="text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/2.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Antony Hopkins&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;antony@exemplo.test&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;(901) 324-3127&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;3448 Ile De France St #242&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge rounded-pill d-block p-2 badge-subtle-secondary"&gt;Em espera&lt;span class="ms-1 fas fa-ban" data-fa-transform="shrink-2"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+&lt;td class="text-end"&gt;$50&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr class="align-middle"&gt;
+&lt;td class="text-nowrap"&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;div class="avatar avatar-xl"&gt;
+&lt;img alt="" class="rounded-circle" src="assets/img/team/3.jpg"/&gt;
+&lt;/div&gt;
+&lt;div class="ms-2"&gt;Jennifer Schramm&lt;/div&gt;
+&lt;/div&gt;
+&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;jennifer@exemplo.test&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;(828) 382-9631&lt;/td&gt;
+&lt;td class="text-nowrap"&gt;659 Hannah Street, Charlotte&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge rounded-pill d-block p-2 badge-subtle-warning"&gt;Pendente&lt;span class="ms-1 fas fa-stream" data-fa-transform="shrink-2"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+&lt;td class="text-end"&gt;$150&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-tables-charts.js"></script>
+</body>
+</html>

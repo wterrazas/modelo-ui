@@ -322,3 +322,9 @@ A suíte Chromium da biblioteca registrou 363 verificações aprovadas, incluind
 
 - [Modelo Banpará UI no Sites do workspace ativo](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/#/campos)
 - [Painel de andamento no Sites do workspace ativo](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/)
+
+## Menus Tabelas e Gráficos
+
+As 15 rotas canônicas dos dois menus incorporam as demonstrações autorizadas e localizadas. Use `#/local-…` para os laboratórios anteriores. **Data Grid** passou a aparecer como **Grade de dados**. Os exemplos ECharts usam `src/falcon-widgets/charts-echarts-examples.js`, o tema compartilhado e os dados locais dos mapas.
+
+A [revisão de Tabelas e Gráficos](../reports/tabelas-graficos-referencia.md) registra os fluxos exercitados e a cobertura que segue aberta.

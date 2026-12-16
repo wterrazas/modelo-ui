@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Gráfico com Apache ECharts · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-tables-charts.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app tables-charts-reference" data-app-route="echarts-guia">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Como usar</h3>
+<p class="mb-0">Biblioteca de gráficos interativos e visualização de dados para o navegador.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://echarts.apache.org/en/option.html#title" target="_blank">Documentação do ECharts<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"> <pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/echarts/echarts.min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Primeiros passos</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<h5 class="mb-3">Em um fluxo com Gulp</h5>
+<p>Monte um gráfico com ECharts seguindo os passos abaixo.</p>
+<ul>
+<li>Adicione um elemento HTML com uma classe exclusiva.<pre class="scrollbar mt-2"><code class="language-html">&lt;div class="echart-bar-top-products" data-echart-responsive="true"&gt;&lt;/div&gt;</code></pre></li>
+<li>Defina a altura do gráfico em CSS.</li>
+<li>Crie uma função que inicialize o gráfico com o seletor e as opções escolhidas.</li>
+<li>Importe e chame a função no ponto de entrada do tema.</li>
+</ul>
+<h5 class="mt-5 mb-3">Em um fluxo sem Gulp </h5>
+<p>Se o fluxo dispensa Gulp, inicialize diretamente no JavaScript.</p>
+<ul>
+<li>Adicione um elemento HTML com uma classe exclusiva.<pre class="scrollbar mt-2"><code class="language-html">&lt;div class="echart-bar-top-products" data-echart-responsive="true"&gt;&lt;/div&gt;</code></pre></li>
+<li>Defina a altura do gráfico em CSS.</li>
+<li>Crie uma função de inicialização e passe as opções do gráfico. Consulte os exemplos no módulo de gráficos.</li>
+<li>Chame a função criada no passo anterior.</li>
+</ul>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Responsividade</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<p class="mb-0">Adicione data-echart-responsive="true" ao elemento para ajustar o gráfico à largura do contêiner.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico em abas</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Para mostrar um gráfico dentro de uma aba do Bootstrap, siga estes passos.</p>
+<ul>
+<li>Adicione data-tab-has-echarts ao elemento de navegação.</li>
+<li>Adicione data-echart-tab ao elemento do gráfico.</li>
+</ul>
+<p>A mesma estrutura aceita vários gráficos e várias abas.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-cc577336-bdfc-4ffd-88a3-3763029abf26" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-cc577336-bdfc-4ffd-88a3-3763029abf26" data-bs-toggle="pill" id="tab-dom-cc577336-bdfc-4ffd-88a3-3763029abf26" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-7f883a58-6f5f-4ee9-a881-f93906a159fc" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-7f883a58-6f5f-4ee9-a881-f93906a159fc" data-bs-toggle="pill" id="tab-dom-7f883a58-6f5f-4ee9-a881-f93906a159fc" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-cc577336-bdfc-4ffd-88a3-3763029abf26" class="tab-pane preview-tab-pane active" id="dom-cc577336-bdfc-4ffd-88a3-3763029abf26" role="tabpanel">
+<ul class="nav nav-tabs mb-3" data-tab-has-echarts="data-tab-has-echarts" id="echart-tab-example" role="tablist">
+<li class="nav-item" role="presentation"><button aria-controls="bar-chart" aria-selected="true" class="nav-link active" data-bs-target="#bar-chart" data-bs-toggle="pill" id="bar-chart-tab" role="tab" type="button">Gráfico de barras</button></li>
+<li class="nav-item" role="presentation"><button aria-controls="line-charts" aria-selected="false" class="nav-link" data-bs-target="#line-charts" data-bs-toggle="pill" id="line-charts-tab" role="tab" type="button">Gráfico de linhas</button></li>
+</ul>
+<div class="tab-content" id="echart-tab-example-content">
+<div aria-labelledby="bar-chart-tab" class="tab-pane fade show active" id="bar-chart" role="tabpanel">
+<div class="echart-bar-top-products" data-echart-responsive="true" data-echart-tab="data-echart-tab"></div>
+</div>
+<div aria-labelledby="line-charts-tab" class="tab-pane fade" id="line-charts" role="tabpanel">
+<div class="echart-line-total-sales" data-echart-responsive="true" data-echart-tab="data-echart-tab"></div>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-7f883a58-6f5f-4ee9-a881-f93906a159fc" class="tab-pane code-tab-pane" id="dom-7f883a58-6f5f-4ee9-a881-f93906a159fc" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;ul class="nav nav-tabs mb-3" data-tab-has-echarts="data-tab-has-echarts" id="echart-tab-example" role="tablist"&gt;
+&lt;li class="nav-item" role="presentation"&gt;&lt;button aria-controls="bar-chart" aria-selected="true" class="nav-link active" data-bs-target="#bar-chart" data-bs-toggle="pill" id="bar-chart-tab" role="tab" type="button"&gt;Gráfico de barras&lt;/button&gt;&lt;/li&gt;
+&lt;li class="nav-item" role="presentation"&gt;&lt;button aria-controls="line-charts" aria-selected="false" class="nav-link" data-bs-target="#line-charts" data-bs-toggle="pill" id="line-charts-tab" role="tab" type="button"&gt;Gráfico de linhas&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="tab-content" id="echart-tab-example-content"&gt;
+&lt;div aria-labelledby="bar-chart-tab" class="tab-pane fade show active" id="bar-chart" role="tabpanel"&gt;
+&lt;div class="echart-bar-top-products" data-echart-responsive="true" data-echart-tab="data-echart-tab"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div aria-labelledby="line-charts-tab" class="tab-pane fade" id="line-charts" role="tabpanel"&gt;
+&lt;div class="echart-line-total-sales" data-echart-responsive="true" data-echart-tab="data-echart-tab"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="../vendor/echarts.min.js"></script>
+<script src="../vendor/echarts-pt-br.js"></script>
+<script src="dayjs.js"></script>
+<script src="charts-dayjs-pt-br.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-tables-charts.js"></script>
+</body>
+</html>

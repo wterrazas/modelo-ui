@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>D3.js · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-tables-charts.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app tables-charts-reference" data-app-route="d3">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>D3.js</h3>
+<p class="mb-0">O Modelo UI usa D3.js para construir visualizações a partir de dados.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://github.com/d3/d3/wiki" target="_blank">Documentação do D3.js<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"> <pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/d3/d3.min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+<div class="row">
+<div class="col">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Bolhas agrupadas</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-9a4f28bc-3cc4-4607-91ec-fbb63373e000" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-9a4f28bc-3cc4-4607-91ec-fbb63373e000" data-bs-toggle="pill" id="tab-dom-9a4f28bc-3cc4-4607-91ec-fbb63373e000" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-5b2ae620-9bca-4b73-a520-fdf375d94ec3" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-5b2ae620-9bca-4b73-a520-fdf375d94ec3" data-bs-toggle="pill" id="tab-dom-5b2ae620-9bca-4b73-a520-fdf375d94ec3" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-9a4f28bc-3cc4-4607-91ec-fbb63373e000" class="tab-pane preview-tab-pane active" id="dom-9a4f28bc-3cc4-4607-91ec-fbb63373e000" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/d3/d3-packed-bubble.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js-->
+<div class="d3-packed-bubble-chart"><svg class="d3-packed-bubble-svg"></svg>
+<div class="d3-packed-bubble-tooltip pe-none position-fixed py-1 px-2 rounded">
+<div class="d-flex align-items-center fs-10">
+<span class="dot d3-tooltip-dot"></span>
+<span class="fw-semi-bold d3-tooltip-name pe-2"></span>
+<span class="fw-semi-bold d3-tooltip-value"></span>
+</div>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-5b2ae620-9bca-4b73-a520-fdf375d94ec3" class="tab-pane code-tab-pane" id="dom-5b2ae620-9bca-4b73-a520-fdf375d94ec3" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/d3/d3-packed-bubble.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;
+&lt;div class="d3-packed-bubble-chart"&gt;&lt;svg class="d3-packed-bubble-svg"&gt;&lt;/svg&gt;
+&lt;div class="d3-packed-bubble-tooltip pe-none position-fixed py-1 px-2 rounded"&gt;
+&lt;div class="d-flex align-items-center fs-10"&gt;
+&lt;span class="dot d3-tooltip-dot"&gt;&lt;/span&gt;
+&lt;span class="fw-semi-bold d3-tooltip-name pe-2"&gt;&lt;/span&gt;
+&lt;span class="fw-semi-bold d3-tooltip-value"&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="../vendor/d3.min.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-tables-charts.js"></script>
+</body>
+</html>

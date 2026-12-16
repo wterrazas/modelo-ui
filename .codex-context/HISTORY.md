@@ -269,3 +269,7 @@ Foram alinhados o cabeçalho, o painel e os menus em colunas dos quatro layouts 
 ## Formulários na biblioteca
 
 As rotas de Formulários passaram a apresentar as demonstrações da referência autorizada com o padrão do Modelo UI. O assistente de formulários ganhou rota própria para preservar seus quatro exemplos e o assistente de autenticação. As demonstrações anteriores ficaram acessíveis por `#/local-`.
+
+## Tabelas e Gráficos na biblioteca
+
+As três páginas de Tabelas e as doze de Gráficos passaram a abrir as demonstrações da referência autorizada na estrutura do Modelo UI. Os laboratórios anteriores ficaram disponíveis nas rotas locais. A localização incluiu listas, ações, controles, nomes de séries e o formato de apresentação dos dados fictícios dos pedidos.

@@ -190,7 +190,7 @@
       {"label": "Menu vertical", "route": "#/nav-vertical"},
       {"label": "Menu horizontal", "route": "#/nav-superior"},
       {"heading": "Tabelas"},
-      {"label": "Tabelas básicas", "route": "#/tabelas"},
+      {"label": "Grade de dados", "route": "#/tabelas"},
       {"label": "Tabelas avançadas", "route": "#/tabela-avancada"},
       {"label": "Seleção em lote", "route": "#/selecao-em-lote"},
       {"heading": "Gráficos"},

@@ -900,7 +900,7 @@ var advanceAjaxTableInit = function advanceAjaxTableInit() {
           status = values.status,
           badge = values.badge,
           amount = values.amount;
-        return "\n          <tr class=\"btn-reveal-trigger\">\n            <td class=\"order py-2 align-middle white-space-nowrap\">\n              <a href=\"https://prium.github.io/falcon/v3.16.0/app/e-commerce/orders/order-details.html\">\n                <strong>".concat(orderId, "</strong>\n              </a>\n              by\n              <strong>").concat(name, "</strong>\n              <br />\n              <a href=\"mailto:").concat(email, "\">").concat(email, "</a>\n            </td>\n            <td class=\"py-2 align-middle\">\n              ").concat(date, "\n            </td>\n            <td class=\"py-2 align-middle white-space-nowrap\">\n              ").concat(address, "\n              <p class=\"mb-0 text-500\">").concat(shippingType, "</p>\n            </td>\n            <td class=\"py-2 align-middle text-center fs-9 white-space-nowrap\">\n              <span class=\"badge rounded-pill d-block badge-subtle-").concat(badge.type, "\">\n                ").concat(status, "\n                <span class=\"ms-1 ").concat(badge.icon, "\" data-fa-transform=\"shrink-2\"></span>\n              </span>\n            </td>\n            <td class=\"py-2 align-middle text-end fs-9 fw-medium\">\n              ").concat(amount, "\n            </td>\n            <td class=\"py-2 align-middle white-space-nowrap text-end\">\n              <div class=\"dropstart font-sans-serif position-static d-inline-block\">\n                <button class=\"btn btn-link text-600 btn-sm dropdown-toggle btn-reveal\" type='button' id=\"order-dropdown-").concat(id, "\" data-bs-toggle=\"dropdown\" data-boundary=\"window\" aria-haspopup=\"true\" aria-expanded=\"false\" data-bs-reference=\"parent\">\n                  <span class=\"fas fa-ellipsis-h fs-10\"></span>\n                </button>\n                <div class=\"dropdown-menu dropdown-menu-end border py-2\" aria-labelledby=\"order-dropdown-").concat(id, "\">\n                  <a href=\"#!\" class=\"dropdown-item\">View</a>\n                  <a href=\"#!\" class=\"dropdown-item\">Edit</a>\n                  <a href=\"#!\" class=\"dropdown-item\">Refund</a>\n                  <div class\"dropdown-divider\"></div>\n                  <a href=\"#!\" class=\"dropdown-item text-warning\">Archive</a>\n                  <a href=\"#!\" class=\"dropdown-item text-warning\">Archive</a>\n                </div>\n              </div>\n            </td>\n          </tr>\n        ");
+        return "\n          <tr class=\"btn-reveal-trigger\">\n            <td class=\"order py-2 align-middle white-space-nowrap\">\n              <a href=\"../#/pedido\" target=\"_parent\">\n                <strong>".concat(orderId, "</strong>\n              </a>\n              por\n              <strong>").concat(name, "</strong>\n              <br />\n              <a href=\"mailto:").concat(email, "\">").concat(email, "</a>\n            </td>\n            <td class=\"py-2 align-middle\">\n              ").concat(date, "\n            </td>\n            <td class=\"py-2 align-middle white-space-nowrap\">\n              ").concat(address, "\n              <p class=\"mb-0 text-500\">").concat(shippingType, "</p>\n            </td>\n            <td class=\"py-2 align-middle text-center fs-9 white-space-nowrap\">\n              <span class=\"badge rounded-pill d-block badge-subtle-").concat(badge.type, "\">\n                ").concat(status, "\n                <span class=\"ms-1 ").concat(badge.icon, "\" data-fa-transform=\"shrink-2\"></span>\n              </span>\n            </td>\n            <td class=\"py-2 align-middle text-end fs-9 fw-medium\">\n              ").concat(amount, "\n            </td>\n            <td class=\"py-2 align-middle white-space-nowrap text-end\">\n              <div class=\"dropstart font-sans-serif position-static d-inline-block\">\n                <button class=\"btn btn-link text-600 btn-sm dropdown-toggle btn-reveal\" type='button' id=\"order-dropdown-").concat(id, "\" data-bs-toggle=\"dropdown\" data-boundary=\"window\" aria-haspopup=\"true\" aria-expanded=\"false\" data-bs-reference=\"parent\">\n                  <span class=\"fas fa-ellipsis-h fs-10\"></span>\n                </button>\n                <div class=\"dropdown-menu dropdown-menu-end border py-2\" aria-labelledby=\"order-dropdown-").concat(id, "\">\n                  <a href=\"#!\" class=\"dropdown-item\">Ver</a>\n                  <a href=\"#!\" class=\"dropdown-item\">Editar</a>\n                  <a href=\"#!\" class=\"dropdown-item\">Reembolsar</a>\n                  <div class=\"dropdown-divider\"></div>\n                  <a href=\"#!\" class=\"dropdown-item text-warning\">Arquivar</a>\n                  <a href=\"#!\" class=\"dropdown-item text-warning\">Arquivar</a>\n                </div>\n              </div>\n            </td>\n          </tr>\n        ");
       }
     };
     var paginationButtonNext = table.querySelector('[data-list-pagination="next"]');
@@ -1204,7 +1204,7 @@ var BulkSelect = /*#__PURE__*/function () {
   }]);
 }();
 function bulkSelectInit() {
-  var bulkSelects = document.querySelectorAll('[data-bulk-select');
+  var bulkSelects = document.querySelectorAll('[data-bulk-select]');
   if (bulkSelects.length) {
     bulkSelects.forEach(function (el) {
       var bulkSelect = new BulkSelect(el);
@@ -1217,8 +1217,7 @@ function bulkSelectInit() {
     var bulkSelectEl = document.getElementById('bulk-select-example');
     var bulkSelectInstance = window.BulkSelect.getInstance(bulkSelectEl);
     selectedRowsBtn.addEventListener('click', function () {
-      console.log(bulkSelectInstance);
-      selectedRows.innerHTML = JSON.stringify(bulkSelectInstance.getSelectedRows(), undefined, 2);
+      selectedRows.textContent = JSON.stringify(bulkSelectInstance.getSelectedRows(), undefined, 2);
     });
   }
 }
@@ -3213,7 +3212,7 @@ var listInit = function listInit() {
         var viewAll = el.querySelector('[data-list-view="*"]');
         var viewLess = el.querySelector('[data-list-view="less"]');
         var listInfo = el.querySelector('[data-list-info]');
-        var listFilters = document.querySelectorAll('[data-list-filter]');
+        var listFilters = el.querySelectorAll('[data-list-filter]');
         var list = new window.List(el, options);
 
         //-------fallback-----------
@@ -3318,7 +3317,7 @@ var listInit = function listInit() {
               });
               list.filter(function (item) {
                 return Object.keys(activeFilters).every(function (key) {
-                  var itemValue = item.values()[key].toLowerCase();
+                  var itemValue = String(item.values()[key] ?? "").toLowerCase();
                   return itemValue.includes(activeFilters[key]);
                 });
               });

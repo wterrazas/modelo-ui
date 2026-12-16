@@ -1,0 +1,29 @@
+.tables-charts-reference .card,
+.tables-charts-reference .tab-pane {
+  min-width: 0;
+}
+
+.tables-charts-reference pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tables-charts-reference .table-responsive:focus-visible {
+  outline: 2px solid var(--falcon-primary);
+  outline-offset: 2px;
+}
+
+.tables-charts-reference .d3-packed-bubble-svg {
+  width: 100%;
+  height: auto;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.tables-charts-reference .table td,
+.tables-charts-reference .table th {
+  vertical-align: middle;
+}
+
+.tables-charts-reference .table-responsive:has(.dropdown-menu.show) {
+  min-height: 10rem;
+}

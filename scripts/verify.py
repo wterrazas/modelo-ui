@@ -2985,7 +2985,10 @@ def e2e(browser):
     def catalog_reference_routes():
         check_reference_app(lambda tab, url: verify_catalog_routes(tab, url.removesuffix('#/'), registry))
 
-    check('Aplicativos Modelo UI: 87 páginas da referência', catalog_reference_routes)
+    check('Aplicativos Modelo UI: 102 páginas da referência', catalog_reference_routes)
+    from tables_charts_reference_checks import verify_tables_charts
+    check('Tabelas e Gráficos Modelo UI: 15 páginas nos dois tamanhos e temas',
+          lambda: check_reference_app(lambda tab, url: verify_tables_charts(tab, url.removesuffix('#/'))))
     from forms_reference_checks import verify_forms
     check('Formulários Modelo UI: 17 páginas em desktop e celular, nos dois temas',
           lambda: check_reference_app(lambda tab, url: verify_forms(tab, url.removesuffix('#/'))))

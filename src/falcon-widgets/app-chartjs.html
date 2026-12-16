@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Chart.js · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-tables-charts.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app tables-charts-reference" data-app-route="chartjs">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Chart.js</h3>
+<p class="mb-0">O Modelo UI usa Chart.js para apresentar gráficos interativos em canvas.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://chartjs.org/docs/latest/" rel="noopener" target="_blank">Documentação do Chart.js<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"> <pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/chart/chart.umd.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico de barras</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-0f69ab85-9fe9-421d-9e43-ecbc85312d71" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-0f69ab85-9fe9-421d-9e43-ecbc85312d71" data-bs-toggle="pill" id="tab-dom-0f69ab85-9fe9-421d-9e43-ecbc85312d71" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-6d239bba-bd9e-4fac-8d37-78864350542f" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-6d239bba-bd9e-4fac-8d37-78864350542f" data-bs-toggle="pill" id="tab-dom-6d239bba-bd9e-4fac-8d37-78864350542f" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-0f69ab85-9fe9-421d-9e43-ecbc85312d71" class="tab-pane preview-tab-pane active" id="dom-0f69ab85-9fe9-421d-9e43-ecbc85312d71" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-bar.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" height="1000" id="chartjs-bar-chart" width="1618"></canvas></div>
+<div aria-labelledby="tab-dom-6d239bba-bd9e-4fac-8d37-78864350542f" class="tab-pane code-tab-pane" id="dom-6d239bba-bd9e-4fac-8d37-78864350542f" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-bar.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" height="1000" id="chartjs-bar-chart" width="1618"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico de linhas</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-278ca093-75ff-4fb6-93b9-3648c47dd2d3" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-278ca093-75ff-4fb6-93b9-3648c47dd2d3" data-bs-toggle="pill" id="tab-dom-278ca093-75ff-4fb6-93b9-3648c47dd2d3" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-53cda37d-e5b2-4997-80fe-0cdea51bc45c" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-53cda37d-e5b2-4997-80fe-0cdea51bc45c" data-bs-toggle="pill" id="tab-dom-53cda37d-e5b2-4997-80fe-0cdea51bc45c" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-278ca093-75ff-4fb6-93b9-3648c47dd2d3" class="tab-pane preview-tab-pane active" id="dom-278ca093-75ff-4fb6-93b9-3648c47dd2d3" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-line.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" height="1000" id="chartjs-line-chart" width="1618"></canvas></div>
+<div aria-labelledby="tab-dom-53cda37d-e5b2-4997-80fe-0cdea51bc45c" class="tab-pane code-tab-pane" id="dom-53cda37d-e5b2-4997-80fe-0cdea51bc45c" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-line.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" height="1000" id="chartjs-line-chart" width="1618"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico de rosca</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-23097825-1d39-4f37-92db-1d7e8bcd16c8" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-23097825-1d39-4f37-92db-1d7e8bcd16c8" data-bs-toggle="pill" id="tab-dom-23097825-1d39-4f37-92db-1d7e8bcd16c8" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-85c84332-9e79-44f3-af78-8928de437e53" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-85c84332-9e79-44f3-af78-8928de437e53" data-bs-toggle="pill" id="tab-dom-85c84332-9e79-44f3-af78-8928de437e53" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-23097825-1d39-4f37-92db-1d7e8bcd16c8" class="tab-pane preview-tab-pane active" id="dom-23097825-1d39-4f37-92db-1d7e8bcd16c8" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-doughnut.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" id="chartjs-doughnut-chart" width="350"></canvas></div>
+<div aria-labelledby="tab-dom-85c84332-9e79-44f3-af78-8928de437e53" class="tab-pane code-tab-pane" id="dom-85c84332-9e79-44f3-af78-8928de437e53" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-doughnut.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" id="chartjs-doughnut-chart" width="350"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico de pizza</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-9bf713c9-82b7-4e84-abd8-6a63e5908c71" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-9bf713c9-82b7-4e84-abd8-6a63e5908c71" data-bs-toggle="pill" id="tab-dom-9bf713c9-82b7-4e84-abd8-6a63e5908c71" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-693778d9-dc34-4257-9287-7b35b36343a2" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-693778d9-dc34-4257-9287-7b35b36343a2" data-bs-toggle="pill" id="tab-dom-693778d9-dc34-4257-9287-7b35b36343a2" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-9bf713c9-82b7-4e84-abd8-6a63e5908c71" class="tab-pane preview-tab-pane active" id="dom-9bf713c9-82b7-4e84-abd8-6a63e5908c71" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-pie.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" id="chartjs-pie-chart" width="350"></canvas></div>
+<div aria-labelledby="tab-dom-693778d9-dc34-4257-9287-7b35b36343a2" class="tab-pane code-tab-pane" id="dom-693778d9-dc34-4257-9287-7b35b36343a2" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-pie.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" id="chartjs-pie-chart" width="350"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico polar</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-fbdf6e07-fd7a-4f54-89c6-413d47f2e182" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-fbdf6e07-fd7a-4f54-89c6-413d47f2e182" data-bs-toggle="pill" id="tab-dom-fbdf6e07-fd7a-4f54-89c6-413d47f2e182" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-4421ef73-4ca3-4fc5-a9a3-d7035a181942" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-4421ef73-4ca3-4fc5-a9a3-d7035a181942" data-bs-toggle="pill" id="tab-dom-4421ef73-4ca3-4fc5-a9a3-d7035a181942" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-fbdf6e07-fd7a-4f54-89c6-413d47f2e182" class="tab-pane preview-tab-pane active" id="dom-fbdf6e07-fd7a-4f54-89c6-413d47f2e182" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-polar.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" id="chartjs-polar-chart" width="350"></canvas></div>
+<div aria-labelledby="tab-dom-4421ef73-4ca3-4fc5-a9a3-d7035a181942" class="tab-pane code-tab-pane" id="dom-4421ef73-4ca3-4fc5-a9a3-d7035a181942" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-polar.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" id="chartjs-polar-chart" width="350"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico de radar</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-0f7b53b1-c0e3-4ecd-8aec-2dc1eda0293e" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-0f7b53b1-c0e3-4ecd-8aec-2dc1eda0293e" data-bs-toggle="pill" id="tab-dom-0f7b53b1-c0e3-4ecd-8aec-2dc1eda0293e" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-9d748f8a-b2bb-4d40-880a-9b57d9fbc15f" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-9d748f8a-b2bb-4d40-880a-9b57d9fbc15f" data-bs-toggle="pill" id="tab-dom-9d748f8a-b2bb-4d40-880a-9b57d9fbc15f" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-0f7b53b1-c0e3-4ecd-8aec-2dc1eda0293e" class="tab-pane preview-tab-pane active" id="dom-0f7b53b1-c0e3-4ecd-8aec-2dc1eda0293e" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-radar.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" id="chartjs-radar-chart" width="350"></canvas></div>
+<div aria-labelledby="tab-dom-9d748f8a-b2bb-4d40-880a-9b57d9fbc15f" class="tab-pane code-tab-pane" id="dom-9d748f8a-b2bb-4d40-880a-9b57d9fbc15f" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-radar.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" id="chartjs-radar-chart" width="350"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico de bolhas</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-aea1bec2-ae5a-4912-9f35-d288f059cc85" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-aea1bec2-ae5a-4912-9f35-d288f059cc85" data-bs-toggle="pill" id="tab-dom-aea1bec2-ae5a-4912-9f35-d288f059cc85" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-493934a9-b7c1-405a-906c-19cd45d4febd" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-493934a9-b7c1-405a-906c-19cd45d4febd" data-bs-toggle="pill" id="tab-dom-493934a9-b7c1-405a-906c-19cd45d4febd" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-aea1bec2-ae5a-4912-9f35-d288f059cc85" class="tab-pane preview-tab-pane active" id="dom-aea1bec2-ae5a-4912-9f35-d288f059cc85" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-bubble.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" height="200" id="chartjs-bubble-chart"></canvas></div>
+<div aria-labelledby="tab-dom-493934a9-b7c1-405a-906c-19cd45d4febd" class="tab-pane code-tab-pane" id="dom-493934a9-b7c1-405a-906c-19cd45d4febd" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-bubble.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" height="200" id="chartjs-bubble-chart"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico de dispersão</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-616dc442-013b-4781-b36c-4d57e2f2ee20" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-616dc442-013b-4781-b36c-4d57e2f2ee20" data-bs-toggle="pill" id="tab-dom-616dc442-013b-4781-b36c-4d57e2f2ee20" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-2a2b6b2f-fe7a-4b7e-b9ab-6f27dbf82976" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-2a2b6b2f-fe7a-4b7e-b9ab-6f27dbf82976" data-bs-toggle="pill" id="tab-dom-2a2b6b2f-fe7a-4b7e-b9ab-6f27dbf82976" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-616dc442-013b-4781-b36c-4d57e2f2ee20" class="tab-pane preview-tab-pane active" id="dom-616dc442-013b-4781-b36c-4d57e2f2ee20" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-scatter.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" height="200" id="chartjs-scatter-chart"></canvas></div>
+<div aria-labelledby="tab-dom-2a2b6b2f-fe7a-4b7e-b9ab-6f27dbf82976" class="tab-pane code-tab-pane" id="dom-2a2b6b2f-fe7a-4b7e-b9ab-6f27dbf82976" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-scatter.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" height="200" id="chartjs-scatter-chart"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3">
+<div class="col">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Gráfico combinado</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-14ba57c3-b784-40f6-a58d-f84611e2b53e" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-14ba57c3-b784-40f6-a58d-f84611e2b53e" data-bs-toggle="pill" id="tab-dom-14ba57c3-b784-40f6-a58d-f84611e2b53e" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-ddd0e4d0-2056-471f-8cdc-5fd5df9fbd9c" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-ddd0e4d0-2056-471f-8cdc-5fd5df9fbd9c" data-bs-toggle="pill" id="tab-dom-ddd0e4d0-2056-471f-8cdc-5fd5df9fbd9c" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-14ba57c3-b784-40f6-a58d-f84611e2b53e" class="tab-pane preview-tab-pane active" id="dom-14ba57c3-b784-40f6-a58d-f84611e2b53e" role="tabpanel"><!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-combo.js--><!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--><canvas class="max-w-100" height="500" id="chartjs-combo-chart" width="1618"></canvas></div>
+<div aria-labelledby="tab-dom-ddd0e4d0-2056-471f-8cdc-5fd5df9fbd9c" class="tab-pane code-tab-pane" id="dom-ddd0e4d0-2056-471f-8cdc-5fd5df9fbd9c" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;!-- Find the JS file for the following chart at: src/js/charts/chartjs/chart-combo.js--&gt;&lt;!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js--&gt;&lt;canvas class="max-w-100" height="500" id="chartjs-combo-chart" width="1618"&gt;&lt;/canvas&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="../vendor/chart.umd.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-tables-charts.js"></script>
+</body>
+</html>

@@ -69,6 +69,7 @@ const vendorAssets = {
   'chart.umd.js': 'chart.js/dist/chart.umd.min.js',
   'd3.min.js': 'd3/dist/d3.min.js',
   'echarts.min.js': 'echarts/dist/echarts.min.js',
+  'echarts-pt-br.js': 'echarts/i18n/langPT-br.js',
   'feather.min.js': 'feather-icons/dist/feather.min.js',
   'topojson.min.js':'topojson-client/dist/topojson-client.min.js',
   'countries.json':'world-atlas/countries-110m.json',

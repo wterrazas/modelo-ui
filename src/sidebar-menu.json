@@ -705,7 +705,7 @@
         "key": "tables",
         "items": [
           {
-            "label": "Data Grid",
+            "label": "Grade de dados",
             "source": "modules/tables/basic-tables.html",
             "route": "#/tabelas"
           },

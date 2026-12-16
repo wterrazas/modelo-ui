@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Seleção em lote · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-tables-charts.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app tables-charts-reference" data-app-route="selecao-em-lote">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Seleção em lote</h3>
+<p class="mb-0">Selecione várias linhas e exiba as ações em lote que se aplicam aos itens selecionados.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-body">
+<h5 class="mb-0" data-anchor="data-anchor">A seleção em lote reúne os seguintes elementos</h5>
+<ul class="mt-2 mb-0">
+<li>Use data-bulk-select na caixa de seleção principal.</li>
+<li>Informe os IDs dos elementos em body, actions e replacedElement.<pre class="scrollbar mt-2"><code class="language-html">&lt;input class="form-check-input" type="checkbox" data-bulk-select='{"body":"bulk-select-body","actions":"bulk-select-actions","replacedElement":"bulk-select-replace-element"}' /&gt;</code></pre></li>
+<li>Use body para identificar o contêiner das caixas com data-bulk-select-row.</li>
+<li>Use actions para identificar o contêiner das ações em lote.</li>
+<li>Use replacedElement para identificar o elemento que dá lugar às ações em lote.</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0">Exemplo</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-89b5a08b-76a9-43a0-9878-2cf3fec68e75" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-89b5a08b-76a9-43a0-9878-2cf3fec68e75" data-bs-toggle="pill" id="tab-dom-89b5a08b-76a9-43a0-9878-2cf3fec68e75" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-c72fa6a2-79ff-45d1-a24a-e8bf895f94bd" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-c72fa6a2-79ff-45d1-a24a-e8bf895f94bd" data-bs-toggle="pill" id="tab-dom-c72fa6a2-79ff-45d1-a24a-e8bf895f94bd" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body py-0 border-top">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-89b5a08b-76a9-43a0-9878-2cf3fec68e75" class="tab-pane preview-tab-pane active" id="dom-89b5a08b-76a9-43a0-9878-2cf3fec68e75" role="tabpanel">
+<div class="card shadow-none">
+<div class="card-body p-0 pb-3">
+<div class="d-flex align-items-center justify-content-end my-3">
+<div id="bulk-select-replace-element"><button class="btn btn-falcon-success btn-sm" type="button"><span class="fas fa-plus" data-fa-transform="shrink-3 down-2"></span><span class="ms-1">Novo</span></button></div>
+<div class="d-none ms-3" id="bulk-select-actions">
+<div class="d-flex"><select aria-label="Ações em lote" class="form-select form-select-sm">
+<option selected="selected">Ações em lote</option>
+<option value="Delete">Excluir</option>
+<option value="Archive">Arquivar</option>
+</select><button class="btn btn-falcon-danger btn-sm ms-2" type="button">Aplicar</button></div>
+</div>
+</div>
+<div class="table-responsive scrollbar">
+<table class="table mb-0">
+<thead class="bg-200">
+<tr>
+<th class="align-middle white-space-nowrap">
+<div class="form-check mb-0"><input aria-label="Selecionar todas as linhas" class="form-check-input" data-bulk-select='{"body":"bulk-select-body","actions":"bulk-select-actions","replacedElement":"bulk-select-replace-element"}' id="bulk-select-example" type="checkbox"/></div>
+</th>
+<th class="text-black dark__text-white align-middle">Nome</th>
+<th class="text-black dark__text-white align-middle">Nacionalidade </th>
+<th class="text-black dark__text-white align-middle">Gênero</th>
+<th class="text-black dark__text-white align-middle white-space-nowrap pe-3">Idade</th>
+</tr>
+</thead>
+<tbody id="bulk-select-body">
+<tr>
+<td class="align-middle white-space-nowrap">
+<div class="form-check mb-0"><input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":1,"name":"Kit Harington","nationality":"British","gender":"Male","age":32}' id="checkbox-1" type="checkbox"/></div>
+</td>
+<th class="align-middle">Kit Harington</th>
+<td class="align-middle">Britânica</td>
+<td class="align-middle">Masculino</td>
+<td class="align-middle white-space-nowrap text-end pe-3">32</td>
+</tr>
+<tr>
+<td class="align-middle white-space-nowrap">
+<div class="form-check mb-0"><input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":2,"name":"Emilia Clarke","nationality":"British","gender":"Female","age":32}' id="checkbox-2" type="checkbox"/></div>
+</td>
+<th class="align-middle">Emilia Clarke</th>
+<td class="align-middle">Britânica</td>
+<td class="align-middle">Feminino</td>
+<td class="align-middle white-space-nowrap text-end pe-3">32</td>
+</tr>
+<tr>
+<td class="align-middle white-space-nowrap">
+<div class="form-check mb-0"><input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":3,"name":"Peter Dinklage","nationality":"American","gender":"Male","age":49}' id="checkbox-3" type="checkbox"/></div>
+</td>
+<th class="align-middle">Peter Dinklage</th>
+<td class="align-middle">Estadunidense</td>
+<td class="align-middle">Masculino</td>
+<td class="align-middle white-space-nowrap text-end pe-3">49</td>
+</tr>
+<tr>
+<td class="align-middle white-space-nowrap">
+<div class="form-check mb-0"><input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":4,"name":"Sean Bean","nationality":"British","gender":"Male","age":59}' id="checkbox-4" type="checkbox"/></div>
+</td>
+<th class="align-middle">Sean Bean</th>
+<td class="align-middle">Britânica</td>
+<td class="align-middle">Masculino</td>
+<td class="align-middle white-space-nowrap text-end pe-3">59</td>
+</tr>
+<tr>
+<td class="align-middle white-space-nowrap">
+<div class="form-check mb-0"><input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":5,"name":"Maisie Williams","nationality":"British","gender":"Female","age":21}' id="checkbox-5" type="checkbox"/></div>
+</td>
+<th class="align-middle">Maisie Williams</th>
+<td class="align-middle">Britânica</td>
+<td class="align-middle">Feminino</td>
+<td class="align-middle white-space-nowrap text-end pe-3">21</td>
+</tr>
+<tr>
+<td class="align-middle white-space-nowrap">
+<div class="form-check mb-0"><input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":6,"name":"Sophie Turner","nationality":"British","gender":"Female","age":23}' id="checkbox-6" type="checkbox"/></div>
+</td>
+<th class="align-middle">Sophie Turner</th>
+<td class="align-middle">Britânica</td>
+<td class="align-middle">Feminino</td>
+<td class="align-middle white-space-nowrap text-end pe-3">23</td>
+</tr>
+</tbody>
+</table>
+<p class="mt-3 mb-2">Use o botão para consultar as linhas selecionadas.</p><button class="btn btn-warning" data-selected-rows="data-selected-rows">Consultar linhas selecionadas</button><pre id="selectedRows"></pre>
+</div>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-c72fa6a2-79ff-45d1-a24a-e8bf895f94bd" class="tab-pane code-tab-pane" id="dom-c72fa6a2-79ff-45d1-a24a-e8bf895f94bd" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="card shadow-none"&gt;
+&lt;div class="card-body p-0 pb-3"&gt;
+&lt;div class="d-flex align-items-center justify-content-end my-3"&gt;
+&lt;div id="bulk-select-replace-element"&gt;&lt;button class="btn btn-falcon-success btn-sm" type="button"&gt;&lt;span class="fas fa-plus" data-fa-transform="shrink-3 down-2"&gt;&lt;/span&gt;&lt;span class="ms-1"&gt;Novo&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class="d-none ms-3" id="bulk-select-actions"&gt;
+&lt;div class="d-flex"&gt;&lt;select aria-label="Ações em lote" class="form-select form-select-sm"&gt;
+&lt;option selected="selected"&gt;Ações em lote&lt;/option&gt;
+&lt;option value="Delete"&gt;Excluir&lt;/option&gt;
+&lt;option value="Archive"&gt;Arquivar&lt;/option&gt;
+&lt;/select&gt;&lt;button class="btn btn-falcon-danger btn-sm ms-2" type="button"&gt;Aplicar&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="table-responsive scrollbar"&gt;
+&lt;table class="table mb-0"&gt;
+&lt;thead class="bg-200"&gt;
+&lt;tr&gt;
+&lt;th class="align-middle white-space-nowrap"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input aria-label="Selecionar todas as linhas" class="form-check-input" data-bulk-select='{"body":"bulk-select-body","actions":"bulk-select-actions","replacedElement":"bulk-select-replace-element"}' id="bulk-select-example" type="checkbox"/&gt;&lt;/div&gt;
+&lt;/th&gt;
+&lt;th class="text-black dark__text-white align-middle"&gt;Nome&lt;/th&gt;
+&lt;th class="text-black dark__text-white align-middle"&gt;Nacionalidade &lt;/th&gt;
+&lt;th class="text-black dark__text-white align-middle"&gt;Gênero&lt;/th&gt;
+&lt;th class="text-black dark__text-white align-middle white-space-nowrap pe-3"&gt;Idade&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody id="bulk-select-body"&gt;
+&lt;tr&gt;
+&lt;td class="align-middle white-space-nowrap"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":1,"name":"Kit Harington","nationality":"British","gender":"Male","age":32}' id="checkbox-1" type="checkbox"/&gt;&lt;/div&gt;
+&lt;/td&gt;
+&lt;th class="align-middle"&gt;Kit Harington&lt;/th&gt;
+&lt;td class="align-middle"&gt;Britânica&lt;/td&gt;
+&lt;td class="align-middle"&gt;Masculino&lt;/td&gt;
+&lt;td class="align-middle white-space-nowrap text-end pe-3"&gt;32&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td class="align-middle white-space-nowrap"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":2,"name":"Emilia Clarke","nationality":"British","gender":"Female","age":32}' id="checkbox-2" type="checkbox"/&gt;&lt;/div&gt;
+&lt;/td&gt;
+&lt;th class="align-middle"&gt;Emilia Clarke&lt;/th&gt;
+&lt;td class="align-middle"&gt;Britânica&lt;/td&gt;
+&lt;td class="align-middle"&gt;Feminino&lt;/td&gt;
+&lt;td class="align-middle white-space-nowrap text-end pe-3"&gt;32&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td class="align-middle white-space-nowrap"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":3,"name":"Peter Dinklage","nationality":"American","gender":"Male","age":49}' id="checkbox-3" type="checkbox"/&gt;&lt;/div&gt;
+&lt;/td&gt;
+&lt;th class="align-middle"&gt;Peter Dinklage&lt;/th&gt;
+&lt;td class="align-middle"&gt;Estadunidense&lt;/td&gt;
+&lt;td class="align-middle"&gt;Masculino&lt;/td&gt;
+&lt;td class="align-middle white-space-nowrap text-end pe-3"&gt;49&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td class="align-middle white-space-nowrap"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":4,"name":"Sean Bean","nationality":"British","gender":"Male","age":59}' id="checkbox-4" type="checkbox"/&gt;&lt;/div&gt;
+&lt;/td&gt;
+&lt;th class="align-middle"&gt;Sean Bean&lt;/th&gt;
+&lt;td class="align-middle"&gt;Britânica&lt;/td&gt;
+&lt;td class="align-middle"&gt;Masculino&lt;/td&gt;
+&lt;td class="align-middle white-space-nowrap text-end pe-3"&gt;59&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td class="align-middle white-space-nowrap"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":5,"name":"Maisie Williams","nationality":"British","gender":"Female","age":21}' id="checkbox-5" type="checkbox"/&gt;&lt;/div&gt;
+&lt;/td&gt;
+&lt;th class="align-middle"&gt;Maisie Williams&lt;/th&gt;
+&lt;td class="align-middle"&gt;Britânica&lt;/td&gt;
+&lt;td class="align-middle"&gt;Feminino&lt;/td&gt;
+&lt;td class="align-middle white-space-nowrap text-end pe-3"&gt;21&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td class="align-middle white-space-nowrap"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input aria-label="Selecionar linha" class="form-check-input" data-bulk-select-row='{"id":6,"name":"Sophie Turner","nationality":"British","gender":"Female","age":23}' id="checkbox-6" type="checkbox"/&gt;&lt;/div&gt;
+&lt;/td&gt;
+&lt;th class="align-middle"&gt;Sophie Turner&lt;/th&gt;
+&lt;td class="align-middle"&gt;Britânica&lt;/td&gt;
+&lt;td class="align-middle"&gt;Feminino&lt;/td&gt;
+&lt;td class="align-middle white-space-nowrap text-end pe-3"&gt;23&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p class="mt-3 mb-2"&gt;Use o botão para consultar as linhas selecionadas.&lt;/p&gt;&lt;button class="btn btn-warning" data-selected-rows="data-selected-rows"&gt;Consultar linhas selecionadas&lt;/button&gt;&lt;pre id="selectedRows"&gt;&lt;/pre&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-tables-charts.js"></script>
+</body>
+</html>

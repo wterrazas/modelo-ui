@@ -194,10 +194,11 @@
   },
   {
     "id": "tabelas",
-    "title": "Data Grid",
+    "title": "Grade de dados",
     "group": "Biblioteca",
     "kind": "records",
-    "route": "#/tabelas"
+    "route": "#/tabelas",
+    "referenceApp": "app-tabelas"
   },
   {
     "id": "graficos",
@@ -817,7 +818,8 @@
     "type": "bar",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-barras"
+    "route": "#/grafico-barras",
+    "referenceApp": "app-grafico-barras"
   },
   {
     "id": "grafico-linhas",
@@ -825,7 +827,8 @@
     "type": "line",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-linhas"
+    "route": "#/grafico-linhas",
+    "referenceApp": "app-grafico-linhas"
   },
   {
     "id": "grafico-rosca",
@@ -833,7 +836,8 @@
     "type": "pie",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-rosca"
+    "route": "#/grafico-rosca",
+    "referenceApp": "app-grafico-rosca"
   },
   {
     "id": "grafico-dispersao",
@@ -841,7 +845,8 @@
     "type": "scatter",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-dispersao"
+    "route": "#/grafico-dispersao",
+    "referenceApp": "app-grafico-dispersao"
   },
   {
     "id": "grafico-radar",
@@ -849,7 +854,8 @@
     "type": "radar",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-radar"
+    "route": "#/grafico-radar",
+    "referenceApp": "app-grafico-radar"
   },
   {
     "id": "grafico-calor",
@@ -857,7 +863,8 @@
     "type": "heatmap",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-calor"
+    "route": "#/grafico-calor",
+    "referenceApp": "app-grafico-calor"
   },
   {
     "id": "grafico-velas",
@@ -865,7 +872,8 @@
     "type": "candlestick",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-velas"
+    "route": "#/grafico-velas",
+    "referenceApp": "app-grafico-velas"
   },
   {
     "id": "grafico-medidor",
@@ -873,7 +881,8 @@
     "type": "gauge",
     "kind": "chart-lab",
     "group": "Gráficos",
-    "route": "#/grafico-medidor"
+    "route": "#/grafico-medidor",
+    "referenceApp": "app-grafico-medidor"
   },
   {
     "id": "grafico-area",
@@ -1145,7 +1154,8 @@
     "kind": "records",
     "enhanced": true,
     "group": "Tabelas",
-    "route": "#/tabela-avancada"
+    "route": "#/tabela-avancada",
+    "referenceApp": "app-tabela-avancada"
   },
   {
     "id": "selecao-em-lote",
@@ -1153,7 +1163,8 @@
     "kind": "records",
     "enhanced": true,
     "group": "Tabelas",
-    "route": "#/selecao-em-lote"
+    "route": "#/selecao-em-lote",
+    "referenceApp": "app-selecao-em-lote"
   },
   {
     "id": "loja",
@@ -1809,28 +1820,32 @@
     "title": "Gráfico com Chart.js",
     "kind": "external-chart",
     "group": "Gráficos",
-    "route": "#/chartjs"
+    "route": "#/chartjs",
+    "referenceApp": "app-chartjs"
   },
   {
     "id": "d3",
     "title": "Gráfico com D3",
     "kind": "external-chart",
     "group": "Gráficos",
-    "route": "#/d3"
+    "route": "#/d3",
+    "referenceApp": "app-d3"
   },
   {
     "id": "echarts-guia",
     "title": "Gráfico com Apache ECharts",
     "kind": "external-chart",
     "group": "Gráficos",
-    "route": "#/echarts-guia"
+    "route": "#/echarts-guia",
+    "referenceApp": "app-echarts-guia"
   },
   {
     "id": "mapa-coropletico",
     "title": "Mapa coroplético",
     "kind": "external-chart",
     "group": "Gráficos",
-    "route": "#/mapa-coropletico"
+    "route": "#/mapa-coropletico",
+    "referenceApp": "app-mapa-coropletico"
   },
   {
     "id": "bootstrap-icons",

@@ -84,3 +84,7 @@ Os documentos de Erros e Diversos usam `app-navigation-pages.js` e `app-navigati
 Os documentos `app-*.html` de Formulários reúnem as demonstrações em ordem da referência autorizada. `app-forms.js` complementa a inicialização do tema com comportamento por teclado, validação local, localização e controle dos quatro assistentes. Os recursos específicos ficam em `forms-vendor/`. Consulte [as rotas e os fluxos verificados](../../reports/formularios-referencia.md).
 
 Inputmask, noUiSlider, rater-js, Emoji Mart, Prism e Lottie são distribuídos sob licença MIT. Os scripts são locais e os exemplos usam dados fictícios.
+
+## Menus Tabelas e Gráficos
+
+Os 15 documentos incorporados reutilizam List.js, Chart.js, D3.js e ECharts. O módulo `charts-echarts-examples.js` conserva os exemplos da referência autorizada e usa os utilitários do tema compartilhado. `app-tables-charts.js` inicializa as demonstrações Chart.js, D3.js e de tabelas, e `charts-usa.js` registra a geometria do mapa dos Estados Unidos. O [relatório da rodada](../../reports/tabelas-graficos-referencia.md) descreve a cobertura dos testes.
