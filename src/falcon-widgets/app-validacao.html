@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Validação de formulário · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="validacao">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Validação de formulário</h3>
+<p class="mb-0">Os exemplos combinam validação HTML5 com mensagens de erro e confirmação do Bootstrap.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/validation" target="_blank">Validação no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0" data-anchor="data-anchor">Estilos personalizados</h5>
+</div>
+<div class="card-body bg-body-tertiary">
+<p class="mb-0 mt-2">Desative as mensagens nativas para mostrar o feedback personalizado. Tente enviar o formulário para conferir os estados de erro e sucesso.</p>
+<p>Cores, bordas e ícones indicam o estado de validação. Os seletores podem exigir tratamento específico para ícones.</p>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplo com estilos personalizados</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-be46df91-ccf9-4eef-baa8-18a35b4f7ac2" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-be46df91-ccf9-4eef-baa8-18a35b4f7ac2" data-bs-toggle="pill" id="tab-dom-be46df91-ccf9-4eef-baa8-18a35b4f7ac2" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-9f243839-2b8d-4807-9714-e38b8f1eb3d6" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-9f243839-2b8d-4807-9714-e38b8f1eb3d6" data-bs-toggle="pill" id="tab-dom-9f243839-2b8d-4807-9714-e38b8f1eb3d6" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-be46df91-ccf9-4eef-baa8-18a35b4f7ac2" class="tab-pane preview-tab-pane active" id="dom-be46df91-ccf9-4eef-baa8-18a35b4f7ac2" role="tabpanel">
+<form class="row g-3 needs-validation" novalidate="">
+<div class="col-md-4"><label class="form-label" for="validationCustom01">Nome</label><input class="form-control" id="validationCustom01" required="" type="text" value="Marcos"/>
+<div class="valid-feedback">Tudo certo!</div>
+</div>
+<div class="col-md-4"><label class="form-label" for="validationCustom02">Sobrenome</label><input class="form-control" id="validationCustom02" required="" type="text" value="Costa"/>
+<div class="valid-feedback">Tudo certo!</div>
+</div>
+<div class="col-md-4"><label class="form-label" for="validationCustomUsername">Nome de usuário</label>
+<div class="input-group has-validation"><span class="input-group-text" id="inputGroupPrepend">@</span><input aria-describedby="inputGroupPrepend" class="form-control" id="validationCustomUsername" required="" type="text"/>
+<div class="invalid-feedback">Escolha um nome de usuário.</div>
+</div>
+</div>
+<div class="col-md-6"><label class="form-label" for="validationCustom03">Cidade</label><input class="form-control" id="validationCustom03" required="" type="text"/>
+<div class="invalid-feedback">Informe uma cidade válida.</div>
+</div>
+<div class="col-md-3"><label class="form-label" for="validationCustom04">Estado</label><select class="form-select" id="validationCustom04" required="">
+<option disabled="" selected="" value="">Escolha…</option>
+<option>...</option>
+</select>
+<div class="invalid-feedback">Selecione um estado válido.</div>
+</div>
+<div class="col-md-3"><label class="form-label" for="validationCustom05">CEP</label><input class="form-control" id="validationCustom05" required="" type="text"/>
+<div class="invalid-feedback">Informe um CEP válido.</div>
+</div>
+<div class="col-12">
+<div class="form-check"><input class="form-check-input" id="invalidCheck" required="" type="checkbox" value=""/><label class="form-check-label mb-0" for="invalidCheck">Aceito os termos e condições</label>
+<div class="invalid-feedback mt-0">Aceite os termos antes de enviar.</div>
+</div>
+</div>
+<div class="col-12"><button class="btn btn-primary" type="submit">Enviar formulário</button></div>
+</form>
+</div>
+<div aria-labelledby="tab-dom-9f243839-2b8d-4807-9714-e38b8f1eb3d6" class="tab-pane code-tab-pane" id="dom-9f243839-2b8d-4807-9714-e38b8f1eb3d6" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="row g-3 needs-validation" novalidate=""&gt;
+&lt;div class="col-md-4"&gt;&lt;label class="form-label" for="validationCustom01"&gt;Nome&lt;/label&gt;&lt;input class="form-control" id="validationCustom01" required="" type="text" value="Marcos"/&gt;
+&lt;div class="valid-feedback"&gt;Tudo certo!&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-4"&gt;&lt;label class="form-label" for="validationCustom02"&gt;Sobrenome&lt;/label&gt;&lt;input class="form-control" id="validationCustom02" required="" type="text" value="Costa"/&gt;
+&lt;div class="valid-feedback"&gt;Tudo certo!&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-4"&gt;&lt;label class="form-label" for="validationCustomUsername"&gt;Nome de usuário&lt;/label&gt;
+&lt;div class="input-group has-validation"&gt;&lt;span class="input-group-text" id="inputGroupPrepend"&gt;@&lt;/span&gt;&lt;input aria-describedby="inputGroupPrepend" class="form-control" id="validationCustomUsername" required="" type="text"/&gt;
+&lt;div class="invalid-feedback"&gt;Escolha um nome de usuário.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-6"&gt;&lt;label class="form-label" for="validationCustom03"&gt;Cidade&lt;/label&gt;&lt;input class="form-control" id="validationCustom03" required="" type="text"/&gt;
+&lt;div class="invalid-feedback"&gt;Informe uma cidade válida.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-3"&gt;&lt;label class="form-label" for="validationCustom04"&gt;Estado&lt;/label&gt;&lt;select class="form-select" id="validationCustom04" required=""&gt;
+&lt;option disabled="" selected="" value=""&gt;Escolha…&lt;/option&gt;
+&lt;option&gt;...&lt;/option&gt;
+&lt;/select&gt;
+&lt;div class="invalid-feedback"&gt;Selecione um estado válido.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-3"&gt;&lt;label class="form-label" for="validationCustom05"&gt;CEP&lt;/label&gt;&lt;input class="form-control" id="validationCustom05" required="" type="text"/&gt;
+&lt;div class="invalid-feedback"&gt;Informe um CEP válido.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-12"&gt;
+&lt;div class="form-check"&gt;&lt;input class="form-check-input" id="invalidCheck" required="" type="checkbox" value=""/&gt;&lt;label class="form-check-label mb-0" for="invalidCheck"&gt;Aceito os termos e condições&lt;/label&gt;
+&lt;div class="invalid-feedback mt-0"&gt;Aceite os termos antes de enviar.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;button class="btn btn-primary" type="submit"&gt;Enviar formulário&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Dicas flutuantes</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Posicione as dicas flutuantes junto ao campo. O contêiner da coluna serve de referência para posicionar as mensagens.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-c61a7a01-06af-4cb8-8631-eef57111228b" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-c61a7a01-06af-4cb8-8631-eef57111228b" data-bs-toggle="pill" id="tab-dom-c61a7a01-06af-4cb8-8631-eef57111228b" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-578de4e4-6d18-4e9f-81e3-1a088c923cd2" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-578de4e4-6d18-4e9f-81e3-1a088c923cd2" data-bs-toggle="pill" id="tab-dom-578de4e4-6d18-4e9f-81e3-1a088c923cd2" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-c61a7a01-06af-4cb8-8631-eef57111228b" class="tab-pane preview-tab-pane active" id="dom-c61a7a01-06af-4cb8-8631-eef57111228b" role="tabpanel">
+<form class="row g-3 needs-validation" novalidate="">
+<div class="col-md-4 position-relative"><label class="form-label" for="validationTooltip01">Nome</label><input class="form-control" id="validationTooltip01" required="" type="text" value="Marcos"/>
+<div class="valid-tooltip">Tudo certo!</div>
+</div>
+<div class="col-md-4 position-relative"><label class="form-label" for="validationTooltip02">Sobrenome</label><input class="form-control" id="validationTooltip02" required="" type="text" value="Costa"/>
+<div class="valid-tooltip">Tudo certo!</div>
+</div>
+<div class="col-md-4 position-relative"><label class="form-label" for="validationTooltipUsername">Nome de usuário</label>
+<div class="input-group"><span class="input-group-text" id="validationTooltipUsernamePrepend">@</span><input aria-describedby="validationTooltipUsernamePrepend" class="form-control" id="validationTooltipUsername" required="" type="text"/>
+<div class="invalid-tooltip">Escolha um nome de usuário válido e exclusivo.</div>
+</div>
+</div>
+<div class="col-md-6 position-relative"><label class="form-label" for="validationTooltip03">Cidade</label><input class="form-control" id="validationTooltip03" required="" type="text"/>
+<div class="invalid-tooltip">Informe uma cidade válida.</div>
+</div>
+<div class="col-md-3 position-relative"><label class="form-label" for="validationTooltip04">Estado</label><select class="form-select" id="validationTooltip04" required="">
+<option disabled="" selected="" value="">Escolha…</option>
+<option>...</option>
+</select>
+<div class="invalid-tooltip">Selecione um estado válido.</div>
+</div>
+<div class="col-md-3 position-relative"><label class="form-label" for="validationTooltip05">CEP</label><input class="form-control" id="validationTooltip05" required="" type="text"/>
+<div class="invalid-tooltip">Informe um CEP válido.</div>
+</div>
+<div class="col-12"><button class="btn btn-primary" type="submit">Enviar formulário</button></div>
+</form>
+</div>
+<div aria-labelledby="tab-dom-578de4e4-6d18-4e9f-81e3-1a088c923cd2" class="tab-pane code-tab-pane" id="dom-578de4e4-6d18-4e9f-81e3-1a088c923cd2" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="row g-3 needs-validation" novalidate=""&gt;
+&lt;div class="col-md-4 position-relative"&gt;&lt;label class="form-label" for="validationTooltip01"&gt;Nome&lt;/label&gt;&lt;input class="form-control" id="validationTooltip01" required="" type="text" value="Marcos"/&gt;
+&lt;div class="valid-tooltip"&gt;Tudo certo!&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-4 position-relative"&gt;&lt;label class="form-label" for="validationTooltip02"&gt;Sobrenome&lt;/label&gt;&lt;input class="form-control" id="validationTooltip02" required="" type="text" value="Costa"/&gt;
+&lt;div class="valid-tooltip"&gt;Tudo certo!&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-4 position-relative"&gt;&lt;label class="form-label" for="validationTooltipUsername"&gt;Nome de usuário&lt;/label&gt;
+&lt;div class="input-group"&gt;&lt;span class="input-group-text" id="validationTooltipUsernamePrepend"&gt;@&lt;/span&gt;&lt;input aria-describedby="validationTooltipUsernamePrepend" class="form-control" id="validationTooltipUsername" required="" type="text"/&gt;
+&lt;div class="invalid-tooltip"&gt;Escolha um nome de usuário válido e exclusivo.&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-6 position-relative"&gt;&lt;label class="form-label" for="validationTooltip03"&gt;Cidade&lt;/label&gt;&lt;input class="form-control" id="validationTooltip03" required="" type="text"/&gt;
+&lt;div class="invalid-tooltip"&gt;Informe uma cidade válida.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-3 position-relative"&gt;&lt;label class="form-label" for="validationTooltip04"&gt;Estado&lt;/label&gt;&lt;select class="form-select" id="validationTooltip04" required=""&gt;
+&lt;option disabled="" selected="" value=""&gt;Escolha…&lt;/option&gt;
+&lt;option&gt;...&lt;/option&gt;
+&lt;/select&gt;
+&lt;div class="invalid-tooltip"&gt;Selecione um estado válido.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-md-3 position-relative"&gt;&lt;label class="form-label" for="validationTooltip05"&gt;CEP&lt;/label&gt;&lt;input class="form-control" id="validationTooltip05" required="" type="text"/&gt;
+&lt;div class="invalid-tooltip"&gt;Informe um CEP válido.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;button class="btn btn-primary" type="submit"&gt;Enviar formulário&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

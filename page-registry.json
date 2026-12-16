@@ -315,56 +315,72 @@
     "title": "Controles de formulário",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/campos"
+    "route": "#/campos",
+    "referenceApp": "app-campos"
   },
   {
     "id": "marcacao",
     "title": "Checkboxes e rádios",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/marcacao"
+    "route": "#/marcacao",
+    "referenceApp": "app-marcacao"
   },
   {
     "id": "grupo-input",
     "title": "Grupos de entrada",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/grupo-input"
+    "route": "#/grupo-input",
+    "referenceApp": "app-grupo-input"
   },
   {
     "id": "layout-formulario",
     "title": "Layout de formulário",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/layout-formulario"
+    "route": "#/layout-formulario",
+    "referenceApp": "app-layout-formulario"
   },
   {
     "id": "faixa",
     "title": "Controle de faixa",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/faixa"
+    "route": "#/faixa",
+    "referenceApp": "app-faixa"
   },
   {
     "id": "selecao",
     "title": "Seleção simples",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/selecao"
+    "route": "#/selecao",
+    "referenceApp": "app-selecao"
   },
   {
     "id": "rotulo-flutuante",
     "title": "Rótulos flutuantes",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/rotulo-flutuante"
+    "route": "#/rotulo-flutuante",
+    "referenceApp": "app-rotulo-flutuante"
+  },
+  {
+    "id": "assistente-formularios",
+    "title": "Assistente",
+    "group": "Formulários",
+    "kind": "form",
+    "route": "#/assistente-formularios",
+    "referenceApp": "app-assistente-formularios"
   },
   {
     "id": "validacao",
     "title": "Validação de formulário",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/validacao"
+    "route": "#/validacao",
+    "referenceApp": "app-validacao"
   },
   {
     "id": "wizard",
@@ -379,56 +395,64 @@
     "title": "Seleção com busca",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/selecao-avancada"
+    "route": "#/selecao-avancada",
+    "referenceApp": "app-selecao-avancada"
   },
   {
     "id": "data",
     "title": "Seleção de datas",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/data"
+    "route": "#/data",
+    "referenceApp": "app-data"
   },
   {
     "id": "editor",
     "title": "Editor com formatação",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/editor"
+    "route": "#/editor",
+    "referenceApp": "app-editor"
   },
   {
     "id": "emoji",
     "title": "Seletor de emojis",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/emoji"
+    "route": "#/emoji",
+    "referenceApp": "app-emoji"
   },
   {
     "id": "arquivos",
     "title": "Seleção de arquivos",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/arquivos"
+    "route": "#/arquivos",
+    "referenceApp": "app-arquivos"
   },
   {
     "id": "mascara",
     "title": "Máscaras de entrada",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/mascara"
+    "route": "#/mascara",
+    "referenceApp": "app-mascara"
   },
   {
     "id": "faixa-dupla",
     "title": "Intervalo com dois limites",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/faixa-dupla"
+    "route": "#/faixa-dupla",
+    "referenceApp": "app-faixa-dupla"
   },
   {
     "id": "avaliacao",
     "title": "Avaliação por estrelas",
     "group": "Formulários",
     "kind": "form-lab",
-    "route": "#/avaliacao"
+    "route": "#/avaliacao",
+    "referenceApp": "app-avaliacao"
   },
   {
     "id": "alertas",

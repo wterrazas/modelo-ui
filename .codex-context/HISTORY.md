@@ -265,3 +265,7 @@ Foram incorporadas as páginas 404 e 500, associações, convites e privacidade.
 A seleção de layout passou a aplicar a variante ao site inteiro. Os quatro documentos aninhados deram lugar à navegação global e ao painel Padrão compartilhado.
 
 Foram alinhados o cabeçalho, o painel e os menus em colunas dos quatro layouts aos prints do Falcon 3.26.0. A estrutura global e os destinos em português seguem compartilhados com a biblioteca.
+
+## Formulários na biblioteca
+
+As rotas de Formulários passaram a apresentar as demonstrações da referência autorizada com o padrão do Modelo UI. O assistente de formulários ganhou rota própria para preservar seus quatro exemplos e o assistente de autenticação. As demonstrações anteriores ficaram acessíveis por `#/local-`.

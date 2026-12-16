@@ -1,0 +1,55 @@
+.forms-reference {
+  --falcon-font-sans-serif: "Segoe UI", Arial, sans-serif;
+  min-width: 0;
+}
+
+.forms-reference .card,
+.forms-reference .tab-pane {
+  min-width: 0;
+}
+
+.forms-reference code,
+.forms-reference a {
+  overflow-wrap: anywhere;
+}
+
+.forms-reference pre code {
+  overflow-wrap: normal;
+}
+
+.forms-reference pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.forms-reference .star-rating {
+  display: inline-block !important;
+}
+
+.forms-reference em-emoji-picker {
+  display: block;
+  max-width: 100%;
+  margin-top: .5rem;
+}
+
+.forms-reference em-emoji-picker[hidden] {
+  display: none;
+}
+
+.forms-reference .lottie {
+  width: min(100%, 8rem);
+}
+
+.forms-reference .preview-tab-pane:has(.flatpickr-input) {
+  min-height: 3rem;
+}
+
+@media (max-width: 575.98px) {
+  .flatpickr-calendar.predefinedRange {
+    max-width: 100%;
+  }
+}
+
+.forms-reference .star-rating .star-value {
+  background: url("assets/img/icons/star_on.svg") !important;
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Controle de faixa · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="faixa">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Controle de faixa</h3>
+<p class="mb-0">Os controles de faixa permitem escolher valores com mouse, toque e teclado.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/range" target="_blank">Controle de faixa no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Visão geral</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use os estilos de faixa do Bootstrap para aplicar a mesma apresentação aos controles.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-b2e00f6a-c0ef-487a-b2e2-423b98dddb70" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-b2e00f6a-c0ef-487a-b2e2-423b98dddb70" data-bs-toggle="pill" id="tab-dom-b2e00f6a-c0ef-487a-b2e2-423b98dddb70" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-2a777a11-dd72-4122-abde-0cc9b9326286" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-2a777a11-dd72-4122-abde-0cc9b9326286" data-bs-toggle="pill" id="tab-dom-2a777a11-dd72-4122-abde-0cc9b9326286" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-b2e00f6a-c0ef-487a-b2e2-423b98dddb70" class="tab-pane preview-tab-pane active" id="dom-b2e00f6a-c0ef-487a-b2e2-423b98dddb70" role="tabpanel"><label class="form-label" for="customRange1">Exemplo de faixa</label><input class="form-range" id="customRange1" type="range"/></div>
+<div aria-labelledby="tab-dom-2a777a11-dd72-4122-abde-0cc9b9326286" class="tab-pane code-tab-pane" id="dom-2a777a11-dd72-4122-abde-0cc9b9326286" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="customRange1"&gt;Exemplo de faixa&lt;/label&gt;&lt;input class="form-range" id="customRange1" type="range"/&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Mínimo e máximo</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Por padrão, as faixas vão de 0 a 100. Os atributos mínimo e máximo alteram esses limites.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-6e521eec-a0f8-49cd-ab48-f7cd16c2673b" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-6e521eec-a0f8-49cd-ab48-f7cd16c2673b" data-bs-toggle="pill" id="tab-dom-6e521eec-a0f8-49cd-ab48-f7cd16c2673b" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-453fa060-be06-4b09-a7e6-d336f4c6ce75" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-453fa060-be06-4b09-a7e6-d336f4c6ce75" data-bs-toggle="pill" id="tab-dom-453fa060-be06-4b09-a7e6-d336f4c6ce75" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-6e521eec-a0f8-49cd-ab48-f7cd16c2673b" class="tab-pane preview-tab-pane active" id="dom-6e521eec-a0f8-49cd-ab48-f7cd16c2673b" role="tabpanel"><label class="form-label" for="customRange2">Exemplo de faixa</label><input class="form-range" id="customRange2" max="5" min="0" type="range"/></div>
+<div aria-labelledby="tab-dom-453fa060-be06-4b09-a7e6-d336f4c6ce75" class="tab-pane code-tab-pane" id="dom-453fa060-be06-4b09-a7e6-d336f4c6ce75" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="customRange2"&gt;Exemplo de faixa&lt;/label&gt;&lt;input class="form-range" id="customRange2" max="5" min="0" type="range"/&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Incrementos</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">O incremento padrão é inteiro. O exemplo abaixo demonstra incrementos de meio ponto.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-d017dbea-855c-4164-ad62-f228c7d96f7a" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-d017dbea-855c-4164-ad62-f228c7d96f7a" data-bs-toggle="pill" id="tab-dom-d017dbea-855c-4164-ad62-f228c7d96f7a" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-0280f43d-8533-4294-82e8-1fce59c588ea" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-0280f43d-8533-4294-82e8-1fce59c588ea" data-bs-toggle="pill" id="tab-dom-0280f43d-8533-4294-82e8-1fce59c588ea" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-d017dbea-855c-4164-ad62-f228c7d96f7a" class="tab-pane preview-tab-pane active" id="dom-d017dbea-855c-4164-ad62-f228c7d96f7a" role="tabpanel"><label class="form-label" for="customRange3">Exemplo de faixa</label><input class="form-range" id="customRange3" max="5" min="0" step="0.5" type="range"/></div>
+<div aria-labelledby="tab-dom-0280f43d-8533-4294-82e8-1fce59c588ea" class="tab-pane code-tab-pane" id="dom-0280f43d-8533-4294-82e8-1fce59c588ea" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="customRange3"&gt;Exemplo de faixa&lt;/label&gt;&lt;input class="form-range" id="customRange3" max="5" min="0" step="0.5" type="range"/&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

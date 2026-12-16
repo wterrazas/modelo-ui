@@ -690,7 +690,7 @@
           {
             "label": "Assistente",
             "source": "modules/forms/wizard.html",
-            "route": "#/wizard"
+            "route": "#/assistente-formularios"
           },
           {
             "label": "Validação de formulário",

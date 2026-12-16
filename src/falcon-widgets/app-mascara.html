@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Máscaras de entrada · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="mascara">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Máscaras de entrada</h3>
+<p class="mb-0">O Modelo UI usa Inputmask para aplicar máscaras aos campos durante a edição.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://github.com/RobinHerbots/Inputmask" target="_blank">Documentação do Inputmask<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplos de máscaras</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-b0d06c9e-811f-40a5-941b-65dfecacd6bd" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-b0d06c9e-811f-40a5-941b-65dfecacd6bd" data-bs-toggle="pill" id="tab-dom-b0d06c9e-811f-40a5-941b-65dfecacd6bd" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-c127893c-7d20-4959-b665-53f73db0a523" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-c127893c-7d20-4959-b665-53f73db0a523" data-bs-toggle="pill" id="tab-dom-c127893c-7d20-4959-b665-53f73db0a523" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-b0d06c9e-811f-40a5-941b-65dfecacd6bd" class="tab-pane preview-tab-pane active" id="dom-b0d06c9e-811f-40a5-941b-65dfecacd6bd" role="tabpanel">
+<div class="mb-3"><label class="form-label" for="dateInputmask">Data</label><input class="form-control" data-input-mask='{"alias":"datetime","inputFormat":"dd/mm/yyyy"}' id="dateInputmask" placeholder="DD/MM/YYYY" type="text"/></div>
+<div class="mb-3"><label for="time24Inputmask">Horário no formato de 24 horas</label><input class="form-control" data-input-mask='{"alias":"datetime","inputFormat":"HH:MM:ss","hourFormat":24}' id="time24Inputmask" placeholder="HH:MM:SS" type="text"/></div>
+<div class="mb-3"><label for="time12Inputmask">Horário no formato de 12 horas</label><input class="form-control" data-input-mask='{"alias":"datetime","inputFormat":"HH:MM:ss TT","hourFormat":12}' id="time12Inputmask" placeholder="HH:MM:SS TT" type="text"/></div>
+<div class="mb-3"><label for="usPhoneInputmask">Número de telefone dos EUA</label><input class="form-control" data-input-mask='{"mask":"+1 999-999-9999"}' id="usPhoneInputmask" placeholder="+1 XXX-XXX-XXXX" type="tel"/></div>
+<div class="mb-3"><label for="telephoneInputmask">Telefone dos EUA</label><input class="form-control" data-input-mask='{"mask":"(999) 999-9999"}' id="telephoneInputmask" placeholder="(XXX) XXX-XXXX" type="tel"/></div>
+<div class="mb-3"><label for="currencyInputmask">Moeda com valor máximo de 999,99</label><input class="form-control" data-input-mask='{"alias":"decimal","digits":2,"rightAlign":false,"max":999.99,"jitMasking":false,"prefix":"$"}' id="currencyInputmask" placeholder="$999.99" type="text"/></div>
+<div class="mb-3"><label for="creditCardInputmask">Cartão de crédito</label><input class="form-control" data-input-mask='{"mask":"9999 9999 9999 9999"}' id="creditCardInputmask" placeholder="XXXX XXXX XXXX XXXX" type="text"/></div>
+<div class="mb-3"><label for="urlInputmask">URL</label><input class="form-control" data-input-mask='{"alias":"url","casing":"lower"}' id="urlInputmask" placeholder="https://abc.com" type="text"/></div>
+<div class="mb-3"><label for="zipcodeInputmask">Código postal dos EUA</label><input class="form-control" data-input-mask='{"mask":"99999-999"}' id="zipcodeInputmask" placeholder="XXXXX-XXX" type="text"/></div>
+<div class="mb-3"><label for="ipInputmask">Endereço IP</label><input class="form-control" data-input-mask='{"mask":"999.99.99.99"}' id="ipInputmask" placeholder="XXX.XX.XX.XX" type="text"/></div>
+</div>
+<div aria-labelledby="tab-dom-c127893c-7d20-4959-b665-53f73db0a523" class="tab-pane code-tab-pane" id="dom-c127893c-7d20-4959-b665-53f73db0a523" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3"&gt;&lt;label class="form-label" for="dateInputmask"&gt;Data&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"alias":"datetime","inputFormat":"dd/mm/yyyy"}' id="dateInputmask" placeholder="DD/MM/YYYY" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="time24Inputmask"&gt;Horário no formato de 24 horas&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"alias":"datetime","inputFormat":"HH:MM:ss","hourFormat":24}' id="time24Inputmask" placeholder="HH:MM:SS" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="time12Inputmask"&gt;Horário no formato de 12 horas&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"alias":"datetime","inputFormat":"HH:MM:ss TT","hourFormat":12}' id="time12Inputmask" placeholder="HH:MM:SS TT" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="usPhoneInputmask"&gt;Número de telefone dos EUA&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"mask":"+1 999-999-9999"}' id="usPhoneInputmask" placeholder="+1 XXX-XXX-XXXX" type="tel"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="telephoneInputmask"&gt;Telefone dos EUA&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"mask":"(999) 999-9999"}' id="telephoneInputmask" placeholder="(XXX) XXX-XXXX" type="tel"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="currencyInputmask"&gt;Moeda com valor máximo de 999,99&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"alias":"decimal","digits":2,"rightAlign":false,"max":999.99,"jitMasking":false,"prefix":"$"}' id="currencyInputmask" placeholder="$999.99" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="creditCardInputmask"&gt;Cartão de crédito&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"mask":"9999 9999 9999 9999"}' id="creditCardInputmask" placeholder="XXXX XXXX XXXX XXXX" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="urlInputmask"&gt;URL&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"alias":"url","casing":"lower"}' id="urlInputmask" placeholder="https://abc.com" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="zipcodeInputmask"&gt;Código postal dos EUA&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"mask":"99999-999"}' id="zipcodeInputmask" placeholder="XXXXX-XXX" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="ipInputmask"&gt;Endereço IP&lt;/label&gt;&lt;input class="form-control" data-input-mask='{"mask":"999.99.99.99"}' id="ipInputmask" placeholder="XXX.XX.XX.XX" type="text"/&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"> <pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/inputmask/inputmask.min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="forms-vendor/inputmask.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

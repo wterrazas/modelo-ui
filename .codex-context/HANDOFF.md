@@ -311,3 +311,9 @@ Foram comparadas as quatro páginas do Falcon 3.26.0 em 1897, 1440 e 390 px. A g
 `scripts/navigation_pages_reference_checks.py` verifica a largura e o alinhamento do painel, o menu Módulos com quatro colunas e 850 px no desktop, a navegação e o comportamento móvel. A revisão visual comparou os quatro layouts em 1897 × 954 e 390 × 844, nos temas claro e escuro.
 
 Os menus superiores e laterais compartilham a família tipográfica, o peso e a cor de texto. A barra de rolagem lateral fica oculta e a navegação continua rolável.
+
+## Menu Formulários
+
+As 17 rotas canônicas passaram a abrir as demonstrações autorizadas da referência por iframe, com adaptação em `src/falcon-widgets/app-forms.js` e `app-forms.css`. As versões anteriores seguem com prefixo `#/local-`. O item **Módulos → Formulários → Assistente** usa `#/assistente-formularios`, enquanto **Páginas → Autenticação → Assistente** segue em `#/wizard`.
+
+Retome pelos fluxos e lacunas registrados em [Formulários na referência](../reports/formularios-referencia.md). Use `scripts/forms_reference_checks.py` para regressão dos exemplos atuais. Mantenha os critérios históricos e a revisão de equivalência integral identificados pelo escopo da evidência.

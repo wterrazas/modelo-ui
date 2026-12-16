@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Seletor de emojis · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="emoji">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Seletor de emojis</h3>
+<p class="mb-0">O Modelo UI usa Emoji Mart para escolher e inserir emojis no campo.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://github.com/missive/emoji-mart" target="_blank">Documentação do Emoji Mart<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplo</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-e7e6f08e-1b2a-4c29-a037-1cf16f6ef395" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-e7e6f08e-1b2a-4c29-a037-1cf16f6ef395" data-bs-toggle="pill" id="tab-dom-e7e6f08e-1b2a-4c29-a037-1cf16f6ef395" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-a8eee90b-fca6-489a-a5b7-466515bff82a" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-a8eee90b-fca6-489a-a5b7-466515bff82a" data-bs-toggle="pill" id="tab-dom-a8eee90b-fca6-489a-a5b7-466515bff82a" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-e7e6f08e-1b2a-4c29-a037-1cf16f6ef395" class="tab-pane preview-tab-pane active" id="dom-e7e6f08e-1b2a-4c29-a037-1cf16f6ef395" role="tabpanel">
+<div class="position-relative" id="emoji-button">
+<button aria-label="Escolher emoji" class="btn btn-info" data-emoji-mart="data-emoji-mart" type="button"><span class="far fa-laugh-beam"></span></button>
+</div>
+</div>
+<div aria-labelledby="tab-dom-a8eee90b-fca6-489a-a5b7-466515bff82a" class="tab-pane code-tab-pane" id="dom-a8eee90b-fca6-489a-a5b7-466515bff82a" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="position-relative" id="emoji-button"&gt;
+&lt;button aria-label="Escolher emoji" class="btn btn-info" data-emoji-mart="data-emoji-mart" type="button"&gt;&lt;span class="far fa-laugh-beam"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"> <pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/emoji-mart/browser.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="forms-vendor/emoji-mart.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

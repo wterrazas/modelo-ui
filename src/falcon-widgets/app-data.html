@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Seleção de datas · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+<link href="flatpickr.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="data">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Seleção de datas</h3>
+<p class="mt-2">Seletores de data e horário com Flatpickr.</p><a class="btn btn-link ps-0 btn-sm" href="https://flatpickr.js.org/" target="_blank"> Documentação do Flatpickr<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Folha de estilos</h5>
+</div>
+<div class="card-body bg-body-tertiary"><pre class="scrollbar mt-2"><code class="language-html">&lt;link href="vendors/flatpickr/flatpickr.min.css" rel="stylesheet" /&gt;</code></pre>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"><pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/flatpickr/flatpickr.min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+<div class="row g-3">
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Seleção de datas</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-afe45d50-0762-400c-81f4-66cd443a0100" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-afe45d50-0762-400c-81f4-66cd443a0100" data-bs-toggle="pill" id="tab-dom-afe45d50-0762-400c-81f4-66cd443a0100" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-888d7ce1-a20a-41ad-95a3-125dde71252a" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-888d7ce1-a20a-41ad-95a3-125dde71252a" data-bs-toggle="pill" id="tab-dom-888d7ce1-a20a-41ad-95a3-125dde71252a" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-afe45d50-0762-400c-81f4-66cd443a0100" class="tab-pane preview-tab-pane active" id="dom-afe45d50-0762-400c-81f4-66cd443a0100" role="tabpanel">
+<label class="form-label" for="datepicker">Data inicial</label>
+<input class="form-control datetimepicker" data-form-options='{"disableMobile":true}' data-options='{"disableMobile":true}' id="datepicker" placeholder="dd/mm/yy" type="text"/>
+</div>
+<div aria-labelledby="tab-dom-888d7ce1-a20a-41ad-95a3-125dde71252a" class="tab-pane code-tab-pane" id="dom-888d7ce1-a20a-41ad-95a3-125dde71252a" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="datepicker"&gt;Data inicial&lt;/label&gt;
+&lt;input class="form-control datetimepicker" data-form-options='{"disableMobile":true}' data-options='{"disableMobile":true}' id="datepicker" placeholder="dd/mm/yy" type="text"/&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Seleção de horário</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-536d12b5-2e3a-49c7-ab96-cae7dbb416a5" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-536d12b5-2e3a-49c7-ab96-cae7dbb416a5" data-bs-toggle="pill" id="tab-dom-536d12b5-2e3a-49c7-ab96-cae7dbb416a5" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-7c0b5f02-a55d-483a-b910-23814c34249e" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-7c0b5f02-a55d-483a-b910-23814c34249e" data-bs-toggle="pill" id="tab-dom-7c0b5f02-a55d-483a-b910-23814c34249e" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-536d12b5-2e3a-49c7-ab96-cae7dbb416a5" class="tab-pane preview-tab-pane active" id="dom-536d12b5-2e3a-49c7-ab96-cae7dbb416a5" role="tabpanel">
+<label class="form-label" for="timepicker1">Horário inicial</label>
+<input class="form-control datetimepicker" data-form-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' id="timepicker1" placeholder="H:i" type="text"/>
+</div>
+<div aria-labelledby="tab-dom-7c0b5f02-a55d-483a-b910-23814c34249e" class="tab-pane code-tab-pane" id="dom-7c0b5f02-a55d-483a-b910-23814c34249e" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="timepicker1"&gt;Horário inicial&lt;/label&gt;
+&lt;input class="form-control datetimepicker" data-form-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' data-options='{"enableTime":true,"noCalendar":true,"dateFormat":"H:i","disableMobile":true}' id="timepicker1" placeholder="H:i" type="text"/&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Seleção de data e horário</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-66bdacef-2af7-416c-b989-d0f46d795c7f" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-66bdacef-2af7-416c-b989-d0f46d795c7f" data-bs-toggle="pill" id="tab-dom-66bdacef-2af7-416c-b989-d0f46d795c7f" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-ae465e28-86b1-4e9c-97aa-ce86d406a5e8" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-ae465e28-86b1-4e9c-97aa-ce86d406a5e8" data-bs-toggle="pill" id="tab-dom-ae465e28-86b1-4e9c-97aa-ce86d406a5e8" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-66bdacef-2af7-416c-b989-d0f46d795c7f" class="tab-pane preview-tab-pane active" id="dom-66bdacef-2af7-416c-b989-d0f46d795c7f" role="tabpanel">
+<label class="form-label" for="datetimepicker">Data inicial</label>
+<input class="form-control datetimepicker" data-form-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true}' data-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true}' id="datetimepicker" placeholder="dd/mm/yy HH:ii" type="text"/>
+</div>
+<div aria-labelledby="tab-dom-ae465e28-86b1-4e9c-97aa-ce86d406a5e8" class="tab-pane code-tab-pane" id="dom-ae465e28-86b1-4e9c-97aa-ce86d406a5e8" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="datetimepicker"&gt;Data inicial&lt;/label&gt;
+&lt;input class="form-control datetimepicker" data-form-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true}' data-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true}' id="datetimepicker" placeholder="dd/mm/yy HH:ii" type="text"/&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Controle de faixa</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-32ca9757-c78e-4d51-a974-f928873a6865" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-32ca9757-c78e-4d51-a974-f928873a6865" data-bs-toggle="pill" id="tab-dom-32ca9757-c78e-4d51-a974-f928873a6865" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-bebd1ae2-ad1f-4269-a691-3b037753ab3b" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-bebd1ae2-ad1f-4269-a691-3b037753ab3b" data-bs-toggle="pill" id="tab-dom-bebd1ae2-ad1f-4269-a691-3b037753ab3b" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-32ca9757-c78e-4d51-a974-f928873a6865" class="tab-pane preview-tab-pane active" id="dom-32ca9757-c78e-4d51-a974-f928873a6865" role="tabpanel">
+<label class="form-label" for="timepicker2">Selecione um intervalo de datas</label>
+<input class="form-control datetimepicker" data-form-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true}' data-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true}' id="timepicker2" placeholder="dd/mm/yy to dd/mm/yy" type="text"/>
+</div>
+<div aria-labelledby="tab-dom-bebd1ae2-ad1f-4269-a691-3b037753ab3b" class="tab-pane code-tab-pane" id="dom-bebd1ae2-ad1f-4269-a691-3b037753ab3b" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="timepicker2"&gt;Selecione um intervalo de datas&lt;/label&gt;
+&lt;input class="form-control datetimepicker" data-form-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true}' data-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true}' id="timepicker2" placeholder="dd/mm/yy to dd/mm/yy" type="text"/&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-12">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Intervalos predefinidos</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-429b4019-ccdb-4b22-bdff-09a207965341" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-429b4019-ccdb-4b22-bdff-09a207965341" data-bs-toggle="pill" id="tab-dom-429b4019-ccdb-4b22-bdff-09a207965341" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-7b3ac8af-671f-477d-b46b-50ed32ace4f9" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-7b3ac8af-671f-477d-b46b-50ed32ace4f9" data-bs-toggle="pill" id="tab-dom-7b3ac8af-671f-477d-b46b-50ed32ace4f9" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-429b4019-ccdb-4b22-bdff-09a207965341" class="tab-pane preview-tab-pane active" id="dom-429b4019-ccdb-4b22-bdff-09a207965341" role="tabpanel">
+<label class="form-label" for="timepicker3">Selecione um intervalo de datas</label>
+<input class="form-control mb-5 datetimepicker" data-form-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"position":"below","predefinedRanges":["today",{"last_7_days":"Última semana"},"last_month",{"label":"Meu período","range":["2023-10-10","2025-11-10T06:05:00.138Z"]}]}' data-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"position":"below","predefinedRanges":["today",{"last_7_days":"Última semana"},"last_month",{"label":"Meu período","range":["2023-10-10","2025-11-10T06:05:00.138Z"]}]}' id="timepicker3" placeholder="dd/mm/yy to dd/mm/yy" type="text"/>
+<h5 class="mb-4">Como funciona</h5>
+<h5 class="fs-9">Básico</h5>
+<ul class="mb-4">
+<li>Defina "predefinedRanges": true em data-options para exibir os atalhos de períodos padrão.</li>
+</ul>
+<h5 class="fs-9 mb-2">Personalizar intervalos padrão</h5>
+<ul>
+<li class="mb-3">Forneça os identificadores dos intervalos nas opções para escolher os atalhos disponíveis.</li>
+<li>Defina um rótulo personalizado para cada identificador nas opções do seletor.</li>
+</ul>
+<h5 class="fs-9 mb-2">Adicionar intervalos personalizados</h5>
+<ul>
+<li class="mb-3">Inclua um objeto com label e range em predefinedRanges para criar seu próprio atalho.</li>
+</ul>
+</div>
+<div aria-labelledby="tab-dom-7b3ac8af-671f-477d-b46b-50ed32ace4f9" class="tab-pane code-tab-pane" id="dom-7b3ac8af-671f-477d-b46b-50ed32ace4f9" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label class="form-label" for="timepicker3"&gt;Selecione um intervalo de datas&lt;/label&gt;
+&lt;input class="form-control mb-5 datetimepicker" data-form-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"position":"below","predefinedRanges":["today",{"last_7_days":"Última semana"},"last_month",{"label":"Meu período","range":["2023-10-10","2025-11-10T06:05:00.138Z"]}]}' data-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"position":"below","predefinedRanges":["today",{"last_7_days":"Última semana"},"last_month",{"label":"Meu período","range":["2023-10-10","2025-11-10T06:05:00.138Z"]}]}' id="timepicker3" placeholder="dd/mm/yy to dd/mm/yy" type="text"/&gt;
+&lt;h5 class="mb-4"&gt;Como funciona&lt;/h5&gt;
+&lt;h5 class="fs-9"&gt;Básico&lt;/h5&gt;
+&lt;ul class="mb-4"&gt;
+&lt;li&gt;Defina "predefinedRanges": true em data-options para exibir os atalhos de períodos padrão.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h5 class="fs-9 mb-2"&gt;Personalizar intervalos padrão&lt;/h5&gt;
+&lt;ul&gt;
+&lt;li class="mb-3"&gt;Forneça os identificadores dos intervalos nas opções para escolher os atalhos disponíveis.&lt;/li&gt;
+&lt;li&gt;Defina um rótulo personalizado para cada identificador nas opções do seletor.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h5 class="fs-9 mb-2"&gt;Adicionar intervalos personalizados&lt;/h5&gt;
+&lt;ul&gt;
+&lt;li class="mb-3"&gt;Inclua um objeto com label e range em predefinedRanges para criar seu próprio atalho.&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-12">
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Validação de formulário</h5>
+<p class="mb-0 pt-1">Defina "allowInput": true em data-options para permitir a digitação e aplicar a validação do formulário.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-3e36bd0b-6bfc-4cf0-a39d-a1d2162a097e" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-3e36bd0b-6bfc-4cf0-a39d-a1d2162a097e" data-bs-toggle="pill" id="tab-dom-3e36bd0b-6bfc-4cf0-a39d-a1d2162a097e" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-c7913232-e5f1-4e15-898f-30a010cc96d8" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-c7913232-e5f1-4e15-898f-30a010cc96d8" data-bs-toggle="pill" id="tab-dom-c7913232-e5f1-4e15-898f-30a010cc96d8" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-3e36bd0b-6bfc-4cf0-a39d-a1d2162a097e" class="tab-pane preview-tab-pane active" id="dom-3e36bd0b-6bfc-4cf0-a39d-a1d2162a097e" role="tabpanel">
+<form class="needs-validation" novalidate="novalidate">
+<div class="mb-3"><label class="form-label" for="datepickerVal"> Data</label><input class="form-control datetimepicker" data-form-options='{"disableMobile":true,"allowInput":true}' data-options='{"disableMobile":true,"allowInput":true}' id="datepickerVal" placeholder="dd/mm/yy" required="required" type="text"/>
+<div class="invalid-feedback">Preencha este campo.</div>
+</div>
+<div class="mb-3"><label class="form-label" for="dateTimepickerVal">Data e horário</label><input class="form-control datetimepicker" data-form-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true,"allowInput":true}' data-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true,"allowInput":true}' id="dateTimepickerVal" placeholder="d/m/y H:i" required="required" type="text"/>
+<div class="invalid-feedback">Preencha este campo.</div>
+</div><button class="btn btn-primary" type="submit">Enviar formulário</button>
+</form>
+</div>
+<div aria-labelledby="tab-dom-c7913232-e5f1-4e15-898f-30a010cc96d8" class="tab-pane code-tab-pane" id="dom-c7913232-e5f1-4e15-898f-30a010cc96d8" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="needs-validation" novalidate="novalidate"&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="datepickerVal"&gt; Data&lt;/label&gt;&lt;input class="form-control datetimepicker" data-form-options='{"disableMobile":true,"allowInput":true}' data-options='{"disableMobile":true,"allowInput":true}' id="datepickerVal" placeholder="dd/mm/yy" required="required" type="text"/&gt;
+&lt;div class="invalid-feedback"&gt;Preencha este campo.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="dateTimepickerVal"&gt;Data e horário&lt;/label&gt;&lt;input class="form-control datetimepicker" data-form-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true,"allowInput":true}' data-options='{"enableTime":true,"dateFormat":"d/m/y H:i","disableMobile":true,"allowInput":true}' id="dateTimepickerVal" placeholder="d/m/y H:i" required="required" type="text"/&gt;
+&lt;div class="invalid-feedback"&gt;Preencha este campo.&lt;/div&gt;
+&lt;/div&gt;&lt;button class="btn btn-primary" type="submit"&gt;Enviar formulário&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg">
+<div class="card">
+<div class="card-header mb-0 bg-body-tertiary">
+<h5 data-anchor="data-anchor">Localização</h5>
+<p class="mb-1">O Flatpickr permite definir o idioma de uma instância ou de todos os seletores.</p><pre class="scrollbar mt-2 mb-2"><code class="language-js">import "flatpickr/dist/l10n/bn.js"</code></pre>
+<p class="mb-0">Consulte a documentação de localização do Flatpickr. <a href="https://flatpickr.js.org/localization/">documentação de localização</a></p>
+</div>
+<div class="card-body bg-body-tertiary py-0">
+<div class="card mx-nx1 shadow-none rounded-top-0">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0">Exemplo</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-3441c725-83c3-4a5a-8e62-9f15544f700a" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-3441c725-83c3-4a5a-8e62-9f15544f700a" data-bs-toggle="pill" id="tab-dom-3441c725-83c3-4a5a-8e62-9f15544f700a" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-ba1bfe96-628f-49eb-b374-e538914069df" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-ba1bfe96-628f-49eb-b374-e538914069df" data-bs-toggle="pill" id="tab-dom-ba1bfe96-628f-49eb-b374-e538914069df" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-3441c725-83c3-4a5a-8e62-9f15544f700a" class="tab-pane preview-tab-pane active" id="dom-3441c725-83c3-4a5a-8e62-9f15544f700a" role="tabpanel">
+<div class="mb-3">
+<label class="form-label" for="timepicker4">Selecione um intervalo de horários</label>
+<input class="form-control datetimepicker" data-form-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"locale":"bn"}' data-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"locale":"bn"}' id="timepicker4" placeholder="d/m/y to d/m/y" type="text"/>
+</div>
+</div>
+<div aria-labelledby="tab-dom-ba1bfe96-628f-49eb-b374-e538914069df" class="tab-pane code-tab-pane" id="dom-ba1bfe96-628f-49eb-b374-e538914069df" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3"&gt;
+&lt;label class="form-label" for="timepicker4"&gt;Selecione um intervalo de horários&lt;/label&gt;
+&lt;input class="form-control datetimepicker" data-form-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"locale":"bn"}' data-options='{"mode":"range","dateFormat":"d/m/y","disableMobile":true,"locale":"bn"}' id="timepicker4" placeholder="d/m/y to d/m/y" type="text"/&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="flatpickr.js"></script>
+<script src="forms-vendor/flatpickr-bn.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

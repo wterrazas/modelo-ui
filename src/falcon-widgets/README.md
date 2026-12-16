@@ -78,3 +78,9 @@ As sete páginas localizadas usam `app-user-pages.js` para as interações e `ap
 ## Erros, Diversos e Layouts
 
 Os documentos de Erros e Diversos usam `app-navigation-pages.js` e `app-navigation-pages.css`. As rotas de layout reutilizam `default.html` para o painel. A navegação de cada variante é montada no documento principal em `library.js` e `library.css`. O índice da privacidade e os menus da demonstração podem ser operados por teclado. Convites e associações são locais e demonstrativos.
+
+## Menu Formulários
+
+Os documentos `app-*.html` de Formulários reúnem as demonstrações em ordem da referência autorizada. `app-forms.js` complementa a inicialização do tema com comportamento por teclado, validação local, localização e controle dos quatro assistentes. Os recursos específicos ficam em `forms-vendor/`. Consulte [as rotas e os fluxos verificados](../../reports/formularios-referencia.md).
+
+Inputmask, noUiSlider, rater-js, Emoji Mart, Prism e Lottie são distribuídos sob licença MIT. Os scripts são locais e os exemplos usam dados fictícios.

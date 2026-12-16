@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Layout de formulário · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="layout-formulario">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Layout de formulário</h3>
+<p class="mb-0">Organize formulários em linha, na horizontal ou em grades responsivas.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/layout" target="_blank">Layout de formulário no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Formulário básico</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-43631251-35c6-4416-9d8b-497c94bd83a2" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-43631251-35c6-4416-9d8b-497c94bd83a2" data-bs-toggle="pill" id="tab-dom-43631251-35c6-4416-9d8b-497c94bd83a2" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-187bd5ca-6bfd-4b16-9549-73131a5df0b7" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-187bd5ca-6bfd-4b16-9549-73131a5df0b7" data-bs-toggle="pill" id="tab-dom-187bd5ca-6bfd-4b16-9549-73131a5df0b7" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-43631251-35c6-4416-9d8b-497c94bd83a2" class="tab-pane preview-tab-pane active" id="dom-43631251-35c6-4416-9d8b-497c94bd83a2" role="tabpanel">
+<form>
+<div class="mb-3"><label class="form-label" for="basic-form-name">Nome</label><input class="form-control" id="basic-form-name" placeholder="Nome" type="text"/></div>
+<div class="mb-3"><label class="form-label" for="basic-form-email">Endereço de e-mail</label><input class="form-control" id="basic-form-email" placeholder="pessoa@exemplo.test" type="email"/></div>
+<div class="mb-3"><label class="form-label" for="basic-form-password">Senha</label><input class="form-control" id="basic-form-password" placeholder="Senha" type="password"/></div>
+<div class="mb-3"><label class="form-label" for="basic-form-dob">Data de nascimento</label><input class="form-control" id="basic-form-dob" type="date"/></div>
+<div class="mb-3"><label class="form-label" for="basic-form-gender">Gênero</label><select aria-label="Exemplo de seletor padrão" class="form-select" id="basic-form-gender">
+<option selected="selected">Selecione seu gênero</option>
+<option value="male">Masculino</option>
+<option value="female">Feminino</option>
+<option value="other">Outro</option>
+</select></div>
+<div class="mb-3">
+<div class="form-check"><input class="form-check-input" id="flexRadioDefault1" name="flexRadioDefault" type="radio"/><label class="form-check-label mb-0" for="flexRadioDefault1">Conta pessoal</label></div>
+<div class="form-check"><input checked="checked" class="form-check-input" id="flexRadioDefault2" name="flexRadioDefault" type="radio"/><label class="form-check-label mb-0" for="flexRadioDefault2">Conta empresarial</label></div>
+</div>
+<div class="mb-3"><label class="form-label">Selecionar imagem</label><input class="form-control" type="file"/></div>
+<div class="mb-3"><label class="form-label" for="basic-form-textarea">Descrição</label><textarea class="form-control" id="basic-form-textarea" placeholder="Descrição" rows="3"></textarea></div>
+<div class="mb-3 form-check"><input class="form-check-input" id="basic-form-checkbox" type="checkbox"/><label class="form-check-label" for="basic-form-checkbox">Lembrar meu acesso</label></div><button class="btn btn-primary" type="submit">Enviar</button>
+</form>
+</div>
+<div aria-labelledby="tab-dom-187bd5ca-6bfd-4b16-9549-73131a5df0b7" class="tab-pane code-tab-pane" id="dom-187bd5ca-6bfd-4b16-9549-73131a5df0b7" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="basic-form-name"&gt;Nome&lt;/label&gt;&lt;input class="form-control" id="basic-form-name" placeholder="Nome" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="basic-form-email"&gt;Endereço de e-mail&lt;/label&gt;&lt;input class="form-control" id="basic-form-email" placeholder="pessoa@exemplo.test" type="email"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="basic-form-password"&gt;Senha&lt;/label&gt;&lt;input class="form-control" id="basic-form-password" placeholder="Senha" type="password"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="basic-form-dob"&gt;Data de nascimento&lt;/label&gt;&lt;input class="form-control" id="basic-form-dob" type="date"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="basic-form-gender"&gt;Gênero&lt;/label&gt;&lt;select aria-label="Exemplo de seletor padrão" class="form-select" id="basic-form-gender"&gt;
+&lt;option selected="selected"&gt;Selecione seu gênero&lt;/option&gt;
+&lt;option value="male"&gt;Masculino&lt;/option&gt;
+&lt;option value="female"&gt;Feminino&lt;/option&gt;
+&lt;option value="other"&gt;Outro&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;
+&lt;div class="form-check"&gt;&lt;input class="form-check-input" id="flexRadioDefault1" name="flexRadioDefault" type="radio"/&gt;&lt;label class="form-check-label mb-0" for="flexRadioDefault1"&gt;Conta pessoal&lt;/label&gt;&lt;/div&gt;
+&lt;div class="form-check"&gt;&lt;input checked="checked" class="form-check-input" id="flexRadioDefault2" name="flexRadioDefault" type="radio"/&gt;&lt;label class="form-check-label mb-0" for="flexRadioDefault2"&gt;Conta empresarial&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label"&gt;Selecionar imagem&lt;/label&gt;&lt;input class="form-control" type="file"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="basic-form-textarea"&gt;Descrição&lt;/label&gt;&lt;textarea class="form-control" id="basic-form-textarea" placeholder="Descrição" rows="3"&gt;&lt;/textarea&gt;&lt;/div&gt;
+&lt;div class="mb-3 form-check"&gt;&lt;input class="form-check-input" id="basic-form-checkbox" type="checkbox"/&gt;&lt;label class="form-check-label" for="basic-form-checkbox"&gt;Lembrar meu acesso&lt;/label&gt;&lt;/div&gt;&lt;button class="btn btn-primary" type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Formulário horizontal</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use as classes de grade para definir a largura de rótulos e campos e alinhá-los verticalmente.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-05aa3271-14ad-4855-8c8f-b466f9a9a3e5" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-05aa3271-14ad-4855-8c8f-b466f9a9a3e5" data-bs-toggle="pill" id="tab-dom-05aa3271-14ad-4855-8c8f-b466f9a9a3e5" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-958360ef-c524-4d8e-b100-ba6d4c46174b" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-958360ef-c524-4d8e-b100-ba6d4c46174b" data-bs-toggle="pill" id="tab-dom-958360ef-c524-4d8e-b100-ba6d4c46174b" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-05aa3271-14ad-4855-8c8f-b466f9a9a3e5" class="tab-pane preview-tab-pane active" id="dom-05aa3271-14ad-4855-8c8f-b466f9a9a3e5" role="tabpanel">
+<form>
+<div class="row mb-3"><label class="col-sm-2 col-form-label" for="inputEmail3">E-mail</label>
+<div class="col-sm-10"><input class="form-control" id="inputEmail3" type="email"/></div>
+</div>
+<div class="row mb-3"><label class="col-sm-2 col-form-label" for="inputPassword3">Senha</label>
+<div class="col-sm-10"><input class="form-control" id="inputPassword3" type="password"/></div>
+</div>
+<fieldset>
+<div class="row mb-3"><label class="col-form-label col-sm-2 pt-0">Rádios</label>
+<div class="col-sm-10">
+<div class="form-check"><input checked="" class="form-check-input" id="gridRadios1" name="gridRadios" type="radio" value="option1"/><label class="form-check-label" for="gridRadios1">Primeira opção</label></div>
+<div class="form-check"><input class="form-check-input" id="gridRadios2" name="gridRadios" type="radio" value="option2"/><label class="form-check-label" for="gridRadios2">Segunda opção</label></div>
+<div class="form-check disabled"><input class="form-check-input" disabled="" id="gridRadios3" name="gridRadios" type="radio" value="option3"/><label class="form-check-label" for="gridRadios3">Terceira opção desativada</label></div>
+</div>
+</div>
+</fieldset>
+<div class="row mb-3">
+<div class="col-form-label col-sm-2 pt-0">Checkbox</div>
+<div class="col-sm-10">
+<div class="form-check"><input class="form-check-input" id="gridCheck1" type="checkbox"/><label class="form-check-label" for="gridCheck1">Checkbox de exemplo</label></div>
+</div>
+</div><button class="btn btn-primary" type="submit">Entrar</button>
+</form>
+</div>
+<div aria-labelledby="tab-dom-958360ef-c524-4d8e-b100-ba6d4c46174b" class="tab-pane code-tab-pane" id="dom-958360ef-c524-4d8e-b100-ba6d4c46174b" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form&gt;
+&lt;div class="row mb-3"&gt;&lt;label class="col-sm-2 col-form-label" for="inputEmail3"&gt;E-mail&lt;/label&gt;
+&lt;div class="col-sm-10"&gt;&lt;input class="form-control" id="inputEmail3" type="email"/&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="row mb-3"&gt;&lt;label class="col-sm-2 col-form-label" for="inputPassword3"&gt;Senha&lt;/label&gt;
+&lt;div class="col-sm-10"&gt;&lt;input class="form-control" id="inputPassword3" type="password"/&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;fieldset&gt;
+&lt;div class="row mb-3"&gt;&lt;label class="col-form-label col-sm-2 pt-0"&gt;Rádios&lt;/label&gt;
+&lt;div class="col-sm-10"&gt;
+&lt;div class="form-check"&gt;&lt;input checked="" class="form-check-input" id="gridRadios1" name="gridRadios" type="radio" value="option1"/&gt;&lt;label class="form-check-label" for="gridRadios1"&gt;Primeira opção&lt;/label&gt;&lt;/div&gt;
+&lt;div class="form-check"&gt;&lt;input class="form-check-input" id="gridRadios2" name="gridRadios" type="radio" value="option2"/&gt;&lt;label class="form-check-label" for="gridRadios2"&gt;Segunda opção&lt;/label&gt;&lt;/div&gt;
+&lt;div class="form-check disabled"&gt;&lt;input class="form-check-input" disabled="" id="gridRadios3" name="gridRadios" type="radio" value="option3"/&gt;&lt;label class="form-check-label" for="gridRadios3"&gt;Terceira opção desativada&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+&lt;div class="row mb-3"&gt;
+&lt;div class="col-form-label col-sm-2 pt-0"&gt;Checkbox&lt;/div&gt;
+&lt;div class="col-sm-10"&gt;
+&lt;div class="form-check"&gt;&lt;input class="form-check-input" id="gridCheck1" type="checkbox"/&gt;&lt;label class="form-check-label" for="gridCheck1"&gt;Checkbox de exemplo&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;button class="btn btn-primary" type="submit"&gt;Entrar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Tamanhos de rótulo no formulário horizontal</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Combine o tamanho do rótulo com o do campo para manter o alinhamento.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-57417b1d-1733-43ca-b38d-e3a2d525cd2b" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-57417b1d-1733-43ca-b38d-e3a2d525cd2b" data-bs-toggle="pill" id="tab-dom-57417b1d-1733-43ca-b38d-e3a2d525cd2b" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-10dc0667-1893-4bd7-a455-2d328fc23ecf" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-10dc0667-1893-4bd7-a455-2d328fc23ecf" data-bs-toggle="pill" id="tab-dom-10dc0667-1893-4bd7-a455-2d328fc23ecf" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-57417b1d-1733-43ca-b38d-e3a2d525cd2b" class="tab-pane preview-tab-pane active" id="dom-57417b1d-1733-43ca-b38d-e3a2d525cd2b" role="tabpanel">
+<div class="row mb-3"><label class="col-sm-2 col-form-label col-form-label-sm" for="colFormLabelSm">E-mail</label>
+<div class="col-sm-10"><input class="form-control form-control-sm" id="colFormLabelSm" placeholder="col-form-label-sm" type="email"/></div>
+</div>
+<div class="row mb-3"><label class="col-sm-2 col-form-label" for="colFormLabel">E-mail</label>
+<div class="col-sm-10"><input class="form-control" id="colFormLabel" placeholder="col-form-label" type="email"/></div>
+</div>
+<div class="row"><label class="col-sm-2 col-form-label col-form-label-lg" for="colFormLabelLg">E-mail</label>
+<div class="col-sm-10"><input class="form-control form-control-lg" id="colFormLabelLg" placeholder="col-form-label-lg" type="email"/></div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-10dc0667-1893-4bd7-a455-2d328fc23ecf" class="tab-pane code-tab-pane" id="dom-10dc0667-1893-4bd7-a455-2d328fc23ecf" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="row mb-3"&gt;&lt;label class="col-sm-2 col-form-label col-form-label-sm" for="colFormLabelSm"&gt;E-mail&lt;/label&gt;
+&lt;div class="col-sm-10"&gt;&lt;input class="form-control form-control-sm" id="colFormLabelSm" placeholder="col-form-label-sm" type="email"/&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="row mb-3"&gt;&lt;label class="col-sm-2 col-form-label" for="colFormLabel"&gt;E-mail&lt;/label&gt;
+&lt;div class="col-sm-10"&gt;&lt;input class="form-control" id="colFormLabel" placeholder="col-form-label" type="email"/&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="row"&gt;&lt;label class="col-sm-2 col-form-label col-form-label-lg" for="colFormLabelLg"&gt;E-mail&lt;/label&gt;
+&lt;div class="col-sm-10"&gt;&lt;input class="form-control form-control-lg" id="colFormLabelLg" placeholder="col-form-label-lg" type="email"/&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Grade de formulário</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">A grade permite criar formulários com várias colunas, diferentes larguras e alinhamentos.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-777fd474-6d06-4e98-b993-80931afb7578" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-777fd474-6d06-4e98-b993-80931afb7578" data-bs-toggle="pill" id="tab-dom-777fd474-6d06-4e98-b993-80931afb7578" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-9c76234e-0750-4401-bda6-68dae9f1b4aa" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-9c76234e-0750-4401-bda6-68dae9f1b4aa" data-bs-toggle="pill" id="tab-dom-9c76234e-0750-4401-bda6-68dae9f1b4aa" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-777fd474-6d06-4e98-b993-80931afb7578" class="tab-pane preview-tab-pane active" id="dom-777fd474-6d06-4e98-b993-80931afb7578" role="tabpanel">
+<div class="row">
+<div class="col"><input aria-label="Nome" class="form-control" placeholder="Nome" type="text"/></div>
+<div class="col"><input aria-label="Sobrenome" class="form-control" placeholder="Sobrenome" type="text"/></div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-9c76234e-0750-4401-bda6-68dae9f1b4aa" class="tab-pane code-tab-pane" id="dom-9c76234e-0750-4401-bda6-68dae9f1b4aa" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="row"&gt;
+&lt;div class="col"&gt;&lt;input aria-label="Nome" class="form-control" placeholder="Nome" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col"&gt;&lt;input aria-label="Sobrenome" class="form-control" placeholder="Sobrenome" type="text"/&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Layout em grade</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">A grade também permite distribuir os campos em várias linhas.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-5f8a64e9-8178-4987-82cc-2352ab6bca01" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-5f8a64e9-8178-4987-82cc-2352ab6bca01" data-bs-toggle="pill" id="tab-dom-5f8a64e9-8178-4987-82cc-2352ab6bca01" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-0b3d0eaa-7311-4353-a4df-79ce958fee2a" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-0b3d0eaa-7311-4353-a4df-79ce958fee2a" data-bs-toggle="pill" id="tab-dom-0b3d0eaa-7311-4353-a4df-79ce958fee2a" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-5f8a64e9-8178-4987-82cc-2352ab6bca01" class="tab-pane preview-tab-pane active" id="dom-5f8a64e9-8178-4987-82cc-2352ab6bca01" role="tabpanel">
+<form class="row g-3">
+<div class="col-md-6"><label class="form-label" for="inputEmail4">E-mail</label><input class="form-control" id="inputEmail4" type="email"/></div>
+<div class="col-md-6"><label class="form-label" for="inputPassword4">Senha</label><input class="form-control" id="inputPassword4" type="password"/></div>
+<div class="col-12"><label class="form-label" for="inputAddress">Endereço</label><input class="form-control" id="inputAddress" placeholder="1234 Main St" type="text"/></div>
+<div class="col-12"><label class="form-label" for="inputAddress2">Complemento</label><input class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor" type="text"/></div>
+<div class="col-md-6"><label class="form-label" for="inputCity">Cidade</label><input class="form-control" id="inputCity" type="text"/></div>
+<div class="col-md-4"><label class="form-label" for="inputState">Estado</label><select class="form-select" id="inputState">
+<option selected="selected">Escolha…</option>
+<option>...</option>
+</select></div>
+<div class="col-md-2"><label class="form-label" for="inputZip">CEP</label><input class="form-control" id="inputZip" type="text"/></div>
+<div class="col-12">
+<div class="form-check"><input class="form-check-input" id="gridCheck" type="checkbox"/><label class="form-check-label" for="gridCheck">Marque esta opção</label></div>
+</div>
+<div class="col-12"><button class="btn btn-primary" type="submit">Entrar</button></div>
+</form>
+</div>
+<div aria-labelledby="tab-dom-0b3d0eaa-7311-4353-a4df-79ce958fee2a" class="tab-pane code-tab-pane" id="dom-0b3d0eaa-7311-4353-a4df-79ce958fee2a" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="row g-3"&gt;
+&lt;div class="col-md-6"&gt;&lt;label class="form-label" for="inputEmail4"&gt;E-mail&lt;/label&gt;&lt;input class="form-control" id="inputEmail4" type="email"/&gt;&lt;/div&gt;
+&lt;div class="col-md-6"&gt;&lt;label class="form-label" for="inputPassword4"&gt;Senha&lt;/label&gt;&lt;input class="form-control" id="inputPassword4" type="password"/&gt;&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;label class="form-label" for="inputAddress"&gt;Endereço&lt;/label&gt;&lt;input class="form-control" id="inputAddress" placeholder="1234 Main St" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;label class="form-label" for="inputAddress2"&gt;Complemento&lt;/label&gt;&lt;input class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-md-6"&gt;&lt;label class="form-label" for="inputCity"&gt;Cidade&lt;/label&gt;&lt;input class="form-control" id="inputCity" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-md-4"&gt;&lt;label class="form-label" for="inputState"&gt;Estado&lt;/label&gt;&lt;select class="form-select" id="inputState"&gt;
+&lt;option selected="selected"&gt;Escolha…&lt;/option&gt;
+&lt;option&gt;...&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+&lt;div class="col-md-2"&gt;&lt;label class="form-label" for="inputZip"&gt;CEP&lt;/label&gt;&lt;input class="form-control" id="inputZip" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-12"&gt;
+&lt;div class="form-check"&gt;&lt;input class="form-check-input" id="gridCheck" type="checkbox"/&gt;&lt;label class="form-check-label" for="gridCheck"&gt;Marque esta opção&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;button class="btn btn-primary" type="submit"&gt;Entrar&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Grade de colunas com tamanho definido</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">As colunas compartilham a largura disponível de cada linha.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-d16863ae-f3bc-4d67-8b6c-5176a2120c45" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-d16863ae-f3bc-4d67-8b6c-5176a2120c45" data-bs-toggle="pill" id="tab-dom-d16863ae-f3bc-4d67-8b6c-5176a2120c45" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-cc851986-05b3-4a14-8b4d-18e055809d9d" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-cc851986-05b3-4a14-8b4d-18e055809d9d" data-bs-toggle="pill" id="tab-dom-cc851986-05b3-4a14-8b4d-18e055809d9d" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-d16863ae-f3bc-4d67-8b6c-5176a2120c45" class="tab-pane preview-tab-pane active" id="dom-d16863ae-f3bc-4d67-8b6c-5176a2120c45" role="tabpanel">
+<div class="row g-3">
+<div class="col-sm-7"><input aria-label="Cidade" class="form-control" placeholder="Cidade" type="text"/></div>
+<div class="col-sm"><input aria-label="Estado" class="form-control" placeholder="Estado" type="text"/></div>
+<div class="col-sm"><input aria-label="CEP" class="form-control" placeholder="CEP" type="text"/></div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-cc851986-05b3-4a14-8b4d-18e055809d9d" class="tab-pane code-tab-pane" id="dom-cc851986-05b3-4a14-8b4d-18e055809d9d" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="row g-3"&gt;
+&lt;div class="col-sm-7"&gt;&lt;input aria-label="Cidade" class="form-control" placeholder="Cidade" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-sm"&gt;&lt;input aria-label="Estado" class="form-control" placeholder="Estado" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-sm"&gt;&lt;input aria-label="CEP" class="form-control" placeholder="CEP" type="text"/&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Grade de colunas com tamanho automático</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Use colunas automáticas para ocupar apenas o espaço necessário.</p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-3bf75fa8-6e7f-4882-af64-398a558170aa" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-3bf75fa8-6e7f-4882-af64-398a558170aa" data-bs-toggle="pill" id="tab-dom-3bf75fa8-6e7f-4882-af64-398a558170aa" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-a3846ccb-c6ea-4910-a2c2-3b519bd2e494" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-a3846ccb-c6ea-4910-a2c2-3b519bd2e494" data-bs-toggle="pill" id="tab-dom-a3846ccb-c6ea-4910-a2c2-3b519bd2e494" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-3bf75fa8-6e7f-4882-af64-398a558170aa" class="tab-pane preview-tab-pane active" id="dom-3bf75fa8-6e7f-4882-af64-398a558170aa" role="tabpanel">
+<form class="row gy-2 gx-3 align-items-center">
+<div class="col-auto"><label class="visually-hidden" for="autoSizingInput">Nome</label><input class="form-control" id="autoSizingInput" placeholder="Jane Doe" type="text"/></div>
+<div class="col-auto"><label class="visually-hidden" for="autoSizingInputGroup">Nome de usuário</label>
+<div class="input-group">
+<div class="input-group-text">@</div><input class="form-control" id="autoSizingInputGroup" placeholder="Nome de usuário" type="text"/>
+</div>
+</div>
+<div class="col-auto"><label class="visually-hidden" for="autoSizingSelect">Preferência</label><select class="form-select" id="autoSizingSelect">
+<option selected="selected">Escolha…</option>
+<option value="1">Um</option>
+<option value="2">Dois</option>
+<option value="3">Três</option>
+</select></div>
+<div class="col-auto">
+<div class="form-check mb-0"><input class="form-check-input" id="autoSizingCheck" type="checkbox"/><label class="form-check-label mb-0" for="autoSizingCheck">Lembrar meu acesso</label></div>
+</div>
+<div class="col-auto"><button class="btn btn-primary" type="submit">Enviar</button></div>
+</form>
+</div>
+<div aria-labelledby="tab-dom-a3846ccb-c6ea-4910-a2c2-3b519bd2e494" class="tab-pane code-tab-pane" id="dom-a3846ccb-c6ea-4910-a2c2-3b519bd2e494" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="row gy-2 gx-3 align-items-center"&gt;
+&lt;div class="col-auto"&gt;&lt;label class="visually-hidden" for="autoSizingInput"&gt;Nome&lt;/label&gt;&lt;input class="form-control" id="autoSizingInput" placeholder="Jane Doe" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-auto"&gt;&lt;label class="visually-hidden" for="autoSizingInputGroup"&gt;Nome de usuário&lt;/label&gt;
+&lt;div class="input-group"&gt;
+&lt;div class="input-group-text"&gt;@&lt;/div&gt;&lt;input class="form-control" id="autoSizingInputGroup" placeholder="Nome de usuário" type="text"/&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-auto"&gt;&lt;label class="visually-hidden" for="autoSizingSelect"&gt;Preferência&lt;/label&gt;&lt;select class="form-select" id="autoSizingSelect"&gt;
+&lt;option selected="selected"&gt;Escolha…&lt;/option&gt;
+&lt;option value="1"&gt;Um&lt;/option&gt;
+&lt;option value="2"&gt;Dois&lt;/option&gt;
+&lt;option value="3"&gt;Três&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+&lt;div class="col-auto"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input class="form-check-input" id="autoSizingCheck" type="checkbox"/&gt;&lt;label class="form-check-label mb-0" for="autoSizingCheck"&gt;Lembrar meu acesso&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-auto"&gt;&lt;button class="btn btn-primary" type="submit"&gt;Enviar&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Espaçamento entre colunas</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">Ajuste o espaçamento horizontal e vertical com as classes de espaçamento da grade. <a href="https://getbootstrap.com/docs/5.3/layout/grid/#gutters">classes de espaçamento entre colunas</a></p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-96615797-1c29-426b-8b93-d7e946c36b52" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-96615797-1c29-426b-8b93-d7e946c36b52" data-bs-toggle="pill" id="tab-dom-96615797-1c29-426b-8b93-d7e946c36b52" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-97e3e0ca-4d63-4b83-aaf0-7b70676f90a9" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-97e3e0ca-4d63-4b83-aaf0-7b70676f90a9" data-bs-toggle="pill" id="tab-dom-97e3e0ca-4d63-4b83-aaf0-7b70676f90a9" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-96615797-1c29-426b-8b93-d7e946c36b52" class="tab-pane preview-tab-pane active" id="dom-96615797-1c29-426b-8b93-d7e946c36b52" role="tabpanel">
+<div class="row g-3">
+<div class="col"><input aria-label="Nome" class="form-control" placeholder="Nome" type="text"/></div>
+<div class="col"><input aria-label="Sobrenome" class="form-control" placeholder="Sobrenome" type="text"/></div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-97e3e0ca-4d63-4b83-aaf0-7b70676f90a9" class="tab-pane code-tab-pane" id="dom-97e3e0ca-4d63-4b83-aaf0-7b70676f90a9" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="row g-3"&gt;
+&lt;div class="col"&gt;&lt;input aria-label="Nome" class="form-control" placeholder="Nome" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col"&gt;&lt;input aria-label="Sobrenome" class="form-control" placeholder="Sobrenome" type="text"/&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Formulários em linha</h5>
+<div class="mt-2 mt-2 mb-0">
+<p class="mt-2 mb-0">As classes de grade permitem manter os controles em linha em telas largas e empilhá-los no celular.</p>
+</div>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-9fadcf20-57f3-4766-99a2-c4ef691eeccc" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-9fadcf20-57f3-4766-99a2-c4ef691eeccc" data-bs-toggle="pill" id="tab-dom-9fadcf20-57f3-4766-99a2-c4ef691eeccc" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-080e6b1e-6d8b-42a4-a8f6-5d123b332769" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-080e6b1e-6d8b-42a4-a8f6-5d123b332769" data-bs-toggle="pill" id="tab-dom-080e6b1e-6d8b-42a4-a8f6-5d123b332769" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-9fadcf20-57f3-4766-99a2-c4ef691eeccc" class="tab-pane preview-tab-pane active" id="dom-9fadcf20-57f3-4766-99a2-c4ef691eeccc" role="tabpanel">
+<form class="row row-cols-lg-5 g-3 align-items-center">
+<div class="col-12"><label class="sr-only" for="inlineFormInputName">Nome</label><input class="form-control" id="inlineFormInputName" placeholder="Jane Doe" type="text"/></div>
+<div class="col-12"><label class="sr-only" for="inlineFormInputGroupUsername">Nome de usuário</label>
+<div class="input-group">
+<div class="input-group-text">@</div><input class="form-control" id="inlineFormInputGroupUsername" placeholder="Nome de usuário" type="text"/>
+</div>
+</div>
+<div class="col-12"><label class="sr-only" for="inlineFormSelectPref">Preferência</label><select class="form-select" id="inlineFormSelectPref">
+<option selected="">Escolha…</option>
+<option value="1">Um</option>
+<option value="2">Dois</option>
+<option value="3">Três</option>
+</select></div>
+<div class="col-12">
+<div class="form-check mb-0"><input class="form-check-input" id="inlineFormCheck" type="checkbox"/><label class="mb-0 form-check-label" for="inlineFormCheck">Lembrar meu acesso</label></div>
+</div>
+<div class="col-12"><button class="btn btn-primary" type="submit">Enviar</button></div>
+</form>
+</div>
+<div aria-labelledby="tab-dom-080e6b1e-6d8b-42a4-a8f6-5d123b332769" class="tab-pane code-tab-pane" id="dom-080e6b1e-6d8b-42a4-a8f6-5d123b332769" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="row row-cols-lg-5 g-3 align-items-center"&gt;
+&lt;div class="col-12"&gt;&lt;label class="sr-only" for="inlineFormInputName"&gt;Nome&lt;/label&gt;&lt;input class="form-control" id="inlineFormInputName" placeholder="Jane Doe" type="text"/&gt;&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;label class="sr-only" for="inlineFormInputGroupUsername"&gt;Nome de usuário&lt;/label&gt;
+&lt;div class="input-group"&gt;
+&lt;div class="input-group-text"&gt;@&lt;/div&gt;&lt;input class="form-control" id="inlineFormInputGroupUsername" placeholder="Nome de usuário" type="text"/&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;label class="sr-only" for="inlineFormSelectPref"&gt;Preferência&lt;/label&gt;&lt;select class="form-select" id="inlineFormSelectPref"&gt;
+&lt;option selected=""&gt;Escolha…&lt;/option&gt;
+&lt;option value="1"&gt;Um&lt;/option&gt;
+&lt;option value="2"&gt;Dois&lt;/option&gt;
+&lt;option value="3"&gt;Três&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+&lt;div class="col-12"&gt;
+&lt;div class="form-check mb-0"&gt;&lt;input class="form-check-input" id="inlineFormCheck" type="checkbox"/&gt;&lt;label class="mb-0 form-check-label" for="inlineFormCheck"&gt;Lembrar meu acesso&lt;/label&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="col-12"&gt;&lt;button class="btn btn-primary" type="submit"&gt;Enviar&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Utilitários</h5>
+<p class="mb-0 pt-1 mt-2 mb-0">As classes de margem agrupam rótulos, controles e mensagens. Use um espaçamento consistente ao longo do formulário. <a href="https://getbootstrap.com/docs/5.3/utilities/spacing/">As classes de margem agrupam rótulos, controles e mensagens. Use um espaçamento consistente ao longo do formulário.</a></p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-9ba7e15b-e47f-4bf0-b801-d8e832fd13c2" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-9ba7e15b-e47f-4bf0-b801-d8e832fd13c2" data-bs-toggle="pill" id="tab-dom-9ba7e15b-e47f-4bf0-b801-d8e832fd13c2" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-6db5cf3f-72a0-45d6-a827-75a5d3010aaf" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-6db5cf3f-72a0-45d6-a827-75a5d3010aaf" data-bs-toggle="pill" id="tab-dom-6db5cf3f-72a0-45d6-a827-75a5d3010aaf" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-9ba7e15b-e47f-4bf0-b801-d8e832fd13c2" class="tab-pane preview-tab-pane active" id="dom-9ba7e15b-e47f-4bf0-b801-d8e832fd13c2" role="tabpanel">
+<div class="mb-3"><label class="form-label" for="formGroupExampleInput">Rótulo de exemplo</label><input class="form-control" id="formGroupExampleInput" placeholder="Exemplo de preenchimento" type="text"/></div>
+<div class="mb-3"><label class="form-label" for="formGroupExampleInput2">Outro rótulo</label><input class="form-control" id="formGroupExampleInput2" placeholder="Another input placeholder" type="text"/></div>
+</div>
+<div aria-labelledby="tab-dom-6db5cf3f-72a0-45d6-a827-75a5d3010aaf" class="tab-pane code-tab-pane" id="dom-6db5cf3f-72a0-45d6-a827-75a5d3010aaf" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3"&gt;&lt;label class="form-label" for="formGroupExampleInput"&gt;Rótulo de exemplo&lt;/label&gt;&lt;input class="form-control" id="formGroupExampleInput" placeholder="Exemplo de preenchimento" type="text"/&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="formGroupExampleInput2"&gt;Outro rótulo&lt;/label&gt;&lt;input class="form-control" id="formGroupExampleInput2" placeholder="Another input placeholder" type="text"/&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

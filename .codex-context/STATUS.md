@@ -292,3 +292,7 @@ Os nove itens dos três menus usam páginas localizadas conforme a referência a
 As quatro opções de Layouts agora alteram a estrutura global e recarregam o documento principal. A navegação usa os grupos compartilhados da biblioteca e mantém a variante escolhida entre páginas.
 
 A revisão visual alinhou o contêiner, as barras superiores e o painel de cada variante de Layouts. Módulos abre em quatro colunas. O layout combinado inclui todos os grupos na lateral e no topo em desktop.
+
+## Menu Formulários
+
+As 17 páginas do menu foram adaptadas da referência Falcon 3.26.0 autorizada, com suas demonstrações em português e integração visual ao Modelo UI. A [revisão de Formulários](../reports/formularios-referencia.md) descreve as rotas e os limites da validação.

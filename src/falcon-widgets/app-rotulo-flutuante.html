@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Rótulos flutuantes · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="rotulo-flutuante">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Rótulos flutuantes</h3>
+<p class="mb-0">Os rótulos flutuantes sobem quando o campo recebe foco ou contém um valor.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/floating-labels" target="_blank">Rótulos flutuantes no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplo</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-09b72c57-ebe6-442a-9824-2dcb6d3d5fa1" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-09b72c57-ebe6-442a-9824-2dcb6d3d5fa1" data-bs-toggle="pill" id="tab-dom-09b72c57-ebe6-442a-9824-2dcb6d3d5fa1" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-f1729f1d-9130-4ad0-8178-c3c1b476135f" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-f1729f1d-9130-4ad0-8178-c3c1b476135f" data-bs-toggle="pill" id="tab-dom-f1729f1d-9130-4ad0-8178-c3c1b476135f" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-09b72c57-ebe6-442a-9824-2dcb6d3d5fa1" class="tab-pane preview-tab-pane active" id="dom-09b72c57-ebe6-442a-9824-2dcb6d3d5fa1" role="tabpanel">
+<div class="form-floating mb-3"><input class="form-control" id="floatingInput" placeholder="pessoa@exemplo.test" type="email"/><label for="floatingInput">Endereço de e-mail</label></div>
+<div class="form-floating"><input class="form-control" id="floatingPassword" placeholder="Senha" type="password"/><label for="floatingPassword">Senha</label></div>
+</div>
+<div aria-labelledby="tab-dom-f1729f1d-9130-4ad0-8178-c3c1b476135f" class="tab-pane code-tab-pane" id="dom-f1729f1d-9130-4ad0-8178-c3c1b476135f" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="form-floating mb-3"&gt;&lt;input class="form-control" id="floatingInput" placeholder="pessoa@exemplo.test" type="email"/&gt;&lt;label for="floatingInput"&gt;Endereço de e-mail&lt;/label&gt;&lt;/div&gt;
+&lt;div class="form-floating"&gt;&lt;input class="form-control" id="floatingPassword" placeholder="Senha" type="password"/&gt;&lt;label for="floatingPassword"&gt;Senha&lt;/label&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Validação de formulário</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-697ea2f3-6cca-4bdc-9ab6-0a5d947b51f5" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-697ea2f3-6cca-4bdc-9ab6-0a5d947b51f5" data-bs-toggle="pill" id="tab-dom-697ea2f3-6cca-4bdc-9ab6-0a5d947b51f5" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-1ab9ab0a-a1f7-4ca7-bb0f-4eb1ebe3a317" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-1ab9ab0a-a1f7-4ca7-bb0f-4eb1ebe3a317" data-bs-toggle="pill" id="tab-dom-1ab9ab0a-a1f7-4ca7-bb0f-4eb1ebe3a317" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-697ea2f3-6cca-4bdc-9ab6-0a5d947b51f5" class="tab-pane preview-tab-pane active" id="dom-697ea2f3-6cca-4bdc-9ab6-0a5d947b51f5" role="tabpanel">
+<div class="form-floating mb-3"><input class="form-control is-valid" id="floatingInputValid" placeholder="pessoa@exemplo.test" type="email" value="test@example.com"/><label for="floatingInputValid">Campo válido</label></div>
+<div class="form-floating"><input class="form-control is-invalid" id="floatingInputInvalid" placeholder="pessoa@exemplo.test" type="email" value="test@example.com"/><label for="floatingInputInvalid">Campo inválido</label></div>
+</div>
+<div aria-labelledby="tab-dom-1ab9ab0a-a1f7-4ca7-bb0f-4eb1ebe3a317" class="tab-pane code-tab-pane" id="dom-1ab9ab0a-a1f7-4ca7-bb0f-4eb1ebe3a317" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="form-floating mb-3"&gt;&lt;input class="form-control is-valid" id="floatingInputValid" placeholder="pessoa@exemplo.test" type="email" value="test@example.com"/&gt;&lt;label for="floatingInputValid"&gt;Campo válido&lt;/label&gt;&lt;/div&gt;
+&lt;div class="form-floating"&gt;&lt;input class="form-control is-invalid" id="floatingInputInvalid" placeholder="pessoa@exemplo.test" type="email" value="test@example.com"/&gt;&lt;label for="floatingInputInvalid"&gt;Campo inválido&lt;/label&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Área de texto</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-da6cc3de-6e3f-4f5c-897c-365b2f0f8835" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-da6cc3de-6e3f-4f5c-897c-365b2f0f8835" data-bs-toggle="pill" id="tab-dom-da6cc3de-6e3f-4f5c-897c-365b2f0f8835" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-c9fd7eed-f1f2-4c5a-af55-8a36c11e9006" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-c9fd7eed-f1f2-4c5a-af55-8a36c11e9006" data-bs-toggle="pill" id="tab-dom-c9fd7eed-f1f2-4c5a-af55-8a36c11e9006" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-da6cc3de-6e3f-4f5c-897c-365b2f0f8835" class="tab-pane preview-tab-pane active" id="dom-da6cc3de-6e3f-4f5c-897c-365b2f0f8835" role="tabpanel">
+<div class="form-floating"><textarea class="form-control" id="floatingTextarea2" placeholder="Deixe um comentário aqui" style="height: 100px"></textarea><label for="floatingTextarea2">Comentários</label></div>
+</div>
+<div aria-labelledby="tab-dom-c9fd7eed-f1f2-4c5a-af55-8a36c11e9006" class="tab-pane code-tab-pane" id="dom-c9fd7eed-f1f2-4c5a-af55-8a36c11e9006" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="form-floating"&gt;&lt;textarea class="form-control" id="floatingTextarea2" placeholder="Deixe um comentário aqui" style="height: 100px"&gt;&lt;/textarea&gt;&lt;label for="floatingTextarea2"&gt;Comentários&lt;/label&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Seletores</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-4c030aa2-39ba-4849-b0f5-60a6ba810b39" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-4c030aa2-39ba-4849-b0f5-60a6ba810b39" data-bs-toggle="pill" id="tab-dom-4c030aa2-39ba-4849-b0f5-60a6ba810b39" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-9a78d259-e55e-45d1-a70a-71e400a8e78f" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-9a78d259-e55e-45d1-a70a-71e400a8e78f" data-bs-toggle="pill" id="tab-dom-9a78d259-e55e-45d1-a70a-71e400a8e78f" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-4c030aa2-39ba-4849-b0f5-60a6ba810b39" class="tab-pane preview-tab-pane active" id="dom-4c030aa2-39ba-4849-b0f5-60a6ba810b39" role="tabpanel">
+<div class="form-floating"><select aria-label="Exemplo de seletor com rótulo flutuante" class="form-select" id="floatingSelect">
+<option selected="">Abra este menu de seleção</option>
+<option value="1">Um</option>
+<option value="2">Dois</option>
+<option value="3">Três</option>
+</select><label for="floatingSelect">Compatível com seletores</label></div>
+</div>
+<div aria-labelledby="tab-dom-9a78d259-e55e-45d1-a70a-71e400a8e78f" class="tab-pane code-tab-pane" id="dom-9a78d259-e55e-45d1-a70a-71e400a8e78f" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="form-floating"&gt;&lt;select aria-label="Exemplo de seletor com rótulo flutuante" class="form-select" id="floatingSelect"&gt;
+&lt;option selected=""&gt;Abra este menu de seleção&lt;/option&gt;
+&lt;option value="1"&gt;Um&lt;/option&gt;
+&lt;option value="2"&gt;Dois&lt;/option&gt;
+&lt;option value="3"&gt;Três&lt;/option&gt;
+&lt;/select&gt;&lt;label for="floatingSelect"&gt;Compatível com seletores&lt;/label&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

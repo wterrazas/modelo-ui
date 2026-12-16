@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Seleção com busca · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+<link href="choices.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="selecao-avancada">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Seleção com busca</h3>
+<p class="mb-0">O Modelo UI usa Choices.js para demonstrar seletores configuráveis com busca e seleção única ou múltipla.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://github.com/Choices-js/Choices" target="_blank">Documentação do Choices<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="alert alert-success p-x1" role="alert">Para exemplos adicionais, consulte a documentação do Select2. <a href="https://prium.github.io/falcon/v3.26.0/modules/components/jquery-components.html#jquery-select2-single-select" rel="noopener" target="_blank">Componentes do Select2</a></div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplo de seleção múltipla</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-e61f108c-cde4-4a5c-a633-d86beb9e15be" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-e61f108c-cde4-4a5c-a633-d86beb9e15be" data-bs-toggle="pill" id="tab-dom-e61f108c-cde4-4a5c-a633-d86beb9e15be" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-2c56f20c-50bb-4186-9305-d5eff61ac356" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-2c56f20c-50bb-4186-9305-d5eff61ac356" data-bs-toggle="pill" id="tab-dom-2c56f20c-50bb-4186-9305-d5eff61ac356" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-e61f108c-cde4-4a5c-a633-d86beb9e15be" class="tab-pane preview-tab-pane active" id="dom-e61f108c-cde4-4a5c-a633-d86beb9e15be" role="tabpanel"><label for="organizerMultiple">Seleção múltipla</label><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerMultiple" multiple="multiple" name="organizerMultiple" size="1">
+<option value="">Escolha a organização…</option>
+<option>Massachusetts Institute of Technology</option>
+<option>University of Chicago</option>
+<option>Laboratório aberto de tecnologia</option>
+<option>California Institute of Technology</option>
+</select></div>
+<div aria-labelledby="tab-dom-2c56f20c-50bb-4186-9305-d5eff61ac356" class="tab-pane code-tab-pane" id="dom-2c56f20c-50bb-4186-9305-d5eff61ac356" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label for="organizerMultiple"&gt;Seleção múltipla&lt;/label&gt;&lt;select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerMultiple" multiple="multiple" name="organizerMultiple" size="1"&gt;
+&lt;option value=""&gt;Escolha a organização…&lt;/option&gt;
+&lt;option&gt;Massachusetts Institute of Technology&lt;/option&gt;
+&lt;option&gt;University of Chicago&lt;/option&gt;
+&lt;option&gt;Laboratório aberto de tecnologia&lt;/option&gt;
+&lt;option&gt;California Institute of Technology&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplo de seleção única</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-395e0342-724f-4e1f-9110-be8c382e52a9" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-395e0342-724f-4e1f-9110-be8c382e52a9" data-bs-toggle="pill" id="tab-dom-395e0342-724f-4e1f-9110-be8c382e52a9" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-8d0ba5c8-07b3-4035-9f75-0435b51bb234" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-8d0ba5c8-07b3-4035-9f75-0435b51bb234" data-bs-toggle="pill" id="tab-dom-8d0ba5c8-07b3-4035-9f75-0435b51bb234" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-395e0342-724f-4e1f-9110-be8c382e52a9" class="tab-pane preview-tab-pane active" id="dom-395e0342-724f-4e1f-9110-be8c382e52a9" role="tabpanel"><label for="organizerSingle">Seleção única</label><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerSingle" name="organizerSingle" size="1">
+<option value="">Escolha a organização…</option>
+<option>Massachusetts Institute of Technology</option>
+<option>University of Chicago</option>
+<option>Laboratório aberto de tecnologia</option>
+<option>California Institute of Technology </option>
+</select></div>
+<div aria-labelledby="tab-dom-8d0ba5c8-07b3-4035-9f75-0435b51bb234" class="tab-pane code-tab-pane" id="dom-8d0ba5c8-07b3-4035-9f75-0435b51bb234" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;label for="organizerSingle"&gt;Seleção única&lt;/label&gt;&lt;select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerSingle" name="organizerSingle" size="1"&gt;
+&lt;option value=""&gt;Escolha a organização…&lt;/option&gt;
+&lt;option&gt;Massachusetts Institute of Technology&lt;/option&gt;
+&lt;option&gt;University of Chicago&lt;/option&gt;
+&lt;option&gt;Laboratório aberto de tecnologia&lt;/option&gt;
+&lt;option&gt;California Institute of Technology &lt;/option&gt;
+&lt;/select&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplo de validação</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-abfb8a4d-9e6c-424b-a498-780638821472" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-abfb8a4d-9e6c-424b-a498-780638821472" data-bs-toggle="pill" id="tab-dom-abfb8a4d-9e6c-424b-a498-780638821472" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-f9a28920-7810-4270-9360-422cb16cb317" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-f9a28920-7810-4270-9360-422cb16cb317" data-bs-toggle="pill" id="tab-dom-f9a28920-7810-4270-9360-422cb16cb317" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-abfb8a4d-9e6c-424b-a498-780638821472" class="tab-pane preview-tab-pane active" id="dom-abfb8a4d-9e6c-424b-a498-780638821472" role="tabpanel">
+<form class="needs-validation" novalidate="novalidate">
+<div class="mb-3"><label for="organizerMultiple2">Seleção múltipla</label><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerMultiple2" multiple="multiple" name="organizerMultiple" required="required" size="1">
+<option value="">Escolha a organização…</option>
+<option>Massachusetts Institute of Technology</option>
+<option>University of Chicago</option>
+<option>Laboratório aberto de tecnologia</option>
+<option>California Institute of Technology</option>
+</select>
+<div class="invalid-feedback">Selecione uma ou mais opções.</div>
+</div>
+<div class="mb-3"><label for="organizerSingle2">Seleção única</label><select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerSingle2" name="organizerSingle" required="required" size="1">
+<option value="">Escolha a organização…</option>
+<option>Massachusetts Institute of Technology</option>
+<option>University of Chicago</option>
+<option>Laboratório aberto de tecnologia</option>
+<option>California Institute of Technology </option>
+</select>
+<div class="invalid-feedback">Selecione uma opção.</div>
+</div><button class="btn btn-primary" type="submit">Enviar formulário</button>
+</form>
+</div>
+<div aria-labelledby="tab-dom-f9a28920-7810-4270-9360-422cb16cb317" class="tab-pane code-tab-pane" id="dom-f9a28920-7810-4270-9360-422cb16cb317" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="needs-validation" novalidate="novalidate"&gt;
+&lt;div class="mb-3"&gt;&lt;label for="organizerMultiple2"&gt;Seleção múltipla&lt;/label&gt;&lt;select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerMultiple2" multiple="multiple" name="organizerMultiple" required="required" size="1"&gt;
+&lt;option value=""&gt;Escolha a organização…&lt;/option&gt;
+&lt;option&gt;Massachusetts Institute of Technology&lt;/option&gt;
+&lt;option&gt;University of Chicago&lt;/option&gt;
+&lt;option&gt;Laboratório aberto de tecnologia&lt;/option&gt;
+&lt;option&gt;California Institute of Technology&lt;/option&gt;
+&lt;/select&gt;
+&lt;div class="invalid-feedback"&gt;Selecione uma ou mais opções.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label for="organizerSingle2"&gt;Seleção única&lt;/label&gt;&lt;select class="form-select js-choice" data-options='{"removeItemButton":true,"placeholder":true}' id="organizerSingle2" name="organizerSingle" required="required" size="1"&gt;
+&lt;option value=""&gt;Escolha a organização…&lt;/option&gt;
+&lt;option&gt;Massachusetts Institute of Technology&lt;/option&gt;
+&lt;option&gt;University of Chicago&lt;/option&gt;
+&lt;option&gt;Laboratório aberto de tecnologia&lt;/option&gt;
+&lt;option&gt;California Institute of Technology &lt;/option&gt;
+&lt;/select&gt;
+&lt;div class="invalid-feedback"&gt;Selecione uma opção.&lt;/div&gt;
+&lt;/div&gt;&lt;button class="btn btn-primary" type="submit"&gt;Enviar formulário&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Folha de estilos</h5>
+</div>
+<div class="card-body bg-body-tertiary"> <pre class="scrollbar mt-2"><code class="language-html">&lt;link href="vendors/choices/choices.min.css" rel="stylesheet" /&gt;</code></pre>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"> <pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/choices/choices.min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="choices.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

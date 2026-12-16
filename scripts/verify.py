@@ -402,7 +402,7 @@ def e2e(browser):
         tab=browser.new_page(timezone_id='America/Belem')
         try:
             tab.clock.set_fixed_time('2027-01-05T02:30:00Z')
-            tab.goto(base+'/dist/#/data')
+            tab.goto(base+'/dist/#/local-data')
             start=tab.get_by_label('Início',exact=True)
             end=tab.get_by_label('Fim',exact=True)
             presets=tab.get_by_role('group',name='Períodos predefinidos')
@@ -459,7 +459,7 @@ def e2e(browser):
         tab=browser.new_page(timezone_id='America/Belem')
         try:
             tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
-            tab.goto(base+'/dist/#/data')
+            tab.goto(base+'/dist/#/local-data')
             start=tab.get_by_label('Início',exact=True)
             end=tab.get_by_label('Fim',exact=True)
             calendar=tab.locator('#lab-period-calendar')
@@ -515,7 +515,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
                 try:
                     tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     calendar=tab.locator('#lab-period-calendar')
                     calendar.locator('summary').press('Enter')
@@ -538,7 +538,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
                 try:
                     tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     start=tab.get_by_label('Início',exact=True)
                     end=tab.get_by_label('Fim',exact=True)
@@ -570,7 +570,7 @@ def e2e(browser):
         tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
         try:
             tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
-            tab.goto(base+'/dist/#/data')
+            tab.goto(base+'/dist/#/local-data')
             calendar=tab.locator('#lab-period-calendar')
             calendar.get_by_text('Escolher no calendário',exact=True).press('Enter')
             locale=calendar.get_by_label('Idioma do calendário')
@@ -613,7 +613,7 @@ def e2e(browser):
         try:
             # After midnight UTC, it is still February 29 in Belém.
             tab.clock.set_fixed_time('2028-03-01T02:30:00Z')
-            tab.goto(base+'/dist/#/data')
+            tab.goto(base+'/dist/#/local-data')
             submit=tab.get_by_role('button',name='Validar agendamento')
             form=tab.locator('form.lab-form').filter(has=submit)
             field=form.get_by_label('Data fictícia do agendamento')
@@ -647,7 +647,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
                 try:
                     tab.clock.set_fixed_time('2028-03-01T02:30:00Z')
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     submit=tab.get_by_role('button',name='Validar agendamento')
                     form=tab.locator('form').filter(has=submit)
@@ -689,7 +689,7 @@ def e2e(browser):
         tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
         try:
             tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
-            tab.goto(base+'/dist/#/data')
+            tab.goto(base+'/dist/#/local-data')
             field=tab.get_by_label('Data fictícia do agendamento')
             booking=tab.locator('#lab-booking-calendar')
             period=tab.locator('#lab-period-calendar')
@@ -1002,7 +1002,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},
                                      permissions=['clipboard-read','clipboard-write'])
                 try:
-                    tab.goto(base+'/dist/#/mascara')
+                    tab.goto(base+'/dist/#/local-mascara')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.locator('#lab-cep').fill('66000123')
                     tab.locator('#lab-phone').fill('91900001234')
@@ -1084,7 +1084,7 @@ def e2e(browser):
             url.press('Enter')
             expect(summary).to_be_hidden()
             expect(status).to_have_text('Dados de exemplo validados.')
-            expect(page).to_have_url(base+'/dist/#/mascara')
+            expect(page).to_have_url(base+'/dist/#/local-mascara')
             assert not requests, requests
         finally:
             page.remove_listener('request',record_request)
@@ -1094,7 +1094,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},
                                      permissions=['clipboard-read','clipboard-write'])
                 try:
-                    tab.goto(base+'/dist/#/mascara')
+                    tab.goto(base+'/dist/#/local-mascara')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.locator('#lab-cep').fill('66000123')
                     tab.locator('#lab-phone').fill('91900001234')
@@ -1183,7 +1183,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},
                                      permissions=['clipboard-read','clipboard-write'])
                 try:
-                    tab.goto(base+'/dist/#/mascara')
+                    tab.goto(base+'/dist/#/local-mascara')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.locator('#lab-cep').fill('66000123')
                     tab.locator('#lab-phone').fill('91900001234')
@@ -1223,7 +1223,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/mascara')
+                    tab.goto(base+'/dist/#/local-mascara')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     phone=tab.locator('#lab-phone')
                     tab.locator('#lab-cep').fill('66000123')
@@ -1252,7 +1252,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},
                                      permissions=['clipboard-read','clipboard-write'])
                 try:
-                    tab.goto(base+'/dist/#/mascara')
+                    tab.goto(base+'/dist/#/local-mascara')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     cep=tab.locator('#lab-cep')
                     date=tab.locator('#lab-mask-date')
@@ -1295,7 +1295,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},
                                      permissions=['clipboard-read','clipboard-write'])
                 try:
-                    tab.goto(base+'/dist/#/mascara')
+                    tab.goto(base+'/dist/#/local-mascara')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.locator('#lab-cep').fill('66000123')
                     tab.locator('#lab-phone').fill('91900001234')
@@ -1452,7 +1452,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/editor')
+                    tab.goto(base+'/dist/#/local-editor')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     editor=tab.locator('#lab-editor')
                     preview=tab.locator('#lab-preview')
@@ -1497,7 +1497,7 @@ def e2e(browser):
     def local_files():
         tab=browser.new_page(viewport={'width':390,'height':844})
         try:
-            tab.goto(base+'/dist/#/arquivos')
+            tab.goto(base+'/dist/#/local-arquivos')
             upload=tab.locator('#lab-files')
             files=tab.locator('#lab-file-list')
             recused=tab.locator('#lab-file-rejections')
@@ -1548,7 +1548,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':900},color_scheme=theme)
                 try:
-                    tab.goto(base+'/dist/#/arquivos')
+                    tab.goto(base+'/dist/#/local-arquivos')
                     tab.evaluate("(theme) => window.theme(theme === 'dark')",theme)
                     single=tab.locator('#lab-file-single')
                     files=tab.locator('#lab-file-single-list')
@@ -1587,7 +1587,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height},color_scheme=theme)
                 try:
-                    tab.goto(base+'/dist/#/arquivos')
+                    tab.goto(base+'/dist/#/local-arquivos')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.clock.install()
                     upload=tab.locator('#lab-file-single')
@@ -1636,7 +1636,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/arquivos')
+                    tab.goto(base+'/dist/#/local-arquivos')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.clock.install()
                     upload=tab.locator('#lab-files')
@@ -1665,7 +1665,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/arquivos')
+                    tab.goto(base+'/dist/#/local-arquivos')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.clock.install()
                     batch=tab.get_by_role('button',name='Simular envio em lote')
@@ -1703,7 +1703,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/arquivos')
+                    tab.goto(base+'/dist/#/local-arquivos')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     tab.clock.install()
                     tab.locator('#lab-files').set_input_files([
@@ -1761,7 +1761,7 @@ def e2e(browser):
         expect(jump).to_be_focused()
         page.keyboard.press('Enter')
         expect(name).to_be_focused()
-        expect(page).to_have_url(base+'/dist/#/validacao')
+        expect(page).to_have_url(base+'/dist/#/local-validacao')
         name.fill('   ')
         expect(heading).to_have_text('Corrija 3 campos')
         name.fill('Pessoa de teste')
@@ -1941,7 +1941,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
                 try:
                     tab.clock.set_fixed_time('2028-02-29T15:30:45Z')
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     submit=tab.get_by_role('button',name='Validar horários')
                     form=tab.locator('form').filter(has=submit)
@@ -1979,7 +1979,7 @@ def e2e(browser):
     def combined_date_time_correction():
         tab=browser.new_page(viewport={'width':390,'height':844},timezone_id='America/Belem')
         try:
-            tab.goto(base+'/dist/#/data')
+            tab.goto(base+'/dist/#/local-data')
             form=tab.locator('form').filter(has=tab.get_by_role('button',name='Validar horários'))
             combined=form.get_by_label('Data e hora de exemplo',exact=True)
             field=tab.get_by_label('Data fictícia do agendamento')
@@ -2012,7 +2012,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     hour=tab.get_by_label('Hora de exemplo',exact=True)
                     combined=tab.get_by_label('Data e hora de exemplo',exact=True)
@@ -2051,7 +2051,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     hour=tab.get_by_label('Hora de exemplo',exact=True)
                     combined=tab.get_by_label('Data e hora de exemplo',exact=True)
@@ -2079,7 +2079,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
                 try:
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     combined=tab.get_by_label('Data e hora de exemplo',exact=True)
                     combined.fill('2028-02-29T00:03:17')
@@ -2111,7 +2111,7 @@ def e2e(browser):
         for width,height in ((1440,900),(390,844)):
             tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
             try:
-                tab.goto(base+'/dist/#/data')
+                tab.goto(base+'/dist/#/local-data')
                 picker=tab.locator('[data-time-picker]')
                 toggle=picker.locator('summary')
                 hour=tab.get_by_label('Hora de exemplo',exact=True)
@@ -2139,7 +2139,7 @@ def e2e(browser):
                 tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
                 try:
                     tab.clock.set_fixed_time('2028-02-29T15:00:00Z')
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     details=tab.locator('[data-time-picker]')
                     hour=tab.get_by_label('Hora de exemplo',exact=True)
@@ -2168,7 +2168,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height})
                 try:
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     submit=tab.get_by_role('button',name='Validar horários')
                     form=tab.locator('form').filter(has=submit)
@@ -2208,7 +2208,7 @@ def e2e(browser):
             for theme in ('light','dark'):
                 tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/New_York')
                 try:
-                    tab.goto(base+'/dist/#/data')
+                    tab.goto(base+'/dist/#/local-data')
                     tab.evaluate("(mode) => window.theme(mode === 'dark')",theme)
                     submit=tab.get_by_role('button',name='Validar período',exact=True)
                     form=tab.locator('form').filter(has=submit)
@@ -2251,7 +2251,7 @@ def e2e(browser):
             tab=browser.new_page(viewport={'width':width,'height':height},timezone_id='America/Belem')
             try:
                 tab.clock.set_fixed_time('2028-03-01T02:30:00Z')
-                tab.goto(base+'/dist/#/data')
+                tab.goto(base+'/dist/#/local-data')
                 field=tab.get_by_label('Data fictícia do agendamento')
                 calendar=tab.locator('#lab-booking-calendar')
                 toggle=calendar.locator('summary')
@@ -2985,7 +2985,10 @@ def e2e(browser):
     def catalog_reference_routes():
         check_reference_app(lambda tab, url: verify_catalog_routes(tab, url.removesuffix('#/'), registry))
 
-    check('Aplicativos Modelo UI: 70 páginas da referência', catalog_reference_routes)
+    check('Aplicativos Modelo UI: 87 páginas da referência', catalog_reference_routes)
+    from forms_reference_checks import verify_forms
+    check('Formulários Modelo UI: 17 páginas em desktop e celular, nos dois temas',
+          lambda: check_reference_app(lambda tab, url: verify_forms(tab, url.removesuffix('#/'))))
     check('Aplicativos Modelo UI: eventos, comércio eletrônico, cursos e Kanban',
           lambda: check_reference_app(lambda tab, url: verify_catalog_actions(tab, url.removesuffix('#/'))))
     from catalog_reference_checks import verify_social_support_actions, verify_styles_ready

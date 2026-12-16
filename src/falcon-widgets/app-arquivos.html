@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Seleção de arquivos · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+<link href="dropzone.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="arquivos">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Seleção de arquivos</h3>
+<p class="mt-2">O Modelo UI usa DropzoneJS para selecionar arquivos por arraste ou pelo seletor e exibir prévias de imagens.</p><a class="btn btn-link ps-0 btn-sm" href="https://www.dropzonejs.com/" target="_blank"> Documentação do Dropzone<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Seleção de um arquivo</h5>
+<p class="mb-0 pt-1 mt-2 mb-0"><code>Dropzone </code>O envio real requer um endereço de servidor. Os exemplos exibem a seleção local e suas prévias. <code>data-options </code>attribute like <code>data-options!={ url: 'valid/url'}</code></p>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-58c11469-a6be-4374-9262-c3f60a0d33b3" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-58c11469-a6be-4374-9262-c3f60a0d33b3" data-bs-toggle="pill" id="tab-dom-58c11469-a6be-4374-9262-c3f60a0d33b3" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-8d69ed1e-6595-4722-9dc5-d732d18deca6" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-8d69ed1e-6595-4722-9dc5-d732d18deca6" data-bs-toggle="pill" id="tab-dom-8d69ed1e-6595-4722-9dc5-d732d18deca6" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-58c11469-a6be-4374-9262-c3f60a0d33b3" class="tab-pane preview-tab-pane active" id="dom-58c11469-a6be-4374-9262-c3f60a0d33b3" role="tabpanel">
+<div class="dropzone dropzone-single p-0" data-dropzone="data-dropzone" data-options='{"url":"valid/url","maxFiles":1,"dictDefaultMessage":"Choose or Drop a file here"}'>
+<div class="fallback"><input name="file" type="file"/></div>
+<div class="dz-preview dz-preview-single">
+<div class="dz-preview-cover dz-complete"><img alt="..." class="dz-preview-img" data-dz-thumbnail="" src="assets/img/generic/image-file-2.png"/><a class="dz-remove text-danger" data-dz-remove="data-dz-remove" href="#!"><span class="fas fa-times"></span></a>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+<div class="dz-errormessage m-1"><span data-dz-errormessage="data-dz-errormessage"></span></div>
+</div>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+</div>
+<div class="dz-message" data-dz-message="data-dz-message">
+<div class="dz-message-text"><img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="25"/>Solte seu arquivo aqui</div>
+</div>
+</div>
+</div>
+<div aria-labelledby="tab-dom-8d69ed1e-6595-4722-9dc5-d732d18deca6" class="tab-pane code-tab-pane" id="dom-8d69ed1e-6595-4722-9dc5-d732d18deca6" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="dropzone dropzone-single p-0" data-dropzone="data-dropzone" data-options='{"url":"valid/url","maxFiles":1,"dictDefaultMessage":"Choose or Drop a file here"}'&gt;
+&lt;div class="fallback"&gt;&lt;input name="file" type="file"/&gt;&lt;/div&gt;
+&lt;div class="dz-preview dz-preview-single"&gt;
+&lt;div class="dz-preview-cover dz-complete"&gt;&lt;img alt="..." class="dz-preview-img" data-dz-thumbnail="" src="assets/img/generic/image-file-2.png"/&gt;&lt;a class="dz-remove text-danger" data-dz-remove="data-dz-remove" href="#!"&gt;&lt;span class="fas fa-times"&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;div class="dz-progress"&gt;&lt;span class="dz-upload" data-dz-uploadprogress=""&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class="dz-errormessage m-1"&gt;&lt;span data-dz-errormessage="data-dz-errormessage"&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="dz-progress"&gt;&lt;span class="dz-upload" data-dz-uploadprogress=""&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="dz-message" data-dz-message="data-dz-message"&gt;
+&lt;div class="dz-message-text"&gt;&lt;img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="25"/&gt;Solte seu arquivo aqui&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Seleção de vários arquivos</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-c7ec0037-3214-4ac9-b2c2-dc137d527872" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-c7ec0037-3214-4ac9-b2c2-dc137d527872" data-bs-toggle="pill" id="tab-dom-c7ec0037-3214-4ac9-b2c2-dc137d527872" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-4be39445-bde5-4e17-b46f-accaef6ed57c" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-4be39445-bde5-4e17-b46f-accaef6ed57c" data-bs-toggle="pill" id="tab-dom-4be39445-bde5-4e17-b46f-accaef6ed57c" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-c7ec0037-3214-4ac9-b2c2-dc137d527872" class="tab-pane preview-tab-pane active" id="dom-c7ec0037-3214-4ac9-b2c2-dc137d527872" role="tabpanel">
+<form class="dropzone dropzone-multiple p-0" data-dropzone="data-dropzone" id="my-awesome-dropzone">
+<div class="fallback"><input multiple="multiple" name="file" type="file"/></div>
+<div class="dz-message" data-dz-message="data-dz-message"> <img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="25"/>Solte seus arquivos aqui</div>
+<div class="dz-preview dz-preview-multiple m-0 d-flex flex-column">
+<div class="d-flex media mb-3 pb-3 border-bottom btn-reveal-trigger"><img alt="..." class="dz-image" data-dz-thumbnail="data-dz-thumbnail" src="assets/img/generic/image-file-2.png"/>
+<div class="flex-1 d-flex flex-between-center">
+<div>
+<h6 data-dz-name="data-dz-name"></h6>
+<div class="d-flex align-items-center">
+<p class="mb-0 fs-10 text-400 lh-1" data-dz-size="data-dz-size"></p>
+<div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress=""></span></div>
+</div><span class="fs-11 text-danger" data-dz-errormessage="data-dz-errormessage"></span>
+</div>
+<div class="dropdown font-sans-serif"><button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-bs-toggle="dropdown" type="button"><span class="fas fa-ellipsis-h"></span></button>
+<div class="dropdown-menu dropdown-menu-end border py-2"><a class="dropdown-item" data-dz-remove="data-dz-remove" href="#!">Remover arquivo</a></div>
+</div>
+</div>
+</div>
+</div>
+</form>
+</div>
+<div aria-labelledby="tab-dom-4be39445-bde5-4e17-b46f-accaef6ed57c" class="tab-pane code-tab-pane" id="dom-4be39445-bde5-4e17-b46f-accaef6ed57c" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;form class="dropzone dropzone-multiple p-0" data-dropzone="data-dropzone" id="my-awesome-dropzone"&gt;
+&lt;div class="fallback"&gt;&lt;input multiple="multiple" name="file" type="file"/&gt;&lt;/div&gt;
+&lt;div class="dz-message" data-dz-message="data-dz-message"&gt; &lt;img alt="" class="me-2" src="assets/img/icons/cloud-upload.svg" width="25"/&gt;Solte seus arquivos aqui&lt;/div&gt;
+&lt;div class="dz-preview dz-preview-multiple m-0 d-flex flex-column"&gt;
+&lt;div class="d-flex media mb-3 pb-3 border-bottom btn-reveal-trigger"&gt;&lt;img alt="..." class="dz-image" data-dz-thumbnail="data-dz-thumbnail" src="assets/img/generic/image-file-2.png"/&gt;
+&lt;div class="flex-1 d-flex flex-between-center"&gt;
+&lt;div&gt;
+&lt;h6 data-dz-name="data-dz-name"&gt;&lt;/h6&gt;
+&lt;div class="d-flex align-items-center"&gt;
+&lt;p class="mb-0 fs-10 text-400 lh-1" data-dz-size="data-dz-size"&gt;&lt;/p&gt;
+&lt;div class="dz-progress"&gt;&lt;span class="dz-upload" data-dz-uploadprogress=""&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;span class="fs-11 text-danger" data-dz-errormessage="data-dz-errormessage"&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="dropdown font-sans-serif"&gt;&lt;button aria-expanded="false" aria-haspopup="true" class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal dropdown-caret-none" data-bs-toggle="dropdown" type="button"&gt;&lt;span class="fas fa-ellipsis-h"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class="dropdown-menu dropdown-menu-end border py-2"&gt;&lt;a class="dropdown-item" data-dz-remove="data-dz-remove" href="#!"&gt;Remover arquivo&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<h5 class="mb-0">Folha de estilos</h5>
+</div>
+<div class="card-body bg-body-tertiary"><pre class="scrollbar mt-2"><code class="language-html">&lt;link href="vendors/dropzone/dropzone.css" rel="stylesheet" /&gt;</code></pre>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"><pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/dropzone/dropzone-min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="dropzone.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>

@@ -12054,7 +12054,7 @@
   {
     "id": "modules/forms/wizard",
     "url": "https://prium.github.io/falcon/v3.26.0/modules/forms/wizard.html",
-    "route": "#/wizard",
+    "route": "#/assistente-formularios",
     "category": "modules",
     "subcategory": "forms",
     "title": "Wizard",

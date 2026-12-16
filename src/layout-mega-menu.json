@@ -237,7 +237,7 @@
       {"label": "Controle deslizante", "route": "#/faixa-dupla"},
       {"label": "Avaliação", "route": "#/avaliacao"},
       {"label": "Rótulos flutuantes", "route": "#/rotulo-flutuante"},
-      {"label": "Assistente", "route": "#/wizard"},
+      {"label": "Assistente", "route": "#/assistente-formularios"},
       {"label": "Validação", "route": "#/validacao"}
     ],
     [

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Editor com formatação · Modelo UI</title>
+<link href="dashboard-theme.css" id="dashboard-theme" rel="stylesheet"/>
+<link href="theme.min.css" id="dashboard-wide-theme" media="not all" rel="stylesheet"/>
+<script src="dashboard-layout.js"></script>
+<link href="palette.css" rel="stylesheet"/>
+<link href="default.css" rel="stylesheet"/>
+<link href="app-catalog.css" rel="stylesheet"/>
+<link href="forms-vendor/prism.css" rel="stylesheet"/>
+<link href="app-forms.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="editor">
+<div class="card mb-3">
+<div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
+<div class="card-body position-relative">
+<div class="row">
+<div class="col-lg-8">
+<h3>Editor com formatação</h3>
+<p class="mt-2">O Modelo UI usa TinyMCE para editar texto com formatação.</p><a class="btn btn-link ps-0 btn-sm" href="https://www.tiny.cloud/docs/tinymce/6/" target="_blank"> Documentação do TinyMCE<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">
+<div class="row flex-between-end">
+<div class="col-auto align-self-center">
+<h5 class="mb-0" data-anchor="data-anchor">Exemplo</h5>
+</div>
+<div class="col-auto ms-auto">
+<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-cdfbc0da-d229-4c44-b42e-85e1a54844aa" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-cdfbc0da-d229-4c44-b42e-85e1a54844aa" data-bs-toggle="pill" id="tab-dom-cdfbc0da-d229-4c44-b42e-85e1a54844aa" role="tab" type="button">Prévia</button>
+<button aria-controls="dom-33880574-098a-4014-afff-6332468b856a" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-33880574-098a-4014-afff-6332468b856a" data-bs-toggle="pill" id="tab-dom-33880574-098a-4014-afff-6332468b856a" role="tab" type="button">Código</button>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body bg-body-tertiary">
+<div class="tab-content">
+<div aria-labelledby="tab-dom-cdfbc0da-d229-4c44-b42e-85e1a54844aa" class="tab-pane preview-tab-pane active" id="dom-cdfbc0da-d229-4c44-b42e-85e1a54844aa" role="tabpanel">
+<div class="min-vh-50">
+<textarea class="tinymce d-none" data-tinymce="data-tinymce" name="content"></textarea>
+</div>
+</div>
+<div aria-labelledby="tab-dom-33880574-098a-4014-afff-6332468b856a" class="tab-pane code-tab-pane" id="dom-33880574-098a-4014-afff-6332468b856a" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="min-vh-50"&gt;
+&lt;textarea class="tinymce d-none" data-tinymce="data-tinymce" name="content"&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h5 class="mb-0">JavaScript</h5>
+</div>
+<div class="card-body bg-body-tertiary"><pre class="scrollbar mt-2"><code class="language-html">&lt;script src="vendors/tinymce/tinymce.min.js"&gt;&lt;/script&gt;</code></pre>
+</div>
+</div>
+</main>
+<script src="popper.js"></script>
+<script src="bootstrap.js"></script>
+<script src="lodash.js"></script>
+<script src="list.js"></script>
+<script src="fontawesome.js"></script>
+<script src="forms-vendor/prism.js"></script>
+<script src="tinymce/tinymce.min.js"></script>
+<script src="tinymce-pt-br.js"></script>
+<script src="default-integration.js"></script>
+<script src="theme.js"></script>
+<script src="app-catalog.js"></script>
+<script src="app-forms.js"></script>
+</body>
+</html>
