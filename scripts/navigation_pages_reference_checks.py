@@ -51,7 +51,7 @@ def verify_error_and_misc_pages(page, base):
 
 
 def verify_reference_layouts(page, base):
-    page.set_viewport_size({'width':1722,'height':954})
+    page.set_viewport_size({'width':1897,'height':954})
     page.goto(base)
     for variant,label in (
         ('vertical','Layout com menu vertical'),
@@ -66,7 +66,7 @@ def verify_reference_layouts(page, base):
         if pages_menu.count() and pages_menu.locator('..').get_attribute('open') is None:
             pages_menu.press('Enter')
         layouts=navigation.locator('summary').filter(has_text='Layouts')
-        if layouts.locator('..').get_attribute('open') is None:
+        if layouts.count() and layouts.locator('..').get_attribute('open') is None:
             layouts.press('Enter')
         before=page.evaluate('performance.timeOrigin')
         with page.expect_navigation(wait_until='domcontentloaded'):
@@ -85,6 +85,26 @@ def verify_reference_layouts(page, base):
         dashboard=page.frame_locator('.default-dashboard')
         expect(dashboard.locator('.echart-bar-weekly-sales canvas').first).to_be_visible()
         assert dashboard.locator('nav').count()==0
+        header=page.locator('main > header')
+        content=dashboard.locator('#falcon-default > .row').first.locator('.card').first
+        assert abs(content.bounding_box()['x']-header.bounding_box()['x']) < 2
+        expected_width=1198 if variant in ('vertical','combinado') else 1448
+        assert abs(header.bounding_box()['width']-expected_width) < 2
+        if variant!='vertical':
+            modules=top.locator('details[data-mega-group="Módulos"]')
+            modules.locator('summary').press('Enter')
+            panel=modules.locator('.layout-mega')
+            expect(panel).to_be_visible()
+            expect(panel.locator('.layout-mega-column')).to_have_count(4)
+            assert abs(panel.bounding_box()['width']-850) < 2
+            expect(panel.get_by_role('link',name='Acordeão')).to_be_visible()
+            expect(panel.get_by_role('link',name='Leaflet')).to_be_visible()
+            page.keyboard.press('Escape')
+            expect(panel).to_be_hidden()
+        if variant=='combinado':
+            expect(sidebar.get_by_role('link',name='Calendário',exact=True)).to_be_visible()
+            expect(sidebar.get_by_text('Layouts',exact=True)).to_be_visible()
+
 
     page.goto(base+'?layout=combinado#/catalogo')
     expect(page.locator('#library-view h1')).to_be_visible()
@@ -94,7 +114,7 @@ def verify_reference_layouts(page, base):
     page.goto(base+'#/catalogo')
     expect(page.locator('body')).to_have_attribute('data-site-layout','combinado')
     page.locator('#theme').press('Enter')
-    expect(page.locator('body')).to_have_class('dark')
+    expect(page.locator('body.dark')).to_have_count(1)
     page.set_viewport_size({'width':390,'height':844})
     expect(page.locator('#layout-navigation')).to_be_hidden()
     toggle=page.locator('#menu')

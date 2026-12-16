@@ -303,3 +303,9 @@ O teste dirigido em `scripts/navigation_pages_reference_checks.py` verifica a re
 A sessão atual permite publicar os projetos Business [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site). Os manifestos e os links do painel apontam para esses projetos.
 
 A auditoria de acessibilidade carrega o axe em cada documento que abrir sem a ferramenta. Assim, continua cobrindo as rotas após uma troca real de layout.
+
+## Comparação visual dos quatro layouts
+
+Foram comparadas as quatro páginas do Falcon 3.26.0 em 1897, 1440 e 390 px. A geometria aplicada ao Modelo UI usa um contêiner centralizado de até 1480 px, com 250 px reservados à lateral nas variantes vertical e combinada em desktop. As superfícies do painel alinham com a primeira coluna útil do cabeçalho. A barra dupla tem duas linhas, e os grupos dos menus superiores são organizados em colunas conforme `src/layout-mega-menu.json`. Os nomes e destinos apontam para o conteúdo em português da biblioteca. O layout combinado conserva todos os grupos na lateral e no menu superior.
+
+`scripts/navigation_pages_reference_checks.py` verifica a largura e o alinhamento do painel, o menu Módulos com quatro colunas e 850 px no desktop, a navegação e o comportamento móvel. A revisão visual comparou os quatro layouts em 1897 × 954 e 390 × 844, nos temas claro e escuro.

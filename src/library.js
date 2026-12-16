@@ -1064,7 +1064,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
   const menuPlaceholders = new Map();
   let selectedMenuLink;
 
-  function mountSidebar(navigation, icons, sections, grouped = false) {
+  function mountSidebar(navigation, icons, sections) {
     const menuIcon = key => {
       const glyph = icons[key];
       return Number.isInteger(glyph) ? `<span class="navicon sidebar-icon" aria-hidden="true">${String.fromCodePoint(glyph)}</span>` : '';
@@ -1078,9 +1078,21 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       return `<a href="${escape(item.route)}">${label}</a>`;
     };
     navigation.innerHTML = sections.map(section => {
-      if (grouped && section.label) return renderItem(section);
       return `${section.label ? `<div class="navlabel">${escape(section.label)}</div>` : ''}
         ${section.items.map(renderItem).join('')}`;
+    }).join('');
+  }
+
+  function mountMegaMenu(navigation, groups) {
+    navigation.innerHTML=groups.map(group=>{
+      const columns=group.columns.map(column=>`<div class="layout-mega-column">${column.map(item=>{
+        if (item.heading) return `<p class="layout-mega-heading">${escape(item.heading)}</p>`;
+        const badge=item.badge ? `<small class="sidebar-badge" aria-hidden="true">${escape(item.badge)}</small>` : '';
+        return `<a href="${escape(item.route)}">${escape(item.label)}${badge}</a>`;
+      }).join('')}</div>`).join('');
+      const count=group.columns.length;
+      return `<details data-mega-group="${escape(group.label)}"><summary>${escape(group.label)}</summary>
+        <div class="nav-sublinks layout-mega" data-columns="${Math.min(count,4)}">${columns}</div></details>`;
     }).join('');
   }
 
@@ -1162,10 +1174,10 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
   }
 
   async function start() {
-    let sidebarIcons, sidebarMenu;
-    [pages,tokens,components,coverageData,sidebarIcons,sidebarMenu]=await Promise.all([
+    let sidebarIcons, sidebarMenu, megaMenu;
+    [pages,tokens,components,coverageData,sidebarIcons,sidebarMenu,megaMenu]=await Promise.all([
       asset('page-registry.json'),asset('design-tokens.json'),asset('component-registry.json'),
-      asset('coverage.json').catch(()=>null),asset('sidebar-icons.json'),asset('sidebar-menu.json')]);
+      asset('coverage.json').catch(()=>null),asset('sidebar-icons.json'),asset('sidebar-menu.json'),asset('layout-mega-menu.json')]);
     pages=pages.flatMap(page=>(page.referenceApp || page.siteLayout) && page.kind!=='auth-modal' ? [page,{
       ...page, referenceApp:undefined, siteLayout:undefined, route:'#/local-'+page.id, displayTitle:page.title, title:page.title+' · versão local'
     }] : [page]);
@@ -1185,6 +1197,29 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     headerBrand.append(headerLogo);
     topNavigation.before(headerBrand);
     new MutationObserver(()=>headerLogo.src=brand.src).observe(brand,{attributes:true,attributeFilter:['src']});
+    const toolbar=header.querySelector('.tools');
+    toolbar.querySelector('#notifications').before(Object.assign(document.createElement('a'),{
+      className:'iconbtn layout-cart',href:'#/carrinho',ariaLabel:'Carrinho'
+    }));
+    toolbar.querySelector('#profile').before(Object.assign(document.createElement('a'),{
+      className:'iconbtn layout-apps',href:'#/catalogo',ariaLabel:'Aplicativos da biblioteca'
+    }));
+    const settings=document.createElement('dialog');
+    settings.className='layout-settings';
+    settings.setAttribute('aria-labelledby','layout-settings-title');
+    settings.innerHTML=`<div class="head"><h2 id="layout-settings-title">Personalizar</h2>
+      <form method="dialog"><button class="iconbtn" aria-label="Fechar">×</button></form></div>
+      <div class="pad"><h3>Layouts</h3><div class="layout-settings-links">${pages.filter(page=>page.siteLayout)
+        .map(page=>`<a href="${escape(page.route)}">${escape(page.title)}</a>`).join('')}</div>
+      <button class="btn secondary" type="button" data-layout-theme>Alternar tema</button></div>`;
+    const customize=document.createElement('button');
+    customize.className='layout-customize';
+    customize.type='button';
+    customize.textContent='Personalizar';
+    customize.setAttribute('aria-haspopup','dialog');
+    customize.onclick=()=>settings.showModal();
+    settings.querySelector('[data-layout-theme]').onclick=()=>themeControl.click();
+    document.body.append(customize,settings);
     const entries=[...originalLinks,...pages];
     const aliases={calendario:'calendar agenda',tabelas:'table grid registros',formularios:'form validation',botoes:'button actions',
       cadastro:'registration',consulta:'search records',preferencias:'settings theme dark claro escuro',
@@ -1226,56 +1261,80 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     const options=new Set(pages.map(page=>page.siteLayout).filter(Boolean));
     const requestedLayout=()=>pages.find(page=>page.route===location.hash)?.siteLayout;
     const urlLayout=new URL(location.href).searchParams.get('layout');
+    const savedLayout=read('site-layout','');
     let currentLayout;
     function compactMenu() {
-      return currentLayout==='vertical' ? mobile.matches : narrowLayout.matches;
+      return currentLayout==='vertical' && !document.body.classList.contains('falcon-layout') ? mobile.matches : narrowLayout.matches;
     }
     const upperLayout=()=>currentLayout==='topo' || currentLayout==='topo-duplo';
     function applyLayout(layout) {
       currentLayout=options.has(layout) ? layout : 'vertical';
       const upper=upperLayout();
       const combined=currentLayout==='combinado' && !compactMenu();
-      const split=sidebarMenu.findIndex(section=>section.label==='Módulos');
-      const sideSections=upper ? [] : combined ? sidebarMenu.slice(split) : sidebarMenu;
-      const topSections=upper ? sidebarMenu : combined ? sidebarMenu.slice(0,split) : [];
+      const sideSections=upper ? [] : sidebarMenu;
+      const showUpper=upper || combined;
       document.body.dataset.siteLayout=currentLayout;
       document.body.dataset.layoutCompact=String(compactMenu());
       mountSidebar(navigation,sidebarIcons,sideSections);
-      mountSidebar(topNavigation,sidebarIcons,topSections,true);
+      mountMegaMenu(topNavigation,showUpper ? megaMenu : []);
       sidebar.hidden=!sideSections.length;
-      topNavigation.hidden=!topSections.length || (upper && compactMenu());
+      topNavigation.hidden=!showUpper || (upper && compactMenu());
       menu.setAttribute('aria-controls',upper ? topNavigation.id : sidebar.id);
     }
     function syncLayoutSelection() {
       const selected=requestedLayout();
       if (selected && selected!==currentLayout) applyLayout(selected);
-      if (selected) save('site-layout',selected);
+      if (selected) {
+        document.body.classList.add('falcon-layout');
+        save('site-layout',selected);
+      }
       const url=new URL(location.href);
       if (selected && url.searchParams.get('layout')!==selected) {
         url.searchParams.set('layout',selected);
         history.replaceState(history.state,'',url);
       }
     }
-    applyLayout(requestedLayout() || urlLayout || read('site-layout','vertical'));
+    const initialLayout=requestedLayout() || urlLayout || savedLayout;
+    document.body.classList.toggle('falcon-layout',options.has(initialLayout));
+    applyLayout(initialLayout);
     syncLayoutSelection();
     function setMenu(open, restoreFocus=false) {
-      const expanded=compactMenu() && open;
+      const collapsible=compactMenu() || (document.body.classList.contains('falcon-layout') && !upperLayout());
+      const expanded=collapsible && open;
       const controlled=upperLayout() ? topNavigation : sidebar;
       sidebar.classList.toggle('open',expanded && controlled===sidebar);
-      sidebar.inert=compactMenu() && (controlled!==sidebar || !expanded);
+      if (!compactMenu() && collapsible) document.body.classList.toggle('layout-side-collapsed',expanded);
+      sidebar.inert=compactMenu() ? controlled!==sidebar || !expanded : collapsible && expanded;
       if (upperLayout()) topNavigation.hidden=compactMenu() && !expanded;
-      menu.setAttribute('aria-expanded',String(expanded));
-      menu.setAttribute('aria-label',expanded?'Fechar menu':'Abrir menu');
-      if(expanded) controlled.querySelector(':is(a, summary)')?.focus();
+      const visible=!compactMenu() && collapsible ? !expanded : expanded;
+      menu.setAttribute('aria-expanded',String(visible));
+      menu.setAttribute('aria-label',visible?'Fechar menu':'Abrir menu');
+      if(expanded && compactMenu()) controlled.querySelector(':is(a, summary)')?.focus();
       if(restoreFocus && compactMenu()) menu.focus();
     }
     menu.onclick=()=>{
       const open=menu.getAttribute('aria-expanded')==='true';
-      setMenu(!open,open);
+      setMenu(compactMenu() ? !open : open,open);
     };
+    function positionMegaMenu(group) {
+      if (compactMenu()) return;
+      const panel=group.querySelector('.layout-mega');
+      const left=group.getBoundingClientRect().left;
+      const maxLeft=document.documentElement.clientWidth-panel.offsetWidth-16;
+      const referenceOffset=currentLayout==='topo' ? 373 : 218;
+      const preferredLeft=group.dataset.megaGroup==='Módulos' ? header.getBoundingClientRect().left+referenceOffset : left-16;
+      const shift=Math.max(16,Math.min(preferredLeft,maxLeft))-left;
+      panel.style.setProperty('--mega-shift',shift+'px');
+    }
+    topNavigation.addEventListener('pointerover',event=>{
+      const summary=event.target.closest('summary');
+      if (compactMenu() || event.pointerType==='touch' || summary?.parentElement.parentElement!==topNavigation) return;
+      if (topNavigation.querySelector('details[open]')) summary.parentElement.open=true;
+    });
     topNavigation.addEventListener('toggle',event=>{
       const group=event.target;
       if (group.parentElement!==topNavigation || !group.open) return;
+      positionMegaMenu(group);
       for (const other of topNavigation.querySelectorAll(':scope > details[open]')) {
         if (other!==group) other.open=false;
       }
@@ -1310,7 +1369,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
         open.open=false;
         open.querySelector('summary').focus();
       }
-      if(event.key==='Escape' && !modal && menu.getAttribute('aria-expanded')==='true') {
+      if(event.key==='Escape' && !modal && compactMenu() && menu.getAttribute('aria-expanded')==='true') {
         event.preventDefault();
         setMenu(false,true);
       }

@@ -263,3 +263,5 @@ Foram incorporados sete destinos de Páginas. Perfil e Preferências compartilha
 Foram incorporadas as páginas 404 e 500, associações, convites e privacidade. O build passou a gerar os quatro layouts da referência a partir do painel Padrão, com navegação vertical, horizontal, superior dupla e combinada.
 
 A seleção de layout passou a aplicar a variante ao site inteiro. Os quatro documentos aninhados deram lugar à navegação global e ao painel Padrão compartilhado.
+
+Foram alinhados o cabeçalho, o painel e os menus em colunas dos quatro layouts aos prints do Falcon 3.26.0. A estrutura global e os destinos em português seguem compartilhados com a biblioteca.
