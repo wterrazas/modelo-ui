@@ -25,7 +25,7 @@ def e2e(browser):
     errors = []
     failed_resources = []
     registered_routes = {route["route"] for route in registry}
-    registered_routes.update("#/local-" + route["id"] for route in registry if route.get("referenceApp"))
+    registered_routes.update("#/local-" + route["id"] for route in registry if route.get("referenceApp") or route.get("siteLayout"))
     rendered_links = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda response: failed_resources.append(response.url) if response.status >= 400 else None)
@@ -48,6 +48,9 @@ def e2e(browser):
             results.append(dict(id=route['id'], passed=True))
         except Exception as error:
             results.append(dict(id=route['id'],passed=False,error=str(error)))
+    page.evaluate("localStorage.removeItem('library-site-layout')")
+    page.goto(base+'/dist/?layout=vertical#inicio')
+
     def check(name, run):
         try:
             run()
@@ -56,7 +59,7 @@ def e2e(browser):
             results.append(dict(id=name,passed=False,error=str(error)))
     def visit(slug):
         entry=next((item for item in registry if item['id']==slug),None)
-        route='local-'+slug if entry and entry.get('referenceApp') and entry['kind']!='auth-modal' else slug
+        route='local-'+slug if entry and (entry.get('referenceApp') or entry.get('siteLayout')) and entry['kind']!='auth-modal' else slug
         page.goto(base+'/dist/#/'+route)
         expect(page.locator('#library-view h1')).to_be_visible()
     def search():
@@ -2982,7 +2985,7 @@ def e2e(browser):
     def catalog_reference_routes():
         check_reference_app(lambda tab, url: verify_catalog_routes(tab, url.removesuffix('#/'), registry))
 
-    check('Aplicativos Modelo UI: 74 páginas da referência', catalog_reference_routes)
+    check('Aplicativos Modelo UI: 70 páginas da referência', catalog_reference_routes)
     check('Aplicativos Modelo UI: eventos, comércio eletrônico, cursos e Kanban',
           lambda: check_reference_app(lambda tab, url: verify_catalog_actions(tab, url.removesuffix('#/'))))
     from catalog_reference_checks import verify_social_support_actions, verify_styles_ready
@@ -3008,7 +3011,7 @@ def e2e(browser):
     from navigation_pages_reference_checks import verify_error_and_misc_pages, verify_reference_layouts
     check('Erros e Diversos: retorno, convites, associações e índice de privacidade',
           lambda: check_reference_app(lambda tab, url: verify_error_and_misc_pages(tab, url.removesuffix('#/'))))
-    check('Layouts incorporados: gráficos, navegação responsiva e tema',
+    check('Layouts globais: recarga do documento, persistência e navegação responsiva',
           lambda: check_reference_app(lambda tab, url: verify_reference_layouts(tab, url.removesuffix('#/'))))
 
     def external_charts():

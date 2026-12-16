@@ -115,7 +115,7 @@
       append(append(links, 'li', ''), 'a', 'Falcon: ' + page.title).href = page.url;
       if (page.route) {
         append(append(links, 'li', ''), 'a', 'Abrir página na biblioteca').href =
-          'https://modelo-banpara-ui.frostytide37.chatgpt.site/' + page.route;
+          'https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/' + page.route;
       }
       if (record.evidence) {
         const label = count ? 'Ver evidências no GitHub' : 'Ver mapeamento no GitHub';

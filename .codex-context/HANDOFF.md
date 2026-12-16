@@ -284,13 +284,20 @@ Os nove itens dos três menus usam a referência autorizada Falcon 3.26.0, em po
 
 - Erros 404 e 500 abrem as telas de status demonstrativas. Os atalhos levam ao Início e à Central de suporte. A tentativa na tela 500 mostra o estado simulado.
 - Diversos inclui associações registradas no navegador, convites locais com prevenção de duplicatas, cópia de link e índice de privacidade. A página de privacidade organiza as sete seções da referência e descreve o comportamento da biblioteca.
-- Os quatro layouts são gerados por `scripts/layout-previews.mjs`, reutilizam o painel Padrão e o menu em português da biblioteca. Use `app-layouts.js` e `app-layouts.css` para ajustar a navegação da demonstração.
+- As quatro rotas de layout usam o painel Padrão e alteram a navegação do documento principal. As rotas locais anteriores seguem com prefixo `#/local-`.
 
 `scripts/navigation_pages_reference_checks.py` cobre os fluxos exercitados. O Chromium abriu as nove rotas em 1440 × 900 e 390 × 844, nos temas claro e escuro, somando 36 aberturas sem falha de recursos ou transbordamento horizontal inicial. A equivalência integral continua parcial até revisar os estados secundários e a acessibilidade de cada página.
 
 Sites da sessão: [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site).
-Os layouts sinalizam ao catálogo quando a navegação foi montada. A sinalização também ocorre se o menu precisar usar o atalho para o catálogo como alternativa.
 
 ## Sites da sessão atual
 
 Cada interação com entrega atualiza a branch acordada no GitHub, o painel de andamento e os dois projetos do Sites. Os manifestos identificam os projetos da sessão atual. A biblioteca usa [Modelo Banpará UI](https://modelo-banpara-ui.frostytide37.chatgpt.site) e o painel usa [Modelo Banpará Andamento](https://modelo-banpara-andamento.frostytide37.chatgpt.site). Gere ambos os builds a partir do mesmo commit e confirme as duas publicações. Os endereços Business anteriores permanecem como registro histórico.
+
+## Correção da estrutura global dos layouts
+
+A seleção no menu navega para o documento principal com `?layout=` e a rota escolhida. O layout permanece ativo nas rotas seguintes e fica salvo no navegador. Vertical mantém o menu lateral, horizontal move a navegação para cima, barra dupla usa duas linhas e combinado distribui os grupos entre topo e lateral. Em telas estreitas, o menu lateral recolhível reúne todos os grupos. Os gráficos vêm do painel Padrão compartilhado. O painel incorporado contém somente o conteúdo da demonstração.
+
+O teste dirigido em `scripts/navigation_pages_reference_checks.py` verifica a recarga real pelo tempo de início da navegação, a persistência, a ausência de navegação dentro do painel, a troca de tema e o menu móvel. A revisão complementar usou 1722 × 954 e 390 × 844 nos dois temas.
+
+A sessão atual permite publicar os projetos Business [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site). Os manifestos e os links do painel apontam para esses projetos.

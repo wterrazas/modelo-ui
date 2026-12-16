@@ -77,4 +77,4 @@ As sete páginas localizadas usam `app-user-pages.js` para as interações e `ap
 
 ## Erros, Diversos e Layouts
 
-Os documentos de Erros e Diversos usam `app-navigation-pages.js` e `app-navigation-pages.css`. O build gera os quatro documentos de Layouts a partir de `default.html`, com a estrutura de navegação compartilhada em `app-layouts.js` e `app-layouts.css`. O índice da privacidade e os menus da demonstração podem ser operados por teclado. Convites e associações são locais e demonstrativos.
+Os documentos de Erros e Diversos usam `app-navigation-pages.js` e `app-navigation-pages.css`. As rotas de layout reutilizam `default.html` para o painel. A navegação de cada variante é montada no documento principal em `library.js` e `library.css`. O índice da privacidade e os menus da demonstração podem ser operados por teclado. Convites e associações são locais e demonstrativos.

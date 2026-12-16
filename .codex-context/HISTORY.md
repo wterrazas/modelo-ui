@@ -261,3 +261,5 @@ Foram incorporados sete destinos de Páginas. Perfil e Preferências compartilha
 ## Erros, Diversos e Layouts
 
 Foram incorporadas as páginas 404 e 500, associações, convites e privacidade. O build passou a gerar os quatro layouts da referência a partir do painel Padrão, com navegação vertical, horizontal, superior dupla e combinada.
+
+A seleção de layout passou a aplicar a variante ao site inteiro. Os quatro documentos aninhados deram lugar à navegação global e ao painel Padrão compartilhado.

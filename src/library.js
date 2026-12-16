@@ -63,7 +63,7 @@
   }
   themeControl.onclick = () => setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
   window.addEventListener('message', event => {
-    const themedFrame = one('.app-apresentacao-app, iframe[class*="app-layout-"]');
+    const themedFrame = one('.app-apresentacao-app');
     const mode = event.data?.modeloUiTheme;
     if (themedFrame && event.source === themedFrame.contentWindow && event.origin === location.origin &&
         ['light','dark','automatic'].includes(mode)) setTheme(mode);
@@ -1064,7 +1064,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
   const menuPlaceholders = new Map();
   let selectedMenuLink;
 
-  function mountSidebar(navigation, icons, sections) {
+  function mountSidebar(navigation, icons, sections, grouped = false) {
     const menuIcon = key => {
       const glyph = icons[key];
       return Number.isInteger(glyph) ? `<span class="navicon sidebar-icon" aria-hidden="true">${String.fromCodePoint(glyph)}</span>` : '';
@@ -1077,10 +1077,26 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       if (item.empty) menuPlaceholders.set(item.route, item.label);
       return `<a href="${escape(item.route)}">${label}</a>`;
     };
-    navigation.setAttribute('aria-label','Menu principal');
-    navigation.innerHTML = sections.map(section =>
-      `${section.label ? `<div class="navlabel">${escape(section.label)}</div>` : ''}
-       ${section.items.map(renderItem).join('')}`).join('');
+    navigation.innerHTML = sections.map(section => {
+      if (grouped && section.label) return renderItem(section);
+      return `${section.label ? `<div class="navlabel">${escape(section.label)}</div>` : ''}
+        ${section.items.map(renderItem).join('')}`;
+    }).join('');
+  }
+
+  function updateMenuSelection() {
+    const links = [...document.querySelectorAll('#sidebar nav a, #layout-navigation a')];
+    const activeHash = location.hash.replace(/^(#\/ancoras)#.*$/,'$1') || '#inicio';
+    const active = selectedMenuLink?.isConnected && selectedMenuLink.hash === activeHash ? selectedMenuLink :
+      links.find(anchor => anchor.hash === activeHash);
+    for (const anchor of links) {
+      anchor.classList.toggle('active', anchor === active);
+      if (anchor === active) anchor.setAttribute('aria-current','page');
+      else anchor.removeAttribute('aria-current');
+    }
+    for (let group = active?.closest('#sidebar details'); group; group = group.parentElement.closest('details')) {
+      group.open = true;
+    }
   }
 
   function route(focusHeading = true) {
@@ -1089,18 +1105,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     const expanded=hash.startsWith('#/');
     home.hidden=expanded;
     view.hidden=!expanded;
-    const links = [...document.querySelectorAll('#sidebar nav a')];
-    const activeHash = hash || '#inicio';
-    const active = selectedMenuLink?.hash === activeHash ? selectedMenuLink :
-      links.find(anchor => anchor.hash === activeHash);
-    for (const anchor of links) {
-      anchor.classList.toggle('active', anchor === active);
-      if (anchor === active) anchor.setAttribute('aria-current','page');
-      else anchor.removeAttribute('aria-current');
-    }
-    for (let group = active?.closest('details'); group; group = group.parentElement.closest('details')) {
-      group.open = true;
-    }
+    updateMenuSelection();
     if (!expanded) {
       document.title='Modelo Banpará - Interactive UI Library';
       if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -1113,7 +1118,7 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     document.title=title+' | Modelo Banpará';
     view.innerHTML=`<div class="pageheading"><div class="breadcrumbs" role="navigation" aria-label="Localização"><a href="#inicio">Início</a> / <a href="#/catalogo">Catálogo</a>${page?' / '+escape(page.group):''}</div>
       <h1 tabindex="-1">${escape(title)}</h1>${descriptions[page?.kind]?'<p>'+descriptions[page.kind]+'</p>':''}</div>`;
-    if (Object.hasOwn(falconDashboards, page?.id) || Object.hasOwn(falconApps, page?.id) || page?.referenceApp) one('.pageheading').classList.add('util-sr-only');
+    if (Object.hasOwn(falconDashboards, page?.id) || Object.hasOwn(falconApps, page?.id) || page?.referenceApp || page?.siteLayout) one('.pageheading').classList.add('util-sr-only');
     if (page) {
       if (loginModal) {
         view.insertAdjacentHTML('beforeend',`<button class="btn" type="button" id="auth-open-dialog" aria-haspopup="dialog">Abrir cadastro</button>
@@ -1129,7 +1134,8 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
         opener.onclick=()=>dialog.showModal();
         dialog.addEventListener('close',()=>opener.focus());
         dialog.showModal();
-      } else if (page.referenceApp) embeddedApp(page);
+      } else if (page.siteLayout) dashboard({...page,id:'operacoes'});
+      else if (page.referenceApp) embeddedApp(page);
       else (renderers[page.kind] || simple)(page);
       banparaRenderChartExamples(view,page,{card,escape,copy});
       banparaTableExamples(view,page,{card});
@@ -1160,12 +1166,25 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     [pages,tokens,components,coverageData,sidebarIcons,sidebarMenu]=await Promise.all([
       asset('page-registry.json'),asset('design-tokens.json'),asset('component-registry.json'),
       asset('coverage.json').catch(()=>null),asset('sidebar-icons.json'),asset('sidebar-menu.json')]);
-    pages=pages.flatMap(page=>page.referenceApp && page.kind!=='auth-modal' ? [page,{
-      ...page, referenceApp:undefined, route:'#/local-'+page.id, displayTitle:page.title, title:page.title+' · versão local'
+    pages=pages.flatMap(page=>(page.referenceApp || page.siteLayout) && page.kind!=='auth-modal' ? [page,{
+      ...page, referenceApp:undefined, siteLayout:undefined, route:'#/local-'+page.id, displayTitle:page.title, title:page.title+' · versão local'
     }] : [page]);
     const navigation=document.querySelector('#sidebar nav');
     const originalLinks=[...navigation.querySelectorAll('a')].map(anchor=>({title:anchor.textContent.trim(),route:anchor.hash}));
-    mountSidebar(navigation, sidebarIcons, sidebarMenu);
+    navigation.setAttribute('aria-label','Menu principal');
+    const header=document.querySelector('main > header');
+    const topNavigation=document.createElement('nav');
+    topNavigation.id='layout-navigation';
+    topNavigation.setAttribute('aria-label','Navegação superior');
+    header.querySelector('.search').before(topNavigation);
+    const headerBrand=document.createElement('a');
+    headerBrand.className='layout-header-brand';
+    headerBrand.href='#inicio';
+    headerBrand.setAttribute('aria-label','Banpará · Início');
+    const headerLogo=brand.cloneNode();
+    headerBrand.append(headerLogo);
+    topNavigation.before(headerBrand);
+    new MutationObserver(()=>headerLogo.src=brand.src).observe(brand,{attributes:true,attributeFilter:['src']});
     const entries=[...originalLinks,...pages];
     const aliases={calendario:'calendar agenda',tabelas:'table grid registros',formularios:'form validation',botoes:'button actions',
       cadastro:'registration',consulta:'search records',preferencias:'settings theme dark claro escuro',
@@ -1203,21 +1222,69 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
     const sidebar=document.querySelector('#sidebar');
     const menu=document.querySelector('#menu');
     const mobile=window.matchMedia('(max-width:800px)');
+    const narrowLayout=window.matchMedia('(max-width:1100px)');
+    const options=new Set(pages.map(page=>page.siteLayout).filter(Boolean));
+    const requestedLayout=()=>pages.find(page=>page.route===location.hash)?.siteLayout;
+    const urlLayout=new URL(location.href).searchParams.get('layout');
+    let currentLayout;
+    function compactMenu() {
+      return currentLayout==='vertical' ? mobile.matches : narrowLayout.matches;
+    }
+    function applyLayout(layout) {
+      currentLayout=options.has(layout) ? layout : 'vertical';
+      const upper=currentLayout==='topo' || currentLayout==='topo-duplo';
+      const combined=currentLayout==='combinado' && !compactMenu();
+      const split=sidebarMenu.findIndex(section=>section.label==='Módulos');
+      const sideSections=!compactMenu() && upper ? [] : combined ? sidebarMenu.slice(split) : sidebarMenu;
+      const topSections=!compactMenu() && upper ? sidebarMenu : combined ? sidebarMenu.slice(0,split) : [];
+      document.body.dataset.siteLayout=currentLayout;
+      document.body.dataset.layoutCompact=String(compactMenu());
+      mountSidebar(navigation,sidebarIcons,sideSections);
+      mountSidebar(topNavigation,sidebarIcons,topSections,true);
+      sidebar.hidden=!sideSections.length;
+      topNavigation.hidden=!topSections.length;
+    }
+    function syncLayoutSelection() {
+      const selected=requestedLayout();
+      if (selected && selected!==currentLayout) applyLayout(selected);
+      if (selected) save('site-layout',selected);
+      const url=new URL(location.href);
+      if (selected && url.searchParams.get('layout')!==selected) {
+        url.searchParams.set('layout',selected);
+        history.replaceState(history.state,'',url);
+      }
+    }
+    applyLayout(requestedLayout() || urlLayout || read('site-layout','vertical'));
+    syncLayoutSelection();
     menu.setAttribute('aria-controls','sidebar');
     function setMenu(open, restoreFocus=false) {
-      const expanded=mobile.matches && open;
+      const expanded=compactMenu() && open;
       sidebar.classList.toggle('open',expanded);
-      sidebar.inert=mobile.matches && !expanded;
+      sidebar.inert=compactMenu() && !expanded;
       menu.setAttribute('aria-expanded',String(expanded));
       menu.setAttribute('aria-label',expanded?'Fechar menu':'Abrir menu');
       if(expanded) sidebar.querySelector('nav :is(a, summary)')?.focus();
-      if(restoreFocus && mobile.matches) menu.focus();
+      if(restoreFocus && compactMenu()) menu.focus();
     }
     menu.onclick=()=>{
       const open=menu.getAttribute('aria-expanded')==='true';
       setMenu(!open,open);
     };
-    mobile.addEventListener('change',()=>setMenu(false,sidebar.contains(document.activeElement)));
+    topNavigation.addEventListener('toggle',event=>{
+      const group=event.target;
+      if (group.parentElement!==topNavigation || !group.open) return;
+      for (const other of topNavigation.querySelectorAll(':scope > details[open]')) {
+        if (other!==group) other.open=false;
+      }
+    },true);
+    function adjustNavigation() {
+      const restore=sidebar.contains(document.activeElement) || topNavigation.contains(document.activeElement);
+      applyLayout(currentLayout);
+      setMenu(false,restore);
+      updateMenuSelection();
+    }
+    mobile.addEventListener('change',adjustNavigation);
+    narrowLayout.addEventListener('change',adjustNavigation);
     document.addEventListener('keydown',event=>{
       const active = document.activeElement;
       const modal = active?.closest('dialog:modal');
@@ -1235,6 +1302,11 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
           destination.focus();
         }
       }
+      if (event.key==='Escape' && active?.closest('#layout-navigation details[open]')) {
+        const open=active.closest('#layout-navigation details[open]');
+        open.open=false;
+        open.querySelector('summary').focus();
+      }
       if(event.key==='Escape' && !modal && menu.getAttribute('aria-expanded')==='true') {
         event.preventDefault();
         setMenu(false,true);
@@ -1246,15 +1318,32 @@ npm run dev</pre><p>Acesse http://127.0.0.1:3000. Para usar a distribuição pro
       const entry=pages.find(page=>page.referenceApp && page.route===anchor?.hash);
       if (entry) anchor.href='#/local-'+entry.id;
     },true);
-    sidebar.addEventListener('click',event=>{
-      const anchor = event.target.closest('nav a');
-      if (!anchor) return;
-      selectedMenuLink = anchor;
-      if (mobile.matches) setMenu(false,true);
-      if (anchor.hash === location.hash) route();
-
+    document.addEventListener('click',event=>{
+      const anchor=event.target.closest('a[href]');
+      if (!topNavigation.contains(event.target) || anchor) {
+        for (const group of topNavigation.querySelectorAll('details[open]')) group.open=false;
+      }
+      if (!anchor || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const selection=pages.find(page=>page.siteLayout && page.route===anchor.hash);
+      if (selection && anchor.origin===location.origin) {
+        event.preventDefault();
+        save('site-layout',selection.siteLayout);
+        const destination=new URL(location.href);
+        destination.searchParams.set('layout',selection.siteLayout);
+        destination.hash=selection.route;
+        if (destination.search===location.search) {
+          if (destination.hash!==location.hash) history.pushState(history.state,'',destination);
+          location.reload();
+        } else location.assign(destination);
+        return;
+      }
+      if (!anchor.closest('#sidebar nav, #layout-navigation')) return;
+      selectedMenuLink=anchor;
+      if (compactMenu()) setMenu(false,true);
+      if (anchor.hash===location.hash) route();
     });
     window.addEventListener('hashchange',()=>{
+      syncLayoutSelection();
       setMenu(false);
       route();
     });

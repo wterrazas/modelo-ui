@@ -1,5 +1,4 @@
-import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
-import { buildLayoutPreviews } from "./layout-previews.mjs";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 
 const styleGate = await readFile('src/style-gate.js', 'utf8');
 const gateStyles = markup => markup.replace(/<head[^>]*>/i, tag =>
@@ -47,14 +46,13 @@ await writeFile('dist/sidebar-icons.json', JSON.stringify(Object.fromEntries(sid
 await cp('src/sidebar-menu.json', 'dist/sidebar-menu.json');
 
 await cp('media','dist/media',{recursive:true});
+await rm('dist/falcon-widgets',{recursive:true,force:true});
 await cp('src/falcon-widgets','dist/falcon-widgets',{recursive:true});
 for (const filename of await readdir('src/falcon-widgets')) {
   if (!filename.endsWith('.html')) continue;
   const path = 'dist/falcon-widgets/' + filename;
   await writeFile(path, gateStyles(await readFile(path, 'utf8')));
 }
-
-await buildLayoutPreviews(gateStyles);
 
 const falconTheme = await readFile('src/falcon-widgets/theme.min.css', 'utf8');
 // The shared Widgets stylesheet activates Falcon's XXL grid at 1050 px.

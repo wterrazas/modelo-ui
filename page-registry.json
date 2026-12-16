@@ -240,7 +240,7 @@
     "group": "Páginas e layouts",
     "kind": "layout",
     "route": "#/layout-topo",
-    "referenceApp": "app-layout-topo"
+    "siteLayout": "topo"
   },
   {
     "id": "layout-contextual",
@@ -1608,7 +1608,7 @@
     "kind": "layout-lab",
     "group": "Páginas e layouts",
     "route": "#/layout-combinado",
-    "referenceApp": "app-layout-combinado"
+    "siteLayout": "combinado"
   },
   {
     "id": "layout-topo-duplo",
@@ -1617,7 +1617,7 @@
     "kind": "layout-lab",
     "group": "Páginas e layouts",
     "route": "#/layout-topo-duplo",
-    "referenceApp": "app-layout-topo-duplo"
+    "siteLayout": "topo-duplo"
   },
   {
     "id": "layout-vertical",
@@ -1626,7 +1626,7 @@
     "kind": "layout-lab",
     "group": "Páginas e layouts",
     "route": "#/layout-vertical",
-    "referenceApp": "app-layout-vertical"
+    "siteLayout": "vertical"
   },
   {
     "id": "layout-vertical-card",

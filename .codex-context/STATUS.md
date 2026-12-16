@@ -288,3 +288,5 @@ Perfil, Preferências, Planos de demonstração, Comparação de planos e as tr�
 ## Erros, Diversos e Layouts
 
 Os nove itens dos três menus usam páginas localizadas conforme a referência autorizada. As demonstrações de layout compartilham o conteúdo e os gráficos do painel Padrão. Convites e associações são operações locais. As versões anteriores continuam disponíveis em rotas com prefixo `#/local-` e a revisão de equivalência dos novos documentos permanece parcial.
+
+As quatro opções de Layouts agora alteram a estrutura global e recarregam o documento principal. A navegação usa os grupos compartilhados da biblioteca e mantém a variante escolhida entre páginas.
