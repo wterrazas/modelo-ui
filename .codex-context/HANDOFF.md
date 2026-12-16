@@ -301,3 +301,5 @@ A seleção no menu navega para o documento principal com `?layout=` e a rota es
 O teste dirigido em `scripts/navigation_pages_reference_checks.py` verifica a recarga real pelo tempo de início da navegação, a persistência, a ausência de navegação dentro do painel, a troca de tema e o menu móvel. A revisão complementar usou 1722 × 954 e 390 × 844 nos dois temas.
 
 A sessão atual permite publicar os projetos Business [biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site) e [painel](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site). Os manifestos e os links do painel apontam para esses projetos.
+
+A auditoria de acessibilidade carrega o axe em cada documento que abrir sem a ferramenta. Assim, continua cobrindo as rotas após uma troca real de layout.

@@ -3696,11 +3696,12 @@ def accessibility(browser, full=False):
     targets = registry if full else [next(item for item in registry if item['id']==(route or 'inicio')) for route in sample]
     page.goto(base+'/dist/')
     expect(page.locator('#sidebar nav[data-library-ready]')).to_have_count(1)
-    page.add_script_tag(path=source)
     for target in targets:
         route=target['id']
         for theme in ['light','dark']:
             page.goto(base+'/dist/'+target['route'])
+            if not page.evaluate('Boolean(window.axe)'):
+                page.add_script_tag(path=source)
             if route!='inicio':
                 expect(page.locator('#library-view h1')).to_have_text(target['title'])
             page.evaluate("(mode) => window.theme(mode === 'dark')",theme)
