@@ -330,3 +330,5 @@ As 15 rotas canônicas dos dois menus incorporam as demonstrações autorizadas 
 A [revisão de Tabelas e Gráficos](../reports/tabelas-graficos-referencia.md) registra os fluxos exercitados e a cobertura que segue aberta.
 
 A suíte Chromium registrou 364 verificações de ponta a ponta. A entrega foi incluída no painel de andamento. Os destinos no workspace ativo são [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/#/tabelas) e [Painel de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/).
+
+Na última execução de `npm test`, 363 das 364 verificações de ponta a ponta passaram. A única falha foi o avanço de mês por Enter no Calendário, reproduzido também no teste isolado. Tabelas e Gráficos passaram nas 60 combinações exercitadas, e as 104 verificações amostrais do axe ficaram sem violações detectadas. Uma execução anterior registrou 364 de 364.

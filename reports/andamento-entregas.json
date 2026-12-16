@@ -2,7 +2,7 @@
   {
     "commit": "4a449262519e956507660bfc45c38baa7eebae49",
     "label": "Menus Tabelas e Gráficos adaptados ao Modelo UI",
-    "summary": "As 15 rotas foram adaptadas da referência autorizada e exercitadas nos dois tamanhos e temas. A comparação estrutural confirmou 77 pares de prévia e código. A auditoria integral de todos os estados continua aberta.",
+    "summary": "As 15 rotas foram adaptadas da referência autorizada e exercitadas nos dois tamanhos e temas. A comparação estrutural confirmou 77 pares de prévia e código. A auditoria integral de todos os estados continua aberta. A última execução registrou 363 de 364 verificações devido à falha intermitente na navegação por mês do Calendário.",
     "checks": 364,
     "reference": 208,
     "complete": 203,
