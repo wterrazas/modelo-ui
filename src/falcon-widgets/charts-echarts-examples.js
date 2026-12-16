@@ -1,5 +1,9 @@
 /* Demonstrações ECharts de Falcon 3.26.0, adaptadas ao Modelo UI. */
 (() => {
+const gridColor = () => document.documentElement.dataset.bsTheme === 'dark'
+  ? utils.rgbaColor(utils.getGrays()['400'], 0.45)
+  : utils.getGrays()['200'];
+
 var echartsAreaPiecesChartInit = function echartsAreaPiecesChartInit() {
   var $areaPiecesChartEl = document.querySelector('.echart-area-pieces-chart-example');
   if ($areaPiecesChartEl) {
@@ -53,7 +57,7 @@ var echartsAreaPiecesChartInit = function echartsAreaPiecesChartInit() {
           type: 'value',
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           boundaryGap: false,
@@ -135,7 +139,7 @@ var echartsBarLineChartInit = function echartsBarLineChartInit() {
     // Get options from data attribute
     var userOptions = utils.getData($barLineChartEl, 'options');
     var chart = window.echarts.init($barLineChartEl);
-    var months = ['January', 'February', 'March', 'April', 'Mai', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     var getDefaultOptions = function getDefaultOptions() {
       return {
         tooltip: {
@@ -334,7 +338,7 @@ var echartsBarNegativeChartInit = function echartsBarNegativeChartInit() {
           splitLine: {
             lineStyle: {
               type: 'dashed',
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           }
         },
@@ -393,7 +397,7 @@ var echartsBarRaceChartInit = function echartsBarRaceChartInit() {
           max: 'dataMax',
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           axisLabel: {
@@ -515,7 +519,7 @@ var echartsBarSeriesChartInit = function echartsBarSeriesChartInit() {
           splitLine: {
             lineStyle: {
               type: 'dashed',
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           }
         },
@@ -650,7 +654,7 @@ var echartsBarStackedChartInit = function echartsBarStackedChartInit() {
         yAxis: {
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           axisLabel: {
@@ -705,7 +709,7 @@ var echartsBarTimelineChartInit = function echartsBarTimelineChartInit() {
     // Get options from data attribute
     var userOptions = utils.getData($barTimelineChartEl, 'options');
     var chart = window.echarts.init($barTimelineChartEl);
-    var months = ['January', 'February', 'March', 'April', 'Mai', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     var dataMap = {};
     var dataFormatter = function dataFormatter(obj) {
       return Object.keys(obj).reduce(function (acc, val) {
@@ -831,7 +835,7 @@ var echartsBarTimelineChartInit = function echartsBarTimelineChartInit() {
             },
             splitLine: {
               lineStyle: {
-                color: utils.getGrays()['200']
+                color: gridColor()
               }
             }
           }],
@@ -1098,7 +1102,7 @@ var echartsBasicBarChartInit = function echartsBasicBarChartInit() {
     // Get options from data attribute
     var userOptions = utils.getData($barChartEl, 'options');
     var chart = window.echarts.init($barChartEl);
-    var months = ['January', 'February', 'March', 'April', 'Mai', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     var data = [1272, 1301, 1402, 1216, 1086, 1236, 1219, 1330, 1367, 1416, 1297, 1204];
     var getDefaultOptions = function getDefaultOptions() {
       return {
@@ -1289,7 +1293,7 @@ var echartsBasicCandlestickChartInit = function echartsBasicCandlestickChartInit
           },
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200'],
+              color: gridColor(),
               type: 'dashed'
             }
           },
@@ -1406,7 +1410,7 @@ var echartsLineChartInit = function echartsLineChartInit() {
     // Get options from data attribute
     var userOptions = utils.getData($lineChartEl, 'options');
     var chart = window.echarts.init($lineChartEl);
-    var months = ['January', 'February', 'March', 'April', 'Mai', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     var data = [1272, 1301, 1402, 1216, 1086, 1236, 1219, 1330, 1367, 1416, 1297, 1204];
     var _tooltipFormatter2 = function _tooltipFormatter2(params) {
       return "\n      <div>\n          <h6 class=\"fs-10 text-700 mb-0\">\n            <span class=\"fas fa-circle me-1\" style='color:".concat(params[0].borderColor, "'></span>\n            ").concat(params[0].name, " : ").concat(params[0].value, "\n          </h6>\n      </div>\n      ");
@@ -1460,7 +1464,7 @@ var echartsLineChartInit = function echartsLineChartInit() {
           splitLine: {
             lineStyle: {
               type: 'dashed',
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           boundaryGap: false,
@@ -1771,7 +1775,7 @@ var echartsCandlestickMixedChartInit = function echartsCandlestickMixedChartInit
           },
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           axisTick: {
@@ -3069,7 +3073,7 @@ var echartsHorizontalBarChartInit = function echartsHorizontalBarChartInit() {
     // Get options from data attribute
     var userOptions = utils.getData($horizontalBarChartEl, 'options');
     var chart = window.echarts.init($horizontalBarChartEl);
-    var months = ['January', 'February', 'March', 'April', 'Mai', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     var data = [1272, 1301, 1402, 1216, 1086, 1236, 1219, 1330, 1367, 1416, 1297, 1204];
     var getDefaultOptions = function getDefaultOptions() {
       return {
@@ -3173,7 +3177,7 @@ var echartsLineAreaChartInit = function echartsLineAreaChartInit() {
     // Get options from data attribute
     var userOptions = utils.getData($lineAreaChartEl, 'options');
     var chart = window.echarts.init($lineAreaChartEl);
-    var months = ['January', 'February', 'March', 'April', 'Mai', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     var data = [1142, 1160, 1179, 946, 1420, 1434, 986, 1247, 1051, 1297, 927, 1282];
     var _tooltipFormatter7 = function _tooltipFormatter7(params) {
       return "\n      <div>\n          <h6 class=\"fs-10 text-700 mb-0\">\n            <span class=\"fas fa-circle me-1\" style='color:".concat(params[0].borderColor, "'></span>\n            ").concat(params[0].name, " : ").concat(params[0].value, "\n          </h6>\n      </div>\n      ");
@@ -3224,7 +3228,7 @@ var echartsLineAreaChartInit = function echartsLineAreaChartInit() {
           type: 'value',
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           boundaryGap: false,
@@ -3359,7 +3363,7 @@ var echartsLineGradientChartInit = function echartsLineGradientChartInit() {
           },
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200'],
+              color: gridColor(),
               type: 'dashed'
             }
           }
@@ -3436,7 +3440,7 @@ var echartsLineLogChartInit = function echartsLineLogChartInit() {
           },
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           }
         },
@@ -3573,7 +3577,7 @@ var echartsLineMarkerChartInit = function echartsLineMarkerChartInit() {
           type: 'value',
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           boundaryGap: false,
@@ -3908,7 +3912,7 @@ var echartsLineShareDatasetChartInit = function echartsLineShareDatasetChartInit
           },
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           }
         },
@@ -5247,7 +5251,7 @@ var echartsRadarMultipleChartInit = function echartsRadarMultipleChartInit() {
     // Get options from data attribute
     var userOptions = utils.getData($radarChartEl, 'options');
     var chart = window.echarts.init($radarChartEl);
-    var months = ['January', 'February', 'March', 'April', 'Mai', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     var getCenter = function getCenter() {
       if (window.innerWidth < 1540 && window.innerWidth > 992) {
         return [['25%', '40%'], ['50%', '75%'], ['75%', '40%']];
@@ -5885,7 +5889,7 @@ var echartsStackedAreaChartInit = function echartsStackedAreaChartInit() {
           type: 'value',
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           boundaryGap: false,
@@ -6231,7 +6235,7 @@ var echartsStackedLineChartInit = function echartsStackedLineChartInit() {
           type: 'value',
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200'],
+              color: gridColor(),
               type: 'dashed'
             }
           },
@@ -6516,7 +6520,7 @@ var echartsStepLineChartInit = function echartsStepLineChartInit() {
           type: 'value',
           splitLine: {
             lineStyle: {
-              color: utils.getGrays()['200']
+              color: gridColor()
             }
           },
           boundaryGap: false,

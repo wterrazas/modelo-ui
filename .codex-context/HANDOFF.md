@@ -328,3 +328,5 @@ A suíte Chromium da biblioteca registrou 363 verificações aprovadas, incluind
 As 15 rotas canônicas dos dois menus incorporam as demonstrações autorizadas e localizadas. Use `#/local-…` para os laboratórios anteriores. **Data Grid** passou a aparecer como **Grade de dados**. Os exemplos ECharts usam `src/falcon-widgets/charts-echarts-examples.js`, o tema compartilhado e os dados locais dos mapas.
 
 A [revisão de Tabelas e Gráficos](../reports/tabelas-graficos-referencia.md) registra os fluxos exercitados e a cobertura que segue aberta.
+
+A suíte Chromium registrou 364 verificações de ponta a ponta. A entrega foi incluída no painel de andamento. Os destinos no workspace ativo são [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/#/tabelas) e [Painel de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/).

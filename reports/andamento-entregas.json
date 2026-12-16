@@ -1,5 +1,14 @@
 [
   {
+    "commit": "4a449262519e956507660bfc45c38baa7eebae49",
+    "label": "Menus Tabelas e Gráficos adaptados ao Modelo UI",
+    "summary": "As 15 rotas foram adaptadas da referência autorizada e exercitadas nos dois tamanhos e temas. A comparação estrutural confirmou 77 pares de prévia e código. A auditoria integral de todos os estados continua aberta.",
+    "checks": 364,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "722cfec75b999f34e7c31c47ab75a426bbc19401",
     "label": "Menu Formulários adaptado ao Modelo UI",
     "summary": "As 17 páginas foram adaptadas em português. Foram exercitadas 68 combinações de rota, tamanho e tema, com 60 pares de prévia e código conferidos na estrutura. A auditoria de equivalência de todos os estados continua aberta.",

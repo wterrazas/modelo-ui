@@ -36,10 +36,11 @@ function localizedChart(config) {
 function setupAsyncTable() {
   const date = new Intl.DateTimeFormat('pt-BR');
   const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+  const statuses = {Completed:'Concluído', 'On Hold':'Em espera', Pending:'Pendente', Processing:'Em processamento'};
   orders = orders.map((order, index) => ({
     ...order, name:'Pessoa ' + (index + 1), email:'pessoa' + (index + 1) + '@exemplo.test',
     date:date.format(new Date(2026, 0, index + 1)), address:'Belém, PA', shippingType:'Entrega padrão',
-    status:['Pago', 'Em processamento', 'Em espera'][index % 3], amount:money.format(125 + 18 * index)
+    status:statuses[order.status] ?? order.status, amount:money.format(125 + 18 * index)
   }));
   advanceAjaxTableInit();
 }
@@ -58,7 +59,22 @@ document.addEventListener('DOMContentLoaded', () => {
       circle.setAttribute('fill', chartColors[index % chartColors.length]);
     }
   }
-  if (chartRoute === 'tabela-avancada') setupAsyncTable();
+  if (chartRoute === 'tabela-avancada') {
+    setupAsyncTable();
+    for (const header of chartReference.querySelectorAll('th[data-sort]')) {
+      header.tabIndex = 0;
+      header.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        header.click();
+      });
+      header.addEventListener('click', () => {
+        for (const peer of header.parentElement.querySelectorAll('[aria-sort]')) peer.removeAttribute('aria-sort');
+        const direction = header.classList.contains('desc') ? 'descending' : 'ascending';
+        header.setAttribute('aria-sort', direction);
+      });
+    }
+  }
   if (chartRoute === 'selecao-em-lote') {
     const input = chartReference.querySelector('#bulk-select-actions select');
     const apply = chartReference.querySelector('#bulk-select-actions button');
