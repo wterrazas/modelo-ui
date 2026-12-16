@@ -3560,7 +3560,7 @@ def e2e(browser):
     check('Pedido: entrega, pagamento simulado, cupom e total persistente',checkout_delivery)
     def responsive():
         navigation=page.locator('#sidebar nav[data-library-ready]')
-        visit('validacao')
+        page.goto(base+'/dist/#/validacao')
         expect(page.locator('#sidebar nav')).to_have_count(1)
         sections=json.loads(Path('dist/sidebar-menu.json').read_text())
         def signature(items):

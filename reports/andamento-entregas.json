@@ -1,5 +1,14 @@
 [
   {
+    "commit": "722cfec75b999f34e7c31c47ab75a426bbc19401",
+    "label": "Menu Formulários adaptado ao Modelo UI",
+    "summary": "As 17 páginas foram adaptadas em português. Foram exercitadas 68 combinações de rota, tamanho e tema, com 60 pares de prévia e código conferidos na estrutura. A auditoria de equivalência de todos os estados continua aberta.",
+    "checks": 363,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "e555f243918e74e73783ac2ccb1da951f8997cbb",
     "label": "Revisão visual dos Widgets do Modelo UI",
     "summary": "Foram ajustados a capa do perfil, os uploads, as abas, a tipografia e os botões. Os títulos principais foram traduzidos para português.",

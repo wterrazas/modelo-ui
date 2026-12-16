@@ -317,3 +317,8 @@ Os menus superiores e laterais compartilham a família tipográfica, o peso e a 
 As 17 rotas canônicas passaram a abrir as demonstrações autorizadas da referência por iframe, com adaptação em `src/falcon-widgets/app-forms.js` e `app-forms.css`. As versões anteriores seguem com prefixo `#/local-`. O item **Módulos → Formulários → Assistente** usa `#/assistente-formularios`, enquanto **Páginas → Autenticação → Assistente** segue em `#/wizard`.
 
 Retome pelos fluxos e lacunas registrados em [Formulários na referência](../reports/formularios-referencia.md). Use `scripts/forms_reference_checks.py` para regressão dos exemplos atuais. Mantenha os critérios históricos e a revisão de equivalência integral identificados pelo escopo da evidência.
+
+A suíte Chromium da biblioteca registrou 363 verificações aprovadas, incluindo o fluxo de Formulários em quatro combinações de tela e tema. O painel registra esta entrega com os critérios históricos preservados.
+
+- [Modelo Banpará UI no Sites do workspace ativo](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/#/campos)
+- [Painel de andamento no Sites do workspace ativo](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/)

@@ -1,6 +1,6 @@
 # Menu Formulários
 
-As 17 páginas da referência autorizada Falcon 3.26.0 estão no menu **Módulos → Formulários**, com navegação do Modelo UI, componentes e sequência de demonstrações da referência, tradução para português e exemplos fictícios. A aba **Código** exibe o HTML dos exemplos com destaque de sintaxe.
+As 17 páginas da referência autorizada Falcon 3.26.0 estão no menu **Módulos → Formulários**, com navegação do Modelo UI, componentes e sequência de demonstrações da referência, tradução para português e exemplos fictícios. A comparação estrutural confirmou 60 pares de **Prévia** e **Código**, além de 16 etapas nos quatro assistentes. A aba **Código** exibe o HTML dos exemplos com destaque de sintaxe.
 
 | Grupo | Páginas |
 | --- | --- |

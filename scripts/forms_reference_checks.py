@@ -34,11 +34,11 @@ def verify_forms(page, base):
             frame = visit('selecao')
             selector = frame.locator('select').first
             selector.select_option(index=2)
-            assert selector.evaluate('el => el.selectedIndex') == 2
+            assert selector.evaluate('el => el.selectedIndex') == 2, 'A segunda opção deveria ficar selecionada.'
 
             frame = visit('marcacao')
             mixed = frame.locator('#flexCheckIndeterminate')
-            assert mixed.evaluate('el => el.indeterminate')
+            assert mixed.evaluate('el => el.indeterminate'), 'O checkbox deve começar indeterminado.'
             mixed.press('Space')
             expect(mixed).to_be_checked()
 
@@ -46,7 +46,7 @@ def verify_forms(page, base):
             slider = frame.get_by_role('slider').first
             initial = int(slider.input_value())
             slider.press('ArrowRight')
-            assert int(slider.input_value()) > initial
+            assert int(slider.input_value()) > initial, 'A seta deve aumentar a faixa nativa.'
 
             frame = visit('layout-formulario')
             radio = frame.locator('#flexRadioDefault1')
@@ -65,13 +65,15 @@ def verify_forms(page, base):
             date = frame.locator('#datepicker')
             date.click()
             frame.locator('.flatpickr-calendar.open .flatpickr-day:not(.prevMonthDay):not(.nextMonthDay)').first.click()
-            assert date.input_value()
+            expect(date).to_have_value(re.compile(r'\d'))
             frame.locator('#timepicker3').click()
             frame.get_by_role('button', name='Hoje', exact=True).click()
-            assert frame.locator('#timepicker3').evaluate('el => el._flatpickr.selectedDates.length') == 2
+            period = frame.locator('#timepicker3')
+            expect(period).to_have_value(re.compile(r'\d'))
+            assert period.evaluate('el => el._flatpickr.selectedDates.length') == 2, 'O atalho deve selecionar os dois limites.'
 
             frame = visit('editor')
-            editor = frame.frame_locator('iframe.tox-edit-area__iframe').locator('body')
+            editor = frame.frame_locator('#editor-formulario_ifr').locator('body[contenteditable=true]')
             editor.fill('Texto fictício')
             expect(editor).to_contain_text('Texto fictício')
 
@@ -79,7 +81,7 @@ def verify_forms(page, base):
             frame.get_by_role('button', name='Escolher emoji').press('Enter')
             emoji = frame.locator('em-emoji-picker button[aria-posinset]').first
             emoji.click()
-            assert frame.locator('output').text_content().strip()
+            expect(frame.locator('output')).not_to_be_empty()
 
             frame = visit('arquivos')
             with page.expect_file_chooser() as chooser:
@@ -96,7 +98,7 @@ def verify_forms(page, base):
             slider = frame.locator('[data-nouislider]').nth(1).get_by_role('slider').first
             value = float(slider.get_attribute('aria-valuenow'))
             slider.press('ArrowRight')
-            assert float(slider.get_attribute('aria-valuenow')) > value
+            assert float(slider.get_attribute('aria-valuenow')) > value, 'A seta deve aumentar o limite inferior.'
 
             frame = visit('avaliacao')
             stars = frame.get_by_role('slider')
