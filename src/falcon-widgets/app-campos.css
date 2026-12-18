@@ -1,0 +1,123 @@
+.forms-reference[data-app-route="campos"] {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+[data-app-route="campos"] > .card {
+  margin-bottom: 16px !important;
+}
+
+[data-app-route="campos"] > .card:last-child {
+  margin-bottom: 0 !important;
+}
+
+[data-app-route="campos"] .card-body,
+[data-app-route="campos"] .card-header {
+  padding: 20px;
+}
+
+[data-app-route="campos"] .card-header {
+  padding-block: 16px;
+}
+
+[data-app-route="campos"] h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+[data-app-route="campos"] .fields-section-title {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+[data-app-route="campos"] .fields-with-description .card-header .col-auto:first-child {
+  flex: 0 0 100%;
+}
+
+[data-app-route="campos"] .nav-pills button {
+  font-size: 14px;
+  min-height: 30px;
+  padding-inline: 12px;
+}
+
+[data-app-route="campos"] .form-label {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+[data-app-route="campos"] .preview-tab-pane .mb-3 {
+  margin-bottom: 16px !important;
+}
+
+[data-app-route="campos"] .form-control,
+[data-app-route="campos"] .form-control-plaintext,
+[data-app-route="campos"] .col-form-label {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+[data-app-route="campos"] .form-control {
+  min-height: 36px;
+  padding: 5px 16px;
+}
+
+[data-app-route="campos"] .form-control-lg {
+  min-height: 43px;
+  font-size: 20px;
+}
+
+[data-app-route="campos"] .form-control-sm {
+  min-height: 29px;
+  padding: 3px 12px;
+  font-size: 14px;
+}
+
+[data-app-route="campos"] textarea.form-control {
+  height: 84px;
+}
+
+[data-app-route="campos"] .fields-file {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+}
+
+.fields-file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fields-file-button,
+.fields-file-name {
+  display: flex;
+  align-items: center;
+  padding-inline: 1em;
+}
+
+.fields-file-button {
+  flex-shrink: 0;
+  background: var(--falcon-gray-800);
+  color: var(--falcon-gray-100);
+  font-weight: 600;
+}
+
+.fields-file-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fields-file:has(input:disabled) {
+  background: var(--falcon-tertiary-bg);
+}
+
+.fields-file:has(input:focus-visible) {
+  outline: 2px solid var(--falcon-primary);
+  outline-offset: 2px;
+}

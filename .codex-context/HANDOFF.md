@@ -332,3 +332,7 @@ A [revisão de Tabelas e Gráficos](../reports/tabelas-graficos-referencia.md) r
 A suíte Chromium registrou 364 verificações de ponta a ponta. A entrega foi incluída no painel de andamento. Os destinos no workspace ativo são [Biblioteca](https://modelo-banpara-ui.time-de-dese-5242.chatgpt.site/#/tabelas) e [Painel de andamento](https://modelo-banpara-andamento.time-de-dese-5242.chatgpt.site/).
 
 Na última execução de `npm test`, 363 das 364 verificações de ponta a ponta passaram. A única falha foi o avanço de mês por Enter no Calendário, reproduzido também no teste isolado. Tabelas e Gráficos passaram nas 60 combinações exercitadas, e as 104 verificações amostrais do axe ficaram sem violações detectadas. Uma execução anterior registrou 364 de 364.
+
+## Revisão de Controles de formulário pelos prints
+
+A página `#/campos` segue os três prints recebidos. A folha `app-campos.css` ajusta apenas essa rota. O seletor de arquivos continua nativo e a interface da página exibe a ação e os nomes em português. As classes Bootstrap continuam com seus identificadores originais. A conferência em Chromium cobriu desktop e celular, nos temas claro e escuro, incluindo abertura do seletor por Enter.

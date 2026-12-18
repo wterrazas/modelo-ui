@@ -26,6 +26,21 @@ def verify_forms(page, base):
             frame.get_by_role('tab', name='Código').first.press('Enter')
             expect(frame.locator('.code-tab-pane.active code').first).to_contain_text('Endereço de e-mail')
 
+            frame.get_by_role('tab', name='Prévia').first.press('Enter')
+            expect(frame.locator('#staticEmail')).to_have_value('pessoa@exemplo.test')
+            expect(frame.locator('#formFileDisabled')).to_be_disabled()
+            expect(frame.locator('#customFile-nome')).to_have_text('Nenhum arquivo escolhido')
+            with page.expect_file_chooser() as chooser:
+                frame.locator('#customFile').press('Enter')
+            chooser.value.set_files({'name':'exemplo.txt', 'mimeType':'text/plain', 'buffer':b'Exemplo'})
+            expect(frame.locator('#customFile-nome')).to_have_text('exemplo.txt')
+            frame.locator('#formFileMultiple').set_input_files([
+                {'name':name, 'mimeType':'text/plain', 'buffer':b'Exemplo'}
+                for name in ('primeiro.txt', 'segundo.txt')
+            ])
+            expect(frame.locator('#formFileMultiple-nome')).to_have_text('primeiro.txt, segundo.txt')
+            expect(frame.locator('#customDatalist')).to_have_attribute('list', 'browsers')
+
             frame = visit('grupo-input')
             field = frame.locator('.input-group input').first
             field.fill('pessoa-modelo')

@@ -13,7 +13,7 @@
 <link href="app-catalog.css" rel="stylesheet"/>
 <link href="forms-vendor/prism.css" rel="stylesheet"/>
 <link href="app-forms.css" rel="stylesheet"/>
-</head>
+<link href="app-campos.css" rel="stylesheet"/></head>
 <body>
 <main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="campos">
 <div class="card mb-3">
@@ -21,8 +21,8 @@
 <div class="card-body position-relative">
 <div class="row">
 <div class="col-lg-8">
-<h3>Controles de formulário</h3>
-<p class="mb-0">Exemplos de estilos, tamanhos e componentes para montar formulários.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/form-control" target="_blank">Controles de formulário no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+<h1>Controles de formulário</h1>
+<p class="mb-0">Exemplos e orientações sobre estilos de campos, opções de layout e componentes personalizados para criar diferentes tipos de formulário.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/form-control" target="_blank">Controles de formulário no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
 </div>
 </div>
 </div>
@@ -31,10 +31,10 @@
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Exemplo</h5>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Exemplo</h2>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-3458eeca-d729-468d-9fc5-0970e378099f" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-3458eeca-d729-468d-9fc5-0970e378099f" data-bs-toggle="pill" id="tab-dom-3458eeca-d729-468d-9fc5-0970e378099f" role="tab" type="button">Prévia</button>
+<div aria-label="Exemplo" class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-3458eeca-d729-468d-9fc5-0970e378099f" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-3458eeca-d729-468d-9fc5-0970e378099f" data-bs-toggle="pill" id="tab-dom-3458eeca-d729-468d-9fc5-0970e378099f" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-7f4dca66-1c66-49c8-bc3f-258ef74db6ee" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-7f4dca66-1c66-49c8-bc3f-258ef74db6ee" data-bs-toggle="pill" id="tab-dom-7f4dca66-1c66-49c8-bc3f-258ef74db6ee" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -56,10 +56,10 @@
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Tamanhos</h5>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Tamanhos</h2>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-7ade0ba9-26c6-4926-99f4-e1d2993f4e35" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-7ade0ba9-26c6-4926-99f4-e1d2993f4e35" data-bs-toggle="pill" id="tab-dom-7ade0ba9-26c6-4926-99f4-e1d2993f4e35" role="tab" type="button">Prévia</button>
+<div aria-label="Tamanhos" class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-7ade0ba9-26c6-4926-99f4-e1d2993f4e35" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-7ade0ba9-26c6-4926-99f4-e1d2993f4e35" data-bs-toggle="pill" id="tab-dom-7ade0ba9-26c6-4926-99f4-e1d2993f4e35" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-8e557df8-8a31-4d28-a1cc-013295ce1cf9" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-8e557df8-8a31-4d28-a1cc-013295ce1cf9" data-bs-toggle="pill" id="tab-dom-8e557df8-8a31-4d28-a1cc-013295ce1cf9" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -79,15 +79,15 @@
 </div>
 </div>
 </div>
-<div class="card mb-3">
+<div class="card mb-3 fields-with-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Texto simples somente para leitura</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Use a classe de texto simples do Bootstrap para exibir um campo somente para leitura com as margens do formulário.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Texto simples somente para leitura</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Para exibir elementos <code>input readonly</code> como texto simples, use a classe <code>.form-control-plaintext</code>. Ela remove o estilo padrão do campo e preserva as margens e o espaçamento interno.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" data-bs-toggle="pill" id="tab-dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" role="tab" type="button">Prévia</button>
+<div aria-label="Texto simples somente para leitura" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" data-bs-toggle="pill" id="tab-dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-da1b1264-bde3-4794-bb82-e4f404bd5253" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-da1b1264-bde3-4794-bb82-e4f404bd5253" data-bs-toggle="pill" id="tab-dom-da1b1264-bde3-4794-bb82-e4f404bd5253" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -97,31 +97,31 @@
 <div class="tab-content">
 <div aria-labelledby="tab-dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" class="tab-pane preview-tab-pane active" id="dom-90b77842-70b3-4c79-9ff8-6b5e6183fea0" role="tabpanel">
 <div class="mb-3 row"><label class="col-sm-2 col-form-label" for="staticEmail">E-mail</label>
-<div class="col-sm-10"><input class="form-control-plaintext outline-none" id="staticEmail" readonly="" type="text" value="email@example.com"/>
-<div class="mb-3 row"></div>
-</div><label class="col-sm-2 col-form-label" for="inputPassword">Senha</label>
-<div class="col-sm-10"><input class="form-control" id="inputPassword" type="password"/></div>
+<div class="col-sm-10"><input class="form-control-plaintext outline-none" id="staticEmail" readonly="" type="text" value="pessoa@exemplo.test"/>
+
 </div>
+
+</div><div class="mb-3 row"><label class="col-sm-2 col-form-label" for="inputPassword">Senha</label><div class="col-sm-10"><input class="form-control" id="inputPassword" type="password"/></div></div>
 </div>
 <div aria-labelledby="tab-dom-da1b1264-bde3-4794-bb82-e4f404bd5253" class="tab-pane code-tab-pane" id="dom-da1b1264-bde3-4794-bb82-e4f404bd5253" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3 row"&gt;&lt;label class="col-sm-2 col-form-label" for="staticEmail"&gt;E-mail&lt;/label&gt;
-&lt;div class="col-sm-10"&gt;&lt;input class="form-control-plaintext outline-none" id="staticEmail" readonly="" type="text" value="email@example.com"/&gt;
-&lt;div class="mb-3 row"&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;label class="col-sm-2 col-form-label" for="inputPassword"&gt;Senha&lt;/label&gt;
-&lt;div class="col-sm-10"&gt;&lt;input class="form-control" id="inputPassword" type="password"/&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+&lt;div class="col-sm-10"&gt;&lt;input class="form-control-plaintext outline-none" id="staticEmail" readonly="" type="text" value="pessoa@exemplo.test"/&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;&lt;div class="mb-3 row"&gt;&lt;label class="col-sm-2 col-form-label" for="inputPassword"&gt;Senha&lt;/label&gt;&lt;div class="col-sm-10"&gt;&lt;input class="form-control" id="inputPassword" type="password"/&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div class="card mb-3">
+<div class="card mb-3 fields-with-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Campo de arquivo</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">O campo de arquivo usa o seletor nativo. O exemplo avançado inclui arraste e prévias.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Campo de arquivo</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Use o campo de arquivo para abrir o seletor do navegador. Quando você clica em <code>Escolher arquivo</code>, o nome do arquivo selecionado aparece ao lado.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" data-bs-toggle="pill" id="tab-dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" role="tab" type="button">Prévia</button>
+<div aria-label="Campo de arquivo" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" data-bs-toggle="pill" id="tab-dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-03437b38-93a9-4f09-98a6-10adeae22edd" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-03437b38-93a9-4f09-98a6-10adeae22edd" data-bs-toggle="pill" id="tab-dom-03437b38-93a9-4f09-98a6-10adeae22edd" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -130,26 +130,26 @@
 <div class="card-body bg-body-tertiary">
 <div class="tab-content">
 <div aria-labelledby="tab-dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" class="tab-pane preview-tab-pane active" id="dom-a688d192-cada-4a57-82e2-d72e6b1c2c32" role="tabpanel">
-<div class="mb-3"><label class="form-label" for="customFile">Exemplo de campo de arquivo</label><input class="form-control" id="customFile" type="file"/></div>
-<div class="mb-3"><label class="form-label" for="formFileDisabled">Exemplo de campo de arquivo desativado</label><input class="form-control" disabled="disabled" id="formFileDisabled" type="file"/></div>
-<div class="mb-3"><label class="form-label" for="formFileMultiple">Exemplo de seleção de vários arquivos</label><input class="form-control" id="formFileMultiple" multiple="multiple" type="file"/></div>
+<div class="mb-3"><label class="form-label" for="customFile">Exemplo de campo de arquivo</label><div class="form-control fields-file"><input aria-describedby="customFile-nome" class="fields-file-input" id="customFile" type="file"/><span aria-hidden="true" class="fields-file-button">Escolher arquivo</span><span aria-live="polite" class="fields-file-name" id="customFile-nome">Nenhum arquivo escolhido</span></div></div>
+<div class="mb-3"><label class="form-label" for="formFileDisabled">Exemplo de campo de arquivo desativado</label><div class="form-control fields-file"><input aria-describedby="formFileDisabled-nome" class="fields-file-input" disabled="disabled" id="formFileDisabled" type="file"/><span aria-hidden="true" class="fields-file-button">Escolher arquivo</span><span aria-live="polite" class="fields-file-name" id="formFileDisabled-nome">Nenhum arquivo escolhido</span></div></div>
+<div class="mb-3"><label class="form-label" for="formFileMultiple">Exemplo de seleção de vários arquivos</label><div class="form-control fields-file"><input aria-describedby="formFileMultiple-nome" class="fields-file-input" id="formFileMultiple" multiple="multiple" type="file"/><span aria-hidden="true" class="fields-file-button">Escolher arquivos</span><span aria-live="polite" class="fields-file-name" id="formFileMultiple-nome">Nenhum arquivo escolhido</span></div></div>
 </div>
-<div aria-labelledby="tab-dom-03437b38-93a9-4f09-98a6-10adeae22edd" class="tab-pane code-tab-pane" id="dom-03437b38-93a9-4f09-98a6-10adeae22edd" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3"&gt;&lt;label class="form-label" for="customFile"&gt;Exemplo de campo de arquivo&lt;/label&gt;&lt;input class="form-control" id="customFile" type="file"/&gt;&lt;/div&gt;
-&lt;div class="mb-3"&gt;&lt;label class="form-label" for="formFileDisabled"&gt;Exemplo de campo de arquivo desativado&lt;/label&gt;&lt;input class="form-control" disabled="disabled" id="formFileDisabled" type="file"/&gt;&lt;/div&gt;
-&lt;div class="mb-3"&gt;&lt;label class="form-label" for="formFileMultiple"&gt;Exemplo de seleção de vários arquivos&lt;/label&gt;&lt;input class="form-control" id="formFileMultiple" multiple="multiple" type="file"/&gt;&lt;/div&gt;</code></pre>
-</div>
-</div>
+<div aria-labelledby="tab-dom-03437b38-93a9-4f09-98a6-10adeae22edd" class="tab-pane code-tab-pane" id="dom-03437b38-93a9-4f09-98a6-10adeae22edd" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3"&gt;&lt;label class="form-label" for="customFile"&gt;Exemplo de campo de arquivo&lt;/label&gt;&lt;div class="form-control fields-file"&gt;&lt;input aria-describedby="customFile-nome" class="fields-file-input" id="customFile" type="file"/&gt;&lt;span aria-hidden="true" class="fields-file-button"&gt;Escolher arquivo&lt;/span&gt;&lt;span aria-live="polite" class="fields-file-name" id="customFile-nome"&gt;Nenhum arquivo escolhido&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="formFileDisabled"&gt;Exemplo de campo de arquivo desativado&lt;/label&gt;&lt;div class="form-control fields-file"&gt;&lt;input aria-describedby="formFileDisabled-nome" class="fields-file-input" disabled="disabled" id="formFileDisabled" type="file"/&gt;&lt;span aria-hidden="true" class="fields-file-button"&gt;Escolher arquivo&lt;/span&gt;&lt;span aria-live="polite" class="fields-file-name" id="formFileDisabled-nome"&gt;Nenhum arquivo escolhido&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="formFileMultiple"&gt;Exemplo de seleção de vários arquivos&lt;/label&gt;&lt;div class="form-control fields-file"&gt;&lt;input aria-describedby="formFileMultiple-nome" class="fields-file-input" id="formFileMultiple" multiple="multiple" type="file"/&gt;&lt;span aria-hidden="true" class="fields-file-button"&gt;Escolher arquivos&lt;/span&gt;&lt;span aria-live="polite" class="fields-file-name" id="formFileMultiple-nome"&gt;Nenhum arquivo escolhido&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 </div>
 </div>
-<div class="card mb-3">
+</div>
+</div>
+<div class="card mb-3 fields-inline-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Tamanhos do campo de arquivo</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Os campos de arquivo também têm tamanhos pequeno e grande.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Tamanhos do campo de arquivo</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Escolha campos de arquivo pequenos ou grandes para combinar com os campos de texto de tamanho equivalente.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" data-bs-toggle="pill" id="tab-dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" role="tab" type="button">Prévia</button>
+<div aria-label="Tamanhos do campo de arquivo" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" data-bs-toggle="pill" id="tab-dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-55548009-411f-4220-9d4a-bcd07dd4c078" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-55548009-411f-4220-9d4a-bcd07dd4c078" data-bs-toggle="pill" id="tab-dom-55548009-411f-4220-9d4a-bcd07dd4c078" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -158,11 +158,11 @@
 <div class="card-body bg-body-tertiary">
 <div class="tab-content">
 <div aria-labelledby="tab-dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" class="tab-pane preview-tab-pane active" id="dom-a9a0de5e-e3e0-4a94-969a-8485c390ceb6" role="tabpanel">
-<div class="mb-3"><label class="form-label" for="customFileSm">Campo de arquivo pequeno</label><input class="form-control form-control-sm" id="customFileSm" type="file"/></div>
-<div class="mb-3"><label class="form-label" for="customFileLg">Campo de arquivo grande</label><input class="form-control form-control-lg" id="customFileLg" type="file"/></div>
+<div class="mb-3"><label class="form-label" for="customFileSm">Campo de arquivo pequeno</label><div class="form-control fields-file form-control-sm"><input aria-describedby="customFileSm-nome" class="fields-file-input" id="customFileSm" type="file"/><span aria-hidden="true" class="fields-file-button">Escolher arquivo</span><span aria-live="polite" class="fields-file-name" id="customFileSm-nome">Nenhum arquivo escolhido</span></div></div>
+<div class="mb-3"><label class="form-label" for="customFileLg">Campo de arquivo grande</label><div class="form-control fields-file form-control-lg"><input aria-describedby="customFileLg-nome" class="fields-file-input" id="customFileLg" type="file"/><span aria-hidden="true" class="fields-file-button">Escolher arquivo</span><span aria-live="polite" class="fields-file-name" id="customFileLg-nome">Nenhum arquivo escolhido</span></div></div>
 </div>
-<div aria-labelledby="tab-dom-55548009-411f-4220-9d4a-bcd07dd4c078" class="tab-pane code-tab-pane" id="dom-55548009-411f-4220-9d4a-bcd07dd4c078" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3"&gt;&lt;label class="form-label" for="customFileSm"&gt;Campo de arquivo pequeno&lt;/label&gt;&lt;input class="form-control form-control-sm" id="customFileSm" type="file"/&gt;&lt;/div&gt;
-&lt;div class="mb-3"&gt;&lt;label class="form-label" for="customFileLg"&gt;Campo de arquivo grande&lt;/label&gt;&lt;input class="form-control form-control-lg" id="customFileLg" type="file"/&gt;&lt;/div&gt;</code></pre>
+<div aria-labelledby="tab-dom-55548009-411f-4220-9d4a-bcd07dd4c078" class="tab-pane code-tab-pane" id="dom-55548009-411f-4220-9d4a-bcd07dd4c078" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="mb-3"&gt;&lt;label class="form-label" for="customFileSm"&gt;Campo de arquivo pequeno&lt;/label&gt;&lt;div class="form-control fields-file form-control-sm"&gt;&lt;input aria-describedby="customFileSm-nome" class="fields-file-input" id="customFileSm" type="file"/&gt;&lt;span aria-hidden="true" class="fields-file-button"&gt;Escolher arquivo&lt;/span&gt;&lt;span aria-live="polite" class="fields-file-name" id="customFileSm-nome"&gt;Nenhum arquivo escolhido&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="mb-3"&gt;&lt;label class="form-label" for="customFileLg"&gt;Campo de arquivo grande&lt;/label&gt;&lt;div class="form-control fields-file form-control-lg"&gt;&lt;input aria-describedby="customFileLg-nome" class="fields-file-input" id="customFileLg" type="file"/&gt;&lt;span aria-hidden="true" class="fields-file-button"&gt;Escolher arquivo&lt;/span&gt;&lt;span aria-live="polite" class="fields-file-name" id="customFileLg-nome"&gt;Nenhum arquivo escolhido&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 </div>
 </div>
 </div>
@@ -171,10 +171,10 @@
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Lista de sugestões</h5>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Lista de sugestões</h2>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-93150bad-a850-42d4-bff5-603a5c4cd9c8" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-93150bad-a850-42d4-bff5-603a5c4cd9c8" data-bs-toggle="pill" id="tab-dom-93150bad-a850-42d4-bff5-603a5c4cd9c8" role="tab" type="button">Prévia</button>
+<div aria-label="Lista de sugestões" class="nav nav-pills nav-pills-falcon flex-grow-1" role="tablist"><button aria-controls="dom-93150bad-a850-42d4-bff5-603a5c4cd9c8" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-93150bad-a850-42d4-bff5-603a5c4cd9c8" data-bs-toggle="pill" id="tab-dom-93150bad-a850-42d4-bff5-603a5c4cd9c8" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-9ded462d-e03a-4e3f-b6b3-d7d0e0445ae1" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-9ded462d-e03a-4e3f-b6b3-d7d0e0445ae1" data-bs-toggle="pill" id="tab-dom-9ded462d-e03a-4e3f-b6b3-d7d0e0445ae1" role="tab" type="button">Código</button>
 </div>
 </div>

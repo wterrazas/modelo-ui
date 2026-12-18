@@ -196,6 +196,14 @@ if (formRoute === 'data') {
 
 document.addEventListener('DOMContentLoaded', () => {
   switch (formRoute) {
+    case 'campos':
+      for (const field of formReference.querySelectorAll('.fields-file-input')) {
+        const name = document.getElementById(field.getAttribute('aria-describedby'));
+        field.addEventListener('change', () => {
+          name.textContent = Array.from(field.files, file => file.name).join(', ') || 'Nenhum arquivo escolhido';
+        });
+      }
+      break;
     case 'mascara': inputmaskInit(); break;
     case 'faixa-dupla':
       nouisliderInit();
