@@ -1,5 +1,14 @@
 [
   {
+    "commit": "74d41de34d096cc0e465f011b82c9270d1c8fc22",
+    "label": "Controles de formulário revisados pelos prints",
+    "summary": "Os seis exemplos receberam os espaçamentos, as proporções e os estados dos prints, com a identidade do Modelo UI e textos em português. Revisão da página em quatro combinações de tela e tema.",
+    "checks": 364,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "4a449262519e956507660bfc45c38baa7eebae49",
     "label": "Menus Tabelas e Gráficos adaptados ao Modelo UI",
     "summary": "As 15 rotas foram adaptadas da referência autorizada e exercitadas nos dois tamanhos e temas. A comparação estrutural confirmou 77 pares de prévia e código. A auditoria integral de todos os estados continua aberta. A última execução registrou 363 de 364 verificações devido à falha intermitente na navegação por mês do Calendário.",
