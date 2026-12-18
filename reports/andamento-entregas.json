@@ -1,5 +1,14 @@
 [
   {
+    "commit": "2cff8d16883b33d7a1b0bd38b2f45c86bb50762c",
+    "label": "Grupos de entrada revisados pelos prints",
+    "summary": "Os seis exemplos seguem a estrutura dos prints e os textos estão em português. A conferência cobriu desktop e celular nos dois temas, com auditoria da página incorporada sem violações detectadas.",
+    "checks": 364,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "74d41de34d096cc0e465f011b82c9270d1c8fc22",
     "label": "Controles de formulário revisados pelos prints",
     "summary": "Os seis exemplos receberam os espaçamentos, as proporções e os estados dos prints, com a identidade do Modelo UI e textos em português. Revisão da página em quatro combinações de tela e tema, com auditoria da página incorporada sem violações detectadas nos dois temas.",
