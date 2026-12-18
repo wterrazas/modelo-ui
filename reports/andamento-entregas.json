@@ -1,5 +1,14 @@
 [
   {
+    "commit": "164b538021ab65199900854805ccd714921605cc",
+    "label": "Seleção simples revisada pelo print",
+    "summary": "Os cartões Padrão e Tamanhos foram ajustados ao print, com seletores nativos em português. A revisão em desktop e celular incluiu os temas claro e escuro e uma auditoria da página sem violações detectadas.",
+    "checks": 364,
+    "reference": 208,
+    "complete": 203,
+    "partial": 5
+  },
+  {
     "commit": "2cff8d16883b33d7a1b0bd38b2f45c86bb50762c",
     "label": "Grupos de entrada revisados pelos prints",
     "summary": "Os seis exemplos seguem a estrutura dos prints e os textos estão em português. A conferência cobriu desktop e celular nos dois temas, com auditoria da página incorporada sem violações detectadas.",
