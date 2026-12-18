@@ -46,6 +46,18 @@ def verify_forms(page, base):
             field.fill('pessoa-modelo')
             expect(field).to_have_value('pessoa-modelo')
 
+            expect(frame.locator('#basic-url')).to_have_accessible_description('https://exemplo.test/usuarios/')
+            for kind in ('checkbox', 'radio'):
+                control = frame.get_by_role(kind)
+                control.press('Space')
+                expect(control).to_be_checked()
+            names = frame.get_by_role('tablist', name='Vários campos')
+            frame.get_by_role('textbox', name='Nome', exact=True).fill('Ana')
+            names.get_by_role('tab', name='Código').press('Enter')
+            expect(frame.locator('.code-tab-pane.active code')).to_contain_text('Nome e sobrenome')
+            names.get_by_role('tab', name='Prévia').press('Enter')
+            expect(frame.get_by_role('textbox', name='Nome', exact=True)).to_have_value('Ana')
+
             frame = visit('selecao')
             selector = frame.locator('select').first
             selector.select_option(index=2)

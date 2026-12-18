@@ -13,29 +13,29 @@
 <link href="app-catalog.css" rel="stylesheet"/>
 <link href="forms-vendor/prism.css" rel="stylesheet"/>
 <link href="app-forms.css" rel="stylesheet"/>
-</head>
+<link href="app-forms-examples.css" rel="stylesheet"/><link href="app-grupo-input.css" rel="stylesheet"/></head>
 <body>
-<main class="container-fluid falcon-dashboard catalog-app forms-reference" data-app-route="grupo-input">
+<main class="container-fluid falcon-dashboard catalog-app forms-reference form-examples" data-app-route="grupo-input">
 <div class="card mb-3">
 <div class="bg-holder d-none d-lg-block bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-4.png);"></div><!--/.bg-holder-->
 <div class="card-body position-relative">
 <div class="row">
 <div class="col-lg-8">
-<h3>Grupos de entrada</h3>
-<p class="mb-0">Adicione texto, botões ou outros campos ao redor de um campo de entrada.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/input-group" target="_blank">Grupos de entrada no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
+<h1>Grupos de entrada</h1>
+<p class="mb-0">Adicione texto, botões ou grupos de botões a qualquer lado de campos de texto, listas de seleção e campos de arquivo personalizados.</p><a class="btn btn-link btn-sm ps-0 mt-2" href="https://getbootstrap.com/docs/5.3/forms/input-group" target="_blank">Grupos de entrada no Bootstrap<span class="fas fa-chevron-right ms-1 fs-11"></span></a>
 </div>
 </div>
 </div>
 </div>
-<div class="card mb-3">
+<div class="card mb-3 fields-with-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Exemplo básico</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Coloque um complemento antes ou depois do campo. Posicione os rótulos fora do grupo.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Exemplo básico</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Posicione um complemento ou botão antes ou depois do campo. Você também pode usar complementos dos dois lados. Mantenha os rótulos <code>label</code> fora do grupo de entrada.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-55706d05-3637-4c88-b3d9-c83da10bb860" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-55706d05-3637-4c88-b3d9-c83da10bb860" data-bs-toggle="pill" id="tab-dom-55706d05-3637-4c88-b3d9-c83da10bb860" role="tab" type="button">Prévia</button>
+<div aria-label="Exemplo básico" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-55706d05-3637-4c88-b3d9-c83da10bb860" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-55706d05-3637-4c88-b3d9-c83da10bb860" data-bs-toggle="pill" id="tab-dom-55706d05-3637-4c88-b3d9-c83da10bb860" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-26a46bf8-b50d-4905-b9c5-a8392bb6298b" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-26a46bf8-b50d-4905-b9c5-a8392bb6298b" data-bs-toggle="pill" id="tab-dom-26a46bf8-b50d-4905-b9c5-a8392bb6298b" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -45,29 +45,29 @@
 <div class="tab-content">
 <div aria-labelledby="tab-dom-55706d05-3637-4c88-b3d9-c83da10bb860" class="tab-pane preview-tab-pane active" id="dom-55706d05-3637-4c88-b3d9-c83da10bb860" role="tabpanel">
 <div class="input-group mb-3"><span class="input-group-text" id="basic-addon1">@</span><input aria-describedby="basic-addon1" aria-label="Nome de usuário" class="form-control" placeholder="Nome de usuário" type="text"/></div>
-<div class="input-group mb-3"><input aria-describedby="basic-addon2" aria-label="Nome de usuário do destinatário" class="form-control" placeholder="Nome de usuário do destinatário" type="text"/><span class="input-group-text" id="basic-addon2">@example.com</span></div><label class="form-label" for="basic-url">Seu endereço personalizado</label>
-<div class="input-group mb-3"><span class="input-group-text" id="basic-addon3">https://example.com/users/</span><input aria-describedby="basic-addon3" class="form-control" id="basic-url" type="text"/></div>
-<div class="input-group mb-3"><span class="input-group-text">$</span><input aria-label="Valor arredondado para a unidade" class="form-control" type="text"/><span class="input-group-text">.00</span></div>
+<div class="input-group mb-3"><input aria-describedby="basic-addon2" aria-label="Nome de usuário do destinatário" class="form-control" placeholder="Nome de usuário do destinatário" type="text"/><span class="input-group-text" id="basic-addon2">@exemplo.test</span></div><label class="form-label" for="basic-url">Seu endereço personalizado</label>
+<div class="input-group mb-3"><span class="input-group-text" id="basic-addon3">https://exemplo.test/usuarios/</span><input aria-describedby="basic-addon3" class="form-control" id="basic-url" type="text"/></div>
+<div class="input-group mb-3"><span class="input-group-text">$</span><input aria-label="Valor arredondado para a unidade" class="form-control" inputmode="decimal" type="text"/><span class="input-group-text">,00</span></div>
 <div class="input-group"><span class="input-group-text">Com área de texto</span><textarea aria-label="Com área de texto" class="form-control"></textarea></div>
 </div>
 <div aria-labelledby="tab-dom-26a46bf8-b50d-4905-b9c5-a8392bb6298b" class="tab-pane code-tab-pane" id="dom-26a46bf8-b50d-4905-b9c5-a8392bb6298b" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="input-group mb-3"&gt;&lt;span class="input-group-text" id="basic-addon1"&gt;@&lt;/span&gt;&lt;input aria-describedby="basic-addon1" aria-label="Nome de usuário" class="form-control" placeholder="Nome de usuário" type="text"/&gt;&lt;/div&gt;
-&lt;div class="input-group mb-3"&gt;&lt;input aria-describedby="basic-addon2" aria-label="Nome de usuário do destinatário" class="form-control" placeholder="Nome de usuário do destinatário" type="text"/&gt;&lt;span class="input-group-text" id="basic-addon2"&gt;@example.com&lt;/span&gt;&lt;/div&gt;&lt;label class="form-label" for="basic-url"&gt;Seu endereço personalizado&lt;/label&gt;
-&lt;div class="input-group mb-3"&gt;&lt;span class="input-group-text" id="basic-addon3"&gt;https://example.com/users/&lt;/span&gt;&lt;input aria-describedby="basic-addon3" class="form-control" id="basic-url" type="text"/&gt;&lt;/div&gt;
-&lt;div class="input-group mb-3"&gt;&lt;span class="input-group-text"&gt;$&lt;/span&gt;&lt;input aria-label="Valor arredondado para a unidade" class="form-control" type="text"/&gt;&lt;span class="input-group-text"&gt;.00&lt;/span&gt;&lt;/div&gt;
+&lt;div class="input-group mb-3"&gt;&lt;input aria-describedby="basic-addon2" aria-label="Nome de usuário do destinatário" class="form-control" placeholder="Nome de usuário do destinatário" type="text"/&gt;&lt;span class="input-group-text" id="basic-addon2"&gt;@exemplo.test&lt;/span&gt;&lt;/div&gt;&lt;label class="form-label" for="basic-url"&gt;Seu endereço personalizado&lt;/label&gt;
+&lt;div class="input-group mb-3"&gt;&lt;span class="input-group-text" id="basic-addon3"&gt;https://exemplo.test/usuarios/&lt;/span&gt;&lt;input aria-describedby="basic-addon3" class="form-control" id="basic-url" type="text"/&gt;&lt;/div&gt;
+&lt;div class="input-group mb-3"&gt;&lt;span class="input-group-text"&gt;$&lt;/span&gt;&lt;input aria-label="Valor arredondado para a unidade" class="form-control" inputmode="decimal" type="text"/&gt;&lt;span class="input-group-text"&gt;,00&lt;/span&gt;&lt;/div&gt;
 &lt;div class="input-group"&gt;&lt;span class="input-group-text"&gt;Com área de texto&lt;/span&gt;&lt;textarea aria-label="Com área de texto" class="form-control"&gt;&lt;/textarea&gt;&lt;/div&gt;</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div class="card mb-3">
+<div class="card mb-3 fields-with-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Quebra de linha</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Os grupos podem quebrar linha para acomodar a validação. Uma classe permite manter todos os itens na mesma linha.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Quebra de linha</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Os grupos de entrada usam <code>flex-wrap: wrap</code> para acomodar mensagens de validação personalizadas. A classe <code>.flex-nowrap</code> mantém todos os elementos na mesma linha.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-3a2c5223-e4cf-49ed-98a1-dba11246b863" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-3a2c5223-e4cf-49ed-98a1-dba11246b863" data-bs-toggle="pill" id="tab-dom-3a2c5223-e4cf-49ed-98a1-dba11246b863" role="tab" type="button">Prévia</button>
+<div aria-label="Quebra de linha" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-3a2c5223-e4cf-49ed-98a1-dba11246b863" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-3a2c5223-e4cf-49ed-98a1-dba11246b863" data-bs-toggle="pill" id="tab-dom-3a2c5223-e4cf-49ed-98a1-dba11246b863" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-c5d2a2eb-123f-4a51-960b-4539899d57d8" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-c5d2a2eb-123f-4a51-960b-4539899d57d8" data-bs-toggle="pill" id="tab-dom-c5d2a2eb-123f-4a51-960b-4539899d57d8" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -83,15 +83,15 @@
 </div>
 </div>
 </div>
-<div class="card mb-3">
+<div class="card mb-3 fields-with-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Tamanhos</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Aplique a classe de tamanho ao grupo para redimensionar todos os seus controles.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Tamanhos</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Aplique as classes de tamanho a <code>.input-group</code> para ajustar automaticamente todos os controles do grupo, sem repetir a classe em cada elemento.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-0b50c877-33f8-4366-9a2a-0a3aab966fa3" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-0b50c877-33f8-4366-9a2a-0a3aab966fa3" data-bs-toggle="pill" id="tab-dom-0b50c877-33f8-4366-9a2a-0a3aab966fa3" role="tab" type="button">Prévia</button>
+<div aria-label="Tamanhos" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-0b50c877-33f8-4366-9a2a-0a3aab966fa3" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-0b50c877-33f8-4366-9a2a-0a3aab966fa3" data-bs-toggle="pill" id="tab-dom-0b50c877-33f8-4366-9a2a-0a3aab966fa3" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-e479d658-2016-452f-99ed-5dc642d78ead" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-e479d658-2016-452f-99ed-5dc642d78ead" data-bs-toggle="pill" id="tab-dom-e479d658-2016-452f-99ed-5dc642d78ead" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -111,15 +111,15 @@
 </div>
 </div>
 </div>
-<div class="card mb-3">
+<div class="card mb-3 fields-inline-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Checkboxes e rádios</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Use um checkbox ou rádio como complemento no lugar de texto.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Caixas de seleção e botões de opção</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Use uma caixa de seleção ou um botão de opção como complemento no lugar de texto.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-ea16d563-1756-407a-86ae-449fb2bbc499" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-ea16d563-1756-407a-86ae-449fb2bbc499" data-bs-toggle="pill" id="tab-dom-ea16d563-1756-407a-86ae-449fb2bbc499" role="tab" type="button">Prévia</button>
+<div aria-label="Caixas de seleção e botões de opção" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-ea16d563-1756-407a-86ae-449fb2bbc499" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-ea16d563-1756-407a-86ae-449fb2bbc499" data-bs-toggle="pill" id="tab-dom-ea16d563-1756-407a-86ae-449fb2bbc499" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-fa9e485e-13be-449a-a56c-86bab5485b66" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-fa9e485e-13be-449a-a56c-86bab5485b66" data-bs-toggle="pill" id="tab-dom-fa9e485e-13be-449a-a56c-86bab5485b66" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -129,31 +129,31 @@
 <div class="tab-content">
 <div aria-labelledby="tab-dom-ea16d563-1756-407a-86ae-449fb2bbc499" class="tab-pane preview-tab-pane active" id="dom-ea16d563-1756-407a-86ae-449fb2bbc499" role="tabpanel">
 <div class="input-group mb-3">
-<div class="input-group-text"><input aria-label="Checkbox associado ao campo seguinte" class="form-check-input" type="checkbox" value=""/></div><input aria-label="Campo de texto com checkbox" class="form-control" type="text"/>
+<div class="input-group-text"><input aria-label="Caixa de seleção associado ao campo seguinte" class="form-check-input" type="checkbox" value=""/></div><input aria-label="Campo de texto com caixa de seleção" class="form-control" type="text"/>
 </div>
 <div class="input-group">
-<div class="input-group-text"><input aria-label="Rádio associado ao campo seguinte" class="form-check-input" type="radio" value=""/></div><input aria-label="Campo de texto com rádio" class="form-control" type="text"/>
+<div class="input-group-text"><input aria-label="Botão de opção associado ao campo seguinte" class="form-check-input" type="radio" value=""/></div><input aria-label="Campo de texto com botão de opção" class="form-control" type="text"/>
 </div>
 </div>
 <div aria-labelledby="tab-dom-fa9e485e-13be-449a-a56c-86bab5485b66" class="tab-pane code-tab-pane" id="dom-fa9e485e-13be-449a-a56c-86bab5485b66" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="input-group mb-3"&gt;
-&lt;div class="input-group-text"&gt;&lt;input aria-label="Checkbox associado ao campo seguinte" class="form-check-input" type="checkbox" value=""/&gt;&lt;/div&gt;&lt;input aria-label="Campo de texto com checkbox" class="form-control" type="text"/&gt;
+&lt;div class="input-group-text"&gt;&lt;input aria-label="Caixa de seleção associado ao campo seguinte" class="form-check-input" type="checkbox" value=""/&gt;&lt;/div&gt;&lt;input aria-label="Campo de texto com caixa de seleção" class="form-control" type="text"/&gt;
 &lt;/div&gt;
 &lt;div class="input-group"&gt;
-&lt;div class="input-group-text"&gt;&lt;input aria-label="Rádio associado ao campo seguinte" class="form-check-input" type="radio" value=""/&gt;&lt;/div&gt;&lt;input aria-label="Campo de texto com rádio" class="form-control" type="text"/&gt;
+&lt;div class="input-group-text"&gt;&lt;input aria-label="Botão de opção associado ao campo seguinte" class="form-check-input" type="radio" value=""/&gt;&lt;/div&gt;&lt;input aria-label="Campo de texto com botão de opção" class="form-control" type="text"/&gt;
 &lt;/div&gt;</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div class="card mb-3">
+<div class="card mb-3 fields-inline-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Vários campos</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Os grupos podem conter vários campos. A validação visual do Bootstrap admite apenas um campo por grupo.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Vários campos</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Um grupo pode conter vários elementos <code>input</code>, mas os estilos de validação do Bootstrap se aplicam a grupos com apenas um campo.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-e236cd6a-67da-47db-95c4-86eb4f0f44aa" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-e236cd6a-67da-47db-95c4-86eb4f0f44aa" data-bs-toggle="pill" id="tab-dom-e236cd6a-67da-47db-95c4-86eb4f0f44aa" role="tab" type="button">Prévia</button>
+<div aria-label="Vários campos" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-e236cd6a-67da-47db-95c4-86eb4f0f44aa" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-e236cd6a-67da-47db-95c4-86eb4f0f44aa" data-bs-toggle="pill" id="tab-dom-e236cd6a-67da-47db-95c4-86eb4f0f44aa" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-59568d37-d998-42bb-8ec0-ad16455181c6" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-59568d37-d998-42bb-8ec0-ad16455181c6" data-bs-toggle="pill" id="tab-dom-59568d37-d998-42bb-8ec0-ad16455181c6" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -169,15 +169,15 @@
 </div>
 </div>
 </div>
-<div class="card">
+<div class="card fields-inline-description">
 <div class="card-header">
 <div class="row flex-between-end">
 <div class="col-auto align-self-center">
-<h5 class="mb-0" data-anchor="data-anchor">Vários complementos</h5>
-<p class="mb-0 pt-1 mt-2 mb-0">Combine vários complementos e campos no mesmo grupo.</p>
+<h2 class="mb-0 fields-section-title" data-anchor="data-anchor">Vários complementos</h2>
+<p class="mb-0 pt-1 mt-2 mb-0">Combine vários complementos no mesmo grupo, incluindo caixas de seleção e botões de opção.</p>
 </div>
 <div class="col-auto ms-auto">
-<div class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" data-bs-toggle="pill" id="tab-dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" role="tab" type="button">Prévia</button>
+<div aria-label="Vários complementos" class="nav nav-pills nav-pills-falcon flex-grow-1 mt-2" role="tablist"><button aria-controls="dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" aria-selected="true" class="btn btn-sm active" data-bs-target="#dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" data-bs-toggle="pill" id="tab-dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" role="tab" type="button">Prévia</button>
 <button aria-controls="dom-d97d6260-adfe-414f-a233-030c07efb142" aria-selected="false" class="btn btn-sm" data-bs-target="#dom-d97d6260-adfe-414f-a233-030c07efb142" data-bs-toggle="pill" id="tab-dom-d97d6260-adfe-414f-a233-030c07efb142" role="tab" type="button">Código</button>
 </div>
 </div>
@@ -186,11 +186,11 @@
 <div class="card-body bg-body-tertiary">
 <div class="tab-content">
 <div aria-labelledby="tab-dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" class="tab-pane preview-tab-pane active" id="dom-629ca32f-ba4f-4e92-bd72-ee17781590a7" role="tabpanel">
-<div class="input-group mb-3"><span class="input-group-text">$</span><span class="input-group-text">0.00</span><input aria-label="Dollar amount (with dot and two decimal places)" class="form-control" type="text"/></div>
-<div class="input-group"><input aria-label="Dollar amount (with dot and two decimal places)" class="form-control" type="text"/><span class="input-group-text">$</span><span class="input-group-text">0.00</span></div>
+<div class="input-group mb-3"><span class="input-group-text">$</span><span class="input-group-text">0,00</span><input aria-label="Valor em dólares com duas casas decimais" class="form-control" inputmode="decimal" type="text"/></div>
+<div class="input-group"><input aria-label="Valor em dólares com duas casas decimais" class="form-control" inputmode="decimal" type="text"/><span class="input-group-text">$</span><span class="input-group-text">0,00</span></div>
 </div>
-<div aria-labelledby="tab-dom-d97d6260-adfe-414f-a233-030c07efb142" class="tab-pane code-tab-pane" id="dom-d97d6260-adfe-414f-a233-030c07efb142" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="input-group mb-3"&gt;&lt;span class="input-group-text"&gt;$&lt;/span&gt;&lt;span class="input-group-text"&gt;0.00&lt;/span&gt;&lt;input aria-label="Dollar amount (with dot and two decimal places)" class="form-control" type="text"/&gt;&lt;/div&gt;
-&lt;div class="input-group"&gt;&lt;input aria-label="Dollar amount (with dot and two decimal places)" class="form-control" type="text"/&gt;&lt;span class="input-group-text"&gt;$&lt;/span&gt;&lt;span class="input-group-text"&gt;0.00&lt;/span&gt;&lt;/div&gt;</code></pre>
+<div aria-labelledby="tab-dom-d97d6260-adfe-414f-a233-030c07efb142" class="tab-pane code-tab-pane" id="dom-d97d6260-adfe-414f-a233-030c07efb142" role="tabpanel"><pre class="scrollbar rounded-1" style="max-height:420px"><code class="language-html">&lt;div class="input-group mb-3"&gt;&lt;span class="input-group-text"&gt;$&lt;/span&gt;&lt;span class="input-group-text"&gt;0,00&lt;/span&gt;&lt;input aria-label="Valor em dólares com duas casas decimais" class="form-control" inputmode="decimal" type="text"/&gt;&lt;/div&gt;
+&lt;div class="input-group"&gt;&lt;input aria-label="Valor em dólares com duas casas decimais" class="form-control" inputmode="decimal" type="text"/&gt;&lt;span class="input-group-text"&gt;$&lt;/span&gt;&lt;span class="input-group-text"&gt;0,00&lt;/span&gt;&lt;/div&gt;</code></pre>
 </div>
 </div>
 </div>

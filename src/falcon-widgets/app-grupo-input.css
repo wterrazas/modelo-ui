@@ -1,0 +1,43 @@
+[data-app-route="grupo-input"] .fields-with-description .card-header > .row > .col-auto:first-child {
+  max-width: 72rem;
+}
+
+[data-app-route="grupo-input"] .fields-inline-description .card-header > .row > .col-auto:first-child {
+  flex: 1 1 28rem;
+  min-width: 0;
+}
+
+[data-app-route="grupo-input"] .input-group-text {
+  font: inherit;
+  padding: 5px 16px;
+  color: var(--falcon-body-color);
+}
+
+[data-app-route="grupo-input"] .input-group-sm > :is(.input-group-text, .form-control) {
+  min-height: 29px;
+  padding: 3px 12px;
+  font-size: 14px;
+}
+
+[data-app-route="grupo-input"] .input-group-lg > :is(.input-group-text, .form-control) {
+  min-height: 43px;
+  padding: 6px 20px;
+  font-size: 20px;
+}
+
+[data-app-route="grupo-input"] .input-group .form-control {
+  min-width: 0;
+}
+
+[data-app-route="grupo-input"] textarea.form-control {
+  height: 60px;
+}
+
+@media (max-width: 575.98px) {
+  [data-app-route="grupo-input"] .input-group-text {
+    max-width: 60%;
+    padding-inline: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

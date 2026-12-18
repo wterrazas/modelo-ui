@@ -338,3 +338,9 @@ Na última execução de `npm test`, 363 das 364 verificações de ponta a ponta
 A página `#/campos` segue os três prints recebidos. A folha `app-campos.css` ajusta apenas essa rota. O seletor de arquivos continua nativo e a interface da página exibe a ação e os nomes em português. As classes Bootstrap continuam com seus identificadores originais. A conferência em Chromium cobriu desktop e celular, nos temas claro e escuro, incluindo abertura do seletor por Enter.
 
 A auditoria axe da página, feita diretamente no documento incorporado, ficou sem violações nos dois temas após ajustar o contraste do texto somente para leitura e dos trechos de código. A suíte registrou 364 verificações de ponta a ponta aprovadas.
+
+## Revisão de Grupos de entrada pelos prints
+
+A rota `#/grupo-input` reproduz os seis cartões enviados, com as abas de cada exemplo, as alturas dos grupos pequeno, padrão e grande e a organização dos complementos. Os textos visíveis e os nomes acessíveis estão em português. Os valores demonstrativos mantêm o dólar dos prints e exibem vírgula decimal. `app-forms-examples.css` reúne a base visual compartilhada com Controles de formulário, e `app-grupo-input.css` contém os ajustes exclusivos desta página.
+
+A conferência visual e de teclado cobriu desktop e celular nos temas claro e escuro. O axe executado diretamente na página incorporada ficou sem violações detectadas nos dois temas.
