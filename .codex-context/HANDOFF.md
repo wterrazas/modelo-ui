@@ -336,3 +336,5 @@ Na última execução de `npm test`, 363 das 364 verificações de ponta a ponta
 ## Revisão de Controles de formulário pelos prints
 
 A página `#/campos` segue os três prints recebidos. A folha `app-campos.css` ajusta apenas essa rota. O seletor de arquivos continua nativo e a interface da página exibe a ação e os nomes em português. As classes Bootstrap continuam com seus identificadores originais. A conferência em Chromium cobriu desktop e celular, nos temas claro e escuro, incluindo abertura do seletor por Enter.
+
+A auditoria axe da página, feita diretamente no documento incorporado, ficou sem violações nos dois temas após ajustar o contraste do texto somente para leitura e dos trechos de código. A suíte registrou 364 verificações de ponta a ponta aprovadas.

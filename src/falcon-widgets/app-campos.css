@@ -121,3 +121,15 @@
   outline: 2px solid var(--falcon-primary);
   outline-offset: 2px;
 }
+
+[data-app-route="campos"] .card-header p code {
+  color: var(--falcon-primary-text-emphasis);
+}
+
+:root[data-bs-theme="dark"] [data-app-route="campos"] .form-control-plaintext {
+  color: var(--falcon-body-color);
+}
+
+:root[data-bs-theme="dark"] [data-app-route="campos"] .card-body > .row .btn-link {
+  color: var(--falcon-link-color);
+}
