@@ -17,6 +17,13 @@
       else {
         link.addEventListener('load', resolve, {once:true});
         link.addEventListener('error', reject, {once:true});
+        // A folha pode estar disponível mesmo quando o evento do link não foi observado.
+        const finish = () => {
+          if (link.sheet && !failures.has(link)) resolve();
+          else reject();
+        };
+        if (document.readyState === 'complete') finish();
+        else window.addEventListener('load', finish, {once:true});
       }
     });
   }

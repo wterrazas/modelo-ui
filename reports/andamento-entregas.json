@@ -2,7 +2,7 @@
   {
     "commit": "164b538021ab65199900854805ccd714921605cc",
     "label": "Seleção simples revisada pelo print",
-    "summary": "Os cartões Padrão e Tamanhos foram ajustados ao print, com seletores nativos em português. A revisão em desktop e celular incluiu os temas claro e escuro e uma auditoria da página sem violações detectadas.",
+    "summary": "Os cartões Padrão e Tamanhos foram ajustados ao print, com seletores nativos em português. A revisão em desktop e celular incluiu os temas claro e escuro e uma auditoria da página sem violações detectadas. A liberação dos estilos foi exercitada também sem o evento da folha de exemplos.",
     "checks": 364,
     "reference": 208,
     "complete": 203,

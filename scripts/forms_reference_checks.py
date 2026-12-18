@@ -4,6 +4,14 @@ from playwright.sync_api import expect
 
 
 def verify_forms(page, base):
+    page.add_init_script("""if (location.pathname.endsWith('/app-selecao.html')) {
+      document.addEventListener('load', event => {
+        if (event.target instanceof HTMLLinkElement &&
+            event.target.href.endsWith('/app-forms-examples.css')) {
+          event.stopImmediatePropagation();
+        }
+      }, true);
+    }""")
     for width, height in ((1440, 900), (390, 844)):
         page.set_viewport_size({'width': width, 'height': height})
         for theme in ('light', 'dark'):

@@ -348,3 +348,5 @@ A conferência visual e de teclado cobriu desktop e celular nos temas claro e es
 ## Revisão de Seleção simples pelo print
 
 A rota `#/selecao` usa a base compartilhada `app-forms-examples.css` para os cartões, os espaçamentos e as abas de Padrão e Tamanhos. Os seletores nativos medem 36, 43 e 29 px na ordem padrão, grande e pequeno. Os textos, opções e nomes acessíveis estão em português. A suíte de formulários confere as três alturas, a seleção pelo teclado e a preservação da escolha ao voltar de Código para Prévia. A auditoria do documento incorporado ficou sem violações detectadas nos temas claro e escuro.
+
+A primeira rodada de `npm test` registrou 362 de 364 verificações. Durante a suíte, Seleção simples ficou oculta esperando um evento de carregamento de estilo. Ajustamos a liberação da página para conferir a folha quando a janela termina de carregar. A regressão foi exercitada em quatro combinações de tela e tema, bloqueando deliberadamente o evento da folha de exemplos. A outra falha da primeira rodada foi o avanço por Enter no Calendário.
