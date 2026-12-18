@@ -344,3 +344,7 @@ A auditoria axe da página, feita diretamente no documento incorporado, ficou se
 A rota `#/grupo-input` reproduz os seis cartões enviados, com as abas de cada exemplo, as alturas dos grupos pequeno, padrão e grande e a organização dos complementos. Os textos visíveis e os nomes acessíveis estão em português. Os valores demonstrativos mantêm o dólar dos prints e exibem vírgula decimal. `app-forms-examples.css` reúne a base visual compartilhada com Controles de formulário, e `app-grupo-input.css` contém os ajustes exclusivos desta página.
 
 A conferência visual e de teclado cobriu desktop e celular nos temas claro e escuro. O axe executado diretamente na página incorporada ficou sem violações detectadas nos dois temas.
+
+## Revisão de Seleção simples pelo print
+
+A rota `#/selecao` usa a base compartilhada `app-forms-examples.css` para os cartões, os espaçamentos e as abas de Padrão e Tamanhos. Os seletores nativos medem 36, 43 e 29 px na ordem padrão, grande e pequeno. Os textos, opções e nomes acessíveis estão em português. A suíte de formulários confere as três alturas, a seleção pelo teclado e a preservação da escolha ao voltar de Código para Prévia. A auditoria do documento incorporado ficou sem violações detectadas nos temas claro e escuro.

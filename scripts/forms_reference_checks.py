@@ -59,9 +59,17 @@ def verify_forms(page, base):
             expect(frame.get_by_role('textbox', name='Nome', exact=True)).to_have_value('Ana')
 
             frame = visit('selecao')
-            selector = frame.locator('select').first
-            selector.select_option(index=2)
-            assert selector.evaluate('el => el.selectedIndex') == 2, 'A segunda opção deveria ficar selecionada.'
+            for size, height in (('padrão', 36), ('grande', 43), ('pequeno', 29)):
+                selector = frame.get_by_role('combobox', name=f'Exemplo de seletor {size}')
+                expect(selector).to_have_value('Abra este menu de seleção')
+                assert round(selector.bounding_box()['height']) == height
+                selector.press('End')
+                expect(selector).to_have_value('3')
+            sizes = frame.get_by_role('tablist', name='Tamanhos')
+            sizes.get_by_role('tab', name='Código').press('Enter')
+            expect(frame.locator('.code-tab-pane.active code')).to_contain_text('form-select-sm')
+            sizes.get_by_role('tab', name='Prévia').press('Enter')
+            expect(frame.get_by_role('combobox', name='Exemplo de seletor pequeno')).to_have_value('3')
 
             frame = visit('marcacao')
             mixed = frame.locator('#flexCheckIndeterminate')
